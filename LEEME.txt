@@ -1,5 +1,22 @@
-TRIVIA BÍBLICA · versión 4.9.0
+TRIVIA BÍBLICA · versión 4.9.1
 ==============================
+
+NOVEDADES DE LA 4.9.1 · AJUSTES MÁS ÁGIL
+  - Pedido porque el Inicio iba fluido pero Ajustes se sentía un poco lento. Se midió en un celular lento
+    simulado (Ajustes, Progreso y sus botones) y se arregló lo que más pesaba. Se ve y se usa igual.
+  - La primera vez que abres Ajustes (o Progreso) después de abrir la app ya no se tranca: la app los deja
+    «preparados» en silencio, unos segundos después de abrirse, mientras estás en el Inicio. Esa primera
+    apertura pasó de ~300 a ~190 milisegundos en el celular lento simulado (las siguientes ya eran rápidas
+    y siguen igual).
+  - El fondo (degradado y brillos) ahora se dibuja por capas y una sola vez, en vez de volver a pintarse
+    entero en cada cuadro al desplazar. Al bajar por Ajustes se dibuja más de un 80 % menos y se
+    trabaja cerca de un 25 % menos. Los colores y la posición de los brillos son los mismos de antes
+    (comparado píxel por píxel en Inicio, Ajustes, Progreso y pregunta; claro, oscuro, automático,
+    letra normal/grande, celular, tableta y horizontal).
+  - Cambiar el tema (Automático · Claro · Oscuro) es casi instantáneo: ya no se animan a la vez todos los
+    botones y tarjetas (cerca de un 55 % menos de trabajo).
+  - En tema claro ya no corren las estrellitas de fondo (no se veían, pero igual gastaban batería).
+  - La versión del juego en línea sigue en la 3.8.0.
 
 NOVEDADES DE LA 4.9.0 · SIN MASCOTAS, MÁS LIVIANA
   - Se quitaron los compañeros (Lanita, Paloma y Leo) de toda la app: ya no salen en el Inicio, en la

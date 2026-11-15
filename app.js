@@ -1,4 +1,4 @@
-/* Trivia Bíblica 4.9.0 */
+/* Trivia Bíblica 4.9.1 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -157,7 +157,7 @@ function burstAt(el,n=16){
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="4.9.0";
+const APPV="4.9.1";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -3222,6 +3222,9 @@ function liteProbe(){
   /* hasta 3 mediciones, cada una en su turno (así no traba la pantalla); en un celular claramente rápido alcanza con una y se queda con la mejor */
   const step=()=>{best=Math.min(best,cpuRun());if(++k>=3||best<thr*.5)fin();else setTimeout(step,40)};
   step()}
+/* Cambio de tema: al cambiar los colores de toda la pantalla, decenas de elementos empezaban a animar su transición a la vez y los cuadros siguientes al toque salían lentos.
+   Mientras se aplica no se animan las transiciones: el cambio se ve al instante y se vuelve a lo normal en dos cuadros. */
+function quietly(fn){const r=document.documentElement,off=()=>r.classList.remove("nt");r.classList.add("nt");try{fn()}finally{requestAnimationFrame(()=>requestAnimationFrame(off));setTimeout(off,400)}}
 function applyTheme(){applyLite();const t=D.set.theme,r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.dataset.theme=t;r.classList.toggle("big",fsz()===1);r.classList.toggle("xbig",fsz()===2);
   const dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);const m=$('meta[name="theme-color"]');if(m)m.content=dark?"#0b1536":"#f6efd9"}
 applyTheme();
@@ -3477,15 +3480,17 @@ function askName(after){
 /* ============================================================
    LOGROS
    ============================================================ */
-function stats(){
-  pushView();const rk=rank(),acc=D.tot?Math.round(100*D.ok/D.tot):0,got=MEDALS.filter(m=>D.medals[m.id]).length;
-  view(`<h1 class="h1">Tu progreso</h1><p class="sub">${rk.e} ${rk.n}${rk.next?" · siguiente: "+rk.next:""}</p>
+function statsHTML(){
+  const rk=rank(),acc=D.tot?Math.round(100*D.ok/D.tot):0,got=MEDALS.filter(m=>D.medals[m.id]).length;
+  return`<h1 class="h1">Tu progreso</h1><p class="sub">${rk.e} ${rk.n}${rk.next?" · siguiente: "+rk.next:""}</p>
   <div class="card"><div class="xp" style="height:.8rem"><i style="--w:${rk.pct}%"></i></div><div class="xpl"><span>${D.pts.toLocaleString("es")} puntos</span><span>${rk.pct}%</span></div></div>
   <button type="button" class="btn gold" id="shp" style="margin-top:.9rem">📣 Compartir mi progreso</button>
   <div class="sgrid" style="margin-top:1.3rem">${[["#5aa2ff","🎮",D.games,"Partidas"],["#35c98a","✅",D.ok,"Respuestas correctas"],["#ffb940","🎯",acc+"%","Precisión"],["#ff7a3d","🔥",D.best,"Mejor racha diaria"],["#f5b82e","👑",D.crowns,"Coronas ganadas"],["#a06bff","🏆",D.wins,"Ruletas ganadas"],["#ee8a2e","🥇",D.torw||0,"Torneos ganados"],["#2cc2b3","🕵️",D.wh||0,"Personajes adivinados"]].map(([c,e,v,l])=>`<div class="sbox" style="--sc:${c}"><i class="sbi${l==="Precisión"?" pr":""}">${l==="Precisión"?`<s style="--p:${acc}"></s>`:""}${e}</i><div><b>${v}</b><span>${l}</span></div></div>`).join("")}</div>
   <h2 class="h2">Aciertos por bloque</h2><div class="card">${BLK.map((b,i)=>{const s=D.bk[i]||[0,0],p=s[1]?Math.round(100*s[0]/s[1]):0;return`<div class="bk" style="--cc:${b.c};--w:${p}%"><span>${b.e}</span><div><div style="margin-bottom:.25rem">${b.n}</div><div class="bar"><i></i></div></div><em>${s[1]?p+"%":"—"}</em></div>`}).join("")}</div>
   <h2 class="h2">Logros <small>${got} de ${MEDALS.length}</small></h2>
-  <div class="medals">${MEDALS.map(m=>`<div class="md ${D.medals[m.id]?"on":"off"}"><i>${m.e}</i><b>${m.t}</b><small>${m.d}</small></div>`).join("")}</div>`,"stats");
+  <div class="medals">${MEDALS.map(m=>`<div class="md ${D.medals[m.id]?"on":"off"}"><i>${m.e}</i><b>${m.t}</b><small>${m.d}</small></div>`).join("")}</div>`}
+function stats(){
+  pushView();view(statsHTML(),"stats");
   $("#shp").onclick=()=>{Snd.play("click");shareProgress()};
 }
 
@@ -3566,11 +3571,11 @@ function bkApply(R){
    [{t:"Deshacer",cls:"ghost",fn:()=>{D=Object.assign(DEF(),JSON.parse(prev));sv();applyTheme();toast("Volviste a tu progreso anterior");goHome()}},{t:"Listo",cls:"gold",fn:goHome}])}
 
 const liteHint2=()=>`Para celulares lentos o viejos: quita brillos, fondos y animaciones para que todo vaya más suave. <b>Ahora: ${LITE?"activado":"desactivado"}</b>${D.set.lite===0&&LITE?" (la app notó que este celular es lento)":""}.`;
-function settings(){
-  pushView();const s=D.set,inst=!standalone()&&(IP||isIOS);
+function settingsHTML(){
+  const s=D.set,inst=!standalone()&&(IP||isIOS);
   const sh=(c,e,t,d)=>`<div class="srow sch" style="--ic:${c}"><i class="sci" aria-hidden="true">${e}</i><div><b>${t}</b><small>${d}</small></div></div>`;
   const sw=(id,on,t,sm)=>`<div class="srow"><div><b>${t}</b><small>${sm}</small></div><button class="switch" role="switch" id="${id}" aria-checked="${!!on}" aria-label="${t}"></button></div>`;
-  view(`<h1 class="h1">Ajustes</h1><p class="sub">Personaliza tu experiencia</p>
+  return`<h1 class="h1">Ajustes</h1><p class="sub">Personaliza tu experiencia</p>
   <div class="card"><div class="srow" style="padding-top:0"><span class="${avCls(D.pic)}" id="sav" style="--avc:${avc(D.name||"Jugador")}">${avIn(D.name||"Jugador",D.pic)}</span><div style="flex:1;min-width:0"><b>Foto de perfil</b><small>La ven tus amigos en la ruleta, los duelos y las salas</small></div></div>
   <div class="two"><button class="btn ghost sm" id="sPic">📷 ${D.pic?"Cambiar foto":"Elegir foto"}</button><button class="btn ghost sm" id="sPicX" ${D.pic?"":"disabled"}>Quitar foto</button></div>
   <label class="lbl" for="sname">Mi nombre</label><input id="sname" maxlength="14" placeholder="Tu nombre" value="${esc(D.name||"")}"></div>
@@ -3598,7 +3603,9 @@ function settings(){
     <div class="two" style="margin-top:.7rem"><button class="btn ghost sm" id="yvT">Probar</button><button class="btn ghost sm" id="yvX" ${D.yvk?"":"disabled"}>Quitar clave</button></div>
     <p class="note" id="yvR" role="status"></p></details>`:""}
   <div style="margin-top:1rem">${inst?'<button class="btn green" id="sIn">📲 Instalar la app</button>':""}<button class="btn gold" id="sSh">📣 Compartir la app</button><button class="btn ghost" id="sHl">❓ Cómo jugar</button><button class="btn ghost" id="sAb">ℹ️ Acerca de</button><button class="btn ghost" id="sRs" style="color:var(--bad)">🗑️ Borrar mi progreso</button></div>
-  <p class="sub" style="margin-top:1.2rem;font-size:.8rem">Versión ${APPV} · ${QS.length} preguntas</p>`,"settings");
+  <p class="sub" style="margin-top:1.2rem;font-size:.8rem">Versión ${APPV} · ${QS.length} preguntas</p>`}
+function settings(){
+  pushView();view(settingsHTML(),"settings");
   const seg=(id,cur,fn)=>{const mark=()=>$$("#"+id+" button").forEach(b=>b.classList.toggle("on",b.dataset.v===String(cur())));mark();$$("#"+id+" button").forEach(b=>b.onclick=()=>{fn(b.dataset.v);sv();Snd.play("click");mark()})};
   $("#sname").onchange=e=>{D.name=e.target.value.trim().slice(0,14);sv();toast("Nombre guardado ✓")};
   const paintPic=()=>{const a=$("#sav");if(a){a.className=avCls(D.pic);a.innerHTML=avIn(D.name||"Jugador",D.pic)}$("#sPic").textContent="📷 "+(D.pic?"Cambiar foto":"Elegir foto");$("#sPicX").disabled=!D.pic};
@@ -3613,7 +3620,7 @@ function settings(){
   if(Tts.ok){tg("sTts","tts");seg("sVr",()=>D.set.vr,v=>{D.set.vr=+v;Tts.stop()});
     $("#sTest").onclick=()=>{Tts.say("Hola, esta es la voz de Trivia Bíblica. «Lámpara es a mis pies tu palabra».");const v=Tts.voice(),r=$("#sTestR");r.hidden=false;
       r.textContent=v?"Voz: "+v.name+" ("+v.lang+")":"No encontré una voz en español instalada: se usa la que trae el teléfono. En Android puedes instalar una en Ajustes › Idioma › Texto a voz."}}
-  seg("sTh",()=>D.set.theme,v=>{D.set.theme=v;applyTheme()});
+  seg("sTh",()=>D.set.theme,v=>{D.set.theme=v;quietly(applyTheme)});
   seg("sLt",()=>D.set.lite,v=>{D.set.lite=+v;applyLite();$("#sLtH").innerHTML=liteHint2();if(+v===0)setTimeout(liteProbe,50)});seg("sTm",()=>D.set.time,v=>D.set.time=+v);
   seg("sRv",rvKey,v=>{D.set.rv=v;$("#sRvH").textContent=rvHint()});
   if($("#sIn"))$("#sIn").onclick=installApp;
@@ -5074,5 +5081,13 @@ if(!routed&&!D.name&&!D.skipName)setTimeout(()=>{if(VIEW==="home")askName(home)}
 {const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:3000}):setTimeout(f,1500);
  idle(()=>{try{["400 16px TBLora","italic 400 16px TBLora","500 16px TBPoppins","800 16px TBPoppins"].forEach(f=>document.fonts.load(f).catch(()=>{}))}catch(e){}});
  /* Modo fluido: con la app ya abierta y quieta, se mide en silencio qué tan rápido es el celular */
- idle(()=>setTimeout(()=>{try{liteProbe()}catch(e){}},1500))}
+ idle(()=>setTimeout(()=>{try{liteProbe()}catch(e){}},1500));
+ /* Precalienta Ajustes y Progreso: dibujar una pantalla de texto por primera vez en la sesión cuesta ~3 veces más que las siguientes (el celular prepara las
+    letras y las palabras). Se dibujan una vez, fuera de pantalla y en un momento libre, para que al tocarlas por primera vez no se note. Si ya se está jugando, no se hace. */
+ const warm=[settingsHTML,statsHTML],warmOne=()=>{const f=warm.shift();if(!f)return;
+   if(VIEW!=="home"||document.hidden||$("#modal")||$(".sheet"))return;
+   try{const d=document.createElement("div");d.setAttribute("aria-hidden","true");d.style.cssText="position:absolute;left:-9999px;top:0;width:calc(min(30rem,100vw) - 2rem);visibility:hidden;pointer-events:none";
+     d.innerHTML=f();document.body.appendChild(d);void d.offsetHeight;d.remove()}catch(e){}
+   idle(()=>setTimeout(warmOne,1200))};
+ idle(()=>setTimeout(warmOne,4000))}
 
