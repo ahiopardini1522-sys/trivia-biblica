@@ -1,4 +1,4 @@
-/* Trivia Bíblica 4.8.0 */
+/* Trivia Bíblica 4.9.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -151,167 +151,13 @@ function burstAt(el,n=16){
         if(p.ro){x.beginPath();x.arc(0,0,p.s/2,0,6.283);x.fill()}else x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.62)}}
     if(alive&&c.isConnected)requestAnimationFrame(f);else c.remove()})(t0)}
 
-/* ============================================================
-   COMPAÑEROS · tres personajes dibujados con código (cordero, paloma y leoncito)
-   Todo es SVG liviano, sin imágenes y sin degradados: sale igual con o sin internet.
-   Cada uno tiene 4 caras: idle (tranquilo), happy (contento), sad (triste) y cheer (festejo).
-   Los nombres de este archivo llevan el prefijo mc/MC para no chocar con los demás.
-   ============================================================ */
-const MC_INK="#3b2a63";
-const MCN={lamb:"Lanita",dove:"Paloma",lion:"Leo"}; /* quién es quién */
-const MCK=["lamb","dove","lion"];
-const mcLn=w=>`stroke="${MC_INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
-/* Une varios círculos en una sola silueta con un solo borde: primero se dibujan gruesos y con borde, y encima los mismos sin borde */
-const mcBlob=(arr,fill)=>{const c=arr.map(([x,y,r])=>`<circle cx="${+x.toFixed(1)}" cy="${+y.toFixed(1)}" r="${r}"/>`).join("");return`<g fill="${fill}" stroke="${MC_INK}" stroke-width="6.2" stroke-linejoin="round">${c}</g><g fill="${fill}">${c}</g>`};
-/* Chispa de 4 puntas (festejo) */
-const mcStar=(x,y,s,c)=>`<path d="M${x} ${y-s}Q${x+s*.2} ${y-s*.2} ${x+s} ${y}Q${x+s*.2} ${y+s*.2} ${x} ${y+s}Q${x-s*.2} ${y+s*.2} ${x-s} ${y}Q${x-s*.2} ${y-s*.2} ${x} ${y-s}Z" fill="${c||"#ffd84d"}" stroke="${MC_INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
-const mcSpark=k=>(k?mcStar(11,11,7.5)+mcStar(109,10,9):mcStar(12,22,9.5)+mcStar(108,16,11.5))+(k?mcStar(60,6.5,4.5,"#fff3b0"):mcStar(113,47,6,"#fff3b0")+mcStar(8,50,5,"#fff3b0"));
-/* Ojos: abiertos con brillo (idle), arcos felices (happy/cheer) o con cejas y lágrima (sad) */
-function mcEyes(x,y,sp,m){
-  const L=x-sp,R=x+sp;
-  if(m==="happy"||m==="cheer")return`<path d="M${L-5.5} ${y+2.5}Q${L} ${y-5.5} ${L+5.5} ${y+2.5}M${R-5.5} ${y+2.5}Q${R} ${y-5.5} ${R+5.5} ${y+2.5}" fill="none" ${mcLn(3.4)}/>`;
-  const e=c=>`<ellipse cx="${c}" cy="${y}" rx="4.7" ry="5.7" fill="${MC_INK}"/><circle cx="${c+1.7}" cy="${y-2.1}" r="1.8" fill="#fff"/>`;
-  let s=e(L)+e(R);
-  if(m==="sad")s+=`<path d="M${L-6.5} ${y-8}L${L+5} ${y-13.5}M${R+6.5} ${y-8}L${R-5} ${y-13.5}" fill="none" ${mcLn(2.8)}/><path d="M${R+5} ${y+7.5}q-3.6 4.4-3.6 7a3.6 3.6 0 0 0 7.2 0c0-2.6-3.6-7-3.6-7z" fill="#7fd0ff" stroke="${MC_INK}" stroke-width="1.7"/>`;
-  return s;
-}
-/* Mejillas rosadas (menos en la cara triste) */
-const mcCheeks=(x,y,sp,m)=>m==="sad"?"":`<ellipse cx="${x-sp}" cy="${y}" rx="5.6" ry="3.5" fill="#ff7f9d" opacity=".5"/><ellipse cx="${x+sp}" cy="${y}" rx="5.6" ry="3.5" fill="#ff7f9d" opacity=".5"/>`;
-/* Boca debajo de (x,y): sonrisa chica, sonrisa grande, boca abierta con lengüita, o tristeza */
-function mcMouth(x,y,m){
-  if(m==="sad")return`<path d="M${x-6.5} ${y+3.5}Q${x} ${y-3.5} ${x+6.5} ${y+3.5}" fill="none" ${mcLn(3)}/>`;
-  if(m==="happy")return`<path d="M${x-8} ${y-1}Q${x} ${y+9} ${x+8} ${y-1}" fill="none" ${mcLn(3.2)}/>`;
-  if(m==="cheer")return`<path d="M${x-10} ${y-2}Q${x} ${y+17} ${x+10} ${y-2}Z" fill="${MC_INK}" ${mcLn(2.6)}/><path d="M${x-5.6} ${y+7.4}Q${x} ${y+3.4} ${x+5.6} ${y+7.4}Q${x} ${y+12.2} ${x-5.6} ${y+7.4}Z" fill="#ff7f9d"/>`;
-  return`<path d="M${x-5.5} ${y}Q${x} ${y+5.5} ${x+5.5} ${y}" fill="none" ${mcLn(2.9)}/>`;
-}
-
-/* ---------- Lanita, la corderita ---------- */
-function mcLamb(m){
-  const ring=[];for(let i=0;i<10;i++){const a=i/10*6.2832-1.5708;ring.push([60+30*Math.cos(a),58+29*Math.sin(a),13.6])}
-  const fringe=[[45,40,9.6],[60,35.5,10.8],[75,40,9.6]];
-  /* orejas largas casi horizontales (caídas si está triste) */
-  const ear=s=>{const x=60+s*43,rot=(m==="sad"?-30:16)*-s;return`<g transform="rotate(${rot} ${x} 64)"><path d="M${x-s*13} 64Q${x-s*8} 57 ${x+s*6} 58Q${x+s*14} 60 ${x+s*14} 64Q${x+s*14} 69 ${x+s*6} 70Q${x-s*8} 71 ${x-s*13} 64Z" fill="#f6dcc0" ${mcLn(3)}/><path d="M${x-s*5} 64Q${x} 60.6 ${x+s*8} 62Q${x+s*10} 64 ${x+s*8} 66Q${x} 67.4 ${x-s*5} 64Z" fill="#ffb3c6"/></g>`};
-  const mouth=m==="cheer"
-    ?`<path d="M52.5 80Q60 95 67.5 80Z" fill="${MC_INK}" ${mcLn(2.4)}/><path d="M56.4 87.6Q60 84.6 63.6 87.6Q60 91.6 56.4 87.6Z" fill="#ff7f9d"/>`
-    :m==="sad"?`<path d="M60 77.5V79M53.5 85Q57 78 60 79.5Q63 78 66.5 85" fill="none" ${mcLn(2.8)}/>`
-    :m==="happy"?`<path d="M60 77.5V79.5M52 80Q56 87 60 79.5Q64 87 68 80" fill="none" ${mcLn(3)}/>`
-    :`<path d="M60 77.5V79.5M53.5 80Q56.8 84.6 60 79.5Q63.2 84.6 66.5 80" fill="none" ${mcLn(2.8)}/>`;
-  return ear(-1)+ear(1)
-   +mcBlob(ring,"#fffaf0")
-   +`<path d="M60 43C46 43 38.5 55 38.5 68C38.5 84 48 95 60 95C72 95 81.5 84 81.5 68C81.5 55 74 43 60 43Z" fill="#f6dcc0" ${mcLn(3)}/>`
-   +mcBlob(fringe,"#fffaf0")
-   +`<ellipse cx="60" cy="81" rx="13" ry="10.5" fill="#ffefdc"/>`
-   +mcEyes(60,66,12.2,m)+mcCheeks(60,76,21,m)
-   +`<path d="M55.6 73.6Q60 70.6 64.4 73.6Q63 78 60 78.4Q57 78 55.6 73.6Z" fill="#e0788f" ${mcLn(1.8)}/>`
-   +mouth
-   +(m==="cheer"?mcSpark():"");
-}
-
-/* ---------- Paloma ---------- */
-function mcDove(m){
-  const up=m==="cheer",dn=m==="sad";
-  const wing=s=>{const rot=up?96:dn?-8:0;const t=s<0?"":"matrix(-1 0 0 1 120 0)";
-    return`<g transform="${t}"><g transform="rotate(${rot} 40 62)"><path d="M37 52C16 50 1 68 7 95C14 91 19 96 25 93C30 98 35 91 41 91C48 82 48 64 37 52Z" fill="#f4f7ff" ${mcLn(3)}/><path d="M15 76Q24 79 32 73M13 86Q25 89 36 81" fill="none" stroke="#b4c4ea" stroke-width="2.4" stroke-linecap="round"/></g></g>`};
-  const beak=(m==="happy"||m==="cheer")
-    ?`<path d="M53.5 65.5Q60 61 66.5 65.5L60 72.5Z" fill="#ffa73a" ${mcLn(2.4)}/><path d="M55.5 73.5L60 80L64.5 73.5Z" fill="#ff8f1f" ${mcLn(2.4)}/>`
-    :`<path d="M53.5 65.5Q60 61 66.5 65.5L60 77Z" fill="#ffa73a" ${mcLn(2.6)}/>`;
-  /* ramita de olivo que lleva en el pico */
-  const leaf=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="7.6" ry="3.7" transform="rotate(${r} ${x} ${y})" fill="#7fcf52" ${mcLn(1.9)}/>`;
-  const olive=`<path d="M61 75Q80 76 95 93" fill="none" stroke="#3f8f36" stroke-width="3.6" stroke-linecap="round"/><path d="M61 75Q80 76 95 93" fill="none" stroke="#5aa845" stroke-width="1.2" stroke-linecap="round"/>`
-   +leaf(72,70,-34)+leaf(76,83,32)+leaf(86,80,-42)+leaf(88,93,36)+leaf(99,95,60);
-  return wing(-1)+wing(1)
-   +`<ellipse cx="47" cy="102.5" rx="7.4" ry="3.6" fill="#ff9f2e" ${mcLn(2.4)}/><ellipse cx="73" cy="102.5" rx="7.4" ry="3.6" fill="#ff9f2e" ${mcLn(2.4)}/>`
-   +`<circle cx="60" cy="65" r="36" fill="#fff" ${mcLn(3.2)}/>`
-   +`<path d="M27 78Q60 106 93 78Q90 96 60 100Q30 96 27 78Z" fill="#e1e9f9"/>`
-   +mcEyes(60,56,15,m)+mcCheeks(60,66,27,m)+olive+beak
-   +(up?mcSpark(1):"");
-}
-
-/* ---------- Leo, el leoncito ---------- */
-function mcLion(m){
-  const back=[],front=[];
-  for(let i=0;i<12;i++){const a=i/12*6.2832+.13;back.push([60+36*Math.cos(a),61+35*Math.sin(a),12.4])}
-  for(let i=0;i<12;i++){const a=i/12*6.2832+.4;front.push([60+29*Math.cos(a),61+28*Math.sin(a),11.2])}
-  const ear=s=>{const x=60+s*27;return`<circle cx="${x}" cy="32" r="10" fill="#ffcf5c" ${mcLn(3)}/><circle cx="${x}" cy="32" r="4.8" fill="#ff9fb4"/>`};
-  const sad=m==="sad";
-  let mouth;
-  if(m==="cheer")mouth=`<path d="M49 76Q60 94 71 76Z" fill="${MC_INK}" ${mcLn(2.6)}/><path d="M54.6 85Q60 80.6 65.4 85Q60 90.4 54.6 85Z" fill="#ff7f9d"/>`;
-  else if(m==="happy")mouth=`<path d="M60 74.5V77M49.5 76.5Q55 84 60 77Q65 84 70.5 76.5" fill="none" ${mcLn(3)}/>`;
-  else if(sad)mouth=`<path d="M60 74.5V77M50 82Q55 74.5 60 77Q65 74.5 70 82" fill="none" ${mcLn(3)}/>`;
-  else mouth=`<path d="M60 74.5V77.5M51.5 77Q55.5 82 60 77.5Q64.5 82 68.5 77" fill="none" ${mcLn(2.9)}/>`;
-  return mcBlob(back,"#c7701a")+mcBlob(front,"#e78d22")
-   +ear(-1)+ear(1)
-   +`<circle cx="60" cy="62" r="27" fill="#ffcf5c" ${mcLn(3)}/>`
-   +`<ellipse cx="60" cy="74" rx="15.5" ry="11.5" fill="#fff1d2"/>`
-   +mcEyes(60,56,13.2,m)+mcCheeks(60,68,25,m)
-   +`<path d="M54.4 67.2Q60 63.6 65.6 67.2Q63.4 73.6 60 74.6Q56.6 73.6 54.4 67.2Z" fill="#b5483a" ${mcLn(2.2)}/>`
-   +mouth
-   +`<g fill="${MC_INK}" opacity=".55"><circle cx="46.5" cy="71.5" r="1.1"/><circle cx="44.5" cy="75" r="1.1"/><circle cx="73.5" cy="71.5" r="1.1"/><circle cx="75.5" cy="75" r="1.1"/></g>`
-   +(m==="cheer"?mcSpark():"");
-}
-
-const MCF={lamb:mcLamb,dove:mcDove,lion:mcLion};
-const MCC={};
-/* Dibujo ya armado: el mismo personaje con la misma cara se arma una sola vez */
-function mcArt(id,m){
-  const k=id+"/"+m;if(MCC[k])return MCC[k];
-  const f=MCF[id]||mcLamb;
-  return MCC[k]=`<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">${f(m||"idle")}</svg>`;
-}
-
-/* ---------- Quién está y qué dice ---------- */
-const MCI={ /* cómo se presenta cada uno (la primera vez y en Ajustes) */
-  lamb:"Soy Lanita, la corderita. David cuidaba ovejas como yo antes de ser rey. ¡Ahora yo te acompaño a ti!",
-  dove:"Soy Paloma. A Noé le llevé una ramita de olivo, ¡y ahora te traigo buenas respuestas!",
-  lion:"¡Soy Leo! Dios cuidó a Daniel entre los leones. Yo solo cuido tus aciertos."};
-/* El compañero que elegiste: "lamb", "dove" o "lion" (o "" si elegiste no tener) */
-function mcOn(){const k=D.set&&D.set.mc;return k==="off"?"":MCF[k]?k:"lamb"}
-/* El dibujo listo para poner en pantalla: m = cara, cls = clases de tamaño/movimiento. Si no hay compañero, no devuelve nada */
-function mcHTML(m,cls){const k=mcOn();return k?`<span class="mc ${cls||""}" data-k="${k}" aria-hidden="true">${mcArt(k,m)}</span>`:""}
-/* Frases del inicio: la primera es el saludo del momento; las demás son consejos que salen al tocarlo */
-function mcLines(){
-  const k=mcOn(),me=D.name?", "+esc(D.name):"",h=new Date().getHours(),hi=h<12?"Buenos días":h<20?"Buenas tardes":"Buenas noches",
-    st=streakNow(),done=D.last===todayS(),nm=missed().length,L=[];
-  L.push(!D.mcHi?`¡Hola${me}! Soy ${MCN[k]}, tu compañer${k==="lion"?"o":"a"} de estudio. Cámbiame cuando quieras en Ajustes.`
-    :`¡${hi}${me}! ${!done?(st>=2?`Llevas ${st} días seguidos 🔥 Hoy toca el Desafío diario para no cortar la racha.`:"Hoy te espera el Desafío diario: 10 preguntas."):(st>=2?`¡${st} días seguidos! 🔥 Mañana te espero.`:"¡Ya hiciste el Desafío de hoy! 🎉")}`);
-  if(nm)L.push(`Tienes ${nm} pregunta${nm>1?"s":""} para repasar. ¡Corrígelas y no se te escapan!`); /* lo más útil va primero */
-  const T=[];
-  T.push("Con amigos puedes jugar en línea: crea una sala y comparte el código.",
-    "En el Mapa de la Biblia practicas libro por libro y ganas estrellas ⭐.",
-    "Prueba la Escalera de la fe: 15 peldaños, ¡no te caigas!",
-    "En «Adivina el personaje», con menos pistas ganas más puntos.",
-    "«Arma el versículo»: toca las palabras en orden.",
-    "«Reta a un amigo»: juegas y le mandas el enlace.");
-  if(Tts.ok)T.push("En Ajustes puedes hacer que lea las preguntas en voz alta 🔊.");
-  const o=Math.abs(hstr(todayS()))%T.length;
-  for(let i=0;i<T.length;i++)L.push(T[(o+i)%T.length]);
-  return L;
-}
-
-/* La fila del inicio: el compañero y su globito de texto. Al tocarlo cuenta otro consejo */
-function mcRow(L){const k=mcOn();if(!k||!L.length)return"";
-  return`<div class="mcrow"><button class="mc in" id="mcb" type="button" aria-label="${MCN[k]}, tu compañer${k==="lion"?"o":"a"}. Toca para ver otro consejo">${mcArt(k,"idle")}</button><div class="bub" id="mcbub"><b>${MCN[k]}</b><p id="mct" aria-live="polite">${L[0]}</p></div></div>`}
-function mcBind(L){const b=$("#mcb");if(!b)return;let i=0;
-  const say=()=>{i=(i+1)%L.length;$("#mct").innerHTML=L[i];b.innerHTML=mcArt(mcOn(),i%2?"happy":"idle");b.classList.remove("hop","in");void b.offsetWidth;b.classList.add("hop");Snd.play("click")};
-  b.onclick=say;$("#mcbub").onclick=say}
-/* Selector de Ajustes: 3 compañeros o ninguno. El elegido se ve festejando */
-function mcPick(){
-  const cur=D.set.mc==="off"?"off":MCF[D.set.mc]?D.set.mc:"lamb";
-  return`<div class="mcpick" id="sMc" role="radiogroup" aria-label="Tu compañero">${[...MCK,"off"].map(k=>`<button type="button" role="radio" data-v="${k}" aria-checked="${k===cur}" aria-label="${k==="off"?"Sin compañero":MCN[k]}">${k==="off"?'<span class="mcx" aria-hidden="true">🚫</span>':`<span class="mc sm">${mcArt(k,k===cur?"cheer":"idle")}</span>`}<b>${k==="off"?"Ninguno":MCN[k]}</b></button>`).join("")}</div><p class="note" id="sMcH" style="margin-top:.6rem">${mcHint()}</p>`}
-const mcHint=()=>D.set.mc==="off"?"Sin compañero: la app se ve como antes.":MCI[mcOn()];
-function mcPickBind(){
-  const mark=()=>{const cur=D.set.mc==="off"?"off":mcOn();$$("#sMc button").forEach(b=>{const k=b.dataset.v,on=k===cur;b.classList.toggle("on",on);b.setAttribute("aria-checked",on);const m=$(".mc",b);if(m)m.innerHTML=mcArt(k,on?"cheer":"idle")});$("#sMcH").textContent=mcHint()};
-  mark();
-  $$("#sMc button").forEach(b=>b.onclick=()=>{D.set.mc=b.dataset.v;sv();Snd.play("click");mark();const m=$(".mc",b);if(m){m.classList.remove("hop");void m.offsetWidth;m.classList.add("hop")}});
-}
-
 "use strict";
 /* ============================================================
    Trivia Bíblica · v3
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="4.8.0";
+const APPV="4.9.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -3345,9 +3191,10 @@ const VOD=["Juan 3:16","Salmos 23:1","Proverbios 3:5","Isaías 40:31","Filipense
 function verseOfDay(){const n=new Date(),i=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2026,0,1))/864e5);const r=VOD[((i%VOD.length)+VOD.length)%VOD.length];return{r,t:V[r]||"",url:rvUrl(r)}}
 
 /* ---------- progreso guardado ---------- */
-const DEF=()=>({pts:0,streak:0,best:0,last:"",st:{},pass:[0,0,0],name:"",pic:"",picS:"",yvk:"",miss:{},bq:{},fixed:0,rush:0,games:0,ok:0,tot:0,bk:{},wins:0,crowns:0,perfect:0,duels:0,online:0,combo:0,medals:{},set:{snd:1,vib:1,theme:"auto",time:15,big:0,tts:0,vr:0,kv:1,fon:1,rv:"bt",mc:"lamb",lite:0},mcHi:0,kg:0,kst:[],lad:0,lai:0,whi:0,fid:"",fr:[],fsh:0});
+const DEF=()=>({pts:0,streak:0,best:0,last:"",st:{},pass:[0,0,0],name:"",pic:"",picS:"",yvk:"",miss:{},bq:{},fixed:0,rush:0,games:0,ok:0,tot:0,bk:{},wins:0,crowns:0,perfect:0,duels:0,online:0,combo:0,medals:{},set:{snd:1,vib:1,theme:"auto",time:15,big:0,tts:0,vr:0,kv:1,fon:1,rv:"bt",lite:0},kg:0,kst:[],lad:0,lai:0,whi:0,fid:"",fr:[],fsh:0});
 let D=DEF();
-try{const s=JSON.parse(localStorage.getItem("tb")||"{}");Object.assign(D,s);D.set=Object.assign(DEF().set,s.set||{});if(!Array.isArray(D.pass))D.pass=[0,0,0];if(!D.medals||typeof D.medals!=="object")D.medals={};if(!D.bk)D.bk={};if(!D.st)D.st={};if(!D.miss||typeof D.miss!=="object")D.miss={};if(!D.bq||typeof D.bq!=="object"||Array.isArray(D.bq))D.bq={};D.kst=Array.isArray(D.kst)?[...new Set(D.kst.filter(i=>Number.isInteger(i)&&i>=0&&i<64))]:[];D.kg=Number.isFinite(+D.kg)&&+D.kg>0?Math.floor(+D.kg):0;D.lad=Number.isFinite(+D.lad)?Math.max(0,Math.min(15,Math.floor(+D.lad))):0;D.lai=D.lai?1:0;if(!okPic(D.pic)||!okPic(D.picS,12000)){D.pic="";D.picS=""}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("tb")||"{}");Object.assign(D,s);D.set=Object.assign(DEF().set,s.set||{});delete D.set.mc;delete D.mcHi; /* ajustes de los compañeros (ya no existen) */
+  if(!Array.isArray(D.pass))D.pass=[0,0,0];if(!D.medals||typeof D.medals!=="object")D.medals={};if(!D.bk)D.bk={};if(!D.st)D.st={};if(!D.miss||typeof D.miss!=="object")D.miss={};if(!D.bq||typeof D.bq!=="object"||Array.isArray(D.bq))D.bq={};D.kst=Array.isArray(D.kst)?[...new Set(D.kst.filter(i=>Number.isInteger(i)&&i>=0&&i<64))]:[];D.kg=Number.isFinite(+D.kg)&&+D.kg>0?Math.floor(+D.kg):0;D.lad=Number.isFinite(+D.lad)?Math.max(0,Math.min(15,Math.floor(+D.lad))):0;D.lai=D.lai?1:0;if(!okPic(D.pic)||!okPic(D.picS,12000)){D.pic="";D.picS=""}}catch(e){}
 const sv=()=>{try{localStorage.setItem("tb",JSON.stringify(D))}catch(e){}};
 /* tamaño del texto: 0 normal · 1 grande · 2 muy grande (antes era un interruptor: true/1 sigue valiendo «grande») */
 const fsz=()=>D.set.big===2?2:D.set.big?1:0,FSN=["Texto normal","Texto grande","Texto muy grande"];
@@ -3536,7 +3383,6 @@ const miniWheel=()=>{let s='<svg viewBox="-50 -50 100 100" aria-hidden="true"><c
   return s+'<circle r="10" fill="#fff6d6" stroke="#7a4a00" stroke-width="2"/><path d="M-1.8-6h3.6v4.2h4.2v3.6h-4.2v6.6h-3.6v-6.6h-4.2v-3.6h4.2z" fill="#7a4a00"/></svg>'};
 function home(){
   stopAll();
-  const mcL=mcOn()?mcLines():[];if(mcL.length&&!D.mcHi){D.mcHi=1;sv()}
   const rk=rank(),me=D.name||"Jugador",done=D.last===todayS(),vr=verseOfDay(),acc=D.tot?Math.round(100*D.ok/D.tot):0,nmiss=missed().length;
   const canInstall=!standalone()&&(IP||isIOS);
   view(`
@@ -3548,7 +3394,6 @@ function home(){
     <div style="min-width:0"><button class="nm" id="nmb" type="button" aria-label="Cambiar mi nombre">${esc(me)}</button><div class="rk">${rk.e} ${rk.n}</div><div class="xp"><i style="--w:${rk.pct}%"></i></div>
     <div class="xpl"><span>${D.pts.toLocaleString("es")} pts</span><span>${rk.next?"Sigue: "+rk.next:"¡Rango máximo!"}</span></div></div></div>
     <div class="stats3"><div class="st3"><b>🔥 ${streakNow()}</b><span>Racha diaria</span></div><div class="st3"><b>👑 ${D.crowns}</b><span>Coronas</span></div><div class="st3"><b>${acc}%</b><span>Aciertos</span></div></div></section>
-  ${mcRow(mcL)}
   <section class="vod"><small>Versículo del día</small><p>«${esc(vr.t.replace(/^\(\d+:\d+\)\s*/,""))}»</p><div class="vr"><span class="vref">${esc(vr.r)} · RV 1909</span><span class="vact">${rvrOn(vr.r)?'<button id="vrd" type="button">Leer</button>':`<a href="${vr.url}" target="_blank" rel="noopener">Leer ↗</a>`}${Tts.ok?'<button id="vsp" type="button" aria-label="Escuchar el versículo">🔊</button>':""}<button id="vsh" type="button" aria-label="Compartir versículo como imagen">Compartir</button></span></div></section>
   <button class="cta" id="rl">${miniWheel()}<div><b>Ruleta de coronas</b><span>Gira, responde y gana ${3} coronas</span></div></button>
   <div class="tiles">
@@ -3574,7 +3419,7 @@ function home(){
   $("#snd").onclick=()=>{D.set.snd=D.set.snd?0:1;sv();Snd.play("click");home()};
   $("#fzb").onclick=()=>{D.set.big=(fsz()+1)%3;sv();applyTheme();Snd.play("click");home();toast(FSN[fsz()])};
   $("#hlp").onclick=help;
-  tintTiles();mcBind(mcL);
+  tintTiles();
   $("#avb").onclick=()=>pickPhoto(home);
   $("#nmb").onclick=()=>askName(home);
   $("#vsh").onclick=()=>shareVerse(vr.r,vr.t.replace(/^\(\d+:\d+\)\s*/,""));
@@ -3675,7 +3520,7 @@ function bkClean(o){
   R.kst=Array.isArray(o.kst)?[...new Set(o.kst.filter(i=>Number.isInteger(i)&&i>=0&&i<KST.length))].sort((a,b)=>a-b):[];
   R.medals={};if(o.medals&&typeof o.medals==="object")MEDALS.forEach(m=>{if(o.medals[m.id])R.medals[m.id]=String(o.medals[m.id]).replace(/[^\d-]/g,"").slice(0,10)});
   const s=o.set&&typeof o.set==="object"?o.set:{};
-  R.set={snd:s.snd===0||s.snd===false?0:1,vib:s.vib===0||s.vib===false?0:1,big:s.big===2?2:s.big===1||s.big===true?1:0,tts:s.tts===1||s.tts===true?1:0,vr:s.vr===1||s.vr===true?1:0,kv:s.kv===0||s.kv===false?0:1,fon:s.fon===0||s.fon===false?0:1,theme:["auto","light","dark"].includes(s.theme)?s.theme:"auto",time:[0,15,30].includes(+s.time)?+s.time:15,rv:Object.keys(RVN).includes(s.rv)?s.rv:"bt",mc:["lamb","dove","lion","off"].includes(s.mc)?s.mc:"lamb"};
+  R.set={snd:s.snd===0||s.snd===false?0:1,vib:s.vib===0||s.vib===false?0:1,big:s.big===2?2:s.big===1||s.big===true?1:0,tts:s.tts===1||s.tts===true?1:0,vr:s.vr===1||s.vr===true?1:0,kv:s.kv===0||s.kv===false?0:1,fon:s.fon===0||s.fon===false?0:1,theme:["auto","light","dark"].includes(s.theme)?s.theme:"auto",time:[0,15,30].includes(+s.time)?+s.time:15,rv:Object.keys(RVN).includes(s.rv)?s.rv:"bt"};
   return R}
 async function bkRead(code){
   const m=String(code||"").match(/TBP1([zu])\.([A-Za-z0-9_\-\s]+)\.([0-9a-z]{7})/);
@@ -3735,7 +3580,6 @@ function settings(){
   <div class="srow" style="display:block"><b>Tema</b><div class="seg" id="sTh"><button data-v="auto">Automático</button><button data-v="light">Claro</button><button data-v="dark">Oscuro</button></div></div>
   <div class="srow" style="display:block"><b>Modo fluido</b><small id="sLtH">${liteHint2()}</small><div class="seg" id="sLt"><button data-v="0">Automático</button><button data-v="1">Sí</button><button data-v="2">No</button></div></div>
   <div class="srow" style="display:block"><b>Tiempo por pregunta</b><small>Normal: 15 s · Relajado: 30 s. En línea siempre son 15 s</small><div class="seg" id="sTm"><button data-v="15">15 s</button><button data-v="30">30 s</button><button data-v="0">Sin tiempo</button></div></div></div>
-  <div class="card" style="margin-top:.8rem">${sh("#ff8fab","🐑","Tu compañero","Te saluda en el inicio, se alegra cuando aciertas y te anima cuando fallas.")}${mcPick()}</div>
   <div class="card" style="margin-top:.8rem">${sh("#35c98a","👥","Amigos","Agrégalos una vez y después los invitas a jugar con un toque.")}
   ${sw("sFon",s.fon!==0,"Aparecer en línea","Tus amigos ven que tienes la app abierta y pueden invitarte")}
   <button class="btn ghost sm" id="sFr" type="button" style="margin-top:.6rem;width:100%">👥 Mis amigos${D.fr.length?" ("+D.fr.length+")":""}</button></div>
@@ -3764,7 +3608,6 @@ function settings(){
     $("#yvT").onclick=()=>{D.yvk=($("#yvk").value||"").replace(/["'\s]/g,"");$("#yvk").value=D.yvk;sv();$("#yvX").disabled=!D.yvk;RVR_OK=null;$("#yvS").textContent=yvState();if(!D.yvk){$("#yvR").textContent="Pega primero la clave.";return}yvTest($("#yvR")).then(()=>{const s=$("#yvS");if(s)s.textContent=yvState()})};
     $("#yvX").onclick=()=>{D.yvk="";sv();$("#yvk").value="";$("#yvX").disabled=true;$("#yvR").textContent="";RVR_OK=null;$("#yvS").textContent=yvState();toast("Clave quitada");yvProbe().then(()=>{const s=$("#yvS");if(s)s.textContent=yvState()})};}
   const tg=(id,k,fn)=>$("#"+id).onclick=e=>{D.set[k]=D.set[k]?0:1;sv();e.currentTarget.setAttribute("aria-checked",!!D.set[k]);fn&&fn();Snd.play("click");if(k==="vib")vib(40)};
-  mcPickBind();
   tg("sSnd","snd");tg("sVib","vib");seg("sFs",fsz,v=>{D.set.big=+v;applyTheme()});
   tg("sFon","fon",()=>{frQuiet=0;frBeat()});$("#sFr").onclick=()=>{Snd.play("click");amigos()};
   if(Tts.ok){tg("sTts","tts");seg("sVr",()=>D.set.vr,v=>{D.set.vr=+v;Tts.stop()});
@@ -3830,8 +3673,7 @@ function rushEnd(){if(!G||G.over)return;G.over=1;clearTimeout(G.adv);Tm.stop();e
 function showSheet({good,title,q,btn,btnCls,wait,next,kid,auto,note}){ /* auto: undefined = lo normal (leer el versículo si está activado); un texto = leerlo; false = no leer nada */
   document.body.classList.add("sheeted");
   const el=document.createElement("div");el.className="sheet "+(good?"ok":"bad")+(kid?" kid":"");el.setAttribute("role","status");
-  const mc=mcHTML(good?(kid?"cheer":"happy"):(kid?"idle":"sad"),"sh "+(good?"hop":"sag")); /* el compañero (si lo hay) se alegra o se apena al lado del título */
-  el.innerHTML=`<div>${mc?'<div class="shh"><div class="shm">':""}<h3>${title}</h3>${note?`<p class="lnote">${note}</p>`:""}${good||!q?"":`<p class="ans">Respuesta correcta: <b>${q.a}</b></p>`}${mc?`</div>${mc}</div>`:""}${q?verseHTML(q):""}${btn?`<button class="btn ${btnCls||"blue"}" id="nx">${btn}</button>`:`<p class="sub" style="margin:.2rem 0 0">${wait||""}</p>`}</div>`;
+  el.innerHTML=`<div><h3>${title}</h3>${note?`<p class="lnote">${note}</p>`:""}${good||!q?"":`<p class="ans">Respuesta correcta: <b>${q.a}</b></p>`}${q?verseHTML(q):""}${btn?`<button class="btn ${btnCls||"blue"}" id="nx">${btn}</button>`:`<p class="sub" style="margin:.2rem 0 0">${wait||""}</p>`}</div>`;
   document.body.appendChild(el);
   const vb=$(".vsh",el);if(vb&&q){const v=verseInfo(q);vb.onclick=()=>shareVerse(v.label,v.text)}
   const rb=$(".vrv",el);if(rb&&q){const v=verseInfo(q);rb.onclick=()=>rvrRead(q.r,v.label)}
@@ -4258,7 +4100,7 @@ function arEnd(){
   D.pts+=a.pts;D.games++;D.arm=(D.arm||0)+a.n;D.armP=(D.armP||0)+a.perf;
   const nm=checkMedals();sv();const rk=rank();
   const trophy=["🌱","📖","🎉","🏆"][stars],msg=["No te desanimes: repetir es la clave para memorizar.","¡Buen comienzo! Con práctica se te van a quedar.","¡Muy bien! Estás guardando la Palabra en tu corazón.","¡Impecable! Tu memoria bíblica va creciendo."][stars];
-  view(`<div class="res"><div class="tro"><div class="trophy${stars?"":" dim"}">${laurelArt()}${trophy}${mcHTML(stars>=2?"cheer":stars===1?"happy":"idle","rs"+(stars?" hop":""))}</div></div>
+  view(`<div class="res"><div class="tro"><div class="trophy${stars?"":" dim"}">${laurelArt()}${trophy}</div></div>
   <div class="stars" aria-label="${stars} de 3 estrellas">${[0,1,2].map(i=>`<span class="${i<stars?"on":""}" style="animation-delay:${.35+i*.22}s">${starArt()}</span>`).join("")}</div>
   <div class="score" id="scn">0</div><p class="sub" style="margin:.1rem 0 0">puntos · ${a.n} versículos armados</p>
   <p class="msg">${msg}</p>
@@ -4371,7 +4213,7 @@ function endGame(){
   if(g.mode==="reto")btns=g.rival?`<button class="btn gold" id="again">🔁 Revancha: ahora retas tú</button><button class="btn ghost" id="shr">📣 Contarle a ${esc(g.rival.n)}</button><button class="btn ghost" id="hm">Inicio</button>`
     :`<button class="btn gold" id="rsend">⚔️ Mandar el reto a un amigo</button><button class="btn ghost" id="again">Jugar otro reto</button><button class="btn ghost" id="hm">Inicio</button>`;
   if(g.mode==="online"&&RM)btns=btns.replace('<button class="btn ghost" id="shr">',chRes()+'<button class="btn ghost" id="shr">');
-  view(`<div class="res"><div class="tro"><div class="trophy${stars?"":" dim"}">${laurelArt()}${trophy}${mcHTML(stars>=2?"cheer":stars===1?"happy":"idle","rs"+(stars?" hop":""))}</div></div>
+  view(`<div class="res"><div class="tro"><div class="trophy${stars?"":" dim"}">${laurelArt()}${trophy}</div></div>
   <div class="stars" aria-label="${stars} de 3 estrellas">${[0,1,2].map(i=>`<span class="${i<stars?"on":""}" style="animation-delay:${.35+i*.22}s">${starArt()}</span>`).join("")}</div>
   <div class="score" id="scn">0</div><p class="sub" style="margin:.1rem 0 0">puntos · ${g.mode==="lad"?`peldaño ${g.ok} de ${n}`:`${g.ok}/${n} correctas`}</p>
   <p class="msg">${msg}</p>${duelTxt}
@@ -4629,7 +4471,7 @@ function rEnd(w){ /* w: el jugador ganador o, por equipos, el equipo ganador */
   D.games++;if(won)D.wins++;if(R.on)D.online++;const nm=checkMedals();sv();
   const rows=T?R.TM.map((t,ti)=>`<div class="${ti===wi?"me":""}"><span>${TMN[ti]}<small style="display:block;color:var(--mut);font-weight:600">${t.mem.map(k=>esc(R.ps[k].n)).join(", ")}</small></span><span>${"👑".repeat(t.cr)||"—"}</span></div>`).join("")
     :R.ps.map((q,i)=>`<div class="${q===w?"me":""}"><span><i class="mav" style="--avc:${avc(q.n)}">${avIn(q.n,picOf(q,i))}</i>${esc(q.n)}${q.bot?" 🤖":""}</span><span>${"👑".repeat(q.cr)||"—"}</span></div>`).join("");
-  view(`<div class="res"><div class="tro"><div class="trophy">${laurelArt()}🏆${mcHTML(won?"cheer":"happy","rs hop")}</div></div><h1 class="h1" style="font-size:1.9rem">¡${T?TMN[wi]:esc(w.n)} ganó!</h1><p class="sub">${won?"¡Felicidades, buen trabajo!":"¡Buena partida!"}</p>
+  view(`<div class="res"><div class="tro"><div class="trophy">${laurelArt()}🏆</div></div><h1 class="h1" style="font-size:1.9rem">¡${T?TMN[wi]:esc(w.n)} ganó!</h1><p class="sub">${won?"¡Felicidades, buen trabajo!":"¡Buena partida!"}</p>
   <div class="card rank">${rows}</div>
   <div class="chips">${nm.map(m=>`<span class="chip new">${m.e} ${m.t}</span>`).join("")}</div></div>
   <button class="btn gold" id="ag">${R.on?"Volver a la sala":"Revancha"}</button>${R.on&&RM?chRes():""}<button class="btn ghost" id="hm">Inicio</button>`,"result");

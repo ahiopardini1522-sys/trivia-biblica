@@ -953,39 +953,6 @@ html.big .legend,html.xbig .legend{grid-template-columns:repeat(2,minmax(0,1fr))
 .stars span.on .sr{stroke:#a46603;stroke-width:1.7}
 .stars span.on svg{filter:drop-shadow(0 3px 0 rgba(120,68,0,.55)) drop-shadow(0 0 12px rgba(246,195,80,.55))}
 
-/* ---- Compañeros (v4.6): Lanita, Paloma y Leo ---- */
-.mc{display:inline-block;width:var(--mcs,4.4rem);height:var(--mcs,4.4rem);flex:none;vertical-align:middle;transform-origin:50% 88%;pointer-events:none}
-.mc svg{display:block;width:100%;height:100%}
-button.mc{pointer-events:auto;cursor:pointer;padding:0;background:none;-webkit-tap-highlight-color:transparent}
-@keyframes mchop{0%{transform:none}28%{transform:translateY(-16%) scale(1.05,.98)}52%{transform:scale(.97,1.04)}72%{transform:translateY(-6%)}100%{transform:none}}
-@keyframes mcsag{0%{transform:none}40%{transform:translateY(6%) scale(1.04,.93)}100%{transform:translateY(2%) scale(1,.98)}}
-@keyframes mcin{0%{transform:scale(.4) translateY(14%);opacity:0}100%{transform:none;opacity:1}}
-.mc.hop{animation:mchop .8s ease-out}
-.mc.sag{animation:mcsag .6s ease-out forwards}
-.mc.in{animation:mcin .5s cubic-bezier(.2,1.5,.4,1) both}
-/* hoja de respuesta: el compañero va a la derecha del título y la respuesta */
-.shh{display:flex;align-items:flex-start;gap:.5rem}
-.shh .shm{flex:1;min-width:0}
-.shh .mc{--mcs:3.7rem;margin:-.25rem 0 -.2rem}
-.sheet.kid .shh .mc{--mcs:4.8rem}
-/* inicio: fila con el compañero y su globito */
-.mcrow{display:flex;align-items:center;gap:.7rem;margin-top:.9rem}
-.mcrow .mc{--mcs:5rem}
-.mcrow .bub{position:relative;flex:1;min-width:0;padding:.6rem .85rem .65rem;border-radius:1.2rem;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh);cursor:pointer}
-.mcrow .bub:before{content:"";position:absolute;left:-.42rem;top:1.35rem;width:.8rem;height:.8rem;background:var(--panel);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg);border-radius:0 0 0 .2rem}
-.mcrow .bub b{display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--goldtxt)}
-.mcrow .bub p{margin:.1rem 0 0;font-size:.95rem;line-height:1.35;color:var(--ink)}
-/* resultado: el compañero al lado del trofeo (se mueve con él) */
-.res .trophy .mc.rs{position:absolute;left:calc(50% + min(5rem,22vw));bottom:-.7rem;--mcs:min(4.4rem,21vw)}
-/* Ajustes: selector de compañero */
-.mcpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin-top:.7rem}
-html.big .mcpick,html.xbig .mcpick{grid-template-columns:repeat(2,minmax(0,1fr))}
-.mcpick button{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.45rem .2rem .5rem;border-radius:1rem;background:var(--panel);border:2px solid transparent;color:var(--mut);font-size:.8rem;min-height:5.6rem}
-.mcpick button.on{border-color:var(--gold);background:var(--panel2);color:var(--ink)}
-.mcpick .mc{--mcs:3.4rem}
-.mcpick .mcx{display:grid;place-items:center;width:3.4rem;height:3.4rem;font-size:1.7rem;opacity:.7}
-.mcpick b{font-size:.82rem;overflow-wrap:anywhere;text-align:center}
-
 /* ---- 4.7.0 · estadísticas: cada número con su ícono de color; la precisión lleva un aro ---- */
 .sbox{display:flex;align-items:center;gap:.7rem;text-align:left;padding:.7rem .75rem;background:linear-gradient(135deg,color-mix(in srgb,var(--sc,var(--gold)) 17%,transparent),transparent 64%),linear-gradient(180deg,var(--g1),var(--g2));border:1px solid color-mix(in srgb,var(--sc,var(--gold)) 36%,var(--line));box-shadow:0 3px 0 rgba(0,0,0,.16),inset 0 1px 0 var(--hl)}
 .sbox{min-width:0}
@@ -1074,6 +1041,6 @@ html.lite .stars span.on svg{filter:drop-shadow(0 2px 0 rgba(120,68,0,.55))}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <input type="file" id="pf" accept="image/*" tabindex="-1" aria-hidden="true" style="position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none">
 <noscript>Esta app necesita JavaScript para funcionar.</noscript>
-<script src="app.js?v=4.8.0" onerror="window.__tbFail&&window.__tbFail('net')"></script>
+<script src="app.js?v=4.9.0" onerror="window.__tbFail&&window.__tbFail('net')"></script>
 </body>
 </html>

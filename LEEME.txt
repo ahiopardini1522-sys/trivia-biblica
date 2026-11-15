@@ -1,5 +1,16 @@
-TRIVIA BÍBLICA · versión 4.8.0
+TRIVIA BÍBLICA · versión 4.9.0
 ==============================
+
+NOVEDADES DE LA 4.9.0 · SIN MASCOTAS, MÁS LIVIANA
+  - Se quitaron los compañeros (Lanita, Paloma y Leo) de toda la app: ya no salen en el Inicio, en la
+    hoja de respuesta, en los resultados ni en Ajustes (se fue la tarjeta «Tu compañero»). Pedido porque
+    con ellos activados la app iba un poco lenta en el teléfono.
+  - Todo lo demás se ve igual que antes con la opción «Sin compañero» (se comprobó pantalla por pantalla,
+    píxel por píxel: Inicio, preguntas, hojas de respuesta, resultados y Modo niños). Se juega igual y el
+    juego en línea sigue en la 3.8.0.
+  - La app pesa unos 16 KB menos y hay menos dibujos que armar y menos saltitos al responder.
+  - Lo que había guardado sobre el compañero se borra solo; una copia de seguridad hecha con la versión
+    anterior se recupera igual, sin problemas.
 
 NOVEDADES DE LA 4.8.0 · MÁS FLUIDA, PARA QUE ANDE BIEN EN MÁS CELULARES
   - MODO FLUIDO (Ajustes → Pantalla y juego → «Modo fluido»: Automático · Sí · No). Quita solo adornos:
@@ -43,7 +54,7 @@ NOVEDADES DE LA 4.7.0 · MÁS COLOR Y MÁS VIDA EN LAS PANTALLAS
   - Claro y oscuro, «Texto grande» y «Texto muy grande» revisados. Nada cambia en cómo se juega ni en
     el juego en línea (sigue 3.8.0).
 
-NOVEDADES DE LA 4.6.0 · TRES COMPAÑEROS DIBUJADOS Y PULIDO PARA CELULARES CHICOS
+NOVEDADES DE LA 4.6.0 · TRES COMPAÑEROS DIBUJADOS Y PULIDO PARA CELULARES CHICOS (los compañeros se quitaron en la 4.9.0)
   - 🐑 Lanita (corderita), 🕊️ Paloma (con su ramita de olivo) y 🦁 Leo (leoncito). Son dibujos propios,
     hechos con código (sin imágenes que bajar: funcionan sin internet) y cada uno tiene 4 caras:
     tranquilo, contento, triste y festejando.
