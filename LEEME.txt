@@ -1,5 +1,29 @@
-TRIVIA BÍBLICA · versión 4.7.0
+TRIVIA BÍBLICA · versión 4.8.0
 ==============================
+
+NOVEDADES DE LA 4.8.0 · MÁS FLUIDA, PARA QUE ANDE BIEN EN MÁS CELULARES
+  - MODO FLUIDO (Ajustes → Pantalla y juego → «Modo fluido»: Automático · Sí · No). Quita solo adornos:
+    la escena de fondo, las estrellitas, los destellos y giros que no paran, el desenfoque del menú de
+    abajo, las sombras grandes y gran parte del confeti. Todo se sigue viendo bien y se juega igual.
+      · Automático (lo normal): la app mide en silencio qué tan rápido es el celular un rato después de
+        abrirse y, si es lento, lo prende sola (avisa una vez). También se prende si la ruleta va a
+        tirones. Se acuerda de lo medido (y para volver a «normal» tiene que medir claramente mejor), así no
+        cambia de cara al abrir. Si pones «No» no toca nada.
+      · Es de cada celular: no viaja en la copia de seguridad.
+  - Ruleta mucho más liviana: la rueda gira como capa propia (antes se volvía a dibujar entera, con su
+    sombra difuminada, en cada cuadro). Se ve igual y cae en el mismo lugar.
+  - Pantalla de resultado: los rayos que giran detrás del trofeo ya no obligan al celular a redibujar
+    todo en cada cuadro (el trofeo flota y los rayos giran, pero ahora cada uno por su lado).
+  - Confeti y chispitas más livianos (se dibujan con menos pasos, sin lo que ya cayó, y en Modo fluido
+    con menos trocitos y un lienzo más chico).
+  - Arranque: la app ahora viene en dos archivos (index.html y app.js). El celular guarda el programa
+    ya «preparado» y al abrirla no tiene que volver a leerlo: abre más rápido desde la segunda vez.
+    app.js se llama «app.js?v=4.8.0»: cada versión tiene su propio nombre, así nunca queda uno viejo.
+  - Más celulares: colores de respaldo para los que no entienden color-mix() (iPhone con iOS 15 o
+    anterior, Chrome viejo), «inset» escrito de la forma antigua, y si la app no puede arrancar (navegador
+    muy viejo o archivo cortado) ahora lo dice con un mensaje y un botón «Probar de nuevo» en vez de
+    dejar la pantalla en blanco.
+  - Nada cambia en cómo se juega ni en el juego en línea (sigue 3.8.0).
 
 NOVEDADES DE LA 4.7.0 · MÁS COLOR Y MÁS VIDA EN LAS PANTALLAS
   - Respuestas con color propio: la A es azul, la B violeta, la C dorada y la D turquesa, y cada botón
@@ -448,7 +472,8 @@ NOVEDADES DE LA 3.1
 
 
 QUÉ HAY EN ESTE ZIP
-  index.html ............ toda la app: diseño, juego y preguntas
+  index.html ............ la página: el diseño (estilos y tipografías)
+  app.js ................ el programa: el juego, las preguntas y los versículos
   sw.js ................. permite usarla sin internet
   manifest.webmanifest .. datos para instalarla como app en el celular
   icons/ ................ los 5 íconos de la app
@@ -457,8 +482,8 @@ QUÉ HAY EN ESTE ZIP
 CÓMO PUBLICARLA O ACTUALIZARLA (GitHub Pages, desde el celular)
   1. Descomprime el zip.
   2. Entra a tu repositorio en github.com.
-  3. Add file → Upload files. Sube index.html, sw.js y manifest.webmanifest
-     (reemplazan a los anteriores).
+  3. Add file → Upload files. Sube index.html, app.js, sw.js y manifest.webmanifest
+     (reemplazan a los anteriores). Los dos primeros siempre van juntos.
   4. Si es la primera vez o cambiaste de versión: abre la carpeta icons,
      Add file → Upload files y sube los 5 archivos PNG.
   5. Commit changes. En 1 o 2 minutos queda publicada.
@@ -514,13 +539,13 @@ LA REINA-VALERA 1960 DENTRO DE LA APP
   El código del lector sigue en index.html pero apagado (const YV_ON=false). Para
   volver a encenderlo (si algún día YouVersion ofrece la RVR1960, o para leer otra
   versión que sí vea la clave): YV_ON=true, la clave en const YVK="…" (o pegada en
-  Ajustes) y subir de versión (APPV y VER). El texto se baja al tocar el botón, se
+  Ajustes) y subir de versión (APPV en app.js y V en sw.js). El texto se baja al tocar el botón, se
   muestra con el aviso de derechos que manda YouVersion y no se guarda en el
   teléfono. Ajustes → «Probar» hace un informe completo de lo que ve la clave.
 
 
 PARA AGREGAR PREGUNTAS
-  En index.html busca  const BANK=  Cada línea es una pregunta:
+  En app.js busca  const BANK=  Cada línea es una pregunta:
 
     nivel|pregunta|respuesta correcta|error1;error2;error3|Libro capítulo:versículo
 
@@ -531,6 +556,6 @@ PARA AGREGAR PREGUNTAS
   (fuente: scrollmapper/bible_databases en GitHub, SpaRV). Solo se usa texto de
   dominio público.
   Importante: cada vez que cambies las preguntas, sube también el número de
-  versión (APPV y NETV en index.html, y VER en sw.js), así todos se actualizan y
+  versión (APPV y NETV en app.js, y V en sw.js: tienen que decir lo mismo), así todos se actualizan y
   el modo con amigos sigue sincronizado. Si solo cambias el diseño, sube APPV y
-  VER pero deja NETV como está.
+  V (sw.js) pero deja NETV como está.
