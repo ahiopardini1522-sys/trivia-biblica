@@ -1,4 +1,4 @@
-/* Trivia Bíblica 4.9.1 */
+/* Trivia Bíblica 4.10.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -157,15 +157,15 @@ function burstAt(el,n=16){
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="4.9.1";
+const APPV="4.10.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
    siguieron en 3.1.0; la 3.4 cambió el banco de preguntas y por eso sube a 3.4.0; la 3.7 volvió a cambiarlo. La 3.8 y la 3.9 solo agregaron
    modos y funciones —«Arma el versículo», los retos por enlace, el Mapa de la Biblia, la lectura en voz alta y el enlace a BibliaTodo— y por eso siguen en 3.7.0;
-   la 4.4 agregó más preguntas (los retos y la sala usan las mismas 10 para todos, así que el banco tiene que ser igual) y el Torneo, y por eso sube a 3.8.0:
-   el enlace de un reto lleva esta versión.) */
-const NETV="3.8.0";
+   la 4.4 agregó más preguntas (los retos y la sala usan las mismas 10 para todos, así que el banco tiene que ser igual) y el Torneo, y por eso sube a 3.8.0;
+   la 4.10 sumó unas 500 preguntas nuevas y por eso sube a 3.9.0: el enlace de un reto lleva esta versión.) */
+const NETV="3.9.0";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const A=$("#app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -1629,7 +1629,506 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 2|Según Apocalipsis 13:18, ¿cuál es el número de la bestia?|666|660;777;333|Apocalipsis 13:18
 2|Según Apocalipsis 20:2, ¿por cuántos años fue atado el dragón?|Mil|Siete;Cien;Mil doscientos sesenta|Apocalipsis 20:2
 1|¿Qué mostró el ángel a Juan que salía del trono de Dios y del Cordero?|Un río limpio de agua de vida|Un árbol de frutos de oro;Una nube de fuego y humo;Un libro sellado con siete sellos|Apocalipsis 22:1
-1|¿Qué dijo Jesús al final de Apocalipsis, según Apocalipsis 22:20?|Ciertamente vengo en breve|Ya no vendré más;Id y predicad a todos;Estad en paz con todos|Apocalipsis 22:20`;
+1|¿Qué dijo Jesús al final de Apocalipsis, según Apocalipsis 22:20?|Ciertamente vengo en breve|Ya no vendré más;Id y predicad a todos;Estad en paz con todos|Apocalipsis 22:20
+1|Según 2 Juan 7, ¿qué no confiesan los engañadores que han salido por el mundo?|Que Jesucristo ha venido en carne|Que Jesucristo resucitó al tercer día;Que Jesucristo es hijo de David;Que Jesucristo volverá en gloria|2 Juan 7
+2|Según 2 Juan 11, ¿en qué participa el que dice «¡Bienvenido!» a quien no trae la doctrina de Cristo?|En sus malas obras|En su condenación;En su ignorancia;En su soledad|2 Juan 11
+1|En 2 Juan 12, ¿qué esperaba hacer el autor para que su gozo fuera cumplido?|Ir a ellos y hablarles en persona|Enviarles otra carta más larga;Mandarles a un mensajero;Reunirlos a todos en un solo lugar|2 Juan 12
+1|Según 2 Juan 13, ¿quiénes saludan a la señora elegida?|Los hijos de su hermana, la elegida|Los ancianos de la iglesia;Los apóstoles de Jerusalén;Los hijos de Gayo|2 Juan 13
+2|Según 2 Juan 5, ¿qué mandamiento, que no es nuevo, ruega el autor que se cumpla?|Que nos amemos unos a otros|Que guardemos el día de reposo;Que honremos a padre y madre;Que oremos sin cesar|2 Juan 5
+2|Según 2 Juan 3, ¿qué sean con nosotros, de Dios Padre y del Señor Jesucristo?|Gracia, misericordia y paz|Fe, esperanza y amor;Gracia, gozo y paz;Luz, vida y verdad|2 Juan 3
+1|Según 2 Juan 4, ¿cómo halló el autor a algunos de los hijos de la señora?|Andando en la verdad|Orando en el templo;Sirviendo a los pobres;Predicando en las calles|2 Juan 4
+2|Según 2 Juan 9, ¿quién tiene al Padre y al Hijo?|El que persevera en la doctrina de Cristo|El que guarda el día de reposo;El que da el diezmo fielmente;El que lee la ley cada día|2 Juan 9
+0|Según 3 Juan 11, «no imites lo malo, sino...»|Lo bueno|Lo nuevo;Lo antiguo;Lo fácil|3 Juan 11
+2|Según 3 Juan 5, ¿cómo se conducía Gayo al prestar servicio a los hermanos, aun a los desconocidos?|Fielmente|Con temor;A regañadientes;Con ligereza|3 Juan 5
+2|Según 3 Juan 7, ¿de quiénes no aceptaban nada los que salieron por amor del Nombre?|De los gentiles|De los fariseos;De los romanos;De los ancianos|3 Juan 7
+2|Según 3 Juan 8, ¿para qué debemos acoger a los que salen a predicar?|Para ser colaboradores con la verdad|Para ser contados entre los santos;Para recibir honra de los hombres;Para librarnos de la persecución|3 Juan 8
+2|Según 3 Juan 10, ¿qué hacía Diótrefes con los que querían recibir a los hermanos?|Se lo prohibía y los expulsaba de la iglesia|Los felicitaba y los acompañaba;Los enviaba a Jerusalén;Los ponía a prueba durante un año|3 Juan 10
+2|Según 3 Juan 13, ¿con qué no quería el autor escribirle muchas cosas a Gayo?|Con tinta y pluma|Con pergamino y sello;Con piedra y cincel;Con barro y cañas|3 Juan 13
+2|Según 3 Juan 11, ¿quién no ha visto a Dios?|El que hace lo malo|El que duda;El que no lee la ley;El que no ora|3 Juan 11
+2|¿Cuántos versículos tiene la tercera carta de Juan en la Reina-Valera?|14|10;13;15|3 Juan 1
+1|Según Filemón 1, ¿cómo se presenta Pablo en esta carta?|Prisionero de Jesucristo|Apóstol por voluntad de Dios;Siervo de Jesucristo;Fariseo de fariseos|Filemón 1
+1|¿Qué hermano acompaña a Pablo en el saludo de la carta a Filemón?|Timoteo|Silas;Bernabé;Tito|Filemón 1
+2|Según Filemón 2, ¿dónde se reunía la iglesia que Pablo saluda?|En la casa de Filemón|En la sinagoga del pueblo;En la casa de Arquipo;A orillas del río|Filemón 2
+2|Según Filemón 10, ¿dónde dice Pablo que engendró a Onésimo?|En sus prisiones|En la casa de Filemón;En el camino a Damasco;En la escuela de Tirano|Filemón 10
+2|Según Filemón 19, ¿qué promete Pablo, escribiéndolo de su propia mano?|Pagar lo que Onésimo debiera|Ir personalmente a verlo;Dejar libres a todos los esclavos;Enviar a Timoteo en su lugar|Filemón 19
+1|Según Filemón 22, ¿qué le pide Pablo a Filemón que le prepare?|Alojamiento|Un barco;Una carta de recomendación;Dinero para el viaje|Filemón 22
+2|¿Cuál de estos colaboradores de Pablo manda saludos en Filemón 24?|Lucas|Silas;Bernabé;Apolos|Filemón 24
+1|Según Filemón 17, ¿cómo pide Pablo que Filemón reciba a Onésimo?|Como a Pablo mismo|Como a un siervo;Como a un extraño;Como a un juez|Filemón 17
+2|Judas 11 menciona el camino de Caín, el error de Balaam y la contradicción de...|Coré|Acán;Absalón;Jezabel|Judas 11
+1|Según Judas 7, ¿qué ciudades fueron puestas por ejemplo, sufriendo el castigo del fuego eterno?|Sodoma y Gomorra|Nínive y Babilonia;Jericó y Hai;Tiro y Sidón|Judas 7
+1|Según Judas 12, los falsos maestros son «nubes sin...»|Agua|Viento;Trueno;Sombra|Judas 12
+1|Según Judas 2, ¿qué les sea multiplicado a los llamados?|Misericordia, paz y amor|Fe, esperanza y amor;Gracia, paz y gozo;Sabiduría, poder y gloria|Judas 2
+2|Según Judas 23, ¿qué debemos hacer con algunos, arrebatándolos del fuego?|Salvarlos|Aislarlos;Reprenderlos en público;Ignorarlos|Judas 23
+1|Según Judas 20, ¿cómo debemos orar?|En el Espíritu Santo|De rodillas y en voz alta;Con ayuno y cilicio;Solo en el templo|Judas 20
+2|Según Judas 9, ¿sobre qué disputaba el arcángel Miguel con el diablo?|Sobre el cuerpo de Moisés|Sobre el arca del pacto;Sobre la ciudad de Jerusalén;Sobre el trono de David|Judas 9
+2|Según Judas 9, ¿qué dijo el arcángel Miguel al diablo?|El Señor te reprenda|Apártate de mí;Dios te juzgue;Vete de aquí|Judas 9
+2|¿Quiénes envían la segunda carta a los tesalonicenses, según su saludo?|Pablo, Silvano y Timoteo|Pablo, Bernabé y Marcos;Pablo, Tito y Lucas;Pablo, Apolos y Aquila|2 Tesalonicenses 1:1
+2|Según 2 Tesalonicenses 2:3, ¿cómo se llama el que debe manifestarse antes del día del Señor?|El hombre de pecado, el hijo de perdición|El falso profeta;La bestia que sube del mar;El príncipe de este mundo|2 Tesalonicenses 2:3
+1|Según 2 Tesalonicenses 2:15, ¿qué debían retener los tesalonicenses?|La doctrina que habían aprendido|Los diezmos del templo;Las costumbres de los ancianos;Los bienes de la iglesia|2 Tesalonicenses 2:15
+2|Según 2 Tesalonicenses 3:6, ¿de quién debían apartarse los hermanos?|De todo hermano que anda desordenadamente|De todo el que no es judío;De los que oran en voz alta;De los ricos de la ciudad|2 Tesalonicenses 3:6
+2|Según 2 Tesalonicenses 3:11, ¿en qué se entrometían los que no trabajaban?|En lo ajeno|En lo sagrado;En el templo;En la política|2 Tesalonicenses 3:11
+1|Según 2 Tesalonicenses 3:17, ¿cómo escribía Pablo la salutación, que era su señal en todas sus cartas?|Con su propia mano|Con un sello de cera;Con el nombre de Timoteo;Con una cruz|2 Tesalonicenses 3:17
+1|Según 2 Tesalonicenses 2:13, ¿para qué dice Pablo que Dios los escogió desde el principio?|Para salvación|Para riquezas;Para reinar en la tierra;Para dirigir la iglesia|2 Tesalonicenses 2:13
+2|Según 2 Tesalonicenses 2:4, ¿dónde se sienta el hombre de pecado, haciéndose pasar por Dios?|En el templo de Dios|En el monte de los Olivos;En la plaza de Roma;En el trono de César|2 Tesalonicenses 2:4
+2|Según Tito 3:12, ¿dónde había determinado Pablo pasar el invierno?|En Nicópolis|En Éfeso;En Corinto;En Roma|Tito 3:12
+2|Según Tito 3:12, ¿a quién enviaría Pablo a Tito, junto con Artemas?|A Tíquico|A Timoteo;A Epafrodito;A Onésimo|Tito 3:12
+2|Según Tito 3:13, ¿a quiénes debía encaminar Tito con solicitud, para que nada les faltara?|A Zenas, intérprete de la ley, y a Apolos|A Silas y Timoteo;A Aquila y Priscila;A Marcos y Bernabé|Tito 3:13
+2|Según Tito 2:14, ¿para qué se dio Cristo a sí mismo por nosotros?|Para redimirnos de toda iniquidad|Para ser rey de Israel;Para derrotar a Roma;Para fundar una nueva ley|Tito 2:14
+2|Según Tito 3:9, ¿qué debía evitar Tito?|Las cuestiones necias y las genealogías|Las fiestas de los judíos;Las reuniones en casas;Los viajes largos|Tito 3:9
+2|Según Tito 3:10, ¿qué hacer con el hombre que causa divisiones, después de una y otra amonestación?|Desecharlo|Perdonarlo siempre;Castigarlo con azotes;Entregarlo a los magistrados|Tito 3:10
+1|Según Tito 2:1, ¿qué debía hablar Tito?|Lo que está de acuerdo con la sana doctrina|Solo lo que agrada a todos;Lo que dice la gente del pueblo;Solo palabras de ánimo|Tito 2:1
+2|Según Tito 3:5, ¿por medio de qué nos salvó Dios, además de por su misericordia?|Por el lavamiento de la regeneración|Por el sacrificio de animales;Por la circuncisión;Por la fuerza de la ley|Tito 3:5
+1|Según Tito 1:1, ¿cómo se presenta Pablo?|Siervo de Dios y apóstol de Jesucristo|Prisionero del Señor;Pastor de Éfeso;Maestro de los gentiles|Tito 1:1
+1|Según 1 Tesalonicenses 4:17, ¿dónde recibiremos al Señor, arrebatados en las nubes?|En el aire|En el monte de los Olivos;En Jerusalén;En el mar|1 Tesalonicenses 4:17
+2|Según 1 Tesalonicenses 5:8, ¿con qué debemos vestirnos como coraza?|Con fe y amor|Con justicia y verdad;Con paz y mansedumbre;Con oración y ayuno|1 Tesalonicenses 5:8
+2|Según 1 Tesalonicenses 5:8, ¿qué es el yelmo que debemos llevar?|La esperanza de salvación|La palabra de Dios;El escudo de la fe;La paz del evangelio|1 Tesalonicenses 5:8
+2|Según 1 Tesalonicenses 2:7, ¿con quién compara Pablo su trato tierno hacia los tesalonicenses?|Con una nodriza que cuida a sus hijos|Con un pastor que cuida su rebaño;Con un padre que enseña a su hijo;Con un labrador que cuida su viña|1 Tesalonicenses 2:7
+1|Según 1 Tesalonicenses 1:9, ¿de qué se convirtieron los tesalonicenses para servir al Dios vivo y verdadero?|De los ídolos|De la ley de Moisés;De la magia;De los romanos|1 Tesalonicenses 1:9
+1|Según 1 Tesalonicenses 5:23, ¿qué tres partes del ser menciona Pablo: espíritu, alma y...?|Cuerpo|Mente;Corazón;Carne|1 Tesalonicenses 5:23
+2|Según 1 Tesalonicenses 3:1-2, ¿a quién enviaron a Tesalónica, quedándose ellos solos en Atenas?|A Timoteo|A Tito;A Epafras;A Apolos|1 Tesalonicenses 3:1
+2|Según 1 Tesalonicenses 5:14, ¿a quiénes debemos amonestar?|A los ociosos|A los pobres;A los ancianos;A los extranjeros|1 Tesalonicenses 5:14
+2|Según 2 Pedro 2:16, ¿qué refrenó la locura del profeta Balaam?|Una muda bestia de carga que habló|Un ángel con espada;Un sueño de noche;Una nube de fuego|2 Pedro 2:16
+1|Según 2 Pedro 1:18, ¿dónde estaban cuando oyeron la voz enviada del cielo?|En el monte santo|En el desierto de Judea;En el aposento alto;En el mar de Galilea|2 Pedro 1:18
+2|Según 2 Pedro 1:5, ¿qué se debe añadir primero a la fe?|Virtud|Conocimiento;Amor;Paciencia|2 Pedro 1:5
+1|Según 2 Pedro 2:7-8, ¿qué hombre justo estaba abrumado por la conducta de los malvados?|Lot|Abraham;Noé;Isaac|2 Pedro 2:7
+1|Según 2 Pedro 2:22, ¿a qué se compara quien vuelve a su antigua maldad?|A un perro que vuelve a su vómito|A un buey que vuelve al yugo;A un ave que vuelve a su nido;A una oveja que vuelve al redil|2 Pedro 2:22
+1|¿A quién llama Pedro «nuestro amado hermano» en 2 Pedro 3:15?|A Pablo|A Marcos;A Silvano;A Juan|2 Pedro 3:15
+2|Según 2 Pedro 1:16, ¿qué no siguieron los apóstoles al dar a conocer el poder y la venida de Cristo?|Fábulas artificiosas|Tradiciones de los ancianos;Visiones de los profetas;Costumbres de los fariseos|2 Pedro 1:16
+2|Según 2 Pedro 3:12, ¿qué pasará con los cielos en el día de Dios?|Serán deshechos, encendiéndose|Se enrollarán como un libro;Se oscurecerán por tres días;Se abrirán para mostrar el trono|2 Pedro 3:12
+1|Según 1 Pedro 3:20, ¿cuántas personas fueron salvadas por agua en el arca?|8|3;7;12|1 Pedro 3:20
+2|Según 1 Pedro 5:4, ¿cómo se llama Cristo cuando aparezca y dé la corona incorruptible de gloria?|El Príncipe de los pastores|El Buen Pastor;El Rey de reyes;El Pastor de Israel|1 Pedro 5:4
+2|Según 1 Pedro 5:13, ¿desde qué lugar saluda la iglesia que está con Pedro?|Desde Babilonia|Desde Roma;Desde Antioquía;Desde Éfeso|1 Pedro 5:13
+1|Según 1 Pedro 5:13, ¿a quién llama Pedro «mi hijo»?|A Marcos|A Timoteo;A Silvano;A Tito|1 Pedro 5:13
+1|Según 1 Pedro 1:19, ¿con qué fuimos rescatados, y no con oro ni plata?|Con la sangre preciosa de Cristo|Con las obras de la ley;Con la sangre de los machos cabríos;Con el diezmo del templo|1 Pedro 1:19
+1|Según 1 Pedro 2:5, ¿qué clase de piedras son los creyentes, edificados como casa espiritual?|Piedras vivas|Piedras preciosas;Piedras angulares;Piedras de tropiezo|1 Pedro 2:5
+2|Según 1 Pedro 3:4, ¿qué adorno es de grande estima delante de Dios?|Un espíritu afable y apacible|Las joyas de oro;Los vestidos lujosos;Los peinados elaborados|1 Pedro 3:4
+2|Según 1 Pedro 1:1, Pedro escribe a los expatriados del Ponto, Galacia, Capadocia, Asia y...|Bitinia|Macedonia;Acaya;Siria|1 Pedro 1:1
+1|Según 1 Pedro 5:6, ¿bajo qué debemos humillarnos?|Bajo la poderosa mano de Dios|Bajo la ley de Moisés;Bajo los ancianos;Bajo el yugo de los hombres|1 Pedro 5:6
+1|Según Colosenses 1:18, ¿de qué es Cristo la cabeza?|Del cuerpo, que es la iglesia|De todas las naciones;Del templo de Jerusalén;De los ángeles|Colosenses 1:18
+1|Según Colosenses 1:27, ¿cuál es la «esperanza de gloria»?|Cristo en vosotros|La ley en vuestro corazón;El Espíritu sobre vosotros;La fe de vuestros padres|Colosenses 1:27
+2|Según Colosenses 2:9, ¿qué habita corporalmente en Cristo?|Toda la plenitud de la Deidad|Toda la sabiduría de los hombres;Todo el poder de los ángeles;Toda la gloria de Moisés|Colosenses 2:9
+1|Según Colosenses 4:16, ¿qué iglesia debía leer también la carta?|La de Laodicea|La de Éfeso;La de Corinto;La de Filipos|Colosenses 4:16
+1|Según Colosenses 4:10, ¿de quién era primo Marcos?|De Bernabé|De Pablo;De Timoteo;De Aristarco|Colosenses 4:10
+1|Según Colosenses 3:21, ¿qué no deben hacer los padres con sus hijos, para que no se desalienten?|Exasperarlos|Instruirlos;Corregirlos;Mimarlos|Colosenses 3:21
+2|Según Colosenses 2:8, ¿por medio de qué advierte Pablo que nadie nos engañe?|Filosofías y huecas sutilezas|Profecías y señales;Leyes y sacrificios;Visiones y sueños|Colosenses 2:8
+1|Según 1 Timoteo 5:18, ¿qué no se le pondrá al buey que trilla?|Bozal|Yugo;Cencerro;Cuerda|1 Timoteo 5:18
+1|Según 1 Timoteo 6:15, ¿cómo se llama al bienaventurado y solo Soberano?|Rey de reyes y Señor de señores|Padre de las luces;Dios de dioses y Juez de la tierra;Pastor de Israel y Roca eterna|1 Timoteo 6:15
+2|Según 1 Timoteo 1:20, ¿a quiénes entregó Pablo a Satanás para que aprendan a no blasfemar?|A Himeneo y Alejandro|A Figelo y Hermógenes;A Fileto y Demas;A Jambres y Janes|1 Timoteo 1:20
+2|Según 1 Timoteo 3:15, ¿qué es la iglesia del Dios viviente?|Columna y baluarte de la verdad|Casa de oración para todos los pueblos;Lámpara del mundo;Cuerpo del reino terrenal|1 Timoteo 3:15
+2|Según 1 Timoteo 4:13, ¿en qué debía ocuparse Timoteo mientras Pablo llegaba?|En la lectura, la exhortación y la enseñanza|En el ayuno, la oración y la limosna;En el viaje, el comercio y el trabajo;En la guerra, la defensa y la paz|1 Timoteo 4:13
+2|Según 1 Timoteo 5:8, ¿qué ha negado el que no provee para los suyos?|La fe|La ley;La iglesia;La esperanza|1 Timoteo 5:8
+2|Según 1 Timoteo 2:2, ¿por quiénes se debe orar para que vivamos quieta y reposadamente?|Por los reyes y los que están en eminencia|Por los sacerdotes y levitas;Por los ancianos y maestros;Por los pobres y enfermos|1 Timoteo 2:2
+1|Según 2 Timoteo 1:6, ¿qué debía avivar Timoteo?|El fuego del don de Dios|La llama del altar;La lámpara del santuario;El ardor de su juventud|2 Timoteo 1:6
+1|Según 2 Timoteo 1:12, ¿qué dice Pablo que sabe?|A quién ha creído|Cuándo volverá el Señor;Dónde terminará su viaje;Quiénes lo traicionarán|2 Timoteo 1:12
+2|Según 2 Timoteo 1:16, ¿de qué casa pidió Pablo que el Señor tuviera misericordia, porque no se avergonzó de sus cadenas?|De la casa de Onesíforo|De la casa de Filemón;De la casa de Aquila;De la casa de Lidia|2 Timoteo 1:16
+2|Según 2 Timoteo 3:8, ¿quiénes resistieron a Moisés?|Janes y Jambres|Hofni y Finees;Nadab y Abiú;Gog y Magog|2 Timoteo 3:8
+2|Según 2 Timoteo 3:11, ¿en qué ciudades sufrió Pablo persecuciones: Antioquía, Iconio y...?|Listra|Atenas;Corinto;Éfeso|2 Timoteo 3:11
+1|Según 2 Timoteo 4:17, ¿de qué fue librado Pablo?|De la boca del león|De la cárcel de Filipos;Del naufragio en Malta;De la mano de Herodes|2 Timoteo 4:17
+2|Según 2 Timoteo 2:17, ¿con qué compara Pablo la palabra de Himeneo y Fileto?|Con la gangrena|Con la lepra;Con la polilla;Con el óxido|2 Timoteo 2:17
+1|Según 2 Timoteo 4:14, ¿quién le causó muchos males a Pablo?|Alejandro el calderero|Demetrio el platero;Simón el mago;Elimas el hechicero|2 Timoteo 4:14
+2|Según Gálatas 1:18, ¿cuántos días permaneció Pablo con Pedro en Jerusalén?|15|7;40;3|Gálatas 1:18
+1|Según Gálatas 2:11, ¿qué hizo Pablo cuando Pedro vino a Antioquía?|Le resistió cara a cara|Lo abrazó y lo felicitó;Lo envió a Jerusalén;Lo ignoró en silencio|Gálatas 2:11
+2|Según Gálatas 2:1, ¿a quién llevó Pablo consigo, además de Bernabé, cuando subió otra vez a Jerusalén?|A Tito|A Timoteo;A Silas;A Marcos|Gálatas 2:1
+1|Según Gálatas 3:6, ¿qué le fue contado a Abraham por justicia?|Su fe en Dios|Sus sacrificios;Su circuncisión;Sus buenas obras|Gálatas 3:6
+2|Según Gálatas 3:24, ¿qué ha sido la ley para llevarnos a Cristo?|Nuestro ayo|Nuestro juez;Nuestro pastor;Nuestro rey|Gálatas 3:24
+1|Según Gálatas 5:9, ¿qué leuda toda la masa?|Un poco de levadura|Un poco de sal;Un poco de aceite;Un poco de miel|Gálatas 5:9
+1|Según Gálatas 5:14, ¿en qué palabra se cumple toda la ley?|Amarás a tu prójimo como a ti mismo|No tendrás dioses ajenos;Honra a tu padre y a tu madre;No codiciarás|Gálatas 5:14
+2|Según Gálatas 6:11, ¿cómo escribió Pablo el final de la carta?|Con grandes letras, de su propia mano|Con la ayuda de un escriba;Con letras muy pequeñas;Dictándosela a Timoteo|Gálatas 6:11
+1|Según Gálatas 3:1, ¿cómo llama Pablo a los gálatas?|Insensatos|Ingratos;Rebeldes;Perezosos|Gálatas 3:1
+1|Según 2 Corintios 11:33, ¿cómo escapó Pablo de Damasco?|Descolgado del muro en un canasto|Disfrazado de soldado;Escondido en una carreta;Por una puerta que abrió un ángel|2 Corintios 11:33
+2|Según 2 Corintios 12:2, ¿hasta qué cielo fue arrebatado aquel hombre en Cristo?|Hasta el tercer cielo|Hasta el primer cielo;Hasta el cuarto cielo;Hasta el séptimo cielo|2 Corintios 12:2
+1|Según 2 Corintios 11:14, ¿cómo se disfraza Satanás?|Como ángel de luz|Como pastor de ovejas;Como siervo humilde;Como profeta del pueblo|2 Corintios 11:14
+1|Según 2 Corintios 5:20, ¿qué somos en nombre de Cristo?|Embajadores|Soldados;Testigos;Mayordomos|2 Corintios 5:20
+1|Según 2 Corintios 6:14, ¿con quiénes no debemos unirnos en yugo desigual?|Con los incrédulos|Con los extranjeros;Con los ricos;Con los ancianos|2 Corintios 6:14
+1|Según 2 Corintios 4:18, ¿cómo son las cosas que no se ven?|Eternas|Temporales;Pasajeras;Inútiles|2 Corintios 4:18
+2|Según 2 Corintios 3:3, ¿en qué fue escrita la carta de Cristo que son los creyentes?|En tablas de carne del corazón|En tablas de piedra;En rollos de pergamino;En hojas de papiro|2 Corintios 3:3
+1|Según 2 Corintios 13:1, ¿cuántos testigos hacen falta para decidir todo asunto?|Dos o tres|Uno solo;Cuatro;Siete|2 Corintios 13:1
+2|Según 2 Corintios 11:25, ¿cuántas veces dice Pablo que padeció naufragio?|3|1;5;7|2 Corintios 11:25
+1|Según Filipenses 3:5, ¿de qué tribu era Pablo?|Benjamín|Judá;Leví;Rubén|Filipenses 3:5
+2|Según Filipenses 4:2, ¿a quiénes ruega Pablo que sean de un mismo sentir en el Señor?|A Evodia y a Síntique|A Lidia y a Priscila;A Febe y a Junias;A Dorcas y a Tabita|Filipenses 4:2
+2|Según Filipenses 2:25, ¿quién era mensajero de los filipenses y ministrador de las necesidades de Pablo?|Epafrodito|Tíquico;Epafras;Onésimo|Filipenses 2:25
+2|Según Filipenses 4:22, ¿quiénes mandan saludos, y especialmente?|Los de la casa de César|Los de la casa de Herodes;Los de la sinagoga de Filipos;Los de la iglesia de Éfeso|Filipenses 4:22
+1|Según Filipenses 2:8, ¿hasta dónde se hizo obediente Cristo?|Hasta la muerte, y muerte de cruz|Hasta el desierto;Hasta el templo;Hasta Jerusalén|Filipenses 2:8
+1|Según Filipenses 3:5, ¿qué era Pablo en cuanto a la ley?|Fariseo|Saduceo;Escriba;Levita|Filipenses 3:5
+2|Según Filipenses 1:13, ¿dónde se habían hecho patentes las prisiones de Pablo?|En todo el pretorio|En toda la sinagoga;En todo el mercado;En todo el templo|Filipenses 1:13
+2|Según Filipenses 4:15, ¿quiénes fueron los únicos que participaron con Pablo en dar y recibir?|Los filipenses|Los efesios;Los corintios;Los romanos|Filipenses 4:15
+1|Según 1 Juan 5:21, ¿de qué debemos guardarnos?|De los ídolos|De los falsos profetas;De los hipócritas;De los ricos|1 Juan 5:21
+2|Según 1 Juan 2:16, ¿qué hay en el mundo, junto con los deseos de la carne y los deseos de los ojos?|La vanagloria de la vida|El amor al dinero;La soberbia del corazón;La ira de los hombres|1 Juan 2:16
+1|Según 1 Juan 4:1, ¿qué debemos hacer con los espíritus?|Probarlos, si son de Dios|Temerles siempre;Obedecerlos todos;Ignorarlos del todo|1 Juan 4:1
+2|Según 1 Juan 4:10, ¿para qué envió Dios a su Hijo?|En propiciación por nuestros pecados|Para juzgar al mundo entero;Para establecer un reino en la tierra;Para destruir el templo|1 Juan 4:10
+1|Según 1 Juan 5:12, ¿quién tiene la vida?|El que tiene al Hijo|El que guarda el sábado;El que cumple la ley;El que da limosna|1 Juan 5:12
+1|Según 1 Juan 4:4, ¿qué es mayor que el que está en el mundo?|El que está en vosotros|El rey de la tierra;El poder de los hombres;La fuerza de los ángeles|1 Juan 4:4
+1|Según 1 Juan 3:2, ¿cómo seremos cuando él se manifieste?|Semejantes a él|Más fuertes que los ángeles;Jueces de las naciones;Reyes de la tierra|1 Juan 3:2
+1|Según 1 Juan 4:12, ¿quién ha visto jamás a Dios?|Nadie|Moisés;Los profetas;Los ángeles|1 Juan 4:12
+1|Según Efesios 1:13, ¿con qué fueron sellados los que creyeron en Cristo?|Con el Espíritu Santo de la promesa|Con aceite de unción;Con la señal de la circuncisión;Con el agua del bautismo|Efesios 1:13
+2|Según Efesios 2:14, ¿qué derribó Cristo, que es nuestra paz?|La pared intermedia de separación|Las puertas de Jerusalén;El velo del templo;Los muros de Jericó|Efesios 2:14
+1|Según Efesios 2:20, ¿quién es la principal piedra del ángulo de la iglesia?|Jesucristo mismo|Pedro;Pablo;Moisés|Efesios 2:20
+2|Según Efesios 4:11, ¿qué cargos nombra Pablo junto con apóstoles, profetas y evangelistas?|Pastores y maestros|Reyes y jueces;Escribas y fariseos;Diáconos y obispos|Efesios 4:11
+2|Según Efesios 6:12, ¿contra qué no es nuestra lucha?|Contra sangre y carne|Contra principados y potestades;Contra huestes espirituales de maldad;Contra los gobernadores de las tinieblas|Efesios 6:12
+2|Según Efesios 6:21, ¿quién era el hermano amado y fiel ministro que informaría a los efesios?|Tíquico|Epafras;Onésimo;Timoteo|Efesios 6:21
+1|Según Santiago 4:8, ¿qué sucede si nos acercamos a Dios?|Él se acercará a nosotros|Él nos juzgará de inmediato;Él nos dará riquezas;Él nos quitará las pruebas|Santiago 4:8
+1|Según Santiago 4:6, ¿a quiénes da gracia Dios?|A los humildes|A los ricos;A los sabios;A los fuertes|Santiago 4:6
+1|Según Santiago 2:23, ¿cómo fue llamado Abraham?|Amigo de Dios|Siervo de Jehová;Padre de la fe;Hombre de paz|Santiago 2:23
+2|Según Santiago 2:19, ¿qué hacen los demonios, que creen que Dios es uno?|Tiemblan|Huyen;Callan;Adoran|Santiago 2:19
+1|Según Santiago 3:4, ¿con qué son gobernadas las naves, aunque sean grandes?|Con un muy pequeño timón|Con una vela mayor;Con un ancla firme;Con remos largos|Santiago 3:4
+2|Según Santiago 5:7, ¿qué lluvias espera el labrador con paciencia?|La temprana y la tardía|La de verano y la de invierno;La de la mañana y la del atardecer;La del este y la del oeste|Santiago 5:7
+2|Según Santiago 1:6, ¿a qué es semejante el que duda?|A la onda del mar|A una nube sin agua;A una caña sacudida;A una hoja seca|Santiago 1:6
+1|Según Hebreos 11:30, ¿qué cayó por la fe después de ser rodeado siete días?|Los muros de Jericó|Los muros de Babilonia;El templo de Dagón;Las puertas de Gaza|Hebreos 11:30
+1|Según Hebreos 7:1-2, ¿cómo se llamaba el rey de Salem y sacerdote del Dios Altísimo que bendijo a Abraham?|Melquisedec|Adonisedec;Abimelec;Hiram|Hebreos 7:1
+1|Según Hebreos 11:4, ¿quién ofreció a Dios más excelente sacrificio que Caín?|Abel|Set;Enoc;Noé|Hebreos 11:4
+1|Según Hebreos 12:16, ¿qué vendió Esaú por una sola comida?|Su primogenitura|Su bendición;Su ganado;Su manto|Hebreos 12:16
+2|Según Hebreos 9:22, ¿qué no se hace sin derramamiento de sangre?|Remisión|Santificación;Adoración;Reconciliación|Hebreos 9:22
+2|Según Hebreos 1:3, ¿con qué sustenta Cristo todas las cosas?|Con la palabra de su poder|Con la fuerza de su brazo;Con el aliento de su boca;Con la luz de su trono|Hebreos 1:3
+2|Según Hebreos 13:23, ¿quién ha sido puesto en libertad?|Timoteo|Tito;Silas;Apolos|Hebreos 13:23
+1|Según 1 Corintios 5:7, ¿quién es nuestra pascua, que ya fue sacrificada por nosotros?|Cristo|Moisés;Josué;Aarón|1 Corintios 5:7
+2|Según 1 Corintios 15:52, ¿en qué trompeta seremos transformados en un abrir y cerrar de ojos?|En la final trompeta|En la primera trompeta;En la séptima trompeta;En el cuerno de carnero|1 Corintios 15:52
+1|Según 1 Corintios 15:22, ¿en quién mueren todos?|En Adán|En Moisés;En Noé;En Caín|1 Corintios 15:22
+1|Según 1 Corintios 3:11, ¿cuál es el único fundamento que puede ponerse?|Jesucristo|La ley de Moisés;Los apóstoles;La iglesia|1 Corintios 3:11
+2|Según 1 Corintios 16:2, ¿cuándo debían apartar los corintios algo para la ofrenda?|Cada primer día de la semana|Cada día de reposo;Cada luna nueva;Cada fiesta de Pentecostés|1 Corintios 16:2
+2|Según 1 Corintios 16:8, ¿hasta cuándo estaría Pablo en Éfeso?|Hasta Pentecostés|Hasta la Pascua;Hasta el invierno;Hasta el día de reposo|1 Corintios 16:8
+2|Según 1 Corintios 1:12, los corintios decían: «Yo soy de Pablo; yo de Apolos; yo de...»|Cefas|Timoteo;Bernabé;Silas|1 Corintios 1:12
+1|Según 1 Corintios 2:9, ¿qué cosas, que ojo no vio ni oído oyó, ha preparado Dios?|Las que preparó para los que le aman|Las que escondió de los hombres;Las que los profetas callaron;Las que están escritas en la ley|1 Corintios 2:9
+2|Según 1 Corintios 13:12, ¿cómo vemos ahora, antes de ver cara a cara?|Por espejo, oscuramente|Con claridad total;A través de una nube;Por medio de sueños|1 Corintios 13:12
+2|Según Romanos 16:22, ¿quién escribió la epístola y saluda en el Señor?|Tercio|Tíquico;Silas;Sóstenes|Romanos 16:22
+1|Según Romanos 15:24, ¿a qué región esperaba ir Pablo, pasando por Roma?|A España|A Egipto;A Galacia;A Macedonia|Romanos 15:24
+2|Según Romanos 14:17, ¿qué no es el reino de Dios?|Comida ni bebida|Justicia ni paz;Gozo ni verdad;Poder ni gloria|Romanos 14:17
+2|Según Romanos 8:26, ¿cómo intercede el Espíritu por nosotros?|Con gemidos indecibles|Con cánticos de gloria;Con voz de trompeta;Con grandes señales|Romanos 8:26
+1|Según Romanos 12:19, ¿de quién es la venganza?|Del Señor|De los jueces;De los reyes;De la ley|Romanos 12:19
+1|Según Romanos 16:3, ¿a quiénes llama Pablo «mis colaboradores en Cristo Jesús»?|A Priscila y a Aquila|A Evodia y a Síntique;A Silas y a Timoteo;A Bernabé y a Marcos|Romanos 16:3
+2|Según Romanos 11:33, ¿de qué exclama Pablo «¡Oh profundidad...!»?|De las riquezas de la sabiduría y de la ciencia de Dios|De la misericordia y el juicio del Señor;De la gloria y el poder del Altísimo;De la paz y el gozo del Espíritu|Romanos 11:33
+1|Según Romanos 6:23, ¿cuál es la paga del pecado?|Muerte|Pobreza;Soledad;Olvido|Romanos 6:23
+2|Según Apocalipsis 8:1, ¿cuánto tiempo hubo silencio en el cielo al abrirse el séptimo sello?|Como media hora|Como una hora;Siete días;Tres horas|Apocalipsis 8:1
+1|Según Apocalipsis 2:10, ¿qué dará Cristo al que sea fiel hasta la muerte?|La corona de la vida|La llave de David;El maná escondido;La estrella de la mañana|Apocalipsis 2:10
+2|Según Apocalipsis 6:8, ¿cómo se llamaba el que montaba el caballo amarillo?|Muerte|Hambre;Guerra;Pestilencia|Apocalipsis 6:8
+1|Según Apocalipsis 3:16, ¿qué hará el Señor con los tibios?|Los vomitará de su boca|Los guardará en su mano;Los purificará con fuego;Los enviará a otra ciudad|Apocalipsis 3:16
+2|Según Apocalipsis 1:20, ¿qué son las siete estrellas?|Los ángeles de las siete iglesias|Las siete iglesias;Los siete espíritus de Dios;Los siete sellos|Apocalipsis 1:20
+1|Según Lamentaciones 1:1, ¿cómo ha quedado la ciudad que estaba llena de gente?|Sola|En paz;Llena de oro;Rodeada de aliados|Lamentaciones 1:1
+1|Según Lamentaciones 1:1, ¿a quién se compara la grande entre las naciones?|A una viuda|A una novia;A una madre joven;A una pastora|Lamentaciones 1:1
+1|Según Lamentaciones 3:24, ¿qué dice mi alma que es Jehová?|Mi porción|Mi escudo;Mi pastor;Mi roca|Lamentaciones 3:24
+2|Según Lamentaciones 3:40, ¿qué debemos hacer con nuestros caminos?|Escudriñarlos|Olvidarlos;Esconderlos;Defenderlos|Lamentaciones 3:40
+1|Según Lamentaciones 3:57, ¿qué le dijo Dios al que lo invocó?|No temas|Espera;Calla;Levántate|Lamentaciones 3:57
+2|Según Lamentaciones 2:19, ¿cómo se debe derramar el corazón ante la presencia del Señor?|Como agua|Como aceite;Como vino;Como incienso|Lamentaciones 2:19
+2|Según Oseas 1:4, ¿qué nombre puso Oseas a su primer hijo?|Jezreel|Lo-ammi;Lo-ruhama;Efraín|Oseas 1:4
+2|¿Qué significa Lo-ammi, el nombre del tercer hijo de Oseas?|No mi pueblo|Sin misericordia;Dios siembra;Nacido en tierra ajena|Oseas 1:9
+2|Según Oseas 3:2, ¿por cuántas piezas de plata compró Oseas a la mujer, además de cebada?|15|30;20;50|Oseas 3:2
+2|Según Oseas 6:3, ¿a qué se compara la salida de Jehová?|Al alba|Al trueno;Al viento recio;A la nube del desierto|Oseas 6:3
+1|Según Oseas 10:12, ¿qué debemos sembrar?|Justicia|Paz;Verdad;Gozo|Oseas 10:12
+1|Según Oseas 2:14, ¿adónde llevaría Dios a su pueblo para hablarle al corazón?|Al desierto|A Egipto;A Babilonia;A la ciudad|Oseas 2:14
+2|¿Cómo se llamaba el padre de Oseas?|Beeri|Amoz;Petuel;Hilcías|Oseas 1:1
+2|¿Cómo se llamaba el padre del profeta Joel?|Petuel|Beeri;Amoz;Cushi|Joel 1:1
+1|Según Joel 2:1, ¿qué se debe tocar en Sion?|Trompeta|Arpa;Tamboril;Címbalo|Joel 2:1
+1|Según Joel 2:31, ¿en qué se convertirá la luna antes del día de Jehová?|En sangre|En fuego;En ceniza;En oro|Joel 2:31
+2|Según Joel 3:13, ¿qué se debe echar porque la mies está madura?|La hoz|La red;El arado;La espada|Joel 3:13
+1|Según Joel 1:14, ¿qué se debía proclamar y convocar a asamblea?|Ayuno|Guerra;Fiesta;Silencio|Joel 1:14
+2|Según Amós 1:1, ¿antes de qué suceso vio Amós sus profecías, con dos años de diferencia?|Del terremoto|Del diluvio;De la sequía;De la peste|Amós 1:1
+1|Según Amós 5:15, ¿qué debemos aborrecer?|El mal|El hambre;La pobreza;El silencio|Amós 5:15
+2|Según Amós 5:8, ¿qué constelaciones hizo el que debemos buscar?|Las Pléyades y el Orión|El sol y la luna;Venus y Marte;La Osa y el Escorpión|Amós 5:8
+1|Según Amós 3:6, ¿qué se tocará en la ciudad?|La trompeta|El arpa;La flauta;El tamboril|Amós 3:6
+2|Según Amós 7:8, ¿qué puso Jehová en medio de su pueblo Israel?|Una plomada|Una vara;Un estandarte;Una balanza|Amós 7:8
+2|Según Amós 9:13, ¿quién alcanzará al segador?|El que ara|El pastor;El herrero;El alfarero|Amós 9:13
+2|Según Abdías 9, ¿qué valientes serán amedrentados?|Los de Temán|Los de Tiro;Los de Sidón;Los de Gaza|Abdías 9
+2|Según Abdías 10, ¿qué le pasará a Edom para siempre?|Será cortado|Será restaurado;Será bendecido;Será trasladado|Abdías 10
+2|Según Abdías 15, ¿qué volverá sobre la cabeza de Edom?|Su recompensa|Su victoria;Su altura;Su fuerza|Abdías 15
+2|Según Abdías 18, ¿qué será la casa de Esaú?|Estopa|Fuego;Llama;Ceniza|Abdías 18
+2|Según Abdías 8, ¿quiénes perecerán en aquel día junto con la prudencia del monte de Esaú?|Los sabios de Edom|Los reyes de Edom;Los jueces de Esaú;Los sacerdotes de Edom|Abdías 8
+0|¿Qué envió Jehová sobre el mar cuando Jonás huía?|Un gran viento|Una lluvia de fuego;Una gran niebla;Un terremoto|Jonás 1:4
+1|¿En qué ciudad portuaria subió Jonás a una nave que iba a Tarsis?|Jope|Tiro;Sidón;Cesarea|Jonás 1:3
+2|Según Jonás 4:2, ¿por qué se apresuró Jonás a huir a Tarsis?|Sabía que Dios es clemente y misericordioso|Tenía miedo de los ninivitas;No quería dejar su casa;Dios no le hablaba|Jonás 4:2
+1|Según Jonás 3:6, ¿sobre qué se sentó el rey de Nínive?|Sobre ceniza|Sobre su trono;Sobre una roca;Sobre un asno|Jonás 3:6
+2|Según Jonás 3:3, ¿cuántos días de camino era de grande Nínive?|3|7;10;40|Jonás 3:3
+0|Según Jonás 2:9, ¿de quién es la salvación?|De Jehová|De los reyes;De los sacerdotes;De los ángeles|Jonás 2:9
+1|Según Jonás 1:7, ¿qué hicieron los marineros para saber por culpa de quién venía el mal?|Echaron suertes|Oraron al sol;Consultaron al capitán;Ayunaron un día|Jonás 1:7
+2|Según Miqueas 5:2, ¿cómo se llama también Belén en este versículo?|Efrata|Judea;Nazaret;Betania|Miqueas 5:2
+2|Según Miqueas 6:4, ¿a quiénes envió Dios delante de su pueblo?|A Moisés, a Aarón y a María|A Josué, a Caleb y a Eleazar;A Moisés, a Aarón y a Hur;A Noé, a Abraham y a Jacob|Miqueas 6:4
+1|Según Miqueas 7:7, ¿a quién esperará el profeta?|Al Dios de su salvación|A un rey de Judá;A los príncipes;A Moisés|Miqueas 7:7
+1|Según Miqueas 7:8, ¿qué será Jehová para el que mora en tinieblas?|Su luz|Su escudo;Su pastor;Su torre|Miqueas 7:8
+2|Según Miqueas 3:12, ¿en qué vendría a ser Jerusalén?|En montones de ruinas|En una ciudad de refugio;En un monte de oro;En una tierra de promisión|Miqueas 3:12
+2|Según Miqueas 7:20, ¿qué cumplirá Dios a Jacob?|La verdad|La ley;La paz;El reino|Miqueas 7:20
+2|Según Miqueas 6:5, ¿qué rey de Moab pidió a Balaam que maldijera a Israel?|Balac|Eglón;Sehón;Og|Miqueas 6:5
+2|¿De qué lugar era el profeta Nahúm?|Elcos|Tecoa;Moreset;Anatot|Nahúm 1:1
+1|Según Nahúm 1:3, ¿qué son el polvo de sus pies?|Las nubes|Las estrellas;Los montes;Las olas|Nahúm 1:3
+1|Según Nahúm 2:11, ¿qué animales tenían su guarida en la ciudad, como figura?|Leones|Lobos;Osos;Águilas|Nahúm 2:11
+2|Según Nahúm 3:8, ¿con qué ciudad, situada entre ríos, compara Nahúm a Nínive?|Con No-amón|Con Babilonia;Con Tiro;Con Damasco|Nahúm 3:8
+1|Según Nahúm 3:18, ¿a qué rey se dirige la profecía?|Al rey de Asiria|Al rey de Babilonia;Al rey de Egipto;Al rey de Persia|Nahúm 3:18
+2|Según Nahúm 3:19, ¿cómo es la herida de Nínive?|Incurable|Pasajera;Escondida;Pequeña|Nahúm 3:19
+1|Según Nahúm 1:7, ¿a quiénes conoce Jehová?|A los que en él confían|A los que lo buscan de noche;A los que hacen sacrificios;A los que no lo conocen|Nahúm 1:7
+2|Según Habacuc 1:6, ¿qué nación levantaría Dios?|Los caldeos|Los egipcios;Los filisteos;Los amonitas|Habacuc 1:6
+1|Según Habacuc 3:2, «en la ira acuérdate de la...»|Misericordia|Justicia;Paciencia;Verdad|Habacuc 3:2
+1|Según Habacuc 3:19, ¿qué es Jehová el Señor para el profeta?|Su fortaleza|Su pastor;Su juez;Su sombra|Habacuc 3:19
+2|Según Habacuc 1:13, ¿cómo son los ojos de Dios, que no puede ver el mal?|Muy limpios|Cerrados;Cansados;Ciegos|Habacuc 1:13
+2|Según Habacuc 3:3, ¿de dónde vendrá Dios?|De Temán|De Sidón;De Siquem;De Gaza|Habacuc 3:3
+2|Según Sofonías 1:12, ¿con qué escudriñaría Dios a Jerusalén?|Con lámparas|Con trompetas;Con fuego del cielo;Con ángeles|Sofonías 1:12
+1|Según Sofonías 2:13, ¿a qué ciudad convertiría Jehová en desolación?|A Nínive|A Babilonia;A Tiro;A Gaza|Sofonías 2:13
+2|Según Sofonías 3:12, ¿qué pueblo dejaría Dios en medio de Jerusalén?|Un pueblo humilde y pobre|Un pueblo rico y poderoso;Un pueblo numeroso y fuerte;Un pueblo sabio y anciano|Sofonías 3:12
+2|Según Sofonías 3:17, ¿qué hará Jehová por amor?|Callará|Llorará por su pueblo;Dormirá en paz;Hablará en voz alta|Sofonías 3:17
+2|Según Sofonías 3:20, ¿en qué pondrá Jehová a su pueblo entre todos los pueblos de la tierra?|Por renombre y alabanza|Por señal de guerra;Por rey y sacerdote;Por casa de oración|Sofonías 3:20
+1|Según Sofonías 1:18, ¿qué no podrá librar a los impíos en el día de la ira de Jehová?|Su plata y su oro|Sus ejércitos;Sus murallas;Sus sacrificios|Sofonías 1:18
+2|Según Hageo 1:1, ¿qué rey reinaba cuando profetizó Hageo?|Darío|Ciro;Artajerjes;Nabucodonosor|Hageo 1:1
+2|Según Hageo 1:1, ¿quién era el sumo sacerdote en tiempos de Hageo?|Josué|Esdras;Sadoc;Eliasib|Hageo 1:1
+1|Según Hageo 1:6, ¿dónde recibe su jornal el que trabaja a jornal?|En saco roto|En bolsa de oro;En vasija sellada;En cofre cerrado|Hageo 1:6
+1|Según Hageo 2:4, ¿qué promete Jehová a los que trabajan?|Estar con ellos|Darles mucho oro;Enviarles un rey;Librarlos del trabajo|Hageo 2:4
+1|Según Hageo 2:9, ¿qué daría Jehová en este lugar?|Paz|Riquezas;Victoria;Un rey|Hageo 2:9
+2|¿Cómo se llamaba el padre del profeta Zacarías?|Berequías|Salatiel;Josadac;Joiada|Zacarías 1:1
+2|Según Zacarías 3:3, ¿cómo estaba vestido Josué, el sumo sacerdote, delante del ángel?|Con vestiduras viles|Con lino fino;Con púrpura;Con cilicio|Zacarías 3:3
+2|Según Zacarías 4:2, ¿cuántas lámparas tenía el candelabro de oro?|7|3;5;12|Zacarías 4:2
+2|Según Zacarías 8:3, ¿cómo se llamará Jerusalén?|Ciudad de la verdad|Ciudad de oro;Ciudad de David;Ciudad de paz|Zacarías 8:3
+2|Según Zacarías 13:1, ¿qué habrá abierto para la casa de David?|Un manantial|Un templo;Una puerta;Un libro|Zacarías 13:1
+1|Según Zacarías 7:10, ¿a quiénes no debemos oprimir?|A la viuda, al huérfano y al extranjero|A los reyes y a los príncipes;A los sacerdotes y a los levitas;A los jueces y a los sabios|Zacarías 7:10
+2|Según Zacarías 2:2, ¿qué iba a medir el varón que tenía un cordel en la mano?|Jerusalén|Babilonia;El río Jordán;El monte de las Olivas|Zacarías 2:2
+1|Según Malaquías 1:2, ¿a quién dijo Jehová que amó?|A Jacob|A Esaú;A Moisés;A David|Malaquías 1:2
+1|Según Malaquías 2:10, ¿qué tenemos todos?|Un mismo padre|Una misma tierra;Un mismo rey;Una misma ley|Malaquías 2:10
+2|Según Malaquías 3:2, ¿a qué se compara al Señor junto con el fuego purificador?|Al jabón de lavadores|Al agua de manantial;Al aceite de unción;Al vino nuevo|Malaquías 3:2
+2|Según Malaquías 3:16, ¿qué fue escrito delante de Jehová para los que le temen?|Un libro de memoria|Una carta de perdón;Una tabla de piedra;Un rollo de la ley|Malaquías 3:16
+2|Según Malaquías 3:17, ¿qué serán para Jehová los que le temen?|Su especial tesoro|Sus sacerdotes;Sus soldados;Sus guardas|Malaquías 3:17
+2|Según Malaquías 4:6, ¿qué hará volver el profeta Elías hacia los hijos?|El corazón de los padres|Las manos de los padres;Los ojos de los reyes;La ley de los padres|Malaquías 4:6
+2|Según Malaquías 4:4, ¿en qué monte encargó Dios a Moisés ordenanzas y leyes?|En Horeb|En Carmelo;En Hermón;En Nebo|Malaquías 4:4
+2|Según Isaías 6:5, ¿qué dijo Isaías que era, al ver al Rey, Jehová de los ejércitos?|Hombre inmundo de labios|Hombre sin sabiduría;Hombre débil de manos;Hombre ciego de ojos|Isaías 6:5
+1|Según Isaías 9:6, ¿cómo se llamará su nombre, además de Dios fuerte, Padre eterno y Príncipe de paz?|Admirable, Consejero|Rey de reyes;Pastor y Obispo;Cordero y León|Isaías 9:6
+0|Según Isaías 11:6, ¿quién los pastoreará?|Un niño|Un anciano;Un ángel;Un rey|Isaías 11:6
+2|Según Isaías 12:2, ¿qué es Jah Jehová, además de mi fortaleza?|Mi canción|Mi escudo;Mi luz;Mi pastor|Isaías 12:2
+1|Según Isaías 30:21, ¿dónde oirán tus oídos la palabra «Este es el camino, andad por él»?|A tus espaldas|En el templo;En sueños;En el viento|Isaías 30:21
+1|Según Isaías 40:3, ¿qué se debe preparar en el desierto?|El camino de Jehová|Un altar para Jehová;Un campamento;Un sacrificio|Isaías 40:3
+1|Según Isaías 40:28, ¿qué no hace el Dios eterno que creó los confines de la tierra?|No desfallece ni se fatiga|No ve ni oye;No perdona ni juzga;No habla ni se mueve|Isaías 40:28
+1|Según Isaías 41:13, ¿de qué mano nos sostiene Jehová?|De la derecha|De la izquierda;De ambas manos;De los hombros|Isaías 41:13
+1|Según Isaías 43:19, ¿qué dice Jehová que hace?|Cosa nueva|Una ley nueva;Un templo nuevo;Un pacto antiguo|Isaías 43:19
+2|Según Isaías 53:12, ¿con quiénes fue contado el Siervo de Jehová?|Con los pecadores|Con los justos;Con los sacerdotes;Con los reyes|Isaías 53:12
+1|Según Isaías 55:11, ¿cómo no volverá a Dios su palabra?|Vacía|Tarde;Sola;Cansada|Isaías 55:11
+1|Según Isaías 60:1, ¿qué dice Jehová a su pueblo: «Levántate,...»?|Resplandece|Camina;Canta;Edifica|Isaías 60:1
+1|Según Isaías 5:20, ¡ay de los que a lo malo dicen bueno, y a lo bueno dicen...|Malo|Santo;Justo;Dulce|Isaías 5:20
+2|Según Isaías 14:12, ¿cómo se llama el que cayó del cielo, hijo de la mañana?|Lucero|Miguel;Gabriel;Belcebú|Isaías 14:12
+2|¿De qué ciudad era el profeta Jeremías?|Anatot|Tecoa;Moreset;Elcos|Jeremías 1:1
+1|Según Jeremías 2:13, ¿qué cavó el pueblo para sí?|Cisternas rotas|Pozos profundos;Canales nuevos;Estanques de oro|Jeremías 2:13
+1|Según Jeremías 18:6, ¿cómo es la casa de Israel en la mano de Dios?|Como el barro en la mano del alfarero|Como una oveja en la mano del pastor;Como una espada en la mano del guerrero;Como una semilla en la mano del sembrador|Jeremías 18:6
+2|Según Jeremías 23:29, ¿a qué se compara la palabra de Jehová, junto con el fuego?|A un martillo que quebranta la piedra|A una espada de dos filos;A una lámpara;A una lluvia|Jeremías 23:29
+1|Según Jeremías 31:33, ¿dónde escribiría Dios su ley?|En su corazón|En tablas de piedra;En rollos de cuero;En las puertas de la ciudad|Jeremías 31:33
+1|Según Jeremías 9:24, ¿en qué debe alabarse el que se alabe?|En conocer a Jehová|En su sabiduría;En su valentía;En sus riquezas|Jeremías 9:24
+2|Según Jeremías 6:16, ¿por cuáles sendas debemos preguntar?|Por las sendas antiguas|Por los atajos nuevos;Por las sendas de los príncipes;Por los caminos de Egipto|Jeremías 6:16
+2|Según Jeremías 15:16, ¿qué hizo Jeremías con las palabras de Dios?|Las comió|Las guardó en secreto;Las escribió en un rollo;Las enseñó a los niños|Jeremías 15:16
+1|Según Ezequiel 1:3, ¿qué era Ezequiel además de profeta?|Sacerdote|Rey;Juez;Pastor|Ezequiel 1:3
+2|Según Ezequiel 3:15, ¿cuántos días permaneció Ezequiel atónito entre los cautivos?|7|3;12;40|Ezequiel 3:15
+1|Según Ezequiel 11:19, ¿qué nuevo pondría Dios dentro de ellos?|Un espíritu nuevo|Un templo nuevo;Un nombre nuevo;Un reino nuevo|Ezequiel 11:19
+1|Según Ezequiel 33:11, ¿qué dice Jehová que no quiere?|La muerte del impío|La ofrenda del rico;La ira de los reyes;La fuerza del enemigo|Ezequiel 33:11
+2|Según Ezequiel 34:23, ¿a quién pondría Dios como pastor sobre sus ovejas?|A su siervo David|A su siervo Moisés;A su siervo Josué;A su siervo Aarón|Ezequiel 34:23
+1|Según Ezequiel 37:10, ¿qué entró en los huesos para que vivieran?|Espíritu|Fuego;Lluvia;Luz|Ezequiel 37:10
+2|Según Ezequiel 37:16, ¿qué tomó Ezequiel para escribir «Para Judá» y «Para José»?|Dos palos|Dos rollos;Dos piedras;Dos tablas|Ezequiel 37:16
+2|Según Ezequiel 47:12, ¿para qué servirían las hojas de los árboles junto al río?|Para medicina|Para techar las casas;Para hacer vestidos;Para quemar incienso|Ezequiel 47:12
+1|Según Ezequiel 36:25, ¿qué esparciría Dios sobre ellos para que fueran limpios?|Agua limpia|Aceite santo;Sangre de corderos;Ceniza|Ezequiel 36:25
+1|Según Ezequiel 2:1, ¿cómo llama Dios a Ezequiel?|Hijo de hombre|Siervo de Jehová;Hijo de David;Varón de Dios|Ezequiel 2:1
+2|¿Cómo llamaron en Babilonia a Ananías, amigo de Daniel?|Sadrac|Mesac;Abed-nego;Beltsasar|Daniel 1:7
+2|Según Daniel 2:33, ¿de qué eran los pies de la estatua del sueño?|De hierro y barro cocido|De oro y plata;De bronce y madera;De plata y piedra|Daniel 2:33
+2|Según Daniel 5:31, ¿de cuántos años era Darío el medo cuando tomó el reino?|62|40;70;120|Daniel 5:31
+0|Según Daniel 6:22, ¿a quién envió Dios para cerrar la boca de los leones?|A su ángel|A un profeta;A un pastor;A un soldado|Daniel 6:22
+1|Según Daniel 1:12, ¿por cuántos días pidió Daniel que probaran su dieta?|10|3;7;40|Daniel 1:12
+2|Según Daniel 7:13, ¿con qué venía uno como un hijo de hombre?|Con las nubes del cielo|Con carros de fuego;Con un ejército de ángeles;Con una trompeta|Daniel 7:13
+2|¿Qué nombre sigue a Set en la genealogía de 1 Crónicas 1:1?|Enós|Enoc;Cainán;Lamec|1 Crónicas 1:1
+1|Según 1 Crónicas 11:17, ¿del agua de qué pozo tuvo deseo de beber David?|Del pozo de Belén|Del pozo de Beerseba;Del pozo de Jacob;Del pozo de Hebrón|1 Crónicas 11:17
+0|Según 1 Crónicas 16:34, ¿por qué debemos alabar a Jehová?|Porque él es bueno|Porque es temible;Porque es rico;Porque es un rey|1 Crónicas 16:34
+1|Según 1 Crónicas 16:11, ¿qué debemos buscar continuamente?|Su rostro|Su ley;Su templo;Su casa|1 Crónicas 16:11
+1|Según 1 Crónicas 22:9, ¿cómo sería el hijo que le nacería a David?|Varón de paz|Varón de guerra;Hombre de fuerza;Rey de reyes|1 Crónicas 22:9
+1|Según 1 Crónicas 28:9, ¿qué escudriña Jehová?|Los corazones de todos|Las casas de todos;Los caminos de los reyes;Los tesoros del templo|1 Crónicas 28:9
+1|Según 1 Crónicas 29:28, ¿cómo murió David?|En buena vejez, lleno de días|En batalla contra los filisteos;De una enfermedad en su juventud;En el exilio, lejos de su casa|1 Crónicas 29:28
+0|¿Qué pidió Salomón a Dios cuando le dijo «Pide lo que quieras»?|Sabiduría|Riquezas;Una vida larga;La victoria sobre sus enemigos|2 Crónicas 1:10
+1|Según 2 Crónicas 5:13-14, ¿qué llenó la casa de Jehová?|Una nube|Una luz blanca;Humo del altar;Un viento recio|2 Crónicas 5:13
+1|Según 2 Crónicas 10:8, ¿qué consejo dejó el rey Roboam?|El de los ancianos|El de los jóvenes;El de los sacerdotes;El de los profetas|2 Crónicas 10:8
+2|¿Qué profeta, hijo de Imla, dijo la verdad al rey Acab y fue encarcelado?|Micaías|Sedequías;Elías;Eliseo|2 Crónicas 18:7
+2|¿Qué sacerdote, junto con sus hijos, ungió a Joás como rey?|Joiada|Hilcías;Sadoc;Abiatar|2 Crónicas 23:11
+1|Según 2 Crónicas 33:12, ¿qué hizo el rey Manasés en su angustia?|Oró a Jehová y se humilló mucho|Huyó a Egipto;Ofreció sacrificios a Baal;Pidió ayuda a Asiria|2 Crónicas 33:12
+1|Según 2 Crónicas 7:14, ¿desde dónde oirá Dios al pueblo que ora?|Desde los cielos|Desde el templo;Desde el monte;Desde la nube|2 Crónicas 7:14
+1|Según 2 Crónicas 15:7, ¿qué hay para la obra de los que se esfuerzan?|Recompensa|Descanso;Castigo;Olvido|2 Crónicas 15:7
+2|Según Esdras 3:10, ¿con qué alababan a Jehová los levitas, hijos de Asaf?|Con címbalos|Con arpas;Con flautas;Con tamboriles|Esdras 3:10
+2|Según Esdras 4:24, ¿hasta qué año se detuvo la obra de la casa de Dios?|Hasta el segundo año de Darío|Hasta el primer año de Ciro;Hasta el tercer año de Artajerjes;Hasta el año de Nabucodonosor|Esdras 4:24
+1|Según Esdras 6:22, ¿cuántos días celebraron la fiesta de los panes sin levadura?|7|3;10;14|Esdras 6:22
+2|¿Qué rey persa envió a Esdras a Jerusalén con una carta?|Artajerjes|Ciro;Darío;Nabucodonosor|Esdras 7:12
+2|Según Esdras 8:15, ¿cuántos días acamparon junto al río Ahava?|3|7;10;40|Esdras 8:15
+2|Según Esdras 8:22, ¿qué tuvo vergüenza de pedir Esdras al rey para que los defendieran en el camino?|Tropa y gente de a caballo|Oro y plata;Bueyes y carros;Sacerdotes y levitas|Esdras 8:22
+1|Según Esdras 1:2, ¿qué le mandó Jehová a Ciro?|Edificarle casa en Jerusalén|Conquistar Egipto;Destruir Babilonia;Coronar a un rey judío|Esdras 1:2
+2|¿Cómo se llamaba el padre de Nehemías?|Hacalías|Hilcías;Josadac;Salatiel|Nehemías 1:1
+1|Según Nehemías 2:12, ¿cuándo salió Nehemías a inspeccionar los muros?|De noche|Al mediodía;Al amanecer;En el día de reposo|Nehemías 2:12
+1|¿Qué respondió el pueblo cuando Nehemías les habló de la buena mano de Dios sobre él?|Levantémonos y edifiquemos|Esperemos al rey;Descansemos un tiempo;Pidamos más ayuda|Nehemías 2:18
+2|¿Qué puerta edificaron los hijos de Senaa?|La puerta del Pescado|La puerta de las Ovejas;La puerta de las Aguas;La puerta del Estiércol|Nehemías 3:3
+2|Según Nehemías 8:1, ¿ante qué puerta se juntó el pueblo para oír la ley?|La puerta de las Aguas|La puerta de las Ovejas;La puerta del Pescado;La puerta del Valle|Nehemías 8:1
+2|Según Nehemías 8:17, ¿qué hicieron los que volvieron de la cautividad para celebrar la fiesta?|Enramadas|Altares;Torres;Cisternas|Nehemías 8:17
+2|Según Nehemías 8:4, ¿sobre qué estaba Esdras para leer la ley?|Sobre un púlpito de madera|Sobre un monte;Sobre un trono de oro;Sobre un muro|Nehemías 8:4
+1|¿Qué descubrió Mardoqueo, lo que salvó la vida del rey?|Una conspiración contra el rey|Un tesoro escondido;Un sueño del rey;Una carta falsa|Ester 2:22
+2|¿Qué significa «Pur», palabra que dio nombre a la fiesta de Purim?|Suerte|Libertad;Victoria;Banquete|Ester 3:7
+1|¿Qué no quiso hacer Mardoqueo delante de Amán?|Inclinarse ante él|Saludarlo;Servirlo;Seguirlo|Ester 3:2
+1|¿A quién invitó Ester a un banquete, junto con el rey?|A Amán|A Mardoqueo;A los príncipes;A los eunucos|Ester 5:4
+1|Según Ester 7:3, ¿qué pidió Ester al rey?|Su vida y la de su pueblo|Una gran riqueza;Un palacio nuevo;La corona del reino|Ester 7:3
+2|Según Ester 9:22, ¿qué se enviaban los unos a los otros en los días de Purim?|Porciones|Cartas;Flores;Coronas|Ester 9:22
+1|Según Ester 10:3, ¿qué cargo alcanzó Mardoqueo después del rey Asuero?|El segundo después del rey|Sumo sacerdote;Escriba real;Jefe del ejército|Ester 10:3
+1|Según Rut 2:12, ¿bajo qué alas había venido Rut a refugiarse?|Las de Jehová, Dios de Israel|Las de un águila;Las de Booz;Las de Noemí|Rut 2:12
+2|Según Rut 2:17, ¿cuánto recogió Rut el primer día al espigar?|Como un efa de cebada|Un cesto de higos;Dos gavillas de trigo;Un costal de dátiles|Rut 2:17
+1|Según Rut 3:11, ¿qué clase de mujer dijo Booz que todos sabían que era Rut?|Una mujer virtuosa|Mujer rica;Mujer hermosa;Mujer anciana|Rut 3:11
+1|¿Dónde se sentó Booz para tratar el asunto del rescate?|A la puerta de la ciudad|En el templo;En su casa;En la era|Rut 4:1
+1|¿Cómo se llamó el hijo de Booz y Rut?|Obed|Isaí;Salmón;Elimelec|Rut 4:17
+2|Según Rut 4:11, ¿con qué mujeres comparó el pueblo a Rut, para que fuera bendecida?|Con Raquel y Lea|Con Sara y Rebeca;Con Miriam y Débora;Con Ana y Penina|Rut 4:11
+0|Al comenzar el libro de Josué, ¿quién había muerto, según Josué 1:2?|Moisés|Aarón;Caleb;Josué|Josué 1:2
+1|Según Josué 1:8, ¿qué debía meditar Josué de día y de noche?|El libro de la ley|Los salmos de David;Los nombres de las tribus;Las historias de los patriarcas|Josué 1:8
+2|¿Dónde escondió Rahab a los espías israelitas?|Entre tallos de lino en el terrado|En un pozo seco;En un horno;Debajo de la cama|Josué 2:6
+1|Según Josué 5:15, ¿qué le mandó quitarse de los pies el Príncipe del ejército de Jehová a Josué?|El calzado|El manto;La espada;El cinto|Josué 5:15
+2|Según Josué 9:21, ¿qué fueron los gabaonitas para toda la congregación?|Leñadores y aguadores|Pastores y labradores;Sacerdotes y levitas;Soldados y guardas|Josué 9:21
+2|Según Josué 14:7, ¿cuántos años tenía Caleb cuando Moisés lo envió a reconocer la tierra?|40|20;60;85|Josué 14:7
+2|¿Con qué mató Samgar a seiscientos filisteos?|Con una aguijada de bueyes|Con una quijada de asno;Con una estaca;Con un arco|Jueces 3:31
+1|Según Jueces 7:5, ¿cómo eligió Jehová a los 300 hombres de Gedeón?|Por la manera en que bebían el agua|Por su edad;Por su fuerza;Por su tribu|Jueces 7:5
+2|Según Jueces 8:23, ¿qué respondió Gedeón cuando quisieron hacerlo rey?|Que Jehová señorearía sobre ellos|Que su hijo reinaría;Que lo pensaría;Que aceptaba con gusto|Jueces 8:23
+2|¿Cómo se llamaba el padre de Sansón?|Manoa|Elcana;Abinoam;Joás|Jueces 13:2
+2|Según Jueces 13:5, ¿qué sería Sansón desde su nacimiento?|Nazareo|Levita;Profeta;Soldado|Jueces 13:5
+1|¿Qué halló Sansón en el cuerpo del león que había matado?|Un panal de miel|Un tesoro;Una espada;Un anillo|Jueces 14:8
+2|¿Cuántas zorras cazó Sansón para quemar los sembrados de los filisteos?|300|30;150;500|Jueces 15:4
+0|Según Jueces 2:16, ¿qué levantó Jehová para librar a su pueblo?|Jueces|Reyes;Profetas;Sacerdotes|Jueces 2:16
+2|¿Cómo se llamaba la otra mujer de Elcana, que provocaba a Ana?|Penina|Mical;Abigail;Orfa|1 Samuel 1:2
+1|¿Qué pensó el sacerdote Elí al ver orar a Ana?|Que estaba ebria|Que estaba enferma;Que era extranjera;Que era profetisa|1 Samuel 1:13
+1|¿Qué le llevaba Ana cada año a su hijo Samuel?|Una túnica pequeña|Un cordero;Un par de sandalias;Una vasija de aceite|1 Samuel 2:19
+2|¿Qué rey amalecita perdonó Saúl?|Agag|Og;Sehón;Balac|1 Samuel 15:8
+2|Según 1 Samuel 17:4, ¿cuánto medía Goliat de altura?|Seis codos y un palmo|Cuatro codos y un palmo;Diez codos;Tres codos|1 Samuel 17:4
+1|¿En nombre de quién dijo David que iba contra Goliat?|De Jehová de los ejércitos|Del rey Saúl;De Israel;De sus hermanos|1 Samuel 17:45
+1|¿Qué pasó cuando David probó las armas de Saúl?|No pudo andar con ellas|Le quedaron perfectamente;Las rechazó por orgullo;Las usó para pelear|1 Samuel 17:39
+2|¿Qué panes le dio el sacerdote Ahimelec a David?|Los panes de la proposición|Pan de cebada;Tortas de higos;Pan sin levadura|1 Samuel 21:6
+1|Según 1 Samuel 20, ¿con qué señal avisó Jonatán a David?|Con flechas|Con una trompeta;Con una carta;Con humo|1 Samuel 20:20
+1|¿En qué ciudad ungieron a David como rey sobre Judá?|Hebrón|Belén;Jerusalén;Gabaón|2 Samuel 2:4
+1|Según 2 Samuel 9:7, ¿dónde comería siempre Mefiboset?|A la mesa de David|En la casa de Joab;En el campo de Saúl;En el templo|2 Samuel 9:7
+2|¿Qué nombre puso Jehová a Salomón por medio del profeta Natán?|Jedidías|Josías;Jonatán;Jotam|2 Samuel 12:25
+2|¿Qué consejero de David se unió a Absalón?|Ahitofel|Husai;Joab;Sadoc|2 Samuel 15:12
+2|Según 2 Samuel 24:11, ¿qué profeta era vidente de David?|Gad|Ahías;Elías;Samuel|2 Samuel 24:11
+2|¿De qué estaba vestido David cuando danzaba delante de Jehová?|De un efod de lino|De una túnica de púrpura;De una armadura;De un manto real|2 Samuel 6:14
+2|¿En casa de quién estuvo el arca tres meses, antes de llevarla a Jerusalén?|En casa de Obed-edom|En casa de Abinadab;En casa de Uza;En casa de Joab|2 Samuel 6:11
+0|¿Quiénes se presentaron ante Salomón disputando por un niño?|Dos mujeres|Dos reyes;Dos soldados;Dos sacerdotes|1 Reyes 3:16
+1|Según 1 Reyes 3:9, ¿qué pidió Salomón para juzgar al pueblo?|Un corazón entendido|Un ejército grande;Un trono más alto;Muchos años de vida|1 Reyes 3:9
+2|¿En cuántos pedazos rasgó el profeta Ahías la capa nueva ante Jeroboam?|12|10;7;40|1 Reyes 11:30
+2|Según 1 Reyes 12:11, ¿con qué dijo Roboam que castigaría al pueblo?|Con escorpiones|Con espadas;Con varas de hierro;Con cadenas|1 Reyes 12:11
+2|¿Junto a qué arroyo se escondió Elías?|Querit|Cisón;Arnón;Cedrón|1 Reyes 17:3
+1|¿Qué hizo Dios cuando Elías oró por el hijo muerto de la viuda de Sarepta?|Le devolvió la vida|Lo llevó al templo;Lo envió a Samaria;Lo sepultó en Sarepta|1 Reyes 17:22
+1|Según 1 Reyes 18:44, ¿cómo era la nube que vio el criado de Elías subir del mar?|Pequeña, como la palma de la mano|Enorme y negra;Roja como el fuego;Blanca como la nieve|1 Reyes 18:44
+2|¿Qué halló Elías a su cabecera después que un ángel lo tocó?|Una torta cocida sobre las ascuas|Pescado asado;Un cordero;Higos secos|1 Reyes 19:6
+2|¿Cómo se llamaban las dos columnas de bronce del pórtico del templo?|Jaquín y Boaz|Hiram y Boaz;Obed y Jaquín;Sadoc y Natán|1 Reyes 7:21
+1|¿Quién dijo a la mujer de Naamán que el profeta de Samaria podía sanarlo?|Una muchacha israelita cautiva|Un criado del rey;Su propio hijo;Un sacerdote de Siria|2 Reyes 5:2
+2|Según 2 Reyes 7:3, ¿cuántos leprosos estaban a la entrada de la puerta?|4|2;7;12|2 Reyes 7:3
+2|¿Qué hizo pedazos el rey Ezequías, que había hecho Moisés?|La serpiente de bronce|El becerro de oro;El arca del pacto;La vara de Aarón|2 Reyes 18:4
+2|¿Cuántos grados retrocedió la sombra como señal para Ezequías?|10|5;15;20|2 Reyes 20:11
+1|¿Qué hizo Eliseo con el manto de Elías junto al Jordán?|Golpeó las aguas y se dividieron|Lo extendió sobre el suelo;Lo lanzó al río;Se lo puso a un criado|2 Reyes 2:14
+1|Según 2 Reyes 6:16, ¿qué dijo Eliseo sobre los que estaban con ellos?|Son más que los enemigos|Son menos que los enemigos;Son iguales a los enemigos;Son solo cuatro|2 Reyes 6:16
+2|Según 2 Reyes 4:42, ¿cuántos panes de cebada llevó el hombre de Baal-salisa a Eliseo?|20|5;12;50|2 Reyes 4:42
+0|¿Cómo llamó Dios a la luz?|Día|Noche;Mañana;Cielo|Génesis 1:5
+1|Según Génesis 2:15, ¿para qué puso Jehová al hombre en el huerto de Edén?|Para que lo labrara y lo guardase|Para que lo vendiese;Para que lo dividiese;Para que lo olvidase|Génesis 2:15
+1|¿Cómo se llamó el hijo que Dios dio a Adán y Eva en lugar de Abel?|Set|Enoc;Lamec;Noé|Génesis 4:25
+1|¿Quién cerró la puerta del arca cuando Noé y su familia entraron?|Jehová|Noé;Sem;Un ángel|Génesis 7:16
+2|¿Qué escogió Lot cuando se separó de Abram?|Toda la llanura del Jordán|Las montañas de Hebrón;El desierto de Parán;Las tierras de Egipto|Génesis 13:11
+1|¿Cómo se llamaba la sierva egipcia de Sarai?|Agar|Bilha;Zilpa;Tamar|Génesis 16:1
+2|Según Génesis 17:12, ¿a los cuántos días debía ser circuncidado todo varón?|8|3;7;12|Génesis 17:12
+1|¿Qué derramó Jacob sobre la piedra en Betel?|Aceite|Vino;Agua;Sangre|Génesis 28:18
+1|¿Cómo recibió Esaú a Jacob cuando se encontraron después de muchos años?|Lo abrazó y lo besó|Lo atacó con su ejército;Lo ignoró;Lo expulsó de su tierra|Génesis 33:4
+2|¿Qué hermano propuso echar a José en una cisterna en vez de matarlo?|Rubén|Judá;Simeón;Leví|Génesis 37:22
+1|¿Cómo reaccionó José cuando se dio a conocer a sus hermanos?|Lloró a gritos|Los encarceló;Se enfureció;Huyó|Génesis 45:2
+1|¿Quiénes eran los hijos de José bendecidos por Jacob?|Efraín y Manasés|Rubén y Simeón;Judá y Benjamín;Dan y Neftalí|Génesis 48:5
+2|¿Cómo se llamaban las parteras hebreas que no obedecieron al faraón?|Sifra y Fúa|Miriam y Jocabed;Sara y Rebeca;Raquel y Lea|Éxodo 1:15
+2|¿Cómo se llamaba la esposa de Moisés, hija de Jetro?|Séfora|Miriam;Asenat;Débora|Éxodo 2:21
+1|Según Éxodo 3:8, ¿cómo describió Dios la tierra a la que llevaría a su pueblo?|Una tierra que fluye leche y miel|Una tierra de oro y plata;Una tierra de ríos y montes;Una tierra de olivos y trigo|Éxodo 3:8
+1|¿Cuál fue la segunda plaga que cayó sobre Egipto?|Ranas|Piojos;Moscas;Langostas|Éxodo 8:6
+2|Según Éxodo 14:21, ¿qué hizo que el mar se retirase?|Un recio viento oriental|Un terremoto;Una lluvia fuerte;Un fuego del cielo|Éxodo 14:21
+1|¿Qué envió Dios por la tarde para que el pueblo comiera carne en el desierto?|Codornices|Palomas;Peces;Cabritos|Éxodo 16:13
+2|Según Éxodo 19:4, ¿cómo dijo Dios que había traído a su pueblo hasta él?|Sobre alas de águilas|En carros de fuego;Sobre camellos veloces;Con grandes ejércitos|Éxodo 19:4
+2|¿Qué cubría el arca del pacto, con dos querubines de oro en sus extremos?|El propiciatorio|El velo;El candelabro;El incensario|Éxodo 25:17
+1|Según Éxodo 33:11, ¿cómo hablaba Jehová a Moisés?|Cara a cara|En sueños;Por medio de ángeles;Con trompetas|Éxodo 33:11
+1|Según Levítico 19:34, ¿cómo debemos tratar al extranjero que mora con nosotros?|Como a un natural de entre nosotros|Como a un enemigo;Como a un siervo;Como a un invitado de paso|Levítico 19:34
+1|Según Levítico 19:2, ¿por qué debían ser santos los hijos de Israel?|Porque Jehová su Dios es santo|Porque eran pocos;Porque lo mandaba el rey;Porque el templo era grande|Levítico 19:2
+1|Según Levítico 25:10, ¿qué se pregonaría en el año del jubileo?|Libertad|Guerra;Silencio;Ayuno|Levítico 25:10
+2|Según Levítico 26:12, ¿qué promete Jehová a su pueblo?|Andar entre ellos y ser su Dios|Darles un rey;Quitarles el trabajo;Enviarles ángeles|Levítico 26:12
+1|¿Qué derramó Moisés sobre la cabeza de Aarón para consagrarlo?|El aceite de la unción|Agua del lavacro;Sangre de cordero;Vino de la ofrenda|Levítico 8:12
+2|¿Cómo se llama el macho cabrío que se enviaba al desierto en el Día de la Expiación?|Azazel|Moloc;Beelzebú;Dagón|Levítico 16:8
+1|Según Números 10:2, ¿de qué eran las dos trompetas que Dios mandó hacer a Moisés?|De plata|De oro;De bronce;De cuernos|Números 10:2
+2|Según Números 11:16, ¿cuántos ancianos escogió Moisés para ayudarle con la carga del pueblo?|70|12;40;120|Números 11:16
+1|¿Qué dijo Caleb para animar al pueblo a conquistar la tierra?|Subamos luego y tomemos posesión de ella|Volvamos a Egipto;Esperemos a otro rey;Hagamos paz con ellos|Números 13:30
+2|¿Quién murió en Cades, según Números 20:1?|Miriam|Aarón;Josué;Eleazar|Números 20:1
+2|¿Qué rey amorreo no dejó pasar a Israel por su territorio y salió a pelear contra él?|Sehón|Balac;Agag;Eglón|Números 21:23
+2|¿Cómo se llamaba el padre de Balaam?|Beor|Zipor;Amram;Nun|Números 22:5
+2|¿Qué pidieron a Moisés las hijas de Zelofehad?|Una heredad entre los hermanos de su padre|Un esposo para cada una;Un campo en Egipto;Una casa en Jerusalén|Números 27:4
+1|Según Deuteronomio 4:2, ¿qué no debemos hacer con la palabra que Dios manda?|Añadirle ni quitarle|Callarla ni predicarla;Venderla ni prestarla;Escribirla ni leerla|Deuteronomio 4:2
+2|Según Deuteronomio 7:7, ¿cómo era Israel entre todos los pueblos?|El más pequeño|El más numeroso;El más fuerte;El más sabio|Deuteronomio 7:7
+1|Según Deuteronomio 8:4, ¿qué no se envejeció sobre Israel en el desierto?|Su vestido|Su tienda;Su cayado;Su bolsa|Deuteronomio 8:4
+1|Según Deuteronomio 10:12, ¿qué pide Jehová de ti?|Que le temas, le ames y le sirvas|Que construyas un templo;Que guerrees contra las naciones;Que ofrezcas mil bueyes|Deuteronomio 10:12
+1|Según Deuteronomio 28:3, ¿dónde serás bendito?|En la ciudad y en el campo|En el desierto y en el mar;En el templo y en la casa;En la guerra y en la paz|Deuteronomio 28:3
+2|Según Deuteronomio 32:4, ¿cómo es la obra de Jehová, la Roca?|Perfecta|Escondida;Pasajera;Pequeña|Deuteronomio 32:4
+1|Según Deuteronomio 33:27, ¿qué es para ti el eterno Dios?|Tu refugio|Tu juez;Tu rey;Tu vigilante|Deuteronomio 33:27
+2|Según Job 1:7, ¿de dónde venía Satanás cuando se presentó delante de Jehová?|De rodear la tierra y andar por ella|Del cielo más alto;Del desierto de Edom;Del templo de Jehová|Job 1:7
+1|¿Qué hacía Job por sus hijos después de sus fiestas?|Ofrecía holocaustos por ellos|Les daba herencia;Los castigaba;Los enviaba lejos|Job 1:5
+2|Según Job 2:8, ¿con qué se rascaba Job sus llagas?|Con un tiesto|Con una piedra;Con un cuchillo;Con una vara|Job 2:8
+1|Según Job 23:10, ¿cómo saldrá Job cuando Dios lo pruebe?|Como oro|Como plata;Como bronce;Como hierro|Job 23:10
+2|Según Job 38:7, ¿quiénes alababan juntas cuando Dios fundaba la tierra?|Las estrellas del alba|Los montes y los valles;Las aguas del mar;Las aves del cielo|Job 38:7
+1|¿A quién dijo Dios «Hasta aquí llegarás, y no pasarás adelante»?|Al mar|Al viento;Al fuego;Al río|Job 38:11
+2|¿Qué animal marino describe Dios en Job 41?|Leviatán|Behemot;Rahab;Dragón|Job 41:1
+2|Según Cantares 2:4, ¿cuál era la bandera del amado sobre ella en la casa del banquete?|El amor|La paz;La victoria;El honor|Cantares 2:4
+1|Según Cantares 2:8, ¿sobre qué viene saltando el amado?|Sobre los montes|Sobre el mar;Sobre las nubes;Sobre el desierto|Cantares 2:8
+1|Según Cantares 2:16, ¿entre qué flores apacienta el amado?|Entre los lirios|Entre las rosas;Entre los cedros;Entre las palmeras|Cantares 2:16
+2|Según Cantares 8:6, ¿como qué pide ser puesta sobre el corazón del amado?|Como un sello|Como una corona;Como una lámpara;Como un collar|Cantares 8:6
+0|Según Eclesiastés 3:7, hay tiempo de callar y tiempo de...|Hablar|Cantar;Correr;Dormir|Eclesiastés 3:7
+0|Según Eclesiastés 3:8, hay tiempo de guerra y tiempo de...|Paz|Fiesta;Trabajo;Silencio|Eclesiastés 3:8
+1|Según Eclesiastés 9:4, ¿qué es mejor que un león muerto?|Un perro vivo|Un lobo hambriento;Un águila libre;Una oveja en el redil|Eclesiastés 9:4
+2|Según Eclesiastés 12:11, ¿a qué se comparan las palabras de los sabios?|A aguijones|A espadas;A lámparas;A espejos|Eclesiastés 12:11
+2|Según el Salmo 2:4, ¿qué hará el que mora en los cielos ante los reyes que se rebelan?|Se reirá|Callará;Llorará;Se irá|Salmos 2:4
+1|Según el Salmo 3:5, ¿por qué despertó el salmista?|Porque Jehová lo sustentaba|Porque lo llamó su criado;Porque salió el sol;Porque oyó un ruido|Salmos 3:5
+0|Según el Salmo 4:8, ¿cómo se acostará el salmista?|En paz|Con temor;En silencio;Con prisa|Salmos 4:8
+1|Según el Salmo 40:1, ¿cómo esperó el salmista a Jehová?|Pacientemente|Con prisa;En silencio;De rodillas|Salmos 40:1
+1|Según el Salmo 63:1, ¿cuándo buscaría el salmista a Dios?|De madrugada|Al anochecer;Al mediodía;En el día de reposo|Salmos 63:1
+1|Según el Salmo 20:7, ¿en qué confían algunos?|En carros y en caballos|En oro y plata;En muros y torres;En arcos y flechas|Salmos 20:7
+1|Según el Salmo 95:6, ¿cómo debemos adorar delante de Jehová, nuestro Hacedor?|Postrados y arrodillados|De pie y en silencio;Sentados y callados;Corriendo y cantando|Salmos 95:6
+2|Según el Salmo 36:9, ¿qué hay con Dios?|El manantial de la vida|El tesoro de la sabiduría;La fuente de los ríos;El monte de la gloria|Salmos 36:9
+1|Según Proverbios 3:9, ¿con qué debemos honrar a Jehová?|Con nuestros bienes|Con muchas palabras;Con ayunos largos;Con viajes santos|Proverbios 3:9
+2|Según Proverbios 10:12, ¿qué despierta el odio?|Rencillas|Alegrías;Tesoros;Temores|Proverbios 10:12
+2|Según Proverbios 11:2, ¿qué viene con la soberbia?|La deshonra|La riqueza;La victoria;La paz|Proverbios 11:2
+2|Según Proverbios 25:11, ¿a qué se compara la palabra dicha como conviene?|A manzana de oro con figuras de plata|A una espada de dos filos;A un río de agua viva;A una corona de gloria|Proverbios 25:11
+1|Según Proverbios 28:1, ¿cómo está confiado el justo?|Como un león|Como un ciervo;Como un águila;Como una roca|Proverbios 28:1
+1|Según Proverbios 14:1, ¿qué edifica la mujer sabia?|Su casa|Una torre;Un muro;Un templo|Proverbios 14:1
+0|Según Mateo 1:18, ¿con quién estaba desposada María?|Con José|Con Zacarías;Con Simeón;Con Juan|Mateo 1:18
+1|Según Mateo 1:20, ¿cómo le habló el ángel a José?|En sueños|En la sinagoga;Por una carta;En una nube|Mateo 1:20
+1|¿A quiénes preguntó Herodes dónde había de nacer el Cristo?|A los principales sacerdotes y a los escribas|A los pastores;A los soldados romanos;A los profetas|Mateo 2:4
+1|¿Qué hizo la estrella cuando llegó adonde estaba el niño Jesús?|Se detuvo sobre el lugar|Se apagó;Cayó del cielo;Se movió hacia el oriente|Mateo 2:9
+1|¿Cómo volvieron los magos a su tierra?|Por otro camino|Por el mismo camino;Por el mar;Por Jerusalén|Mateo 2:12
+2|Según Mateo 25:15, ¿cuántos talentos dio el señor al primer siervo?|5|1;2;10|Mateo 25:15
+0|Según Mateo 11:28, ¿qué promete Jesús a los que van a él cansados y cargados?|Descanso|Riquezas;Fama;Poder|Mateo 11:28
+0|¿Qué gritó Pedro al empezar a hundirse en el mar?|Señor, sálvame|Maestro, ayúdame;Padre, perdóname;Jesús, espérame|Mateo 14:30
+1|Según Mateo 26:15, ¿cuánto le pagaron a Judas por entregar a Jesús?|Treinta piezas de plata|Veinte piezas de plata;Cincuenta piezas de plata;Diez piezas de oro|Mateo 26:15
+1|Según Mateo 21:13, ¿cómo dijo Jesús que sería llamada su casa?|Casa de oración|Casa de mercado;Casa de sacrificio;Casa de reyes|Mateo 21:13
+1|Según Mateo 28:19, ¿qué mandó Jesús hacer con las naciones?|Hacer discípulos y bautizarlos|Conquistarlas por la espada;Aislarlas del mundo;Enviarles regalos|Mateo 28:19
+0|¿Qué hacía Jesús en un lugar desierto, muy de mañana?|Oraba|Dormía;Pescaba;Enseñaba|Marcos 1:35
+1|¿Qué tenía enfermo el hombre que Jesús sanó en la sinagoga en día de reposo?|La mano seca|El pie torcido;Los ojos ciegos;La lengua muda|Marcos 3:1
+1|Según Marcos 4:31, ¿qué semilla es más pequeña que todas las que hay en la tierra?|El grano de mostaza|La semilla de trigo;El grano de cebada;La semilla de olivo|Marcos 4:31
+1|Según Marcos 9:35, ¿qué debe ser el que quiere ser el primero?|El servidor de todos|El juez de todos;El amo de todos;El maestro de todos|Marcos 9:35
+0|¿Sobre qué animal entró Jesús en Jerusalén?|Un pollino|Un caballo;Un camello;Un buey|Marcos 11:7
+0|¿Qué cantó después de que Pedro negó a Jesús?|El gallo|El cuervo;La paloma;El búho|Marcos 14:72
+1|Según Marcos 12:31, ¿cuál es el segundo mandamiento más importante?|Amarás a tu prójimo como a ti mismo|Honra a tu padre y a tu madre;No matarás;Santificarás el día de reposo|Marcos 12:31
+2|¿Qué dijo el ciego de Betsaida cuando Jesús lo sanó a medias?|Veo a los hombres como árboles que andan|Veo solo sombras;Veo una gran luz;No veo nada aún|Marcos 8:24
+1|Según Lucas 2:1, ¿qué emperador mandó que todo el mundo fuese empadronado?|Augusto César|Nerón;Tiberio;Julio César|Lucas 2:1
+1|¿Por qué acostaron a Jesús recién nacido en un pesebre?|No había lugar para ellos en el mesón|No tenían cuna de madera;Era la costumbre de los pastores;Herodes lo ordenó|Lucas 2:7
+0|¿Qué dijo el ángel a los pastores para calmarlos?|No temáis|Levantaos;Callad;Volved a casa|Lucas 2:10
+1|Según Lucas 2:12, ¿cómo dijo el ángel que hallarían al niño?|Envuelto en pañales y acostado en un pesebre|En un palacio vestido de púrpura;En una cuna de oro;En brazos de un rey|Lucas 2:12
+1|Según Lucas 2:19, ¿qué hacía María con todas las cosas que oía sobre su hijo?|Las guardaba en su corazón|Las escribía en un rollo;Las contaba a todos;Las olvidaba|Lucas 2:19
+1|¿Qué le pasó a Zacarías por no creer al ángel?|Quedó mudo|Quedó ciego;Quedó sordo;Quedó paralítico|Lucas 1:20
+1|¿Qué respondió María al ángel Gabriel?|He aquí la sierva del Señor|No puedo creerlo;Dame una señal;Habla con José|Lucas 1:38
+1|¿A quién fue a visitar María después del anuncio del ángel?|A su parienta Elisabet|A Ana la profetisa;A Marta;A Salomé|Lucas 1:39
+2|¿Cómo se llamaba la profetisa de edad muy avanzada que servía en el templo?|Ana|Elisabet;Débora;Hulda|Lucas 2:36
+1|¿De qué profeta leyó Jesús en la sinagoga de Nazaret?|De Isaías|De Jeremías;De Ezequiel;De Daniel|Lucas 4:17
+1|¿A qué publicano llamó Jesús, que estaba sentado al banco de los tributos?|A Leví|A Zaqueo;A Nicodemo;A Simón|Lucas 5:27
+2|Según Lucas 17:6, ¿qué árbol podría ser trasplantado al mar con fe como un grano de mostaza?|Un sicómoro|Una higuera;Un cedro;Un olivo|Lucas 17:6
+0|Según Lucas 23:45, ¿qué se rasgó por la mitad cuando Jesús murió?|El velo del templo|El techo del templo;El altar;La puerta de la ciudad|Lucas 23:45
+1|¿Cuándo reconocieron a Jesús los dos discípulos de Emaús?|Al partir el pan|Al verlo llegar;Al oír su voz en el camino;Al ver sus manos|Lucas 24:30
+1|¿A quién encontró primero Andrés y lo llevó a Jesús?|A su hermano Simón|A Felipe;A Natanael;A Santiago|Juan 1:41
+2|Según Juan 4:18, ¿cuántos maridos había tenido la mujer samaritana?|5|2;3;7|Juan 4:18
+2|Según Juan 5:5, ¿cuántos años llevaba enfermo el paralítico junto al estanque de Betesda?|38|12;30;40|Juan 5:5
+0|Según Juan 14:15, ¿qué debemos hacer si amamos a Jesús?|Guardar sus mandamientos|Ayunar cada semana;Dar limosna;Construir templos|Juan 14:15
+2|¿Qué ungió María de Betania con perfume de nardo?|Los pies de Jesús|La cabeza de Jesús;Las manos de Jesús;El rostro de Jesús|Juan 12:3
+0|¿Qué tomó la gente para recibir a Jesús en Jerusalén?|Ramas de palmera|Flores;Mantos de seda;Antorchas|Juan 12:13
+0|¿A quién pidió la multitud que soltaran en lugar de Jesús?|A Barrabás|A Pilato;A Caifás;A Herodes|Juan 18:40
+1|¿A quién encargó Jesús desde la cruz el cuidado de su madre?|Al discípulo amado|A Pedro;A Santiago;A Tomás|Juan 19:26
+1|¿Dónde estaban reunidos los discípulos después de la ascensión de Jesús?|En el aposento alto|En el monte de los Olivos;En la sinagoga;En el huerto|Hechos 1:13
+2|Según Hechos 1:3, ¿cuántos días estuvo Jesús con sus discípulos después de resucitar?|40|3;7;50|Hechos 1:3
+1|Según Hechos 4:12, ¿qué nombre bajo el cielo da salvación?|El de Jesucristo|El de Moisés;El de Abraham;El de Elías|Hechos 4:12
+2|Según Hechos 6:2, ¿para qué fueron escogidos los siete varones?|Para servir a las mesas|Para predicar en el templo;Para cuidar el tesoro;Para guardar las puertas|Hechos 6:2
+1|¿Quién guardaba las ropas de los que apedreaban a Esteban?|Un joven llamado Saulo|Pedro;Felipe;Bernabé|Hechos 7:58
+1|Según Hechos 12:5, ¿qué hacía la iglesia mientras Pedro estaba en la cárcel?|Orar sin cesar por él|Ayunar en silencio;Huir de Jerusalén;Pedir ayuda a Herodes|Hechos 12:5
+2|¿Qué mago resistió a Pablo y a Bernabé en Pafos?|Elimas|Simón;Demetrio;Sceva|Hechos 13:8
+1|¿A quién tomó Pablo en Listra para acompañarlo, hijo de una judía creyente?|A Timoteo|A Tito;A Lucas;A Apolos|Hechos 16:3
+1|¿A quién apeló Pablo para ser juzgado?|A César|A Agripa;A Festo;A Félix|Hechos 25:11
+2|¿Cómo se llamaba el viento tempestuoso que azotó la nave de Pablo?|Euroclidón|Boreas;Aquilón;Siroco|Hechos 27:14`;
 const VERSES=`Génesis 7:12|Y hubo lluvia sobre la tierra cuarenta días y cuarenta noches.
 Génesis 37|(37:28) Y como pasaban los Midianitas mercaderes, sacaron ellos á José de la cisterna, y trajéronle arriba, y le vendieron á los Ismaelitas por veinte piezas de plata. Y llevaron á José á Egipto.
 Éxodo 14|(14:21) Y extendió Moisés su mano sobre la mar, é hizo Jehová que la mar se retirase por recio viento oriental toda aquella noche; y tornó la mar en seco, y las aguas quedaron divididas.
@@ -3032,9 +3531,21 @@ const BQS={};QS.forEach(q=>{const k=bookOf(q.r);(BQS[k]||(BQS[k]=[])).push(q)});
 const NBOOKS=Object.keys(B2I).length;
 const sid=q=>q.id.slice(-4);
 const bkOk=k=>{const a=D.bq&&D.bq[k];if(!Array.isArray(a)||!a.length)return 0;const s=new Set(a);return(BQS[k]||[]).reduce((n,q)=>n+(s.has(sid(q))?1:0),0)};
-const bkStars=(k,o=bkOk(k))=>{const n=(BQS[k]||[]).length;return o<1?0:o>=Math.max(4,Math.ceil(n*.8))?3:o>=Math.max(2,Math.ceil(n*.4))?2:1};
+/* Las estrellas ya ganadas NO se pierden: al sumar preguntas nuevas al banco (4.10.0) el 40 % y el 80 % se calculan sobre más preguntas,
+   así que D.bs guarda, por libro, la mejor cantidad de estrellas alcanzada (0–3) y se muestra siempre el máximo entre eso y lo que sale de las reglas.
+   La primera vez que se abre una versión que tiene D.bs se calcula con las reglas de antes: solo con las preguntas que ya existían (las primeras OLDN del banco). */
+const OLDN=1428;
+const bkRaw=(k,o=bkOk(k),n=(BQS[k]||[]).length)=>o<1?0:o>=Math.max(4,Math.ceil(n*.8))?3:o>=Math.max(2,Math.ceil(n*.4))?2:1;
+const bkStars=(k,o=bkOk(k))=>{const r=bkRaw(k,o),b=(D.bs&&D.bs[k])|0;return r>b?r:b};
+function bsUp(k){if(!D.bs||typeof D.bs!=="object"||Array.isArray(D.bs))D.bs={};const r=bkRaw(k);if(r>((D.bs[k])|0))D.bs[k]=r}
+function bsMigrate(){
+  if(D.bs&&typeof D.bs==="object"&&!Array.isArray(D.bs)){const c={};Object.keys(BQS).forEach(k=>{const v=Math.floor(+D.bs[k]);if(v>=1)c[k]=Math.min(3,v)});D.bs=c;return}
+  const cnt={};QS.slice(0,OLDN).forEach(q=>{const k=bookOf(q.r);cnt[k]=(cnt[k]||0)+1});
+  const c={};Object.keys(BQS).forEach(k=>{const n=cnt[k]||0,a=D.bq&&D.bq[k];if(!n||!Array.isArray(a)||!a.length)return;
+    const have=new Set(a),o=BQS[k].slice(0,n).reduce((m,q)=>m+(have.has(sid(q))?1:0),0),r=bkRaw(k,o,n);if(r>0)c[k]=r});
+  D.bs=c}
 function mapInfo(){let stars=0,started=0,full=0;Object.keys(BQS).forEach(k=>{const s=bkStars(k);stars+=s;if(s>=1)started++;if(s>=3)full++});return{stars,max:NBOOKS*3,started,full}}
-function bqMark(q){const k=bookOf(q.r);if(!BQS[k])return;if(!D.bq||typeof D.bq!=="object"||Array.isArray(D.bq))D.bq={};const a=D.bq[k]||(D.bq[k]=[]),s=sid(q);if(!a.includes(s))a.push(s)}
+function bqMark(q){const k=bookOf(q.r);if(!BQS[k])return;if(!D.bq||typeof D.bq!=="object"||Array.isArray(D.bq))D.bq={};const a=D.bq[k]||(D.bq[k]=[]),s=sid(q);if(!a.includes(s)){a.push(s);bsUp(k)}}
 const V={};VERSES.trim().split("\n").forEach(l=>{const i=l.indexOf("|");V[l.slice(0,i)]=l.slice(i+1)});
 const LN=["Fácil","Intermedio","Difícil"],LE=["🌱","📖","🔥"],LC=["#2fbf7e","#3e82f7","#ef5a5a"];
 const isNum=s=>/^\d[\d.,]*$/.test(s);
@@ -3191,10 +3702,11 @@ const VOD=["Juan 3:16","Salmos 23:1","Proverbios 3:5","Isaías 40:31","Filipense
 function verseOfDay(){const n=new Date(),i=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2026,0,1))/864e5);const r=VOD[((i%VOD.length)+VOD.length)%VOD.length];return{r,t:V[r]||"",url:rvUrl(r)}}
 
 /* ---------- progreso guardado ---------- */
-const DEF=()=>({pts:0,streak:0,best:0,last:"",st:{},pass:[0,0,0],name:"",pic:"",picS:"",yvk:"",miss:{},bq:{},fixed:0,rush:0,games:0,ok:0,tot:0,bk:{},wins:0,crowns:0,perfect:0,duels:0,online:0,combo:0,medals:{},set:{snd:1,vib:1,theme:"auto",time:15,big:0,tts:0,vr:0,kv:1,fon:1,rv:"bt",lite:0},kg:0,kst:[],lad:0,lai:0,whi:0,fid:"",fr:[],fsh:0});
+const DEF=()=>({pts:0,streak:0,best:0,last:"",st:{},pass:[0,0,0],name:"",pic:"",picS:"",yvk:"",miss:{},bq:{},fixed:0,rush:0,games:0,ok:0,tot:0,bk:{},wins:0,crowns:0,perfect:0,duels:0,online:0,combo:0,medals:{},set:{snd:1,vib:1,theme:"auto",time:15,big:0,tts:0,vr:0,kv:1,fon:1,rv:"bt",lite:0},kg:0,kst:[],lad:0,lai:0,whi:0,fid:"",fr:[],fsh:0,bs:null});
 let D=DEF();
 try{const s=JSON.parse(localStorage.getItem("tb")||"{}");Object.assign(D,s);D.set=Object.assign(DEF().set,s.set||{});delete D.set.mc;delete D.mcHi; /* ajustes de los compañeros (ya no existen) */
   if(!Array.isArray(D.pass))D.pass=[0,0,0];if(!D.medals||typeof D.medals!=="object")D.medals={};if(!D.bk)D.bk={};if(!D.st)D.st={};if(!D.miss||typeof D.miss!=="object")D.miss={};if(!D.bq||typeof D.bq!=="object"||Array.isArray(D.bq))D.bq={};D.kst=Array.isArray(D.kst)?[...new Set(D.kst.filter(i=>Number.isInteger(i)&&i>=0&&i<64))]:[];D.kg=Number.isFinite(+D.kg)&&+D.kg>0?Math.floor(+D.kg):0;D.lad=Number.isFinite(+D.lad)?Math.max(0,Math.min(15,Math.floor(+D.lad))):0;D.lai=D.lai?1:0;if(!okPic(D.pic)||!okPic(D.picS,12000)){D.pic="";D.picS=""}}catch(e){}
+try{const had=D.bs&&typeof D.bs==="object"&&!Array.isArray(D.bs);bsMigrate();if(!had&&localStorage.getItem("tb"))localStorage.setItem("tb",JSON.stringify(D))}catch(e){}
 const sv=()=>{try{localStorage.setItem("tb",JSON.stringify(D))}catch(e){}};
 /* tamaño del texto: 0 normal · 1 grande · 2 muy grande (antes era un interruptor: true/1 sigue valiendo «grande») */
 const fsz=()=>D.set.big===2?2:D.set.big?1:0,FSN=["Texto normal","Texto grande","Texto muy grande"];
@@ -3506,7 +4018,7 @@ const b64e=u=>{let s="";u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).r
 const b64d=t=>{t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const bkZip=async(u,Cls)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new Cls("deflate-raw"))).arrayBuffer());
 async function bkMake(){
-  const o={};BK_NUM.concat(["last","st","pass","name","miss","bk","bq","medals","set","kst"]).forEach(k=>{if(D[k]!==undefined)o[k]=D[k]});
+  const o={};BK_NUM.concat(["last","st","pass","name","miss","bk","bq","bs","medals","set","kst"]).forEach(k=>{if(D[k]!==undefined)o[k]=D[k]});
   const json=JSON.stringify(o),raw=new TextEncoder().encode(json);let mode="u",body=raw;
   if(typeof CompressionStream==="function"){try{body=await bkZip(raw,CompressionStream);mode="z"}catch(e){body=raw}}
   return"TBP1"+mode+"."+b64e(body)+"."+bkHash(json)}
@@ -3522,6 +4034,7 @@ function bkClean(o){
   const ids=new Set(QS.map(q=>q.id));R.miss={};
   if(o.miss&&typeof o.miss==="object")Object.keys(o.miss).filter(k=>ids.has(k)).slice(0,150).forEach(k=>R.miss[k]=n(o.miss[k],4e12));
   R.bq={};if(o.bq&&typeof o.bq==="object"&&!Array.isArray(o.bq))Object.keys(BQS).forEach(k=>{const a=o.bq[k];if(!Array.isArray(a))return;const ok=new Set(BQS[k].map(sid)),ids=[...new Set(a.filter(x=>typeof x==="string"&&ok.has(x)))];if(ids.length)R.bq[k]=ids});
+  R.bs=null;if(o.bs&&typeof o.bs==="object"&&!Array.isArray(o.bs)){R.bs={};Object.keys(BQS).forEach(k=>{const v=Math.floor(+o.bs[k]);if(v>=1)R.bs[k]=Math.min(3,v)})} /* estrellas del mapa (si el código es de una versión vieja, se calculan al recuperar) */
   R.kst=Array.isArray(o.kst)?[...new Set(o.kst.filter(i=>Number.isInteger(i)&&i>=0&&i<KST.length))].sort((a,b)=>a-b):[];
   R.medals={};if(o.medals&&typeof o.medals==="object")MEDALS.forEach(m=>{if(o.medals[m.id])R.medals[m.id]=String(o.medals[m.id]).replace(/[^\d-]/g,"").slice(0,10)});
   const s=o.set&&typeof o.set==="object"?o.set:{};
@@ -3566,7 +4079,7 @@ function bkApply(R){
   const ls={lite:D.set.lite,liteA:D.set.liteA,liteT:D.set.liteT};
   D=Object.assign(DEF(),R,{pic:D.pic,picS:D.picS,yvk:D.yvk,fid:D.fid,fr:D.fr,fsh:D.fsh}); /* la foto, la clave y los amigos de este celular se quedan */
   D.set=Object.assign({},D.set,ls); /* y el Modo fluido también: depende de lo rápido que sea ESTE celular */
-  sv();applyTheme();
+  bsMigrate();sv();applyTheme();
   modal(`<h3>✅ Progreso recuperado</h3><p>${bkSum(R)}</p><p>Se guardó en este celular.</p>`,
    [{t:"Deshacer",cls:"ghost",fn:()=>{D=Object.assign(DEF(),JSON.parse(prev));sv();applyTheme();toast("Volviste a tu progreso anterior");goHome()}},{t:"Listo",cls:"gold",fn:goHome}])}
 
@@ -3783,7 +4296,7 @@ function libros(){
   ${BLK.map((b,bi)=>{const ks=b.b.split(","),bs=ks.reduce((n,k)=>n+bkStars(k),0);
     return`<h2 class="h2 bkh" style="${catStyle(b)}">${sceneArt(bi,"bgm"+bi,"0 66 360 134")}<span>${b.e} ${b.n}</span><small>${bs}/${ks.length*3} ⭐</small></h2><div class="bkm">${ks.map(k=>{const n=BOOKN[k]||0,o=bkOk(k),s=bkStars(k,o);
       return`<button class="bkb s${s}" style="--cc:${b.c}" data-b="${esc(k)}" aria-label="${esc(k)}: ${s} de 3 estrellas, ${o} de ${n} preguntas acertadas"><b>${esc(k)}</b><span class="bkr">${srow(s)}<em>${o}/${n}</em></span></button>`}).join("")}</div>`}).join("")}
-  <p class="note">Las estrellas se ganan acertando preguntas <b>distintas</b> de cada libro: ⭐ con la primera, ⭐⭐ con el 40 % de las preguntas del libro y ⭐⭐⭐ con el 80 %. Cuentan todos los modos con preguntas (niveles, rápida, ruleta, retos…). Al practicar un libro salen primero las que aún no acertaste.</p>
+  <p class="note">Las estrellas se ganan acertando preguntas <b>distintas</b> de cada libro: ⭐ con la primera, ⭐⭐ con el 40 % de las preguntas del libro y ⭐⭐⭐ con el 80 %. Cuentan todos los modos con preguntas (niveles, rápida, ruleta, retos…). Al practicar un libro salen primero las que aún no acertaste. Las estrellas que ya ganaste no se pierden, aunque se sumen preguntas nuevas.</p>
   <button class="btn ghost" id="bk" style="margin-top:1.2rem">Volver</button>`,"libros");
   $$(".bkb").forEach(b=>b.onclick=()=>{Snd.play("click");startBook(b.dataset.b)});
   $("#bk").onclick=goHome}
@@ -3823,7 +4336,7 @@ const kidPick=a=>a[Math.random()*a.length|0];
 const kidVoice=()=>({rate:D.set.vr?.72:.88,pitch:1.1}); /* la voz de los niños: más despacio y un poco más aguda */
 const kidMsg=r=>r>=.9?"¡Eres un campeón de la Biblia! 🏆":r>=.7?"¡Muy bien! Sigues aprendiendo la Palabra.":r>=.4?"¡Bien! Cada vez sabrás más.":"¡No importa! Aprender es divertido. ¡Vamos otra vez!";
 /* preguntas del Modo niños: solo del nivel Fácil, cortas, y sin temas pesados (muerte, violencia…) */
-const KID_DARK=/\bmat(?:ó|ar|arás|aron|aba|an|e)(?![a-záéíóúñ])|muert|morir|cort[óo]|crucific|traicion|sepulcro|sangre|guerra|diablo|espina|cruz/i;
+const KID_DARK=/\bmat(?:ó|ar|arás|aron|aba|an|e)(?![a-záéíóúñ])|muert|morir|muri[óe]|cort[óo]|crucific|traicion|sepulcro|sangre|guerra|diablo|espina|cruz/i;
 const kidOk=q=>q.l===0&&q.q.length<=80&&q.a.length<=32&&q.d.every(x=>x.length<=32)&&!KID_DARK.test(q.q+" "+q.a);
 /* primero salen las que todavía no acertó: así el Mapa de la Biblia también sube */
 function kidsPool(){const all=QS.filter(kidOk),got=q=>{const a=D.bq&&D.bq[bookOf(q.r)];return Array.isArray(a)&&a.includes(sid(q))};
@@ -3873,27 +4386,35 @@ const CZ_FN=new Set(("cuales cual quien quienes aquel aquella aquellos aquellas 
  "estas estos esas esos aquestos aquestas cuyo cuya cuyos cuyas tanto tanta tantos tantas tales bien mejor mayor menor primero primera primeros primeras segundo segunda tercero tercera cierto cierta ciertos ciertas sino pues cinco seis siete ocho nueve diez doce veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa ciento cien mil "+
  "estaba estaban estais esteis habia habian hubiese hubiere hubiesen fueron sido siendo tenia tenian haber tener hacer poder deber querer saber venir decir").split(" ")); /* palabras que no sirven (pronombres, adverbios, números, verbos comodín): ni tapadas ni de opción falsa */
 const czNorm=w=>w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-let CZP=null;
+let CZP=null,CZS=null;
+/* La lista de versículos de «Completa el versículo» se arma por pasos (czStep trabaja a lo sumo «ms» milisegundos y avisa si terminó): así se puede dejar lista en un momento libre,
+   de a pedacitos, sin trancar el celular (armarla de golpe, la 1.ª vez que se tocaba, tardaba ~0,8 s en un celular lento). czInit() termina de una vez lo que falte. */
+function czStart(){return CZS={ks:Object.keys(V),i:0,j:0,all:[],df:Object.create(null),idx:{},seen:new Set(),vs:[],re:new RegExp("^([^"+CZL+"]*)(["+CZL+"]+)([^"+CZL+"]*)$")}}
+function czVerse(S,r){
+  const vi=verseInfo({r}),tk=vi.text.split(/\s+/).filter(Boolean).map((raw,i,a)=>{
+    const m=raw.match(S.re);if(!m)return{raw};
+    const first=i===0||/[.?!:]["»”)]*$/.test(a[i-1])||/[«“¿¡"(—]/.test(m[1]);
+    return{raw,pre:m[1],w:m[2],post:m[3],n:czNorm(m[2]),cap:/^[A-ZÁÉÍÓÚÜÑ]/.test(m[2]),first}});
+  const ns=new Set(tk.filter(t=>t.n).map(t=>t.n));ns.forEach(n=>S.df[n]=(S.df[n]||0)+1);
+  S.all.push({r,vi,tk,ns})}
+function czEntry(S,e){
+  const df=S.df,idx=S.idx,seen=S.seen;
+  e.tk.forEach(t=>{ /* palabras "de contenido" para usar de opciones falsas */
+    if(!t.n||t.first||t.n.length<4||df[t.n]>40||czEn(t.w)||CZ_FN.has(t.n)||seen.has(t.n+t.cap))return;seen.add(t.n+t.cap);
+    (idx[(t.cap?"C":"l")+t.n.length]=idx[(t.cap?"C":"l")+t.n.length]||[]).push({w:t.w,n:t.n})});
+  const tx=e.vi.text;
+  if(/^…|…$/.test(tx)||/\d-\d+$/.test(e.vi.label)||tx.length<45||tx.length>210)return; /* sin fragmentos ni rangos; ni muy cortos ni muy largos */
+  e.cand=e.tk.map((t,i)=>i).filter(i=>{const t=e.tk[i];return t.n&&!t.first&&t.n.length>=5&&df[t.n]<=25&&!czEn(t.w)&&!CZ_FN.has(t.n)&&e.tk.filter(x=>x.n===t.n).length===1});
+  if(e.cand.length)S.vs.push(e)}
+function czStep(S,ms){
+  if(CZP)return true;
+  const t0=performance.now();
+  while(S.i<S.ks.length){czVerse(S,S.ks[S.i++]);if(performance.now()-t0>=ms)return false} /* 1.ª pasada: palabras de cada versículo y en cuántos sale cada una */
+  while(S.j<S.all.length){czEntry(S,S.all[S.j++]);if(performance.now()-t0>=ms)return false} /* 2.ª pasada: palabras para opciones falsas y palabras que se pueden tapar */
+  CZP={vs:S.vs,idx:S.idx};return true}
 function czInit(){
   if(CZP)return CZP;
-  const re=new RegExp("^([^"+CZL+"]*)(["+CZL+"]+)([^"+CZL+"]*)$"),vs=[],df=Object.create(null),all=[];
-  Object.keys(V).forEach(r=>{
-    const vi=verseInfo({r}),tk=vi.text.split(/\s+/).filter(Boolean).map((raw,i,a)=>{
-      const m=raw.match(re);if(!m)return{raw};
-      const first=i===0||/[.?!:]["»”)]*$/.test(a[i-1])||/[«“¿¡"(—]/.test(m[1]);
-      return{raw,pre:m[1],w:m[2],post:m[3],n:czNorm(m[2]),cap:/^[A-ZÁÉÍÓÚÜÑ]/.test(m[2]),first}});
-    const ns=new Set(tk.filter(t=>t.n).map(t=>t.n));ns.forEach(n=>df[n]=(df[n]||0)+1);
-    all.push({r,vi,tk,ns})});
-  const idx={},seen=new Set();
-  all.forEach(e=>{
-    e.tk.forEach(t=>{ /* palabras "de contenido" para usar de opciones falsas */
-      if(!t.n||t.first||t.n.length<4||df[t.n]>40||czEn(t.w)||CZ_FN.has(t.n)||seen.has(t.n+t.cap))return;seen.add(t.n+t.cap);
-      (idx[(t.cap?"C":"l")+t.n.length]=idx[(t.cap?"C":"l")+t.n.length]||[]).push({w:t.w,n:t.n})});
-    const tx=e.vi.text;
-    if(/^…|…$/.test(tx)||/\d-\d+$/.test(e.vi.label)||tx.length<45||tx.length>210)return; /* sin fragmentos ni rangos; ni muy cortos ni muy largos */
-    e.cand=e.tk.map((t,i)=>i).filter(i=>{const t=e.tk[i];return t.n&&!t.first&&t.n.length>=5&&df[t.n]<=25&&!czEn(t.w)&&!CZ_FN.has(t.n)&&e.tk.filter(x=>x.n===t.n).length===1});
-    if(e.cand.length)vs.push(e)});
-  return CZP={vs,idx}}
+  czStep(CZS||czStart(),1e9);return CZP}
 function czBuild(e){
   const P=CZP;
   for(const i of shuffle(e.cand).slice(0,5)){
@@ -4029,12 +4550,18 @@ const AR_DESC=["Más de la mitad de las palabras ya están puestas","Solo la pri
 const AR_LET=/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/;
 let ARP=null;
 const arToks=t=>{const m=[];for(const x of t.split(/\s+/).filter(Boolean)){if(!AR_LET.test(x)&&m.length)m[m.length-1]+=" "+x;else m.push(x)}return m}; /* un guion suelto se pega a la palabra anterior */
+let ARS=null; /* igual que «Completa»: la lista de «Arma el versículo» se arma por pasos para poder dejarla lista en un momento libre */
+function arOne(r){const vi=verseInfo({r}),tx=vi.text;
+  if(!tx||/…/.test(tx)||/\d-\d+$/.test(vi.label)||!/\d+:\d+/.test(vi.label)||tx.length<35||tx.length>190)return null; /* sin fragmentos ni rangos; ni muy cortos ni muy largos */
+  const toks=arToks(tx);return toks.length>=6&&toks.length<=24?{r,vi,toks}:null}
+function arStep(S,ms){
+  if(ARP)return true;
+  const t0=performance.now();
+  while(S.i<S.ks.length){const e=arOne(S.ks[S.i++]);if(e)S.out.push(e);if(performance.now()-t0>=ms)return false}
+  ARP=S.out;return true}
 function arInit(){
   if(ARP)return ARP;
-  ARP=Object.keys(V).map(r=>{const vi=verseInfo({r}),tx=vi.text;
-    if(!tx||/…/.test(tx)||/\d-\d+$/.test(vi.label)||!/\d+:\d+/.test(vi.label)||tx.length<35||tx.length>190)return null; /* sin fragmentos ni rangos; ni muy cortos ni muy largos */
-    const toks=arToks(tx);return toks.length>=6&&toks.length<=24?{r,vi,toks}:null}).filter(Boolean);
-  return ARP}
+  arStep(ARS||(ARS={ks:Object.keys(V),i:0,out:[]}),1e9);return ARP}
 function arPool(lv,n=AR_N){ /* n versículos distintos, a lo sumo 2 por libro (si no alcanzan, se completa) */
   const w=AR_LV[lv].w,out=[],cnt={},used=new Set(),all=arInit().filter(e=>e.toks.length>=w[0]&&e.toks.length<=w[1]);
   for(const lim of[2,99])for(const e of shuffle(all)){
@@ -5068,7 +5595,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     let had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch(()=>{});
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("Hay una versión nueva de la app",{act:"Actualizar",fn:()=>location.reload(),ms:15000});had=true})})}
-window.__tb={get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,home,startGame,startLadder,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
+window.__tb={get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
 try{history.replaceState({tb:0},"")}catch(e){}
 home();
 const routed=route();
@@ -5089,5 +5616,13 @@ if(!routed&&!D.name&&!D.skipName)setTimeout(()=>{if(VIEW==="home")askName(home)}
    try{const d=document.createElement("div");d.setAttribute("aria-hidden","true");d.style.cssText="position:absolute;left:-9999px;top:0;width:calc(min(30rem,100vw) - 2rem);visibility:hidden;pointer-events:none";
      d.innerHTML=f();document.body.appendChild(d);void d.offsetHeight;d.remove()}catch(e){}
    idle(()=>setTimeout(warmOne,1200))};
- idle(()=>setTimeout(warmOne,4000))}
+ idle(()=>setTimeout(warmOne,4000));
+ /* Deja listas, de a pedacitos, las listas de «Completa el versículo» y «Arma el versículo» (la 1.ª vez que se tocaban se armaban de golpe y tardaban casi 1 s en un celular lento).
+    Cada pedacito dura ~6 ms, con la app quieta; si se está jugando o hay un aviso abierto espera. Si las tocas antes de que terminen, se termina lo que falte en ese momento. */
+ let pw=0;const poolStep=()=>{
+   if(document.hidden||VIEW==="play"||$("#modal")||$(".sheet")){setTimeout(poolStep,2500);return}
+   let done=false;try{done=pw===0?(CZS||czStart(),czStep(CZS,6)):arStep(ARS||(ARS={ks:Object.keys(V),i:0,out:[]}),6)}catch(e){done=true}
+   if(done){pw++;if(pw>1)return}
+   setTimeout(poolStep,40)};
+ idle(()=>setTimeout(poolStep,7000))}
 

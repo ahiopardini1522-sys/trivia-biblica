@@ -1,5 +1,31 @@
-TRIVIA BÍBLICA · versión 4.9.1
-==============================
+TRIVIA BÍBLICA · versión 4.10.0
+===============================
+
+NOVEDADES DE LA 4.10.0 · 499 PREGUNTAS NUEVAS
+  - Pedido: «más preguntas». Ahora son 1927 (225 fáciles, 873 intermedias y 829 difíciles), de los 66
+    libros. Todos los libros tienen al menos 13 (antes los más cortos tenían 5).
+  - Se reforzaron sobre todo las cartas cortas (2 y 3 Juan, Filemón, Judas, Tito, 1 y 2 Tesalonicenses,
+    1 y 2 Pedro…), los profetas menores y Lamentaciones; y se sumaron más de casi todos los demás libros,
+    con más preguntas de Navidad (Mateo 1–2 y Lucas 1–2).
+  - Cada pregunta nueva trae su cita («Tito 3:12») y, al responder, el botón para leerla en la Biblia. El
+    versículo escrito dentro de la app (Reina-Valera 1909) aparece solo en 49 de ellas, las que ya tenían su
+    versículo guardado; en las demás se ve la cita y el enlace para leer.
+  - Las estrellas del Mapa de la Biblia NO bajan. Con más preguntas por libro, el 40 % y el 80 % se
+    calcularían sobre más preguntas y varios libros habrían perdido estrellas; por eso ahora la app guarda
+    la mejor cantidad de estrellas de cada libro y siempre muestra esa. Al actualizar desde la 4.9.1 cada
+    libro queda con las mismas estrellas que tenía (se comprobó libro por libro). La copia de seguridad
+    guarda esas estrellas; una copia hecha con una versión anterior se recupera igual, con sus estrellas.
+  - Completa el versículo y Arma el versículo abren más rápido la primera vez: la app los deja «preparados»
+    en silencio unos segundos después de abrirse (en el celular lento simulado, Completa pasó de ~940 a
+    ~400 ms y Arma de ~350 a ~255 ms). El arranque de la app quedó igual de rápido que antes.
+  - Modo niños: las preguntas fáciles y cortas nuevas se suman solas (ahora son 195 en total, sin temas
+    pesados; la de «el velo del templo» no entra).
+  - IMPORTANTE para jugar en línea: cambió el banco de preguntas, así que TODOS deben tener la 4.10
+    (Ajustes → abajo de todo dice la versión). La sala y los retos por enlace avisan si alguien tiene
+    otra versión. El resto de la app (solo, duelo, niños, escalera, etc.) funciona igual. Juego en
+    línea: 3.9.0.
+  - Se probó: las 1927 preguntas se arman bien, con y sin su hoja de respuesta, en una pantalla de
+    320 px; actualizar desde la 4.9.1 conserva el progreso y las estrellas (también sin internet).
 
 NOVEDADES DE LA 4.9.1 · AJUSTES MÁS ÁGIL
   - Pedido porque el Inicio iba fluido pero Ajustes se sentía un poco lento. Se midió en un celular lento
@@ -525,7 +551,8 @@ PARA JUGAR CON AMIGOS (EN LÍNEA)
     Si alguien tiene una más vieja, la sala lo avisa y no deja empezar. NETV solo
     cambia cuando cambian las preguntas o las reglas: la 3.7 NO juega en línea
     con la 3.6 o anteriores porque cambió el banco de preguntas y la sala, y la 3.8
-    (app 4.4) NO juega con la 3.7 o anteriores porque agregó preguntas y el Torneo.
+    (app 4.4) NO juega con la 3.7 o anteriores porque agregó preguntas y el Torneo, y la 3.9
+    (app 4.10) NO juega con la 3.8 o anteriores porque sumó 499 preguntas.
   - Las fotos se guardan en la misma base de datos, en salas con el final «-av»,
     y se borran cuando el jugador sale. No hace falta cambiar las reglas de
     Firebase: las de abajo ya las permiten.
