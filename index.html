@@ -373,6 +373,7 @@ textarea.bkt{width:100%;font:inherit;font-size:.82rem;line-height:1.35;color:var
 .srow+.srow{border-top:1px solid var(--line)}
 .srow b{display:block}
 .srow small{color:var(--mut);font-size:.8rem}
+.srow small b{display:inline}
 .switch{width:3.2rem;height:1.85rem;border-radius:1rem;background:rgba(127,127,170,.45);position:relative;transition:background .2s;flex:none}
 .switch:before{content:"";position:absolute;top:-.6rem;right:-.45rem;bottom:-.6rem;left:-.45rem}
 .switch:after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.45rem;height:1.45rem;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 4px rgba(0,0,0,.3)}
@@ -718,14 +719,14 @@ body:after{content:"";display:var(--star-d,block);position:fixed;top:0;right:0;b
 .opt.ok:after,.opt.bad:after{flex:none;width:1.75rem;height:1.75rem;border-radius:50%;display:grid;place-items:center;font:900 1rem/1 var(--f-ui);animation:pop .4s .1s both}
 .opt.ok:after{content:"✓";background:#0b5a37;color:#fff}
 .opt.bad:after{content:"✕";background:#fff;color:#a02027}
-/* Verdadero o Falso (4.11): la afirmación y dos botones grandes lado a lado, ✓ verde y ✕ rojo */
-.q.tf{font-family:var(--f-ui);font-size:1.2rem;line-height:1.42;font-weight:650;text-align:left}
-.q.tf .tfl{display:block;font-size:.74rem;font-weight:800;letter-spacing:.02em;opacity:.72;margin-bottom:.45rem}
-.opts.tf{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7rem}
-.opts.tf .opt{position:relative;flex-direction:column;justify-content:center;text-align:center;gap:.4rem;min-height:5.8rem;padding:.8rem .5rem;font-size:1.12rem;font-weight:700}
-.opts.tf .opt>span:nth-child(2){flex:none}
-.opts.tf .opt .ltr{width:2.5rem;height:2.5rem;font-size:1.3rem}
-.opts.tf .opt.ok:after,.opts.tf .opt.bad:after{position:absolute;top:.4rem;right:.4rem;width:1.5rem;height:1.5rem;font-size:.85rem}
+/* Verdadero o Falso (4.11, afinado en 4.12): la afirmación y dos botones grandes lado a lado, ✓ verde y ✕ rojo */
+.q.tf{font-family:var(--f-ui);font-size:1.32rem;line-height:1.4;font-weight:650;text-align:left}
+.q.tf .tfl{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* el encabezado ya dice el modo: la etiqueta queda solo para lectores de pantalla */
+.opts.tf{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem}
+.opts.tf .opt{position:relative;flex-direction:column;justify-content:center;text-align:center;gap:.5rem;min-height:7.4rem;padding:.9rem .5rem;font-size:1.25rem;font-size:min(1.25rem,6.2vw);font-weight:700}
+.opts.tf .opt>span:nth-child(2){flex:none;overflow-wrap:normal;word-break:normal}
+.opts.tf .opt .ltr{width:3.3rem;height:3.3rem;font-size:1.7rem;width:min(3.3rem,15vw);height:min(3.3rem,15vw);font-size:min(1.7rem,7.5vw)}
+.opts.tf .opt.ok:after,.opts.tf .opt.bad:after{position:absolute;top:.45rem;right:.45rem;width:1.6rem;height:1.6rem;font-size:.9rem}
 #app:not(.kids) .opts.tf .opt:nth-child(1){--lc1:#6fe3a4;--lc:#22a869;--lc2:#0f6b3b;--lcs:22%;--lcd:#0a4a29;--lci:#fff}
 #app:not(.kids) .opts.tf .opt:nth-child(2){--lc1:#f58a92;--lc:#d23f45;--lc2:#8f1f25;--lcs:22%;--lcd:#6e1b20;--lci:#fff}
 .lf{font-family:var(--f-btn);background:linear-gradient(180deg,var(--g1),var(--g2));box-shadow:0 4px 0 rgba(0,0,0,.2),inset 0 1px 0 var(--hl);color:var(--ink)}
@@ -1058,6 +1059,6 @@ html.nt *,html.nt *:before,html.nt *:after{transition:none!important}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <input type="file" id="pf" accept="image/*" tabindex="-1" aria-hidden="true" style="position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none">
 <noscript>Esta app necesita JavaScript para funcionar.</noscript>
-<script src="app.js?v=4.11.0" onerror="window.__tbFail&&window.__tbFail('net')"></script>
+<script src="app.js?v=4.12.0" onerror="window.__tbFail&&window.__tbFail('net')"></script>
 </body>
 </html>

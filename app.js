@@ -1,4 +1,4 @@
-/* Trivia Bíblica 4.11.0 */
+/* Trivia Bíblica 4.12.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -158,7 +158,7 @@ function burstAt(el,n=16){
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="4.11.0";
+const APPV="4.12.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -4297,6 +4297,10 @@ async function shareProgress(){
 
 /* ---------- Mapa de la Biblia: los 66 libros con sus estrellas; tocar uno es practicar solo ese libro ---------- */
 const srow=s=>`<span class="sr" role="img" aria-label="${s} de 3 estrellas">${[1,2,3].map(i=>`<i class="${i<=s?"on":""}">★</i>`).join("")}</span>`;
+function bkFit(){ /* un nombre largo (1 Tesalonicenses…) se achica solo lo justo si no cabe, p. ej. con la letra grande; con letra normal no se toca nada */
+  requestAnimationFrame(()=>{
+    const L=$$(".bkb b").map(e=>[e,e.scrollWidth,e.clientWidth,parseFloat(getComputedStyle(e).fontSize)||14]).filter(x=>x[1]>x[2]+1); /* primero se mide todo y después se escribe */
+    L.forEach(([e,sw,cw,fs])=>{e.style.fontSize=Math.max(fs*.6,fs*cw/sw-.3).toFixed(2)+"px"})})}
 function libros(){
   pushView();const mi=mapInfo();
   view(`<h1 class="h1"><span class="em">🗺️</span> Mapa de la Biblia</h1><p class="sub">Acierta preguntas de cada libro para llenarlo de estrellas. Toca un libro para practicar.</p>
@@ -4307,7 +4311,7 @@ function libros(){
   <p class="note">Las estrellas se ganan acertando preguntas <b>distintas</b> de cada libro: ⭐ con la primera, ⭐⭐ con el 40 % de las preguntas del libro y ⭐⭐⭐ con el 80 %. Cuentan todos los modos con preguntas (niveles, rápida, ruleta, retos…). Al practicar un libro salen primero las que aún no acertaste. Las estrellas que ya ganaste no se pierden, aunque se sumen preguntas nuevas.</p>
   <button class="btn ghost" id="bk" style="margin-top:1.2rem">Volver</button>`,"libros");
   $$(".bkb").forEach(b=>b.onclick=()=>{Snd.play("click");startBook(b.dataset.b)});
-  $("#bk").onclick=goHome}
+  $("#bk").onclick=goHome;bkFit()}
 
 /* ============================================================
    MODO NIÑOS (escuela dominical): preguntas fáciles y cortas, sin reloj, con la voz leyendo sola, letras y botones grandes

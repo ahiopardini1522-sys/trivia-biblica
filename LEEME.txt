@@ -1,5 +1,37 @@
-TRIVIA BÍBLICA · versión 4.11.0
+TRIVIA BÍBLICA · versión 4.12.0
 ===============================
+
+NOVEDADES DE LA 4.12.0 · PULIDO VISUAL
+  - Pedido: «podemos mejorar también la parte visual». Se revisaron las 24 pantallas de la app (Inicio,
+    preguntas, hojas de respuesta, resultados, Logros, Ajustes, Mapa, cada modo, Modo niños, Ruleta,
+    Reto, sala, Ayuda), en claro y oscuro, en celular de 412 px, y además con una revisión automática en
+    320, 360 y 412 px con letra normal, grande y muy grande (desbordes, textos cortados, botones chicos,
+    puntuación suelta). Casi todo estaba bien; esto es lo que se encontró y se arregló:
+  - AJUSTES: dos descripciones se veían mal. En «Tamaño del texto» el «Aa» del botón quedaba solo en una
+    línea («…con el botón / Aa / del inicio»), y en «Modo fluido» el punto final quedaba suelto en una
+    línea aparte debajo de «Ahora: desactivado». Ahora el texto corre seguido, como en cualquier párrafo.
+    La causa era una regla de estilo pensada para los títulos de cada ajuste que también atrapaba a las
+    palabras en negrita dentro de la descripción.
+  - VERDADERO O FALSO: botones más grandes y cómodos para el pulgar (de ~97 a ~119 px de alto, íconos ✓ y
+    ✕ más grandes), la afirmación se lee más grande y se quitó el cartelito «¿Verdadero o falso?» de la
+    tarjeta, que repetía lo que ya dice el encabezado (queda oculto para los lectores de pantalla). Con
+    letra «muy grande» la palabra «Verdadero» ya no se parte en dos renglones.
+  - MAPA DE LA BIBLIA: con letra grande en un celular angosto (ej. 360 px) se cortaban «1 Tesalonicenses»,
+    «2 Tesalonicenses» y «Lamentaciones» (con puntos suspensivos). Ahora cada nombre que no cabe se achica
+    lo justo para entrar (de 17 a ~14–16 px); los que ya cabían no se tocan. También entra «2 Tesalonicenses»
+    en celulares de 320 px.
+  - Se comparó antes/después píxel por píxel en 48 pantallas (24 en claro y 24 en oscuro, con las mismas
+    preguntas y sin reloj): cambiaron solo Ajustes y Verdadero o Falso (en claro y en oscuro); las otras 44
+    quedaron idénticas. No se agregó ningún efecto ni animación, así que la velocidad es la de antes.
+  - NO hace falta que los amigos actualicen: el juego en línea sigue en la 3.9.0 y no cambió.
+  - Se probó: las pruebas de Verdadero o Falso (partida completa, puntos, estrellas, medallas, copia de
+    seguridad, tiempo agotado, voz), pantallas de 320/360/412 px, letra normal/grande/muy grande, claro y
+    oscuro, todos los modos comparados con la 4.10.0 (mismas preguntas, puntos y estadísticas) y
+    actualizar desde la 4.11.0 conservando progreso, mapa y contadores (también sin internet).
+  - Para quien toque el código: la regla `.srow small b{display:inline}`; la función bkFit() del mapa mide
+    una sola vez y achica con tamaño en px (no usa clases: con «reducir movimiento» las transiciones de
+    .01 ms hacían que una segunda medición leyera el tamaño anterior).
+
 
 NOVEDADES DE LA 4.11.0 · VERDADERO O FALSO
   - Pedido: «Verdadero o Falso». Es un modo nuevo, en el Inicio (tarjeta rosada «Verdadero o Falso»):
