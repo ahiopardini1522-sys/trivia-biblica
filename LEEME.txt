@@ -1,5 +1,35 @@
-TRIVIA BÍBLICA · versión 4.10.0
+TRIVIA BÍBLICA · versión 4.11.0
 ===============================
+
+NOVEDADES DE LA 4.11.0 · VERDADERO O FALSO
+  - Pedido: «Verdadero o Falso». Es un modo nuevo, en el Inicio (tarjeta rosada «Verdadero o Falso»):
+    lees una afirmación y tocas ✓ Verdadero o ✕ Falso. Después de responder ves la explicación y, si la
+    app lo tiene guardado, el versículo (Reina-Valera 1909) con el botón para leerlo en la Biblia.
+  - Hay 484 afirmaciones de los 66 libros (58 fáciles, 231 intermedias y 195 difíciles), mitad verdaderas
+    y mitad falsas en cada nivel. Cada falsa es una verdadera con UN solo dato cambiado (un nombre, un
+    número, un lugar), y las 484 se comprobaron contra el texto del versículo. En 478 se muestra el
+    versículo dentro de la app; en las otras 6 se ve la cita y el enlace para leer.
+  - Cada partida son 10 afirmaciones: 3 fáciles, 4 intermedias y 3 difíciles (de fácil a difícil), con 5
+    verdaderas y 5 falsas, nunca más de 3 seguidas con la misma respuesta, y sin repetir cita ni capítulo.
+    Salen primero las que no viste (la app se acuerda de las últimas 250).
+  - Puntos: entre 60 y 100 por acierto según la rapidez (sin reloj, 80). Usa el reloj de Ajustes, pero
+    con un mínimo de 20 segundos para poder leer. No hay comodines. Estrellas al final: 10 aciertos = 3,
+    8 o 9 = 2, 6 o 7 = 1.
+  - No toca el resto: no cambia las estrellas del Mapa de la Biblia, ni el «Repaso de errores», ni el
+    porcentaje de aciertos del Inicio. Tiene sus propios contadores (aciertos, partidas y partidas
+    perfectas) y los guarda la copia de seguridad.
+  - Dos medallas nuevas en Logros: 🔍 «Cazador de mitos» (20 aciertos en total) y ✅ «Ojo clínico»
+    (10 de 10 en una partida). Es un modo para jugar solo; la primera vez muestra cómo se juega.
+  - NO hace falta que los amigos actualicen: el juego en línea sigue en la 3.9.0 y no cambió.
+  - Se probó: las 484 afirmaciones (formato, equilibrio, ids únicos), 3000 partidas armadas (siempre
+    10, 5 y 5, 3-4-3, sin citas ni capítulos repetidos), partidas completas con puntos, estrellas,
+    medallas, tiempo agotado y voz; pantalla de 320 px y 360 px, tema claro y oscuro; todos los modos
+    anteriores comparados con la 4.10.0 con las mismas preguntas (mismos puntos, estadísticas y pantalla
+    final); actualizar desde la 4.10.0 conserva el progreso y el mapa (también sin internet); en el
+    celular lento simulado va igual de ágil que los otros modos.
+  - Para quien toque el código: contadores D.tfo / D.tfg / D.tfp, últimas vistas D.tsn (250), reglas
+    vistas D.tfi; las afirmaciones están en TFS (app.js: nivel|V o F|afirmación|cita|explicación).
+
 
 NOVEDADES DE LA 4.10.0 · 499 PREGUNTAS NUEVAS
   - Pedido: «más preguntas». Ahora son 1927 (225 fáciles, 873 intermedias y 829 difíciles), de los 66

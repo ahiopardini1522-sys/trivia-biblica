@@ -718,6 +718,16 @@ body:after{content:"";display:var(--star-d,block);position:fixed;top:0;right:0;b
 .opt.ok:after,.opt.bad:after{flex:none;width:1.75rem;height:1.75rem;border-radius:50%;display:grid;place-items:center;font:900 1rem/1 var(--f-ui);animation:pop .4s .1s both}
 .opt.ok:after{content:"✓";background:#0b5a37;color:#fff}
 .opt.bad:after{content:"✕";background:#fff;color:#a02027}
+/* Verdadero o Falso (4.11): la afirmación y dos botones grandes lado a lado, ✓ verde y ✕ rojo */
+.q.tf{font-family:var(--f-ui);font-size:1.2rem;line-height:1.42;font-weight:650;text-align:left}
+.q.tf .tfl{display:block;font-size:.74rem;font-weight:800;letter-spacing:.02em;opacity:.72;margin-bottom:.45rem}
+.opts.tf{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7rem}
+.opts.tf .opt{position:relative;flex-direction:column;justify-content:center;text-align:center;gap:.4rem;min-height:5.8rem;padding:.8rem .5rem;font-size:1.12rem;font-weight:700}
+.opts.tf .opt>span:nth-child(2){flex:none}
+.opts.tf .opt .ltr{width:2.5rem;height:2.5rem;font-size:1.3rem}
+.opts.tf .opt.ok:after,.opts.tf .opt.bad:after{position:absolute;top:.4rem;right:.4rem;width:1.5rem;height:1.5rem;font-size:.85rem}
+#app:not(.kids) .opts.tf .opt:nth-child(1){--lc1:#6fe3a4;--lc:#22a869;--lc2:#0f6b3b;--lcs:22%;--lcd:#0a4a29;--lci:#fff}
+#app:not(.kids) .opts.tf .opt:nth-child(2){--lc1:#f58a92;--lc:#d23f45;--lc2:#8f1f25;--lcs:22%;--lcd:#6e1b20;--lci:#fff}
 .lf{font-family:var(--f-btn);background:linear-gradient(180deg,var(--g1),var(--g2));box-shadow:0 4px 0 rgba(0,0,0,.2),inset 0 1px 0 var(--hl);color:var(--ink)}
 .lf span{display:grid;place-items:center;height:1.65rem;font-size:1.35rem;color:var(--gold)}
 .lf .gi{width:1.5rem;height:1.5rem}
@@ -1048,6 +1058,6 @@ html.nt *,html.nt *:before,html.nt *:after{transition:none!important}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <input type="file" id="pf" accept="image/*" tabindex="-1" aria-hidden="true" style="position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none">
 <noscript>Esta app necesita JavaScript para funcionar.</noscript>
-<script src="app.js?v=4.10.0" onerror="window.__tbFail&&window.__tbFail('net')"></script>
+<script src="app.js?v=4.11.0" onerror="window.__tbFail&&window.__tbFail('net')"></script>
 </body>
 </html>

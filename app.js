@@ -1,4 +1,4 @@
-/* Trivia Bíblica 4.10.0 */
+/* Trivia Bíblica 4.11.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -13,6 +13,7 @@ const ICO={
   map:'<path d="M3.5 8.5L11.5 5L20.5 8.5L28.5 5V24L20.5 27.5L11.5 24L3.5 27.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><g class="cutl"><path d="M11.5 5.4V23.6M20.5 8.9V27" fill="none" stroke-width="1.8"/><path d="M6.6 21.2q3.4-5.2 7-2t7-3.8" fill="none" stroke-width="1.8" stroke-dasharray="2.2 2.2" stroke-linecap="round"/></g>',
   pencil:'<path d="M6.4 25.6L7.8 19.6L21 6.6a2.6 2.6 0 013.7 0l.8.8a2.6 2.6 0 010 3.7L12.4 24.2Z"/><g class="cutl"><path d="M19.4 8.2l4.4 4.4M8.2 19.8l4 4" fill="none" stroke-width="1.8" stroke-linecap="round"/></g><path d="M14 27.6h13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
   who:'<circle cx="13.2" cy="13.2" r="9.2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20.2 20.2L27.4 27.4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="13.2" cy="10.9" r="2.6"/><path d="M8.3 18.6c.9-3 2.9-4.2 4.9-4.2s4 1.2 4.9 4.2Z"/>',
+  tf:'<rect x="2" y="7" width="13" height="18" rx="3.6"/><rect x="17" y="7" width="13" height="18" rx="3.6"/><path class="cutl" d="M5.1 16.3l2.9 3.1 4.6-6.2" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="cutl" d="M20.4 12.7l6.2 6.6M26.6 12.7l-6.2 6.6" fill="none" stroke-width="2.4" stroke-linecap="round"/>',
   puzzle:'<rect x="7" y="10" width="18" height="17" rx="3.4"/><circle cx="16" cy="9.4" r="3.9"/><circle cx="25.6" cy="18.4" r="3.7"/><g class="cut"><circle cx="7" cy="18.4" r="3.5"/><circle cx="16" cy="27" r="3.5"/></g>',
   mail:'<rect x="3.6" y="7.4" width="24.8" height="17.8" rx="3.6"/><path d="M5.4 10.2L16 18.2L26.6 10.2" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="cutl"/>',
   ladder:'<path d="M10.2 28L12.6 4M21.8 28L19.4 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M11.9 10h8.2M11.3 16h9.4M10.7 22h10.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M26 2.2Q26.7 5.3 29.8 6Q26.7 6.7 26 9.8Q25.3 6.7 22.2 6Q25.3 5.3 26 2.2Z"/>',
@@ -157,7 +158,7 @@ function burstAt(el,n=16){
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="4.10.0";
+const APPV="4.11.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -3549,7 +3550,7 @@ function bqMark(q){const k=bookOf(q.r);if(!BQS[k])return;if(!D.bq||typeof D.bq!=
 const V={};VERSES.trim().split("\n").forEach(l=>{const i=l.indexOf("|");V[l.slice(0,i)]=l.slice(i+1)});
 const LN=["Fácil","Intermedio","Difícil"],LE=["🌱","📖","🔥"],LC=["#2fbf7e","#3e82f7","#ef5a5a"];
 const isNum=s=>/^\d[\d.,]*$/.test(s);
-function optsOf(q,r){const o=[q.a,...q.d];return o.every(isNum)?o.sort((x,y)=>parseFloat(x.replace(/\./g,""))-parseFloat(y.replace(/\./g,""))):shuffle(o,r)}
+function optsOf(q,r){if(q.tf)return["Verdadero","Falso"];const o=[q.a,...q.d];return o.every(isNum)?o.sort((x,y)=>parseFloat(x.replace(/\./g,""))-parseFloat(y.replace(/\./g,""))):shuffle(o,r)}
 /* Enlace a la Reina-Valera 1960 en BibliaTodo. La app NO copia ese texto (tiene derechos de autor): solo abre su página.
    En los libros de un solo capítulo «Judas 24-25» son versículos, no capítulos; un capítulo suelto o un rango de capítulos abre el primero. */
 const BT1=["Abdías","Filemón","2 Juan","3 Juan","Judas"];
@@ -3702,7 +3703,7 @@ const VOD=["Juan 3:16","Salmos 23:1","Proverbios 3:5","Isaías 40:31","Filipense
 function verseOfDay(){const n=new Date(),i=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2026,0,1))/864e5);const r=VOD[((i%VOD.length)+VOD.length)%VOD.length];return{r,t:V[r]||"",url:rvUrl(r)}}
 
 /* ---------- progreso guardado ---------- */
-const DEF=()=>({pts:0,streak:0,best:0,last:"",st:{},pass:[0,0,0],name:"",pic:"",picS:"",yvk:"",miss:{},bq:{},fixed:0,rush:0,games:0,ok:0,tot:0,bk:{},wins:0,crowns:0,perfect:0,duels:0,online:0,combo:0,medals:{},set:{snd:1,vib:1,theme:"auto",time:15,big:0,tts:0,vr:0,kv:1,fon:1,rv:"bt",lite:0},kg:0,kst:[],lad:0,lai:0,whi:0,fid:"",fr:[],fsh:0,bs:null});
+const DEF=()=>({pts:0,streak:0,best:0,last:"",st:{},pass:[0,0,0],name:"",pic:"",picS:"",yvk:"",miss:{},bq:{},fixed:0,rush:0,games:0,ok:0,tot:0,bk:{},wins:0,crowns:0,perfect:0,duels:0,online:0,combo:0,medals:{},set:{snd:1,vib:1,theme:"auto",time:15,big:0,tts:0,vr:0,kv:1,fon:1,rv:"bt",lite:0},kg:0,kst:[],lad:0,lai:0,whi:0,tfi:0,fid:"",fr:[],fsh:0,bs:null});
 let D=DEF();
 try{const s=JSON.parse(localStorage.getItem("tb")||"{}");Object.assign(D,s);D.set=Object.assign(DEF().set,s.set||{});delete D.set.mc;delete D.mcHi; /* ajustes de los compañeros (ya no existen) */
   if(!Array.isArray(D.pass))D.pass=[0,0,0];if(!D.medals||typeof D.medals!=="object")D.medals={};if(!D.bk)D.bk={};if(!D.st)D.st={};if(!D.miss||typeof D.miss!=="object")D.miss={};if(!D.bq||typeof D.bq!=="object"||Array.isArray(D.bq))D.bq={};D.kst=Array.isArray(D.kst)?[...new Set(D.kst.filter(i=>Number.isInteger(i)&&i>=0&&i<64))]:[];D.kg=Number.isFinite(+D.kg)&&+D.kg>0?Math.floor(+D.kg):0;D.lad=Number.isFinite(+D.lad)?Math.max(0,Math.min(15,Math.floor(+D.lad))):0;D.lai=D.lai?1:0;if(!okPic(D.pic)||!okPic(D.picS,12000)){D.pic="";D.picS=""}}catch(e){}
@@ -3778,6 +3779,8 @@ const MEDALS=[
   {id:"lad15",e:"🏔️",t:"En la cima",d:"Sube los 15 peldaños de la Escalera de la fe",ok:()=>(D.lad||0)>=15},
   {id:"who10",e:"🕵️",t:"Detective",d:"Adivina 10 personajes",ok:()=>(D.wh||0)>=10},
   {id:"who2",e:"💡",t:"Ojo de águila",d:"Adivina 5 personajes con solo 1 o 2 pistas",ok:()=>(D.whq||0)>=5},
+  {id:"tf20",e:"🔎",t:"Cazador de mitos",d:"Acierta 20 afirmaciones en Verdadero o Falso",ok:()=>(D.tfo||0)>=20},
+  {id:"tfp",e:"✅",t:"Ojo clínico",d:"Acierta 10 de 10 en Verdadero o Falso",ok:()=>(D.tfp||0)>=1},
   {id:"tor1",e:"🎟️",t:"Competidor",d:"Juega un torneo completo con amigos",ok:()=>(D.tor||0)>=1},
   {id:"torw",e:"🥇",t:"Campeón",d:"Gana un torneo con amigos",ok:()=>(D.torw||0)>=1}
 ];
@@ -3827,6 +3830,7 @@ const ttsVerse=(label,text)=>ttsRef(label)+". "+String(text).replace(/…/g,", "
 const ttsCV=t=>String(t).replace(/(\d+):(\d+)-(\d+)/g,"capítulo $1, versículos $2 al $3").replace(/(\d+):(\d+)/g,"capítulo $1, versículo $2"); /* «3:16» lo dirían como una hora */
 function ttsQuestion(q,o,gone=[]){ /* la pregunta (o el versículo con el hueco) y las opciones que siguen en juego */
   if(q.who){const n=G&&G.q===q&&G.wn?G.wn:1;return"¿Quién soy? "+q.cl.slice(0,n).map((c,i)=>"Pista "+(i+1)+": "+c.replace(/[«»]/g," ")).join(" ")+" "+o.map((x,i)=>gone.includes(i)?"":`Opción ${"ABCD"[i]}: ${x}.`).filter(Boolean).join(" ")}
+  if(q.tf)return"¿Verdadero o falso? "+ttsCV(q.t.replace(/[«»]/g," "));
   const d=document.createElement("div");d.innerHTML=q.q;let pre="";const cz=d.querySelector(".czr");
   if(cz){pre=ttsRef(cz.textContent.replace(/^[^A-Za-z0-9ÁÉÍÓÚÑ¿¡]+/,"").replace(/\s*RV 1909\s*$/,""))+". ";cz.remove()}
   d.querySelectorAll(".blank").forEach(x=>x.textContent=" espacio en blanco ");
@@ -3923,6 +3927,7 @@ function home(){
     <button class="tile" id="az" style="--tc:#7a4fd0"><span class="ic" style="--tc:#7a4fd0">${ico("puzzle")}</span><b>Arma el versículo</b><small>Toca las palabras en orden</small></button>
     <button class="tile" id="rt" style="--tc:#d9541e"><span class="ic" style="--tc:#d9541e">${ico("mail")}</span><b>Reta a un amigo</b><small>Juegas y le mandas el enlace</small></button>
     <button class="tile" id="esc" style="--tc:#a8641c"><span class="ic" style="--tc:#a8641c">${ico("ladder")}</span><b>Escalera de la fe</b><small>${D.lad?"Tu récord: peldaño "+D.lad:"15 peldaños, ¡no te caigas!"}</small>${D.lad?"":'<span class="tag">Nuevo</span>'}</button>
+    <button class="tile wide" id="tf" style="--tc:#c2308f"><span class="ic" style="--tc:#c2308f">${ico("tf")}</span><span><b>Verdadero o Falso</b><small>¿Es cierto o no? Decide y aprende</small></span>${D.tfi?"":'<span class="tag">Nuevo</span>'}</button>
     <button class="tile wide" id="wh" style="--tc:#6b46c1"><span class="ic" style="--tc:#6b46c1">${ico("who")}</span><span><b>Adivina el personaje</b><small>Pistas de a una: ¡mientras antes aciertes, más puntos!</small></span>${D.whi?"":'<span class="tag">Nuevo</span>'}</button>
     <button class="tile wide" id="rev" ${nmiss?"":"disabled"} style="--tc:#0f8a8a"><span class="ic" style="--tc:#0f8a8a">${ico("refresh")}</span><span><b>Repaso de errores</b><small>${nmiss?nmiss+" pregunta"+(nmiss>1?"s":"")+" por repasar":"¡Sin errores pendientes!"}</small></span></button>
   </div>
@@ -3951,6 +3956,7 @@ function home(){
   $("#rt").onclick=retoMenu;
   $("#esc").onclick=()=>{Snd.play("click");ladGo()};
   $("#wh").onclick=()=>{Snd.play("click");whoGo()};
+  $("#tf").onclick=()=>{Snd.play("click");tfGo()};
   $("#rev").onclick=()=>{const m=missed();if(m.length)startGame(shuffle(m),"rev")};
   $("#mix").onclick=()=>startGame(shuffle(inF()),"mix");
   $("#onl").onclick=()=>{Snd.play("click");lobby()};
@@ -4012,7 +4018,7 @@ function stats(){
 /* ---------- copia de seguridad: un código con el progreso (sin foto ni clave) ----------
    TBP1z.<datos comprimidos>.<control>   (z = comprimido; u = sin comprimir, si el teléfono no sabe comprimir).
    Al recuperar se valida todo, campo por campo: lo que no es un dato conocido y razonable se descarta. */
-const BK_NUM=["pts","streak","best","fixed","rush","games","ok","tot","wins","crowns","perfect","duels","online","combo","cz","arm","armP","ret","kg","lad","wh","whq","tor","torw"];
+const BK_NUM=["pts","streak","best","fixed","rush","games","ok","tot","wins","crowns","perfect","duels","online","combo","cz","arm","armP","ret","kg","lad","wh","whq","tor","torw","tfo","tfg","tfp"];
 const bkHash=s=>{let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36).padStart(7,"0")};
 const b64e=u=>{let s="";u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 const b64d=t=>{t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
@@ -4148,6 +4154,7 @@ function help(){
   <h3>🎲 Rápida y ⚔️ Duelo</h3><p>10 preguntas al azar. En el duelo compites contra un rival simulado.</p>
   <h3>✍️ Completa el versículo</h3><p>Un versículo con una palabra tapada: elige cuál falta entre 4 opciones. Al responder ves el versículo completo.</p>
   <h3>🕵️ Adivina el personaje</h3><p>Te damos <b>pistas de a una</b> sobre un personaje de la Biblia y eliges quién es. Con la 1.ª pista ganas <b>160 puntos</b>; cada pista más vale menos, hasta <b>40</b> con la 5.ª. Toca <b>«Otra pista»</b> cuando la necesites.</p>
+  <h3>✅ Verdadero o Falso</h3><p>Lees una <b>afirmación</b> y decides si es <b>verdadera</b> o <b>falsa</b>. Después ves la explicación y el versículo. Son 10 por partida (mitad verdaderas, mitad falsas) y cada acierto vale hasta <b>100 puntos</b>.</p>
   <h3>🔊 Leer en voz alta</h3><p>Toca el botón 🔊 en una pregunta (lee la pregunta y las opciones) o en un versículo para escucharlo. En Ajustes puedes hacer que cada pregunta se lea sola y bajar la velocidad. Usa la voz en español de tu teléfono.</p>
   <h3>🗺️ Mapa de la Biblia</h3><p>Toca «Mapa de la Biblia» para ver los 66 libros. Cada libro se llena de estrellas a medida que aciertas preguntas distintas de ese libro (⭐ la primera, ⭐⭐⭐ cuando dominas casi todas). Toca un libro para practicar solo con sus preguntas; las que aún no acertaste salen primero.</p>
   <h3>📨 Reta a un amigo</h3><p>Respondes 10 preguntas y te damos un enlace para mandárselo a tu amigo por WhatsApp. Él juega <b>las mismas 10 preguntas</b> y la app compara los puntos. Son 15 segundos por pregunta y sin comodines, para que sea parejo.</p>
@@ -4171,7 +4178,7 @@ function about(){
    repaso de errores, por libro y «solo preguntas» en línea
    ============================================================ */
 const MAXQ=10,BOTS=["Mateo","Lidia","Samuel","Rut","Daniel","Débora","Pablo","Ana"];
-const MODEN={daily:"⭐ Desafío diario",mix:"🎲 Partida rápida",duel:"⚔️ Duelo",online:"🌍 Con amigos",rush:"⏱️ Contrarreloj",rev:"🔁 Repaso",cloze:"✍️ Completa el versículo",who:"🕵️ Adivina el personaje",reto:"⚔️ Reto",kids:"🧒 Modo niños",lad:"🧗 Escalera de la fe","0":"🌱 Fácil","1":"📖 Intermedio","2":"🔥 Difícil"};
+const MODEN={daily:"⭐ Desafío diario",mix:"🎲 Partida rápida",duel:"⚔️ Duelo",online:"🌍 Con amigos",rush:"⏱️ Contrarreloj",rev:"🔁 Repaso",cloze:"✍️ Completa el versículo",who:"🕵️ Adivina el personaje",tf:"✅ Verdadero o Falso",reto:"⚔️ Reto",kids:"🧒 Modo niños",lad:"🧗 Escalera de la fe","0":"🌱 Fácil","1":"📖 Intermedio","2":"🔥 Difícil"};
 const modeLabel=g=>g.mode==="book"?"📖 "+g.book:MODEN[g.mode];
 const missed=()=>QS.filter(q=>D.miss[q.id]);
 const booksQ=k=>BQS[k]||[];
@@ -4180,6 +4187,7 @@ function startBook(k){const s=new Set((D.bq&&D.bq[k])||[]),qs=booksQ(k);startGam
 let lastSec=0;
 
 function logAnswer(q,good){
+  if(q.tf){if(good)D.tfo=(D.tfo||0)+1;return} /* Verdadero o Falso lleva su propia cuenta: no entra al mapa, al repaso ni a las estadísticas por nivel */
   if(good&&!q.cz&&!q.who)bqMark(q);
   D.tot++;if(good)D.ok++;const bk=D.bk[q.b]||[0,0];bk[1]++;if(good)bk[0]++;D.bk[q.b]=bk;const c=LN[q.l],s=D.st[c]||[0,0];s[1]++;if(good)s[0]++;D.st[c]=s;
   if(q.cz&&good)D.cz=(D.cz||0)+1; /* «Completa el versículo» no entra en el repaso de errores */
@@ -4540,6 +4548,523 @@ function whoGo(){ /* la primera vez explica cómo se juega */
   if(D.whi){startWho();return}
   modal(WHO_RULES,[{t:"Volver",cls:"ghost"},{t:"¡A jugar!",cls:"gold",fn:()=>{D.whi=1;sv();startWho()}}])}
 
+/* ---------- Verdadero o Falso (v4.11) ----------
+   Una afirmación y dos botones grandes: ✓ Verdadero / ✕ Falso. TFS trae las afirmaciones (nivel|V o F|afirmación|referencia|explicación), todas comprobadas
+   contra el versículo de la Reina-Valera 1909 que muestra la app; cada falsa es una verdadera con UN dato cambiado (un nombre, un número, un lugar).
+   Una partida son 10: 3 fáciles, 4 intermedias y 3 difíciles, con 5 verdaderas y 5 falsas (nunca más de 3 seguidas iguales), sin repetir cita ni capítulo.
+   Salen primero las que no viste (D.tsn guarda las últimas 250). Entra en el mismo motor que las demás preguntas ({tf:1}), pero no cuenta para el mapa,
+   el repaso de errores ni las estadísticas por nivel (con solo 2 opciones se acierta más): cada acierto vale hasta 100 puntos y lleva su propia cuenta
+   (D.tfo = aciertos · D.tfg = partidas · D.tfp = partidas de 10 de 10). Es solo para jugar solo: no entra en las salas con amigos (no cambia NETV). */
+const TFS=`0|V|Dios creó los cielos y la tierra.|Génesis 1:1|Es la primera frase de la Biblia.
+0|V|Dios descansó el séptimo día de la creación.|Génesis 2:2|Después de terminar su obra, reposó el día séptimo.
+0|F|Dios formó al hombre del agua del mar.|Génesis 2:7|Lo formó del polvo de la tierra y sopló en su nariz aliento de vida.
+0|V|Dios formó a la mujer de una costilla del hombre.|Génesis 2:22|Dios tomó una de sus costillas mientras Adán dormía.
+0|F|Abel mató a su hermano Caín.|Génesis 4:8|Fue al revés: Caín mató a su hermano Abel, por envidia.
+0|V|Noé construyó un arca por mandato de Dios.|Génesis 6:14|Dios le dijo: «Hazte un arca».
+0|F|Durante el diluvio llovió cuarenta años seguidos.|Génesis 7:12|Llovió cuarenta días y cuarenta noches.
+0|V|Dios puso su arco en las nubes como señal de su pacto con Noé.|Génesis 9:13|Fue la señal de que no habría otro diluvio que destruyera la tierra.
+0|F|La mujer de Lot se convirtió en una columna de fuego.|Génesis 19:26|Se volvió estatua de sal.
+0|V|La hija del faraón sacó a Moisés del río y lo adoptó.|Éxodo 2:10|Le puso Moisés porque dijo: «de las aguas lo saqué».
+0|V|Dios habló a Moisés desde una zarza que ardía sin consumirse.|Éxodo 3:2|La zarza ardía en fuego, pero no se quemaba.
+0|F|Los israelitas cruzaron el mar Rojo en barcas.|Éxodo 14|Pasaron por en medio del mar, en seco.
+0|V|Dios alimentó a los israelitas en el desierto con el maná.|Éxodo 16:15|Moisés les dijo: «Es el pan que Jehová os da para comer».
+0|F|Moisés recibió las tablas de la ley en el monte Carmelo.|Éxodo 31:18|Las recibió en el monte Sinaí.
+0|V|Los Diez Mandamientos incluyen «No matarás».|Éxodo 20:13|Está en Éxodo 20, junto con «Honra a tu padre y a tu madre».
+0|F|Moisés entró con el pueblo a la Tierra Prometida.|Deuteronomio 3:27|Dios solo le dejó verla de lejos; Josué guió al pueblo.
+1|F|Abraham tenía cincuenta años cuando nació Isaac.|Génesis 21:5|Tenía cien años: ya era muy anciano.
+1|F|Dios pidió a Abraham que sacrificara a su hijo Ismael.|Génesis 22:2|Le pidió a Isaac; al final un carnero ocupó su lugar.
+1|F|Jacob soñó con una montaña que llegaba hasta el cielo.|Génesis 28:12|Soñó con una escalera, y los ángeles de Dios subían y descendían por ella.
+1|F|Jacob vendió su primogenitura a Esaú por un guisado de lentejas.|Génesis 25:34|Fue al revés: Esaú menospreció su primogenitura y se la vendió a Jacob.
+1|V|Después de luchar con un varón, Jacob recibió el nombre de Israel.|Génesis 32:28|«Has peleado con Dios y con los hombres, y has vencido», le dijo.
+1|F|José fue vendido por sus hermanos por veinte piezas de oro.|Génesis 37:28|Fueron veinte piezas de plata.
+1|F|El faraón puso a José sobre toda la tierra de Canaán.|Génesis 41:41|Lo puso sobre toda la tierra de Egipto: de la cárcel a gobernar, justo debajo del faraón.
+1|F|José interpretó el sueño del faraón: siete años de abundancia y luego tres de hambre.|Génesis 41:29|Fueron siete años de abundancia y luego siete de hambre.
+1|F|Moisés tenía cuarenta años cuando habló con el faraón.|Éxodo 7:7|Tenía ochenta años, y Aarón ochenta y tres.
+1|F|Moisés estuvo diez días en el monte con Dios.|Éxodo 24:18|Estuvo cuarenta días y cuarenta noches.
+1|F|Mientras Moisés estaba en el monte, el pueblo hizo un becerro de plata.|Éxodo 32:4|Era un becerro de oro: Aarón lo formó con el oro que le dieron.
+1|F|Los israelitas vagaron diez años por el desierto.|Números 14:33|Fueron cuarenta años.
+1|F|El animal que habló a Balaam fue un caballo.|Números 22:28|Fue su asna: Dios le abrió la boca.
+1|F|Moisés golpeó la peña tres veces para que saliera agua.|Números 20:11|La golpeó dos veces con su vara.
+1|F|Los dos espías que animaron al pueblo a entrar a Canaán fueron Josué y Aarón.|Números 14:6-9|Fueron Josué y Caleb.
+1|V|La serpiente de metal que levantó Moisés sanaba a los mordidos por las serpientes.|Números 21:9|Quien la miraba, vivía.
+1|V|Moisés tenía ciento veinte años cuando murió.|Deuteronomio 34:7|Su vista no se había oscurecido ni había perdido su vigor.
+1|V|Los hombres de Babel quisieron edificar una torre cuya cúspide llegara al cielo.|Génesis 11:4|Dios confundió sus lenguas.
+1|V|Dios mostró a Abraham el cielo y le dijo que contara las estrellas.|Génesis 15:5|Así de numerosa sería su descendencia.
+1|F|Dios destruyó Sodoma y Gomorra con un diluvio.|Génesis 19:24|Hizo llover sobre ellas azufre y fuego desde el cielo.
+1|V|Jacob nació agarrado del talón de su hermano Esaú.|Génesis 25:25-26|Por eso lo llamaron Jacob.
+1|V|José dijo a sus hermanos que lo que ellos pensaron para mal, Dios lo encaminó para bien.|Génesis 50:20|Lo dijo después de la muerte de Jacob.
+1|F|El primer sumo sacerdote de Israel fue Moisés.|Éxodo 28:1|Lo fue su hermano Aarón.
+1|F|Según la ley, el cerdo era un animal limpio.|Levítico 11:7|Lo tendrían por inmundo.
+1|V|La ley de Moisés mandaba trabajar seis días y reposar el séptimo.|Levítico 23:3|El día séptimo era de reposo y de santa convocación.
+1|V|El mandamiento «Amarás a tu prójimo como a ti mismo» ya está en la ley de Moisés.|Levítico 19:18|Jesús también lo citó.
+1|V|Nimrod fue un vigoroso cazador delante de Jehová.|Génesis 10:9|De ahí viene el dicho «como Nimrod, vigoroso cazador».
+1|F|Noé tuvo tres hijos: Sem, Cam y Set.|Génesis 6:10|Sus hijos eran Sem, Cam y Jafet. Set era hijo de Adán.
+1|V|La serpiente era más astuta que todos los animales del campo.|Génesis 3:1|Así la presenta Génesis 3.
+1|F|La Biblia dice que el fruto prohibido era una manzana.|Génesis 3:6|El texto solo dice «el fruto del árbol»; no dice qué fruto era.
+1|F|Dios creó el sol, la luna y las estrellas el primer día.|Génesis 1:19|Los hizo el cuarto día.
+2|F|Adán vivió más años que Matusalén.|Génesis 5:27|Matusalén vivió 969 años, la vida más larga que registra la Biblia. Adán vivió 930.
+2|F|Raquel murió al dar a luz a José.|Génesis 35:18|Murió al nacer Benjamín, en el camino a Efrata.
+2|F|José murió en Egipto a los 120 años.|Génesis 50:26|Murió a los 110 años.
+2|F|La hermana de Moisés se llamaba Séfora.|Éxodo 15:20|Se llamaba Miriam; Séfora era su esposa.
+2|F|La madre de Moisés se llamaba Noemí.|Éxodo 6:20|Se llamaba Jocabed. Noemí fue la suegra de Rut.
+2|F|Bezaleel, el artesano del tabernáculo, era de la tribu de Leví.|Éxodo 31:2|Era de la tribu de Judá.
+2|F|La vara de Aarón reverdeció y dio higos.|Números 17:8|Echó flores y produjo almendras.
+2|F|Cuatro hombres cargaron en un palo el racimo de uvas que cortaron los espías.|Números 13:23|Fueron dos hombres los que lo llevaron en un palo.
+2|V|Nadie conoce el lugar donde fue sepultado Moisés.|Deuteronomio 34:6|Fue sepultado en el valle, en tierra de Moab, frente a Bet-peor.
+2|F|Cada siete años se celebraba el año del jubileo.|Levítico 25:10|El jubileo era cada cincuenta años. Cada siete años era el año sabático.
+2|V|Durante el Día de la Expiación, el macho cabrío vivo cargaba con los pecados del pueblo y era enviado al desierto.|Levítico 16:21|De ahí viene la expresión «chivo expiatorio».
+2|V|El pectoral del sumo sacerdote llevaba doce piedras, una por cada tribu.|Éxodo 28:21|Cada piedra tenía grabado el nombre de una tribu.
+2|F|El Arca del pacto se hizo de madera de cedro.|Éxodo 25:10|Se hizo de madera de acacia («Sittim») cubierta de oro.
+2|F|Los levitas recibieron un gran territorio, como las demás tribus.|Números 18:20|No tuvieron heredad de tierra: Dios fue su porción.
+2|F|José interpretó que los tres sarmientos del sueño del copero eran tres años.|Génesis 40:12|Eran tres días.
+2|F|Melquisedec, rey de Sodoma, sacó pan y vino para Abraham.|Génesis 14:18|Era rey de Salem y sacerdote del Dios alto.
+2|F|Cuando José tenía treinta años, apacentaba las ovejas con sus hermanos.|Génesis 37:2|Tenía diecisiete años. Tenía treinta cuando se presentó ante el faraón.
+0|V|David era pastor de ovejas antes de ser rey.|1 Samuel 16:11|Era el menor de los hijos de Isaí.
+0|F|David mató a Goliat con una espada.|1 Samuel 17|Lo venció con una honda y una piedra, sin tener espada en la mano.
+0|F|El rey David construyó el templo de Jerusalén.|1 Reyes 6:1|Lo construyó su hijo Salomón.
+0|F|Goliat, el gigante que desafió a David, era un soldado israelita.|1 Samuel 17:4|Era un filisteo de Gat.
+0|V|Los muros de Jericó cayeron después de que el pueblo gritó.|Josué 6|Los sacerdotes tocaron las bocinas y el muro cayó.
+0|V|Sansón perdió su fuerza cuando le cortaron el cabello.|Jueces 16|Le rapó siete guedejas mientras dormía.
+0|V|Rut le dijo a Noemí: «Tu pueblo será mi pueblo, y tu Dios mi Dios».|Rut 1:16|Rut decidió quedarse con su suegra.
+0|F|Josué fue quien sacó al pueblo de Israel de Egipto.|Josué 1:1|Fue Moisés; Josué lo sucedió después de su muerte.
+0|F|Ester llegó a ser reina de Egipto.|Ester 2:17|Fue reina de Persia, esposa del rey Asuero.
+0|F|Moisés subió al cielo en un torbellino, con un carro de fuego.|2 Reyes 2:11|Fue Elías quien subió al cielo en un torbellino.
+1|F|Rahab entregó al rey de Jericó a los dos espías que Josué envió.|Josué 2:4|Los escondió y los ayudó a escapar.
+1|F|Rahab era una sacerdotisa del templo de Jericó.|Josué 2:1|Era una mujer ramera que hospedó a los espías.
+2|F|Rahab colgó una tela blanca en su ventana como señal.|Josué 2:18|Ató un cordón de grana (rojo) en la ventana.
+1|V|Dios le dijo a Josué: «Esfuérzate y sé valiente».|Josué 1:9|También le prometió estar con él por dondequiera que fuera.
+1|F|Josué dijo: «Yo y mi casa serviremos a Baal».|Josué 24:15|Dijo: «Yo y mi casa serviremos a Jehová».
+1|V|Los sacerdotes con el arca se detuvieron en seco en medio del Jordán mientras el pueblo cruzaba.|Josué 3:17|Todo Israel pasó en seco.
+1|F|Josué pidió que el sol se detuviera en Jericó.|Josué 10:12|Pidió que el sol se detuviera en Gabaón, y la luna en el valle de Ajalón.
+2|F|Josué murió a los cien años.|Josué 24:29|Murió a los 110 años.
+2|F|Caleb tenía cuarenta años cuando recibió Hebrón como herencia.|Josué 14:10|Tenía ochenta y cinco años. Tenía cuarenta cuando fue a reconocer la tierra.
+2|V|Acán escondió en su tienda un manto babilónico, plata y oro del botín de Jericó.|Josué 7|Dios había prohibido tomar nada de la ciudad.
+2|F|Los gabaonitas engañaron a Josué diciéndole que vivían muy cerca de Israel.|Josué 9|Le dijeron que venían de una tierra muy lejana, y así consiguieron que hiciera paz con ellos.
+1|F|Gedeón venció a los madianitas con solo cien hombres.|Jueces 7:7|Dios redujo su ejército a solo trescientos hombres.
+2|V|Los hombres de Gedeón llevaban trompetas, cántaros vacíos y teas encendidas.|Jueces 7:16|Rompieron los cántaros de noche y gritaron.
+2|V|Gedeón pidió una señal a Dios con un vellón de lana en la era.|Jueces 6:37|Pidió que solo el vellón amaneciera mojado de rocío.
+2|V|Dios mandó a Gedeón derribar el altar de Baal de su propio padre.|Jueces 6:25|Lo hizo de noche, por miedo.
+1|V|Débora era profetisa y gobernaba a Israel.|Jueces 4|Era mujer de Lapidot.
+1|F|Jael mató a Sísara con una espada.|Jueces 4:21|Le clavó en las sienes una estaca de la tienda.
+1|F|Sansón venció a mil filisteos con una espada.|Jueces 15:15|Usó una quijada de asno que halló en el suelo.
+1|V|Sansón mató más filisteos al morir que durante toda su vida.|Jueces 16:30|Derribó las columnas del edificio donde se burlaban de él.
+2|F|Sansón era de la tribu de Judá.|Jueces 13:2|Era de la tribu de Dan, de Sora.
+2|V|A Abimelec lo hirió en la cabeza una mujer con una piedra de molino.|Jueces 9:53|Murió poco después.
+2|F|Abimelec mató a doce de sus hermanos sobre una piedra; solo se salvó Jotam.|Jueces 9:5|Fueron setenta hermanos.
+2|V|Los de Galaad descubrían a los efraimitas porque no podían decir «Shibolet».|Jueces 12:6|Decían «Sibolet».
+2|F|Aod, el libertador que mató al rey Eglón de Moab, era de la tribu de Judá.|Jueces 3:15|Era de la tribu de Benjamín.
+1|F|Rut se quedó en Moab cuando Noemí volvió a Belén.|Rut 1:22|Rut volvió con Noemí; fue Orfa quien se quedó.
+1|V|Rut espigó en el campo de Booz.|Rut 2:3|Allí conoció a quien sería su esposo.
+2|F|Obed, hijo de Rut y Booz, fue el padre de David.|Rut 4:17|Obed fue el padre de Isaí, y Isaí el padre de David.
+2|F|Noemí pidió que la llamaran Mara, que significa «alegre».|Rut 1:20|Mara significa «amarga»: el Todopoderoso la había llenado de amargura.
+1|V|Ana prometió dedicar a Dios al hijo que le diera.|1 Samuel 1:11|Ese hijo fue Samuel.
+1|F|Samuel fue siete veces a Elí creyendo que él lo llamaba.|1 Samuel 3:8|Fue tres veces; entonces Elí entendió que Jehová llamaba al niño.
+1|F|David fue el primer rey de Israel.|1 Samuel 10|Fue Saúl; David fue el segundo.
+2|F|Samuel ungió como rey a Eliab, el mayor de los hijos de Isaí.|1 Samuel 16:7|Dios lo rechazó y eligió a David, el menor.
+1|V|Dios dijo a Samuel que el hombre mira lo que está delante de sus ojos, pero Jehová mira el corazón.|1 Samuel 16:7|Por eso no eligió por la estatura.
+1|F|David tocaba la flauta para calmar a Saúl.|1 Samuel 16:23|David tomaba el arpa y la tocaba, y Saúl tenía refrigerio.
+1|F|David escogió tres piedras lisas del arroyo para enfrentar a Goliat.|1 Samuel 17:40|Escogió cinco piedras lisas del arroyo.
+1|F|Jonatán, el amigo de David, era su hermano.|1 Samuel 18:1|Era hijo del rey Saúl.
+2|F|Los amalecitas capturaron el arca del pacto en la batalla de Afec.|1 Samuel 4:11|Se la llevaron los filisteos.
+2|V|La imagen de Dagón cayó postrada delante del arca de Jehová.|1 Samuel 5:3|Pasó en el templo de los filisteos en Asdod.
+2|V|En la cueva, David cortó la orilla del manto de Saúl, pero no le hizo daño.|1 Samuel 24:5|Después se arrepintió incluso de eso.
+2|V|Saúl consultó a una mujer de Endor que tenía espíritu de adivinación.|1 Samuel 28:7|Lo hizo disfrazado, antes de su última batalla.
+2|V|Saúl y sus tres hijos murieron en el monte Gilboa.|1 Samuel 31:8|Entre ellos, Jonatán.
+2|V|Abigaíl era una mujer de buen entendimiento; su marido Nabal era duro y de malas obras.|1 Samuel 25:3|Después de la muerte de Nabal, se casó con David.
+2|F|David tenía cuarenta años cuando comenzó a reinar.|2 Samuel 5:4|Tenía treinta años, y reinó cuarenta.
+2|F|David reinó treinta y tres años en Hebrón y siete en Jerusalén.|2 Samuel 5:5|Fue al revés: siete años y seis meses en Hebrón, treinta y tres en Jerusalén.
+2|V|Mical, hija de Saúl, despreció a David cuando lo vio bailar delante del arca.|2 Samuel 6:16|Lo miró desde una ventana.
+2|F|Uza fue bendecido por tocar el arca de Dios.|2 Samuel 6:6|Murió allí junto al arca por su temeridad.
+1|V|Betsabé era la esposa de Urías, el heteo.|2 Samuel 11:3|David hizo matar a Urías en la guerra.
+1|F|El profeta Samuel le dijo a David: «Tú eres aquel hombre».|2 Samuel 12|Se lo dijo el profeta Natán, después de que David pecó con Betsabé.
+2|V|David mostró bondad a Mefi-boset por amor a su padre Jonatán.|2 Samuel 9|Lo hizo comer siempre a su mesa.
+1|F|Absalón murió ahogado en un río.|2 Samuel 18:9|Quedó enredado en un árbol, entre el cielo y la tierra.
+2|V|David compró la era de Arauna por cincuenta siclos de plata.|2 Samuel 24:24|Dijo que no ofrecería a Dios algo que no le costara nada.
+2|V|Por incitación de Satanás, David hizo contar al pueblo de Israel.|1 Crónicas 21:1|Fue un pecado que trajo castigo.
+1|F|Salomón pidió a Dios riquezas y larga vida.|1 Reyes 3|Pidió un corazón entendido para juzgar al pueblo.
+2|V|Dios dio a Salomón riquezas y gloria que él no había pedido.|1 Reyes 3:13|Además le dio la sabiduría que pidió.
+1|F|Salomón reinó diez años en Jerusalén.|2 Crónicas 9:30|Reinó cuarenta años.
+1|F|Salomón tardó tres años en construir el templo.|1 Reyes 6:38|Tardó siete años.
+2|V|Salomón comenzó a edificar el templo en el monte Moria.|2 Crónicas 3:1|En la era de Ornán, el jebuseo.
+1|V|La reina de Sabá fue a probar a Salomón con preguntas.|1 Reyes 10|Había oído de la fama de Salomón.
+2|F|Salomón compuso mil cinco proverbios y tres mil cantares.|1 Reyes 4:32|Compuso tres mil proverbios y mil cinco cantares.
+2|F|Salomón tuvo trescientas mujeres reinas y setecientas concubinas.|1 Reyes 11:3|Tuvo setecientas mujeres reinas y trescientas concubinas.
+2|F|Roboam siguió el consejo de los ancianos y habló con bondad al pueblo.|1 Reyes 12|Dejó el consejo de los ancianos y respondió duramente al pueblo.
+2|V|Jeroboam hizo dos becerros de oro y los puso en Betel y en Dan.|1 Reyes 12:28|Dijo: «He aquí tus dioses, oh Israel».
+2|F|La reina Jezabel era hija del rey de Egipto.|1 Reyes 16:31|Era hija de Et-baal, rey de los sidonios.
+1|V|Elías anunció a Acab que no habría lluvia ni rocío.|1 Reyes 17:1|Solo volvería a llover por la palabra de Elías.
+1|F|A Elías lo alimentaron palomas junto al arroyo de Querit.|1 Reyes 17:6|Lo alimentaron cuervos con pan y carne.
+2|V|Dios mandó a Elías a casa de una viuda de Sarepta de Sidón.|1 Reyes 17:9|Allí la harina y el aceite no se acabaron.
+2|F|Elías se enfrentó en el Carmelo a setenta profetas de Baal.|1 Reyes 18:22|Eran cuatrocientos cincuenta profetas de Baal.
+1|V|Cuando cayó fuego del cielo sobre el sacrificio de Elías, el pueblo dijo: «¡Jehová es el Dios!».|1 Reyes 18|El fuego consumió hasta las piedras y el agua.
+2|V|Dios habló a Elías en un silbo apacible y delicado, no en el viento ni en el fuego.|1 Reyes 19:12|Elías se cubrió el rostro con su manto.
+2|F|Elías echó su manto sobre Eliseo mientras este araba con tres yuntas de bueyes.|1 Reyes 19:19|Eliseo araba con doce yuntas de bueyes.
+2|F|Acab quiso comprar la viña de Nabot para construir un palacio.|1 Reyes 21|Quería hacer un huerto de legumbres.
+1|V|Eliseo pidió una doble porción del espíritu de Elías.|2 Reyes 2:9|Elías le dijo que se la daría si lo veía partir.
+1|F|Naamán quedó limpio de la lepra después de sumergirse tres veces en el Jordán.|2 Reyes 5:14|Se sumergió siete veces, como le dijo Eliseo.
+2|V|Giezi, el criado de Eliseo, quedó leproso por su codicia.|2 Reyes 5:27|Había pedido pago a Naamán a escondidas.
+2|F|El niño que Eliseo resucitó estornudó tres veces.|2 Reyes 4:35|Estornudó siete veces y abrió los ojos.
+2|V|Eliseo hizo flotar un hacha de hierro que había caído al agua.|2 Reyes 6:6|Echó un palo en el agua.
+2|F|Un ángel de Jehová mató a 5.000 asirios en una noche.|2 Reyes 19:35|Mató a 185.000 asirios, y así se libró Jerusalén de Senaquerib.
+2|F|Dios añadió cincuenta años a la vida del rey Ezequías.|2 Reyes 20:6|Le añadió quince años.
+2|F|Joás tenía doce años cuando comenzó a reinar.|2 Reyes 11:21|Tenía siete años.
+2|F|El profeta Jeremías halló el libro de la ley en la casa de Jehová.|2 Crónicas 34:14-15|Lo halló el sacerdote Hilcías, en tiempos del rey Josías.
+1|F|Josías tenía veinte años cuando comenzó a reinar.|2 Crónicas 34:1|Tenía solo ocho años.
+2|V|El rey Uzías quedó leproso por querer quemar incienso en el templo.|2 Crónicas 26:19|La lepra le salió en la frente.
+2|V|Nabuzaradán, capitán de Nabucodonosor, quemó la casa de Jehová.|2 Reyes 25:8|Y las casas de Jerusalén.
+2|V|Jabes oró para que Dios ensanchara su territorio.|1 Crónicas 4:10|Y Dios le concedió lo que pidió.
+2|V|Esdras preparó su corazón para estudiar y cumplir la ley de Jehová y enseñarla.|Esdras 7:10|Era sacerdote y escriba.
+1|F|Esdras era el copero del rey Artajerjes.|Nehemías 1:11|El copero era Nehemías.
+2|F|Los muros de Jerusalén tardaron más de un año en reconstruirse en tiempos de Nehemías.|Nehemías 6:15|Se terminaron en cincuenta y dos días.
+2|V|En la reconstrucción del muro, los obreros trabajaban con una mano y con la otra sostenían un arma.|Nehemías 4:17|Así se defendían de los que querían atacarlos.
+2|V|Sanbalat, Tobías y Gesem se burlaron de Nehemías por reconstruir el muro.|Nehemías 2:19|Dijeron: «¿Os rebeláis contra el rey?».
+2|V|Nehemías respondió a quienes lo buscaban: «Yo hago una grande obra, y no puedo ir».|Nehemías 6:3|Querían apartarlo de la obra.
+1|V|Mardoqueo le dijo a Ester: «¿Quién sabe si para esta hora has llegado al reino?».|Ester 4|La animó a hablar al rey por su pueblo.
+1|F|Ester pidió a los judíos que ayunaran siete días por ella antes de presentarse al rey.|Ester 4:16|Les pidió que ayunaran tres días.
+1|F|Mardoqueo fue colgado en la horca que Amán había preparado.|Ester 7:10|Al revés: colgaron a Amán en su propia horca.
+2|V|El rey Asuero reinó sobre ciento veintisiete provincias, desde la India hasta Etiopía.|Ester 1:1|Era un imperio enorme.
+2|V|La fiesta de Purim recuerda cuando los judíos se libraron de Amán en tiempos de Ester.|Ester 9:26|El nombre viene de «Pur», la suerte.
+0|V|Job era un hombre recto y temeroso de Dios.|Job 1:1|Vivía en la tierra de Hus (Uz).
+1|F|Job tenía tres hijos y siete hijas.|Job 1:2|Tenía siete hijos y tres hijas.
+1|F|Job tuvo cuatro amigos que fueron a consolarlo.|Job 2:11|Fueron tres: Elifaz, Bildad y Sofar.
+1|V|Job dijo: «Yo sé que mi Redentor vive».|Job 19:25|Lo dijo en medio de su sufrimiento.
+1|F|Cuando Job perdió todo, maldijo a Dios.|Job 1:20|Se postró y adoró, y dijo: «Jehová dio, y Jehová quitó».
+1|V|Dios le respondió a Job: «¿Dónde estabas cuando yo fundaba la tierra?».|Job 38:4|Le habló desde la tempestad.
+2|V|Eliú se enojó con Job porque este se justificaba más que a Dios.|Job 32:2|Era el más joven de los que hablaron.
+2|F|Después de su prueba, Job vivió cuarenta años.|Job 42:16|Vivió ciento cuarenta años.
+2|V|Job dijo a Dios: «De oídas te había oído; mas ahora mis ojos te ven».|Job 42:5|Fue su respuesta final al Señor.
+0|F|El Salmo 23 comienza diciendo «Jehová es mi roca».|Salmos 23:1|Dice: «Jehová es mi pastor; nada me faltará».
+0|V|El Salmo 119 dice que la palabra de Dios es «lámpara a mis pies».|Salmos 119:105|Y lumbrera a mi camino.
+1|F|El Salmo 1 compara al que ama la ley de Dios con una roca en medio del mar.|Salmos 1:3|Lo compara con un árbol plantado junto a arroyos de aguas.
+1|F|«Los cielos cuentan la gloria de Dios» es el comienzo del Salmo 23.|Salmos 19:1|Es el comienzo del Salmo 19. El Salmo 23 empieza con «Jehová es mi pastor».
+1|V|En el Salmo 51 se pide: «Crea en mí, oh Dios, un corazón limpio».|Salmos 51:10|También pide un espíritu recto.
+1|V|Jesús repitió en la cruz las palabras del Salmo 22: «Dios mío, Dios mío, ¿por qué me has dejado?».|Salmos 22:1|Mateo 27:46 lo recoge.
+1|F|El Salmo 100 invita a cantar alegres solo a los habitantes de Jerusalén.|Salmos 100:1|Invita a todos los habitantes de la tierra.
+2|F|«Junto a los ríos de Babilonia, allí nos sentábamos y llorábamos» es del Salmo 91.|Salmos 137:1|Es del Salmo 137: lloraban al acordarse de Sión.
+2|V|«La piedra que desecharon los edificadores ha venido a ser cabeza del ángulo» está en el Salmo 118.|Salmos 118:22|Jesús la aplicó a sí mismo.
+2|V|El Salmo 119 es el capítulo más largo de la Biblia.|Salmos 119|Tiene 176 versículos.
+1|V|El último salmo termina con «Todo lo que respira alabe a Jah».|Salmos 150:6|Es el Salmo 150.
+1|F|Proverbios manda al perezoso a mirar los caminos de la abeja.|Proverbios 6:6|Lo manda a la hormiga.
+1|F|Proverbios dice que el principio de la sabiduría es la riqueza.|Proverbios 9:10|Dice que es el temor de Jehová.
+1|F|Proverbios dice que la respuesta áspera quita la ira.|Proverbios 15:1|Dice que la blanda respuesta quita la ira, y la palabra áspera hace subir el furor.
+1|F|Proverbios dice que antes de la caída va la humildad de espíritu.|Proverbios 16:18|Dice que antes de la caída va la altivez de espíritu, y antes del quebrantamiento, la soberbia.
+1|V|«Hierro con hierro se aguza; y el hombre aguza el rostro de su amigo» es de Proverbios.|Proverbios 27:17|Habla del valor de la amistad.
+2|V|Proverbios compara al necio que repite su necedad con un perro que vuelve a su vómito.|Proverbios 26:11|Lo cita también 2 Pedro.
+1|V|Eclesiastés dice que hay tiempo de llorar y tiempo de reír.|Eclesiastés 3:4|Y tiempo de endechar y de bailar.
+1|F|Eclesiastés dice que nada hay nuevo debajo de la luna.|Eclesiastés 1:9|Dice: «nada hay nuevo debajo del sol».
+2|V|Eclesiastés dice que el cordón de tres dobleces no se rompe fácilmente.|Eclesiastés 4:12|Habla de la fuerza de no estar solo.
+1|V|Eclesiastés termina con el consejo: «Teme a Dios, y guarda sus mandamientos».|Eclesiastés 12:13|Dice que eso es el todo del hombre.
+2|V|«Yo soy la rosa de Sarón, y el lirio de los valles» es una frase del Cantar de los Cantares.|Cantares 2:1|Habla de la belleza de la amada.
+2|V|El Cantar de los Cantares dice que el amor es fuerte como la muerte.|Cantares 8:6|Y el celo, duro como el sepulcro.
+1|V|Isaías vio al Señor sentado sobre un trono alto y sublime.|Isaías 6:1|Fue el año en que murió el rey Uzías.
+2|F|Los serafines que vio Isaías tenían cuatro alas cada uno.|Isaías 6:2|Tenían seis alas.
+1|V|Cuando Dios preguntó «¿A quién enviaré?», Isaías respondió: «Heme aquí, envíame a mí».|Isaías 6:8|Así empezó su ministerio de profeta.
+1|V|Isaías anunció que la virgen concebiría y daría a luz un hijo llamado Emanuel.|Isaías 7:14|Mateo lo cita para hablar de Jesús.
+1|V|Isaías llamó «Príncipe de paz» al niño que nacería.|Isaías 9:6|También Admirable, Consejero, Dios fuerte y Padre eterno.
+1|V|Isaías dijo que el lobo morará con el cordero.|Isaías 11:6|Y un niño los pastoreará.
+1|V|Isaías 53 compara al siervo de Dios con un cordero llevado al matadero.|Isaías 53:7|No abrió su boca.
+1|F|Isaías dice que los que esperan en Jehová levantarán las alas como palomas.|Isaías 40:31|Dice que levantarán las alas como águilas.
+1|V|Dios dijo a Jeremías: «Antes que te formase en el vientre te conocí».|Jeremías 1:5|Lo había puesto como profeta a las naciones.
+2|V|Jeremías respondió a Dios que no sabía hablar porque era un niño.|Jeremías 1:6|Dios le dijo que no temiera.
+1|F|Jeremías fue echado a un horno de fuego ardiendo.|Jeremías 38:6|Lo echaron a una mazmorra con cieno, y Ebed-melec intercedió por él.
+2|F|Jeremías compró un campo en Anatot por cien siclos de plata.|Jeremías 32:9|Lo compró por diecisiete siclos de plata.
+2|V|El rey Joacim cortó con un cuchillo el rollo de Jeremías y lo echó al fuego.|Jeremías 36:23|Dios mandó escribirlo de nuevo.
+2|F|Jeremías anunció que el cautiverio de Judá en Babilonia duraría cien años.|Jeremías 25:11|Duraría setenta años.
+2|V|Jeremías vio al alfarero trabajando en la rueda.|Jeremías 18:3|Aprendió que Dios puede rehacer la vasija.
+1|V|Lamentaciones dice que las misericordias de Dios son nuevas cada mañana.|Lamentaciones 3:23|Y grande es su fidelidad.
+1|V|Ezequiel fue puesto por el Espíritu en un campo lleno de huesos.|Ezequiel 37:1|Dios le dijo que profetizara sobre ellos.
+2|F|Ezequiel comió un rollo que en su boca fue amargo como la hiel.|Ezequiel 3:3|Fue dulce como la miel.
+0|V|Daniel fue echado al foso de los leones.|Daniel 6:16|Lo echaron por orar a Dios.
+0|F|Sadrac, Mesac y Abed-nego fueron echados al foso de los leones.|Daniel 3:21|Los echaron a un horno de fuego ardiendo.
+1|F|Daniel y sus amigos pidieron comer legumbres y beber agua durante cuarenta días.|Daniel 1:12|La prueba fue de diez días.
+1|F|A Daniel le pusieron el nombre babilónico de Sadrac.|Daniel 1:7|A Daniel le pusieron Beltsasar. Sadrac fue el nombre que le pusieron a su amigo Ananías.
+1|F|La estatua que levantó Nabucodonosor en la llanura de Dura era de plata.|Daniel 3:1|Era de oro y medía sesenta codos de altura.
+1|F|Dentro del horno, Nabucodonosor vio solo a tres varones, todavía atados.|Daniel 3:25|Vio cuatro varones sueltos, paseándose en medio del fuego.
+1|V|Nabucodonosor perdió la razón y comió hierba como los bueyes.|Daniel 4:33|Después reconoció a Dios.
+1|V|En el banquete de Belsasar apareció una escritura en la pared: «Mene, Mene, Tekel, Uparsin».|Daniel 5:25|Esa noche terminó su reino.
+1|F|Daniel oraba una sola vez al día con las ventanas abiertas hacia Jerusalén.|Daniel 6:10|Oraba tres veces al día.
+1|V|Daniel dijo que Dios envió a su ángel y cerró la boca de los leones.|Daniel 6:22|Porque se halló en él justicia.
+2|F|El ángel Miguel tocó a Daniel mientras este oraba.|Daniel 9:21|Fue el varón Gabriel.
+2|V|La cabeza de la gran estatua del sueño de Nabucodonosor era de fino oro.|Daniel 2:32|Sus pechos y brazos eran de plata.
+0|F|Jonás obedeció a Dios y fue directamente a Nínive.|Jonás 1:3|Huyó en un barco hacia Tarsis.
+0|V|Jonás estuvo tres días y tres noches dentro del gran pez.|Jonás 1:17|Dios había preparado el pez.
+1|V|Jonás pidió a los marineros que lo echaran al mar para que cesara la tempestad.|Jonás 1:12|Y el mar se quietó.
+1|F|Cuando Jonás predicó en Nínive, nadie le hizo caso.|Jonás 3:5|Los ninivitas creyeron a Dios y ayunaron.
+2|F|Jonás anunció que Nínive sería destruida en tres días.|Jonás 3:4|Anunció que sería destruida en cuarenta días.
+2|V|Dios hizo crecer una calabacera para dar sombra a Jonás.|Jonás 4:6|Jonás se alegró mucho por la planta.
+2|V|En Nínive había más de ciento veinte mil personas que no distinguían su mano derecha de la izquierda.|Jonás 4:11|Por eso Dios tuvo piedad de la ciudad.
+1|F|Miqueas anunció que de Nazaret saldría el que sería Señor en Israel.|Miqueas 5:2|Anunció que saldría de Belén Efrata.
+2|V|Miqueas dice que Dios pide hacer justicia, amar misericordia y andar humildemente con Él.|Miqueas 6:8|Es un resumen de lo que Dios espera.
+2|F|Amós era sacerdote del templo de Betel.|Amós 7:14|Era boyero y cogedor de cabrahigos; no era profeta de profesión.
+2|F|Oseas se casó con Rut, hija de Diblaim.|Oseas 1:3|Se casó con Gomer, hija de Diblaim.
+1|V|Joel profetizó que Dios derramaría su Espíritu sobre toda carne.|Joel 2:28|Pedro lo citó en Pentecostés.
+2|F|Habacuc dijo que el justo vivirá por sus obras.|Habacuc 2:4|Dijo que el justo por su fe vivirá.
+1|F|Zacarías dijo que el Rey de Sión llegaría sobre un caballo blanco.|Zacarías 9:9|Vendría humilde, sobre un asno; se cumplió en la entrada de Jesús a Jerusalén.
+2|F|«No con ejército, ni con fuerza, sino con mi espíritu» es una palabra de Dios a Moisés.|Zacarías 4:6|Fue una palabra de Dios a Zorobabel.
+2|V|Zacarías cuenta que pesaron treinta piezas de plata como salario.|Zacarías 11:12|Mateo lo relaciona con las treinta piezas que recibió Judas.
+1|V|Malaquías pide que traigan todos los diezmos al alfolí.|Malaquías 3:10|Prometió abrir las ventanas de los cielos.
+2|F|Malaquías anunció que Dios enviaría a Moisés el profeta antes del día de Jehová.|Malaquías 4:5|Anunció que enviaría a Elías el profeta.
+1|F|Zacarías es el último libro del Antiguo Testamento.|Malaquías 4|El último libro es Malaquías.
+0|F|Jesús nació en Nazaret.|Mateo 2:1|Nació en Belén de Judea; Nazaret fue el pueblo donde se crió.
+0|F|Jesús nació en un palacio de Jerusalén.|Lucas 2:7|Nació en Belén y lo acostaron en un pesebre.
+0|F|Los magos le ofrecieron a Jesús oro, plata y mirra.|Mateo 2:11|Le ofrecieron oro, incienso y mirra.
+1|F|La Biblia dice que los magos que visitaron a Jesús eran tres.|Mateo 2:1|Solo dice «unos magos»; los regalos eran tres.
+1|F|Un ángel avisó a José en sueños que huyera a Babilonia con el niño y su madre.|Mateo 2:13|Le avisó que huyera a Egipto, porque Herodes buscaba al niño para matarlo.
+1|F|Herodes mandó matar a todos los niños de Belén menores de cinco años.|Mateo 2:16|Fue a los de dos años para abajo.
+1|F|El ángel que anunció a María que sería madre de Jesús fue Miguel.|Lucas 1:26|Fue el ángel Gabriel, enviado a Nazaret.
+1|F|Los ángeles anunciaron el nacimiento de Jesús a unos sacerdotes que servían en el templo de noche.|Lucas 2:8|Se lo anunciaron a unos pastores que cuidaban su ganado de noche.
+2|V|Cuando María saludó a Elisabet, la criatura saltó en el vientre de Elisabet.|Lucas 1:41|Era Juan el Bautista, que aún no había nacido.
+2|V|Simeón, un hombre justo, esperaba la consolación de Israel.|Lucas 2:25|El Espíritu Santo estaba sobre él.
+1|V|A los doce años, Jesús fue hallado en el templo, sentado en medio de los maestros.|Lucas 2:46|Los oía y les hacía preguntas.
+1|F|Jesús tenía unos cincuenta años cuando comenzó su ministerio.|Lucas 3:23|Tenía como treinta años.
+1|F|Juan el Bautista vestía ropa de seda y comía pan y pescado.|Mateo 3:4|Vestía de pelo de camello y comía langostas y miel silvestre.
+0|F|Pedro fue quien bautizó a Jesús.|Mateo 3:13|Lo bautizó Juan el Bautista, en el Jordán.
+0|V|Cuando Jesús fue bautizado, el Espíritu de Dios descendió sobre él como paloma.|Mateo 3:16|Los cielos se abrieron.
+0|F|Jesús ayunó tres días en el desierto antes de ser tentado.|Mateo 4:2|Ayunó cuarenta días y cuarenta noches.
+1|V|Jesús respondió al tentador: «No con solo el pan vivirá el hombre».|Mateo 4:4|Citó lo que está escrito.
+0|F|Pedro y Andrés eran recaudadores de impuestos cuando Jesús los llamó.|Mateo 4:18|Eran pescadores: echaban la red en el mar de Galilea.
+0|F|Jesús escogió a siete apóstoles.|Lucas 6:13|Escogió a doce.
+1|F|Mateo era pescador en el mar de Galilea.|Mateo 9:9|Era cobrador de impuestos y estaba sentado al banco.
+2|F|A Jacobo y a Juan, hijos de Zebedeo, Jesús los apellidó «Boanerges», que significa «hijos de la luz».|Marcos 3:17|Significa «hijos del trueno».
+2|V|Entre los doce apóstoles había un Simón llamado el Celador (Zelote).|Lucas 6:15|Y otro Simón era Pedro.
+2|F|Andrés, uno de los apóstoles, era hermano de Juan.|Juan 1:40|Era hermano de Simón Pedro.
+0|V|Jesús enseñó el Padrenuestro: «Padre nuestro que estás en los cielos».|Mateo 6:9|Es la oración que enseñó a sus discípulos.
+0|V|Jesús enseñó a amar a los enemigos y orar por quienes nos persiguen.|Mateo 5:44|Es parte del Sermón del monte.
+1|V|Jesús dijo que nadie puede servir a dos señores: a Dios y a las riquezas.|Mateo 6:24|«Mammón» significa riquezas.
+1|V|Jesús dijo que mirásemos las aves del cielo: no siembran ni siegan, y el Padre celestial las alimenta.|Mateo 6:26|Y que valemos más que ellas.
+1|V|Jesús dijo a sus discípulos: «Vosotros sois la luz del mundo».|Mateo 5:14|Una ciudad sobre un monte no se puede esconder.
+2|V|Jesús comparó a quien oye sus palabras y las practica con un hombre prudente que edificó su casa sobre la peña.|Mateo 7:24|El insensato edificó sobre la arena.
+1|V|Jesús dijo que con fe como un grano de mostaza se podría decir a un monte «pásate de aquí allá».|Mateo 17:20|Y nada sería imposible.
+1|F|Jesús dijo que hay que perdonar hasta siete veces, y no más.|Mateo 18:22|Dijo: hasta setenta veces siete.
+1|V|Jesús dijo que donde dos o tres se reúnen en su nombre, allí está él en medio.|Mateo 18:20|Es una promesa de su presencia.
+0|V|Jesús dijo: «Dejad a los niños venir a mí, porque de los tales es el reino de los cielos».|Mateo 19:14|Los discípulos querían impedirlo.
+1|F|Jesús dijo que es más fácil que un elefante pase por el ojo de una aguja que un rico entre al reino de Dios.|Marcos 10:25|Habló de un camello.
+1|V|Jesús invitó: «Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar».|Mateo 11:28|Es una invitación al descanso.
+2|V|Jesús dijo que los cabellos de nuestra cabeza están todos contados.|Lucas 12:7|Por eso no debemos temer.
+1|V|Cuando le preguntaron sobre el tributo, Jesús dijo: «Pagad a César lo que es de César, y a Dios lo que es de Dios».|Mateo 22:21|Les mostró la moneda con la imagen del César.
+1|V|Jesús dijo que el primer mandamiento es amar al Señor con todo el corazón, el alma y la mente.|Mateo 22:37|El segundo es amar al prójimo.
+1|V|Jesús dijo: «Un mandamiento nuevo os doy: que os améis unos a otros».|Juan 13:34|Lo dijo en la última cena.
+0|V|Jesús dijo: «Yo soy el camino, y la verdad, y la vida».|Juan 14:6|Nadie viene al Padre sino por él.
+1|V|Jesús dijo: «Yo soy el pan de vida».|Juan 6:35|Quien viene a él nunca tendrá hambre.
+1|V|Jesús dijo: «Yo soy la vid, vosotros los pámpanos».|Juan 15:5|Sin él nada podemos hacer.
+1|V|A los acusadores de una mujer, Jesús les dijo: «El que de vosotros esté sin pecado, arroje la primera piedra».|Juan 8:7|Uno a uno se fueron.
+2|F|Jesús dijo que en la casa de su Padre hay pocas moradas.|Juan 14:2|Dijo que hay muchas moradas.
+1|V|Jesús dijo: «Yo soy el buen pastor: el buen pastor su vida da por las ovejas».|Juan 10:11|Dijo también que sus ovejas oyen su voz.
+0|V|Juan 3:16 dice que Dios dio a su Hijo unigénito para que todo el que cree en él no se pierda.|Juan 3:16|Y tenga vida eterna.
+1|V|Los discípulos le pidieron a Jesús: «Señor, enséñanos a orar».|Lucas 11:1|Así les enseñó el Padrenuestro.
+1|F|En la parábola de las diez vírgenes, siete eran prudentes y tres insensatas.|Mateo 25:2|Cinco eran prudentes y cinco insensatas.
+2|F|En la parábola de los talentos, el siervo temeroso escondió su talento en el techo de su casa.|Mateo 25:25|Lo escondió en la tierra.
+1|F|En la parábola del hijo pródigo, el hijo mayor pidió a su padre la parte de la hacienda que le correspondía.|Lucas 15:12|Lo pidió el hijo menor, y después la malgastó lejos de casa.
+1|F|Cuando el hijo pródigo volvió, su padre no quiso recibirlo.|Lucas 15:20|Su padre corrió, se echó sobre su cuello y lo besó.
+1|F|En la parábola de la oveja perdida, el pastor tenía cincuenta ovejas.|Lucas 15:4|Tenía cien y dejó noventa y nueve para buscar la perdida.
+2|F|En la parábola de la moneda perdida, la mujer tenía cien dracmas.|Lucas 15:8|Tenía diez dracmas.
+1|V|Jesús dijo que el grano de mostaza es la más pequeña de todas las semillas.|Mateo 13:31-32|Pero cuando crece, llega a ser mayor que las demás plantas.
+1|F|En la parábola del sembrador, la semilla que cayó junto al camino la comieron los perros.|Mateo 13:4|La comieron las aves.
+1|F|En la parábola del fariseo y el publicano, el fariseo oraba: «Dios, sé propicio a mí pecador».|Lucas 18:13|Así oraba el publicano, sin atreverse ni a alzar los ojos.
+2|V|Jesús habló de un mendigo llamado Lázaro, lleno de llagas, a la puerta de un rico.|Lucas 16:20|Es una parábola sobre el rico y Lázaro.
+1|F|En la parábola del buen samaritano, el sacerdote fue el primero en ayudar al herido.|Lucas 10:33|El sacerdote y el levita pasaron de largo; ayudó el samaritano.
+2|V|En la parábola de los obreros de la viña, el dueño acordó con ellos un denario al día.|Mateo 20:2|Los obreros llegaron a distintas horas.
+2|V|Jesús dijo que el reino de los cielos es como un mercader que vendió todo para comprar una preciosa perla.|Mateo 13:46|Así de valioso es el reino.
+2|V|Jesús dijo que antes de edificar una torre hay que calcular el costo.|Lucas 14:28|Era una enseñanza sobre seguirlo con compromiso.
+0|V|Jesús caminó sobre el mar de Galilea.|Mateo 14:25|Lo hizo en la cuarta vigilia de la noche.
+1|F|Juan caminó sobre el agua hacia Jesús, pero se hundió cuando tuvo miedo.|Mateo 14:29|Fue Pedro quien caminó sobre el agua y empezó a hundirse.
+1|F|En la multiplicación de los cinco mil, Jesús usó siete panes y tres peces.|Mateo 14:17|Fueron cinco panes y dos peces.
+1|F|Después de alimentar a los cinco mil, sobraron siete cestas de pedazos.|Mateo 14:20|Sobraron doce cestas. Siete cestas sobraron cuando alimentó a los cuatro mil.
+0|V|Jesús convirtió el agua en vino en una boda en Caná.|Juan 2:1-11|Fue su primer milagro, según Juan.
+2|F|En las bodas de Caná, Jesús convirtió en vino el agua de doce tinajas.|Juan 2:6|Eran seis tinajas de piedra.
+1|V|Jesús calmó la tempestad diciendo al mar: «Calla, enmudece».|Marcos 4:39|Y se hizo grande bonanza.
+1|V|El hombre poseído por espíritus dijo que se llamaba Legión, porque eran muchos.|Marcos 5:9|Jesús sacó a los espíritus de él.
+2|V|Jesús resucitó a la hija de Jairo diciéndole «Talita cumi», que significa «Muchacha, levántate».|Marcos 5:41-42|La niña tenía doce años.
+1|V|La mujer enferma de flujo de sangre fue sanada al tocar el vestido de Jesús.|Marcos 5:27|Había oído hablar de él.
+1|V|Cuatro hombres no podían entrar por la multitud, y descubrieron el techo para bajar a su amigo paralítico delante de Jesús.|Marcos 2:4|Jesús vio su fe.
+2|V|Jesús resucitó al joven hijo de una viuda en Naín diciéndole: «Mancebo, a ti digo, levántate».|Lucas 7:14|Tocó el féretro y los que lo llevaban se detuvieron.
+1|V|Cuando Jesús resucitó a Lázaro, clamó a gran voz: «Lázaro, ven fuera».|Juan 11:43|Lázaro salió atado con vendas.
+0|V|Jesús lloró ante la tumba de su amigo Lázaro.|Juan 11:35|Es uno de los versículos más cortos de la Biblia.
+2|F|Lázaro vivía en Betania con sus hermanas Marta y Salomé.|Juan 11:1|Sus hermanas eran Marta y María.
+1|F|Jesús sanó a un ciego mandándolo a lavarse en el río Jordán.|Juan 9:7|Lo mandó a lavarse en el estanque de Siloé.
+2|F|El hombre al que Jesús sanó junto al estanque llevaba veinte años enfermo.|Juan 5:5|Llevaba treinta y ocho años enfermo.
+2|F|El ciego Bartimeo gritaba: «Jesús, Hijo de Abraham, ten misericordia de mí».|Marcos 10:47|Gritaba «Hijo de David».
+1|V|Zaqueo subió a un árbol para ver a Jesús.|Lucas 19:5|Jesús le dijo que se quedaría en su casa.
+2|F|De los diez leprosos que Jesús sanó, los diez volvieron a dar gloria a Dios.|Lucas 17:15|Solo uno volvió, y era samaritano.
+1|V|Jesús echó del templo a los vendedores con un azote de cuerdas.|Juan 2:15|Y derramó el dinero de los cambistas.
+2|V|Natanael preguntó: «¿De Nazaret puede haber algo de bueno?».|Juan 1:46|Felipe le respondió: «Ven y ve».
+1|V|Juan el Bautista dijo de Jesús: «He aquí el Cordero de Dios, que quita el pecado del mundo».|Juan 1:29|Lo dijo al verlo venir.
+1|F|Nicodemo fue a ver a Jesús al mediodía.|Juan 3:2|Fue de noche.
+2|V|Jesús conversó con una mujer samaritana junto a un pozo y le pidió de beber.|Juan 4:7|Le habló del agua viva.
+2|V|María de Betania ungió los pies de Jesús con nardo y los secó con sus cabellos.|Juan 12:3|La casa se llenó del olor.
+1|V|Cuando Jesús entró a Jerusalén, la gente tomó ramos de palmas y gritó «¡Hosanna!».|Juan 12:13|Lo recibían como Rey de Israel.
+1|V|Jesús lavó los pies de sus discípulos.|Juan 13:5|Lo hizo con una toalla y un lebrillo con agua.
+2|F|Jesús fue transfigurado delante de Pedro, Andrés y Felipe en un monte alto.|Marcos 9:2|Los testigos fueron Pedro, Jacobo y Juan.
+2|V|Jesús envió a los doce de dos en dos y les dio potestad sobre los espíritus inmundos.|Marcos 6:7|Así comenzó a enviarlos.
+2|F|Además de los doce, Jesús designó otros cien y los envió de dos en dos.|Lucas 10:1|Designó otros setenta.
+2|V|Una viuda pobre echó dos blancas en el arca de las ofrendas.|Marcos 12:42|Jesús dijo que dio más que todos.
+2|V|En Betania, en casa de Simón el leproso, una mujer quebró un alabastro de nardo sobre la cabeza de Jesús.|Marcos 14:3|Era un perfume de mucho precio.
+2|V|Entre los hermanos de Jesús que nombraron en Nazaret estaban Jacobo, José, Simón y Judas.|Mateo 13:55|Lo dijeron al preguntar si no era el hijo del carpintero.
+0|F|Judas traicionó a Jesús por cien monedas de oro.|Mateo 26:15|Fueron treinta piezas de plata.
+1|V|Judas identificó a Jesús con un beso.|Mateo 26:48|Había dado esa señal a los que venían a prenderlo.
+1|V|Jesús oró en el huerto de Getsemaní antes de ser arrestado.|Mateo 26:36|Pidió a sus discípulos que se sentaran mientras oraba.
+2|V|En su agonía, el sudor de Jesús fue como grandes gotas de sangre.|Lucas 22:44|Oraba más intensamente.
+0|F|Pedro negó a Jesús una sola vez.|Mateo 26:75|Lo negó tres veces, como Jesús le había dicho.
+1|V|Después de la tercera negación, el Señor se volvió y miró a Pedro.|Lucas 22:61|Pedro lloró amargamente.
+1|V|Pilato soltó a Barrabás y entregó a Jesús para ser crucificado.|Mateo 27:26|Antes lo azotó.
+1|F|A Simón Pedro lo obligaron a llevar la cruz de Jesús.|Marcos 15:21|Obligaron a llevarla a Simón de Cirene, padre de Alejandro y de Rufo.
+1|V|En la cruz, Jesús dijo: «Padre, perdónalos, porque no saben lo que hacen».|Lucas 23:34|Mientras repartían sus vestidos.
+1|V|Jesús le dijo al ladrón arrepentido: «Hoy estarás conmigo en el paraíso».|Lucas 23:43|El ladrón le había pedido que se acordara de él.
+2|V|El centurión que vio morir a Jesús dijo: «Verdaderamente este hombre era el Hijo de Dios».|Marcos 15:39|Vio cómo expiró.
+2|V|José de Arimatea, senador noble, pidió a Pilato el cuerpo de Jesús.|Marcos 15:43|Esperaba el reino de Dios.
+0|F|Jesús resucitó al séptimo día después de su muerte.|Mateo 28:6|Resucitó al tercer día, como dijo.
+1|V|María Magdalena reconoció a Jesús resucitado cuando él la llamó por su nombre.|Juan 20:16|Ella le dijo: «¡Rabboni!».
+1|F|Tomás creyó en la resurrección apenas se lo contaron los demás discípulos.|Juan 20:25|Dijo que no creería sin ver las marcas de los clavos.
+1|V|Tomás exclamó ante Jesús resucitado: «¡Señor mío, y Dios mío!».|Juan 20:28|Ya había visto sus manos y su costado.
+2|F|Los discípulos pescaron ciento cincuenta y tres peces grandes y la red se rompió.|Juan 21:11|La red no se rompió, aunque eran tantos.
+1|V|Jesús le preguntó tres veces a Pedro «¿me amas?» y le dijo «Apacienta mis ovejas».|Juan 21:17|Pedro se entristeció la tercera vez.
+2|F|Pedro le cortó la oreja a un soldado romano en el huerto.|Juan 18:10|Se la cortó a Malco, siervo del sumo sacerdote.
+1|V|Jesús ordenó a sus discípulos: «Id por todo el mundo; predicad el evangelio a toda criatura».|Marcos 16:15|Es la Gran Comisión.
+1|V|Jesús mandó bautizar en el nombre del Padre, y del Hijo, y del Espíritu Santo.|Mateo 28:19|Y hacer discípulos a todas las naciones.
+2|V|Dos discípulos caminaban a Emaús con Jesús resucitado sin reconocerlo.|Lucas 24:13-16|Emaús estaba a sesenta estadios de Jerusalén.
+1|F|El Evangelio de Mateo comienza con las palabras «En el principio era el Verbo».|Juan 1:1|Así comienza el Evangelio de Juan.
+0|V|Jesús subió al cielo mientras sus discípulos lo miraban.|Hechos 1:9|Una nube lo recibió y lo quitó de sus ojos.
+1|F|El apóstol que reemplazó a Judas Iscariote fue Bernabé.|Hechos 1:26|Fue Matías; lo eligieron echando suertes.
+1|V|Jesús dijo a sus discípulos: «Me seréis testigos en Jerusalén, en toda Judea, en Samaria y hasta lo último de la tierra».|Hechos 1:8|Lo dijo poco antes de subir al cielo.
+1|F|En Pentecostés, el Espíritu Santo descendió sobre los discípulos como una paloma.|Hechos 2:3|Aparecieron lenguas como de fuego sobre cada uno.
+1|F|El día de Pentecostés se añadieron a la iglesia unas trescientas personas.|Hechos 2:41|Se añadieron unas tres mil personas.
+1|F|Pedro y Juan sanaron a un ciego que pedía limosna en la puerta del templo llamada la Hermosa.|Hechos 3:2|Sanaron a un hombre cojo de nacimiento.
+2|F|Bernabé significa «hijo de la paz».|Hechos 4:36|Significa «hijo de consolación».
+1|V|Ananías cayó muerto después de mentir a Pedro sobre el dinero de la venta de su campo.|Hechos 5:5|Un gran temor vino sobre todos.
+2|V|Esteban fue uno de los siete varones elegidos para servir a las viudas.|Hechos 6:5|Estaba lleno de fe y del Espíritu Santo.
+1|F|A Esteban lo mataron a espada.|Hechos 7:59|Lo apedrearon, y él oró: «Señor Jesús, recibe mi espíritu».
+1|F|Felipe bautizó a un eunuco egipcio que volvía de Jerusalén.|Hechos 8:27|Era un eunuco etíope, tesorero de la reina Candace.
+0|F|Saulo se encontró con Jesús camino a Jerusalén.|Hechos 9:3|Fue cerca de Damasco.
+1|V|Pablo escapó de Damasco cuando los discípulos lo bajaron por el muro en una espuerta.|Hechos 9:25|Lo hicieron de noche.
+2|F|Pedro resucitó a Tabita en la ciudad de Antioquía.|Hechos 9:36|Fue en Jope; Tabita también se llamaba Dorcas.
+2|F|El centurión Cornelio vivía en Antioquía.|Hechos 10:1|Vivía en Cesarea.
+1|V|Pedro vio un gran lienzo que bajaba del cielo, atado por los cuatro cabos.|Hechos 10:11|Era una visión sobre los animales y los gentiles.
+0|F|A los discípulos se les llamó cristianos por primera vez en Roma.|Hechos 11:26|Fue en Antioquía.
+2|F|Herodes mató a espada a Juan, hermano de Jacobo.|Hechos 12:2|Mató a Jacobo, hermano de Juan.
+1|V|Un ángel despertó a Pedro en la cárcel y las cadenas se le cayeron de las manos.|Hechos 12:7|Una luz resplandeció en la prisión.
+2|F|La criada que reconoció la voz de Pedro en la puerta se llamaba Dorcas.|Hechos 12:13|Se llamaba Rode.
+2|F|En Listra, la gente llamó Mercurio a Bernabé y Júpiter a Pablo.|Hechos 14:12|Llamaron Júpiter a Bernabé y Mercurio a Pablo, porque Pablo llevaba la palabra.
+2|F|Timoteo era hijo de un padre judío y de una madre griega.|Hechos 16:1|Su madre era una mujer judía creyente y su padre era griego.
+1|F|Lidia, a quien Pablo conoció en Filipos, vendía perfumes.|Hechos 16:14|Vendía púrpura y era de Tiatira.
+1|F|En la cárcel de Filipos, un incendio abrió las puertas y soltó las cadenas de los presos.|Hechos 16:26|Fue un gran terremoto.
+1|V|A su carcelero, Pablo y Silas le dijeron: «Cree en el Señor Jesucristo, y serás salvo tú, y tu casa».|Hechos 16:31|Aquella misma noche se bautizó.
+2|V|Los de Berea examinaban cada día las Escrituras para comprobar lo que Pablo decía.|Hechos 17:11|Por eso fueron llamados más nobles que los de Tesalónica.
+2|F|El altar que Pablo vio en Atenas tenía la inscripción «Al Dios Todopoderoso».|Hechos 17:23|Decía «Al Dios no conocido».
+1|F|Pablo, Aquila y Priscila se dedicaban a la pesca.|Hechos 18:3|Su oficio era hacer tiendas.
+2|F|Apolos era un judío elocuente, natural de Atenas.|Hechos 18:24|Era natural de Alejandría.
+2|V|En Éfeso la gente gritaba: «¡Grande es Diana de los efesios!».|Hechos 19:28|Se enojaron porque el evangelio afectaba su negocio.
+2|F|Un joven llamado Eutico cayó de una ventana mientras Pedro predicaba en Troas.|Hechos 20:9|Era Pablo quien hablaba largamente; Eutico se había dormido.
+1|V|Pablo citó estas palabras de Jesús: «Más bienaventurada cosa es dar que recibir».|Hechos 20:35|Lo dijo a los ancianos de Éfeso.
+1|F|Pablo nació en Jerusalén.|Hechos 22:3|Nació en Tarso de Cilicia y se crió en Jerusalén, a los pies de Gamaliel.
+2|F|El gobernador Félix le dijo a Pablo: «Por poco me persuades a ser cristiano».|Hechos 26:28|Se lo dijo el rey Agripa.
+2|F|En la nave que naufragó con Pablo iban cien personas.|Hechos 27:37|Iban doscientas setenta y seis.
+1|F|Pablo naufragó en la isla de Chipre.|Hechos 28:1|Naufragó en Malta (Melita).
+1|F|Cuando una víbora mordió a Pablo, murió de inmediato.|Hechos 28:5|La sacudió en el fuego y no sufrió ningún mal.
+2|F|Pablo estuvo cinco años en Roma en su casa de alquiler.|Hechos 28:30|Estuvo dos años enteros.
+1|F|Romanos 3:23 dice que solo algunos pecaron y están destituidos de la gloria de Dios.|Romanos 3:23|Dice que todos pecaron.
+1|V|Romanos 6:23 dice que la paga del pecado es muerte, pero la dádiva de Dios es vida eterna.|Romanos 6:23|La vida eterna es en Cristo Jesús.
+1|V|Romanos 8:28 dice que a los que aman a Dios todas las cosas les ayudan a bien.|Romanos 8:28|Son los que conforme a su propósito son llamados.
+2|V|Pablo escribió que nada nos podrá apartar del amor de Dios: ni la muerte, ni la vida, ni lo alto, ni lo bajo.|Romanos 8:38-39|Lo dijo en Romanos 8.
+1|F|Pablo escribió que, de la fe, la esperanza y el amor, el mayor es la fe.|1 Corintios 13:13|Escribió que el mayor es el amor (la RV 1909 dice «caridad»).
+2|F|Pablo dijo que Cristo apareció a más de cien hermanos a la vez.|1 Corintios 15:6|Dijo que apareció a más de quinientos.
+2|F|Pablo dijo que cinco veces recibió cuarenta azotes de los judíos.|2 Corintios 11:24|Recibió cuarenta azotes menos uno.
+2|V|Pablo dijo que le fue dado un aguijón en su carne.|2 Corintios 12:7|Era un mensajero de Satanás para que no se enaltezca.
+1|V|El Señor le dijo a Pablo: «Bástate mi gracia».|2 Corintios 12:9|Porque su poder se perfecciona en la debilidad.
+1|V|Pablo escribió que Dios ama al dador alegre.|2 Corintios 9:7|No con tristeza ni por necesidad.
+1|F|Entre el fruto del Espíritu que enumera Pablo está la sabiduría.|Gálatas 5:22-23|Enumera caridad, gozo, paz, tolerancia, benignidad, bondad, fe, mansedumbre y templanza.
+2|F|Pablo subió a Jerusalén tres años después de su conversión y estuvo un año con Pedro.|Gálatas 1:18|Estuvo con Pedro quince días.
+1|V|Pablo escribió: «Todo lo que el hombre sembrare, eso también segará».|Gálatas 6:7|Y añadió que Dios no puede ser burlado.
+1|F|Pablo dice que la espada del Espíritu es la fe.|Efesios 6:17|Dice que es la palabra de Dios.
+1|F|Pablo escribió que somos salvos por nuestras obras y no por gracia.|Efesios 2:8|Dice que por gracia somos salvos por la fe, y que es don de Dios.
+1|V|Pablo escribió: «Todo lo puedo en Cristo que me fortalece».|Filipenses 4:13|Lo escribió desde la cárcel.
+1|V|Pablo escribió: «Gozaos en el Señor siempre: otra vez digo: Que os gocéis».|Filipenses 4:4|Lo escribió estando preso.
+1|F|Pablo describe a Lucas como «el soldado amado».|Colosenses 4:14|Lo llama «el médico amado».
+2|V|Pablo le pidió a Timoteo que le llevara el capote que había dejado en Troas, en casa de Carpo.|2 Timoteo 4:13|Y también los libros, sobre todo los pergaminos.
+1|V|Pablo escribió a Timoteo que toda Escritura es inspirada divinamente.|2 Timoteo 3:16|Y útil para enseñar, redargüir, corregir e instruir.
+2|F|La fe de Timoteo vivió primero en su abuela Eunice y su madre Loida.|2 Timoteo 1:5|Fue al revés: su abuela Loida y su madre Eunice.
+1|V|Pablo le dijo a Timoteo que nadie tuviera en poco su juventud.|1 Timoteo 4:12|Debía ser ejemplo de los fieles.
+2|V|Pablo le aconsejó a Timoteo usar un poco de vino por causa de su estómago.|1 Timoteo 5:23|Y de sus continuas enfermedades.
+1|F|La Biblia dice que «el dinero es la raíz de todos los males».|1 Timoteo 6:10|Dice que el amor al dinero es la raíz de todos los males.
+2|F|Pablo dejó a Tito en Chipre para que corrigiera lo que faltaba y pusiera ancianos en las ciudades.|Tito 1:5|Lo dejó en Creta.
+2|V|Pablo pidió a Filemón que recibiera a Onésimo como a un hermano amado, y no ya como siervo.|Filemón 16|Onésimo era su siervo.
+1|V|Hebreos define la fe como la sustancia de las cosas que se esperan.|Hebreos 11:1|Y la demostración de las cosas que no se ven.
+1|V|Hebreos dice que por la fe Enoc fue traspuesto para no ver muerte.|Hebreos 11:5|Había agradado a Dios.
+2|V|Hebreos dice que por fe Moisés rehusó ser llamado hijo de la hija del faraón.|Hebreos 11:24|Lo hizo siendo ya adulto.
+2|V|Hebreos menciona a Rahab entre los ejemplos de fe.|Hebreos 11:31|Recibió a los espías con paz.
+1|V|Hebreos dice que Jesucristo es el mismo ayer, y hoy, y por los siglos.|Hebreos 13:8|Es una frase muy citada.
+1|V|Hebreos compara la palabra de Dios con una espada de dos filos.|Hebreos 4:12|Dice que es viva y eficaz.
+2|V|Hebreos dice que está establecido que los hombres mueran una vez, y después el juicio.|Hebreos 9:27|Está en Hebreos 9.
+1|F|Santiago dice que la fe sin obras es suficiente para salvarse.|Santiago 2:26|Dice que la fe sin obras es muerta.
+2|V|Santiago compara la lengua con un pequeño fuego que enciende un gran bosque.|Santiago 3:5|Es un miembro pequeño que se gloría de grandes cosas.
+2|F|Santiago dice que Elías oró para que no lloviera y no llovió durante siete años.|Santiago 5:17|No llovió durante tres años y seis meses.
+1|V|Santiago aconseja ser pronto para oír, tardío para hablar y tardío para airarse.|Santiago 1:19|Lo escribió a sus hermanos amados.
+1|F|Pedro compara al diablo con una serpiente que acecha en silencio.|1 Pedro 5:8|Lo compara con un león rugiente.
+1|V|Pedro escribió: «Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros».|1 Pedro 5:7|Es una invitación a confiar en Dios.
+2|V|Pedro escribió que para el Señor un día es como mil años, y mil años como un día.|2 Pedro 3:8|Dice que el Señor no tarda su promesa.
+2|F|Pedro dijo que Dios guardó a Noé, pregonero de justicia, con otras tres personas.|2 Pedro 2:5|Lo guardó con otras siete personas: en total eran ocho.
+0|V|La Biblia dice que Dios es amor.|1 Juan 4:8|Lo dice 1 Juan.
+1|V|1 Juan dice que si confesamos nuestros pecados, Dios es fiel y justo para perdonarnos.|1 Juan 1:9|Y limpiarnos de toda maldad.
+1|V|1 Juan dice: «Nosotros le amamos a él, porque él nos amó primero».|1 Juan 4:19|El amor de Dios es lo primero.
+2|V|En su tercera carta, Juan dice que no tiene mayor gozo que oír que sus hijos andan en la verdad.|3 Juan 4|Se la escribió a Gayo.
+2|V|En su segunda carta, Juan dice que prefería hablar «boca a boca» antes que escribir con papel y tinta.|2 Juan 12|Quería que su gozo fuera cumplido.
+2|V|Judas menciona que el arcángel Miguel contendía con el diablo por el cuerpo de Moisés.|Judas 9|Miguel dijo: «El Señor te reprenda».
+2|V|Judas dice que Enoc fue el séptimo desde Adán.|Judas 14|Y que profetizó sobre la venida del Señor.
+0|F|El libro de Apocalipsis fue escrito por el apóstol Pablo.|Apocalipsis 1:9|Lo escribió Juan, desde la isla de Patmos.
+1|F|Juan recibió la visión del Apocalipsis en la isla de Creta.|Apocalipsis 1:9|Estaba en la isla de Patmos.
+1|F|En su primera visión, Juan vio doce candeleros de oro.|Apocalipsis 1:12|Vio siete candeleros de oro, que representan a las siete iglesias.
+2|V|Jesús dijo a la iglesia en Esmirna: «Sé fiel hasta la muerte, y yo te daré la corona de la vida».|Apocalipsis 2:10|Les anunció tribulación de diez días.
+1|V|Jesús dice en Apocalipsis: «He aquí, yo estoy a la puerta y llamo».|Apocalipsis 3:20|Si alguien abre, entrará a cenar con él.
+2|F|A la iglesia de Sardis se le dijo que era tibia, ni fría ni caliente.|Apocalipsis 3:16|Se le dijo a la iglesia de Laodicea.
+2|F|Los cuatro seres vivientes del cielo tenían cuatro alas cada uno y estaban llenos de ojos.|Apocalipsis 4:8|Tenían seis alas cada uno.
+2|V|Un anciano dijo a Juan: «He aquí el león de la tribu de Judá ha vencido para abrir el libro».|Apocalipsis 5:5|El libro estaba sellado con siete sellos.
+1|F|Cuando el Cordero abrió los primeros sellos, aparecieron siete jinetes.|Apocalipsis 6:1-8|Aparecieron cuatro jinetes: el primero iba en un caballo blanco.
+2|F|El número total de los sellados de las tribus de Israel fue de doce mil.|Apocalipsis 7:4|Fueron ciento cuarenta y cuatro mil, doce mil por tribu.
+1|F|Apocalipsis dice que el número de la bestia es setecientos setenta y siete.|Apocalipsis 13:18|Dice que es seiscientos sesenta y seis: número de hombre.
+1|V|El Apocalipsis llama a la serpiente antigua «Diablo y Satanás».|Apocalipsis 12:9|Fue lanzado a la tierra con sus ángeles.
+2|V|El Apocalipsis menciona un lugar llamado en hebreo Armagedón.|Apocalipsis 16:16|Allí se congregan los reyes.
+1|V|En el Apocalipsis, el nombre en la vestidura de Jesús es «Rey de reyes y Señor de señores».|Apocalipsis 19:16|Lo lleva escrito en su muslo.
+0|V|Apocalipsis dice que Dios enjugará toda lágrima y que la muerte no será más.|Apocalipsis 21:4|Tampoco habrá llanto, ni clamor, ni dolor.
+2|F|Las doce puertas de la nueva Jerusalén eran de oro macizo.|Apocalipsis 21:21|Cada puerta era una sola perla.
+2|F|En la nueva Jerusalén está el árbol de la vida, que da siete frutos, uno cada día.|Apocalipsis 22:2|Da doce frutos, uno cada mes.
+1|V|Jesús dice en el Apocalipsis: «Yo soy el Alfa y la Omega, el principio y el fin».|Apocalipsis 22:13|También: el primero y el postrero.
+2|V|Juan vio la santa ciudad, la nueva Jerusalén, descender del cielo como una esposa ataviada para su marido.|Apocalipsis 21:2|Descendía de parte de Dios.
+2|V|El profeta Abdías anunció el juicio de Dios contra Edom.|Abdías 1|Edom era la nación de los descendientes de Esaú.
+2|F|Abdías es el libro más largo del Antiguo Testamento.|Abdías 21|Tiene un solo capítulo de veintiún versículos: es el más corto del Antiguo Testamento.
+2|V|Nahúm anunció el juicio de Dios contra la ciudad de Nínive.|Nahúm 1|Su libro comienza con «Carga de Nínive».
+2|V|Sofonías profetizó en tiempos del rey Josías.|Sofonías 1:1|Josías era hijo de Amón, rey de Judá.
+2|F|Sofonías dijo que el día de Jehová estaba todavía muy lejano.|Sofonías 1:14|Dijo que el día grande de Jehová está cercano y muy presuroso.
+2|V|Hageo animó al pueblo a reedificar la casa de Jehová.|Hageo 1:8|Era el templo: mientras tanto, la gente vivía en casas enmaderadas.
+2|F|Hageo anunció que la gloria del templo postrero sería menor que la del primero.|Hageo 2:9|Anunció que sería mayor, y que Dios daría paz en ese lugar.
+1|V|Pablo escribió a los tesalonicenses: «Orad sin cesar».|1 Tesalonicenses 5:17|Les pidió también estar siempre gozosos y dar gracias en todo.
+1|F|Pablo escribió a los tesalonicenses: «Apagad el Espíritu».|1 Tesalonicenses 5:19|Escribió: «No apaguéis el Espíritu».
+2|V|Pablo escribió que el día del Señor vendrá como ladrón de noche.|1 Tesalonicenses 5:2|Se lo escribió a los tesalonicenses.
+2|F|Pablo escribió a los tesalonicenses: «El que no quiera trabajar, que otros lo mantengan».|2 Tesalonicenses 3:10|Escribió: «Si alguno no quisiere trabajar, tampoco coma».`;
+let TFA=null;
+const tfAll=()=>TFA||(TFA=TFS.trim().split("\n").filter(Boolean).map(l=>{const p=l.split("|"),b=B2I[bookOf(p[3])],v=p[1]==="V";
+  return{l:+p[0],tf:1,a:v?"Verdadero":"Falso",d:[v?"Falso":"Verdadero"],t:p[2],x:p[4],r:p[3],b:b===undefined?5:b,id:"t"+(hstr(p[2])>>>0).toString(36),
+    q:`<span class="tfl">¿Verdadero o falso?</span>${esc(p[2])}`}}));
+const tfChap=r=>{const m=r.match(/^(.+?) (\d+)/);return m?m[1]+" "+m[2]:r};
+const tfRun=s=>{let m=1,c=1;for(let i=1;i<s.length;i++){c=s[i].a===s[i-1].a?c+1:1;if(c>m)m=c}return m};
+function tfPool(){
+  const all=tfAll(),pos=new Map((Array.isArray(D.tsn)?D.tsn:[]).map((id,i)=>[id,i])),out=[],refs=new Set(),chs=new Set();
+  const take=(l,ans,n)=>{ /* n afirmaciones del nivel l con esa respuesta: primero las no vistas, después las que hace más que no ves */
+    const p=all.filter(q=>q.l===l&&q.a===ans),c=[...shuffle(p.filter(q=>!pos.has(q.id))),...p.filter(q=>pos.has(q.id)).sort((x,y)=>pos.get(x.id)-pos.get(y.id))];let got=0;
+    for(const strict of[1,0])for(const q of c){if(got>=n)break;if(out.includes(q)||refs.has(q.r)||(strict&&chs.has(tfChap(q.r))))continue;out.push(q);refs.add(q.r);chs.add(tfChap(q.r));got++}};
+  const k=Math.random()<.5?1:2; /* 1 o 2 fáciles verdaderas (y las difíciles al revés): siempre 5 verdaderas y 5 falsas */
+  [[0,"Verdadero",k],[0,"Falso",3-k],[1,"Verdadero",2],[1,"Falso",2],[2,"Verdadero",3-k],[2,"Falso",k]].forEach(x=>take(...x));
+  const seq=()=>[0,1,2].flatMap(l=>shuffle(out.filter(q=>q.l===l)));
+  let s=seq();for(let i=0;i<40&&tfRun(s)>3;i++)s=seq();
+  return s}
+const TF_RULES=`<h3>✅ Verdadero o Falso</h3><p>Lees una <b>afirmación</b> y decides si es <b>verdadera</b> o <b>falsa</b>.</p><p>Cada acierto vale hasta <b>100 puntos</b>. Después de responder ves la explicación y el versículo, ¡así aprendes!</p><p>Son <b>10 afirmaciones</b>: la mitad verdaderas y la mitad falsas. No hay comodines.</p>`;
+function startTF(){
+  const qs=tfPool();
+  if(qs.length<MAXQ){toast("No se pudo armar la partida, intenta de nuevo");return}
+  const ids=new Set(qs.map(q=>q.id));D.tsn=[...(Array.isArray(D.tsn)?D.tsn:[]).filter(id=>!ids.has(id)),...ids].slice(-250);
+  startGame(qs.map(q=>Object.assign({},q)),"tf",{tl:D.set.time?Math.max(D.set.time,20):0})} /* leer la afirmación lleva un poco más: mínimo 20 s */
+function tfGo(){ /* la primera vez explica cómo se juega */
+  if(D.tfi){startTF();return}
+  modal(TF_RULES,[{t:"Volver",cls:"ghost"},{t:"¡A jugar!",cls:"gold",fn:()=>{D.tfi=1;sv();startTF()}}])}
+
 /* ---------- Arma el versículo: se reconstruye un versículo exacto (RV 1909) tocando las palabras en orden ----------
    Sirve para memorizar. Se muestra la cita y el versículo con huecos; abajo están las palabras que faltan, mezcladas, y hay que
    tocarlas en el orden correcto (una palabra equivocada resta puntos; «Pista» pone la siguiente). Tres niveles: en el Fácil ya están
@@ -4653,16 +5178,16 @@ function ask(){
   const d0=G.tor?Math.floor(G.i/TOR_N)*TOR_N:0,d1=G.tor?d0+TOR_N:G.qs.length; /* torneo: los puntitos son solo los de la ronda */
   const dots=G.qs.slice(d0,d1).map((_,j)=>{const i=d0+j;return`<i class="${i<G.i?(G.res[i]?"ok":"bad"):i===G.i?"cur":""}${lad&&(i===4||i===9)?" cp":""}"></i>`}).join("");
   const ring=tl?`<div class="ring" id="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="tr" cx="20" cy="20" r="16"/><circle class="pg" id="pg" cx="20" cy="20" r="16"/></svg><b id="rn">${tl}</b></div>`:"";
-  const lf=(online||rush||G.mode==="reto"||G.mode==="who")?"":`<div class="life"><button class="lf" data-k="f" ${G.life.f?"":"disabled"}><span>${ico(kids?"spark":"cut")}</span>${kids?"Ayuda":"50/50"}<em>${G.life.f}</em></button>${lad?`<button class="lf" data-k="p" ${G.life.p?"":"disabled"}><span>${ico("users")}</span>Público<em>${G.life.p}</em></button>`:tl?`<button class="lf" data-k="t" ${G.life.t?"":"disabled"}><span>${ico("timer")}</span>+10 s<em>${G.life.t}</em></button>`:""}<button class="lf" data-k="s" ${G.life.s&&(lad?G.sp[G.i]:G.spare.length)?"":"disabled"}><span>${ico("swap")}</span>${kids?"Otra":"Cambiar"}<em>${G.life.s}</em></button></div>`;
+  const lf=(online||rush||G.mode==="reto"||G.mode==="who"||G.mode==="tf")?"":`<div class="life"><button class="lf" data-k="f" ${G.life.f?"":"disabled"}><span>${ico(kids?"spark":"cut")}</span>${kids?"Ayuda":"50/50"}<em>${G.life.f}</em></button>${lad?`<button class="lf" data-k="p" ${G.life.p?"":"disabled"}><span>${ico("users")}</span>Público<em>${G.life.p}</em></button>`:tl?`<button class="lf" data-k="t" ${G.life.t?"":"disabled"}><span>${ico("timer")}</span>+10 s<em>${G.life.t}</em></button>`:""}<button class="lf" data-k="s" ${G.life.s&&(lad?G.sp[G.i]:G.spare.length)?"":"disabled"}><span>${ico("swap")}</span>${kids?"Otra":"Cambiar"}<em>${G.life.s}</em></button></div>`;
   const me=D.name||"Tú",vs=duel?`<div class="vs"><div class="p"><span class="${avCls(D.pic)}" style="--avc:${avc(me)}">${avIn(me,D.pic)}</span><b>${esc(me)}</b><span class="sc" id="my">${G.pts}</span></div><span class="x">VS</span><div class="p" id="rvp"><span class="av" style="--avc:${avc(G.rn)}">${esc(ini(G.rn))}</span><b>${esc(G.rn)}</b><span class="sc" id="rv">${G.rv}</span></div></div>`:"";
   const rl=rush&&G.i>0?Math.max(0,Tm.left):60;
   const bar=rush?`<div class="gtop"><button class="ibtn" id="ex" aria-label="Salir de la partida">✕</button><div class="rbar" role="timer" aria-label="Tiempo restante"><i id="gbar" style="width:${(rl/60*100).toFixed(1)}%"></i><b id="gtime">${Math.ceil(rl)}</b></div><div class="pill gold" id="sc">✅ ${G.ok}</div></div>`
     :`<div class="gtop"><button class="ibtn" id="ex" aria-label="Salir de la partida">✕</button><div class="dots" role="img" aria-label="${G.tor?torAria():"Pregunta "+(G.i+1)+" de "+G.n}">${dots}</div>${online?rxBtn()+chBtn():""}${duel||online?"":`<div class="pill gold" id="sc">⭐ ${G.pts}</div>`}</div>`;
   const rto=G.mode==="reto"&&G.rival?`<div class="live"><span>⚔️ Contra ${esc(G.rival.n)} · ${G.rival.p} pts (${G.rival.a}/10)</span></div>`:"";
   view(`${bar}${vs}${rto}${lad?ladBar():""}${online?'<div class="live" id="sb"></div>':""}
-  <div class="qcard" style="${catStyle(b)}"><div class="qhead"><div><span class="qn">${G.tor?torLbl():modeLabel(G)+" · "+(rush?"#"+(G.i+1):(G.i+1)+"/"+G.n)}</span>${q.who?(q.b>=4?"✝️ Nuevo Testamento":"📜 Antiguo Testamento"):b.e+" "+b.n}</div><div class="qrt">${Tts.ok?'<button type="button" class="spk" id="spk" aria-label="Escuchar la pregunta">🔊</button>':""}${ring}</div></div>${q.who?whoHTML(q,1):`<p class="q${q.cz?" cz":""}">${q.q}</p>`}</div>
+  <div class="qcard" style="${catStyle(b)}"><div class="qhead"><div><span class="qn">${G.tor?torLbl():modeLabel(G)+" · "+(rush?"#"+(G.i+1):(G.i+1)+"/"+G.n)}</span>${q.who?(q.b>=4?"✝️ Nuevo Testamento":"📜 Antiguo Testamento"):b.e+" "+b.n}</div><div class="qrt">${Tts.ok?'<button type="button" class="spk" id="spk" aria-label="Escuchar la pregunta">🔊</button>':""}${ring}</div></div>${q.who?whoHTML(q,1):`<p class="q${q.cz?" cz":q.tf?" tf":""}">${q.q}</p>`}</div>
   <div class="combo" id="cb" aria-live="polite">${G.combo>=3&&!rush?`<span>🔥 Racha de ${G.combo}</span>`:""}</div>
-  <div class="opts" role="group" aria-label="Respuestas">${G.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="ltr">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")}</div>${q.who?`<button type="button" class="btn ghost sm" id="clue">${whoBtn(1)}</button>`:""}${lf}${lad&&G.i>=1?`<button type="button" class="btn ghost sm" id="ret">💰 Retirarme con ${G.pts} pts</button>`:""}`,"play",kids?"kids":lad?"lad":"");
+  <div class="opts${q.tf?" tf":""}" role="group" aria-label="Respuestas">${G.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="ltr">${q.tf?(i?"✕":"✓"):"ABCD"[i]}</span><span>${o}</span></button>`).join("")}</div>${q.who?`<button type="button" class="btn ghost sm" id="clue">${whoBtn(1)}</button>`:""}${lf}${lad&&G.i>=1?`<button type="button" class="btn ghost sm" id="ret">💰 Retirarme con ${G.pts} pts</button>`:""}`,"play",kids?"kids":lad?"lad":"");
   $("#ex").onclick=confirmExit;
   $$(".opt").forEach(x=>x.onclick=()=>pick(+x.dataset.i));
   $$(".lf").forEach(x=>x.onclick=()=>useLife(x.dataset.k));
@@ -4697,8 +5222,8 @@ function pick(i){
   if(q.cz){const bl=$(".blank");if(bl){bl.textContent=q.a;bl.classList.add(good?"ok":"bad")}}
   if(G.mode==="lad")return ladPick(good,i,q);
   let gain=0,bonus=0;
-  if(good){G.combo++;G.best=Math.max(G.best,G.combo);D.combo=Math.max(D.combo||0,G.combo);
-    const tb=rush?0:G.tl?Math.round(Math.min(1,Tm.left/G.tl)*50):25;bonus=G.combo>=2?Math.min(5,G.combo-1)*10:0;gain=((q.who?WHO_PTS[Math.min(4,Math.max(0,(G.wn||1)-1))]:100+tb)+bonus)*torX();G.pts+=gain;G.ok++;Snd.play("ok");vib(30)}
+  if(good){G.combo++;G.best=Math.max(G.best,G.combo);if(!q.tf)D.combo=Math.max(D.combo||0,G.combo);
+    const tb=rush?0:G.tl?Math.round(Math.min(1,Tm.left/G.tl)*50):25;bonus=G.combo>=2?Math.min(5,G.combo-1)*10:0;gain=((q.who?WHO_PTS[Math.min(4,Math.max(0,(G.wn||1)-1))]:q.tf?60+Math.round(tb*.8):100+tb)+bonus)*torX();G.pts+=gain;G.ok++;Snd.play("ok");vib(30)}
   else{G.combo=0;Snd.play("bad");vib([60,40,60]);if(rush)Tm.left=Math.max(0,Tm.left-4)}
   G.res[G.i]=good?1:0;logAnswer(q,good);
   if(G.mode==="online"&&RM)RM.presence(G.tor?torPres():{score:G.pts,i:G.i+1});
@@ -4707,19 +5232,19 @@ function pick(i){
     G.adv=setTimeout(()=>{if(!G||G.over)return;G.i++;G.i<G.qs.length?ask():rushEnd()},good?420:950);return}
   if(good&&G.combo>=3)$("#cb").innerHTML=`<span>🔥 Racha de ${G.combo} · +${bonus}</span>`;else $("#cb").innerHTML="";
   const last=G.i+1>=G.n,rend=!!G.tor&&!last&&(G.i+1)%TOR_N===0,kid=G.mode==="kids",kt=kid?kidPick(KID_OK):"";
-  showSheet({good,q,kid,note:q.who&&good?`Lo adivinaste con ${G.wn} pista${G.wn>1?"s":""}.`:good&&torX()>1?"🔥 Final: ¡los puntos valen doble!":"",auto:kid?(D.set.kv?(good?kt+" "+q.a+".":"¡Casi! La respuesta es: "+q.a+"."):false):undefined,
+  showSheet({good,q,kid,note:q.tf?esc(q.x):q.who&&good?`Lo adivinaste con ${G.wn} pista${G.wn>1?"s":""}.`:good&&torX()>1?"🔥 Final: ¡los puntos valen doble!":"",auto:kid?(D.set.kv?(good?kt+" "+q.a+".":"¡Casi! La respuesta es: "+q.a+"."):false):undefined,
     title:kid?(good?`${kt} <b>+${gain}</b>`:"¡Casi! 💪"):good?`¡Correcto! <b>+${gain}</b>`:i<0?"¡Se acabó el tiempo!":"Incorrecto",
     btn:last?(G.tor?"Ver el podio":"Ver resultado"):rend?"Terminar la ronda":"Siguiente",btnCls:good?"green":"blue",next:()=>{G.i++;G.i<G.n?(rend?torBreak():ask()):endGame()}});
 }
 
 function countUp(el,to,ms=900){if(!el)return;if(REDUCED||!to){el.textContent=to;return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 function shareText(g){const n=g.mode==="rush"?g.res.length:g.n;
-  const nm={cloze:"Completa el versículo",who:"Adivina el personaje",reto:"Reto a un amigo",daily:"Desafío diario "+todayS(),mix:"Partida rápida",duel:"Duelo",online:g.tor?"Torneo con amigos":"Partida con amigos",rush:"Contrarreloj",rev:"Repaso de errores",kids:"Modo niños",lad:"Escalera de la fe",book:"Libro de "+g.book,"0":"Nivel Fácil","1":"Nivel Intermedio","2":"Nivel Difícil"};
+  const nm={cloze:"Completa el versículo",who:"Adivina el personaje",tf:"Verdadero o Falso",reto:"Reto a un amigo",daily:"Desafío diario "+todayS(),mix:"Partida rápida",duel:"Duelo",online:g.tor?"Torneo con amigos":"Partida con amigos",rush:"Contrarreloj",rev:"Repaso de errores",kids:"Modo niños",lad:"Escalera de la fe",book:"Libro de "+g.book,"0":"Nivel Fácil","1":"Nivel Intermedio","2":"Nivel Difícil"};
   const line=g.mode==="rush"?`⏱️ ${g.ok} aciertos en 60 s`:g.mode==="lad"?`🧗 Peldaño ${g.ok} de ${n} ${g.res.map(x=>x?"🟩":"🟥").join("")}`:`${g.res.map(x=>x?"🟩":"🟥").join("")} ${g.ok}/${n}`;
   return`✝️ Trivia Bíblica · ${nm[g.mode]}\n${line}\n⭐ ${g.pts} puntos${g.torPos?"\n"+g.torPos:""}\n${APPURL}`}
 function endGame(){
   Tm.stop();const g=G,before=rank().i,rush=g.mode==="rush",n=rush?g.res.length:g.n;
-  D.pts+=g.pts;D.games++;if(!rush&&g.ok===n&&n>=10)D.perfect++;
+  D.pts+=g.pts;D.games++;if(!rush&&g.mode!=="tf"&&g.ok===n&&n>=10)D.perfect++;if(g.mode==="tf"){D.tfg=(D.tfg||0)+1;if(g.ok===n&&n>=10)D.tfp=(D.tfp||0)+1}
   let extra="",duelTxt="",kidSay="";
   if(/^[012]$/.test(g.mode)&&g.ok>=7){const m=+g.mode,nw=!D.pass[m]&&m<2;D.pass[m]=1;if(nw)extra+=`<span class="chip new">🔓 Nivel ${LN[m+1]} desbloqueado</span>`}
   if(g.mode==="daily"){const y=day(new Date(Date.now()-864e5));D.streak=D.last===y?D.streak+1:1;D.last=todayS();D.best=Math.max(D.best,D.streak);extra+=`<span class="chip new">🔥 Racha: ${D.streak} día${D.streak>1?"s":""}</span>`}
@@ -4734,12 +5259,13 @@ function endGame(){
     if(k.i>=0){duelTxt=`<div class="newst" role="status"><i aria-hidden="true">${KST[k.i][0]}</i><span>¡Ganaste una figurita!<b>${esc(KST[k.i][1])}</b></span></div>`;kidSay=" ¡Ganaste una figurita nueva: "+KST[k.i][1]+"!"}
     else if(k.full)extra+=`<span class="chip new">🏅 ¡Tienes todas las figuritas!</span>`}
   if(g.mode==="lad"){const rec=g.ok>(D.lad||0);if(rec)D.lad=g.ok;extra+=`<span class="chip new">🧗 Peldaño ${g.ok} de ${n}</span>${D.lad?`<span class="chip${rec?" new":""}">🏅 ${rec?"¡Nuevo récord! Peldaño":"Tu récord: peldaño"} ${D.lad}</span>`:""}`}
+  if(g.mode==="tf")extra+=`<span class="chip">✅ ${D.tfo||0} aciertos en total</span>`;
   if(rush){const rec=g.ok>(D.rush||0);if(rec)D.rush=g.ok;extra+=`<span class="chip new">🏅 ${rec?"¡Nuevo récord!":"Tu récord"}: ${D.rush}</span>`}
   const nm=checkMedals();
   const gs=mapInfo().stars-(g.st0||0);if(gs>0)extra+=`<span class="chip new">🗺️ +${gs} ⭐ en el mapa</span>`;
   if(g.mode==="rev"){const left=missed().length;extra+=`<span class="chip new">✅ ${g.ok} dominada${g.ok===1?"":"s"}</span><span class="chip">${left?left+" por repasar":"¡Sin pendientes!"}</span>`}
   sv();const rk=rank(),ratio=n?g.ok/n:0;
-  const sr=rush||g.mode==="lad",stars=sr?(g.ok>=15?3:g.ok>=10?2:g.ok>=5?1:0):(ratio>=.9?3:ratio>=.7?2:ratio>=.4?1:0),good=sr?g.ok>=10:ratio>=.7;
+  const sr=rush||g.mode==="lad",tfm=g.mode==="tf",stars=sr?(g.ok>=15?3:g.ok>=10?2:g.ok>=5?1:0):tfm?(g.ok>=10?3:g.ok>=8?2:g.ok>=6?1:0):(ratio>=.9?3:ratio>=.7?2:ratio>=.4?1:0),good=sr?g.ok>=10:tfm?g.ok>=8:ratio>=.7;
   const msg=g.mode==="kids"?kidMsg(ratio):g.mode==="lad"?ladMsg(g):rush?(g.ok>=15?"¡Increíble velocidad!":g.ok>=8?"¡Muy buen tiempo!":"¡Buen intento, inténtalo otra vez!"):(ratio===1&&n>=3?"¡Perfecto! Eres un erudito bíblico.":ratio>=.7?"¡Muy bien! Sigue creciendo en la Palabra.":ratio>=.4?"Vas por buen camino, ¡sigue practicando!":"Sigue estudiando, ¡la Palabra es una luz!");
   const trophy=g.mode==="lad"?(g.ok>=15?"🏔️":g.ok>=10?"🧗":g.ok>=5?"🛡️":"🌱"):rush?(g.ok>=15?"🏆":g.ok>=10?"🎉":"⏱️"):(ratio===1&&n>=3?"🏆":ratio>=.7?"🎉":ratio>=.4?"📖":"🌱");
   let btns=`${g.mode==="daily"?"":'<button class="btn gold" id="again">Jugar de nuevo</button>'}<button class="btn ghost" id="shr">📣 Compartir resultado</button><button class="btn ghost" id="hm">Inicio</button>`;
@@ -4764,6 +5290,7 @@ function endGame(){
     else if(m==="lad")startLadder();
     else if(m==="cloze")startCloze();
     else if(m==="who")startWho();
+    else if(m==="tf")startTF();
     else if(m==="reto")startReto();
     else if(m==="online")lobby();
     else if(m==="book")startBook(g.book);
@@ -5595,7 +6122,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     let had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch(()=>{});
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("Hay una versión nueva de la app",{act:"Actualizar",fn:()=>location.reload(),ms:15000});had=true})})}
-window.__tb={get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
+window.__tb={get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
 try{history.replaceState({tb:0},"")}catch(e){}
 home();
 const routed=route();
