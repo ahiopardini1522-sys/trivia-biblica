@@ -25,7 +25,7 @@ async function inicio(){for(let i=0;i<6;i++){const s=await est();if(s.v==="home"
 (async()=>{
   adb("install","-r",APK);
   sh("svc wifi disable");sh("svc data disable");await zz(3000);
-  await abrir();foto("01-primera-vez");
+  await abrir();await zz(4000);foto("01-primera-vez");
   ok("abre sin internet",true,await js("__tb.APPV+' · '+navigator.userAgent.match(/Chrome.[0-9]+/)[0]"));
   ok("1927 preguntas",(await js("__tb.QS.length"))===1927,await js("__tb.QS.length"));
   ok("no ofrece instalarse",!(await js("/Instalar la app/.test(document.body.innerText)")));
@@ -34,11 +34,11 @@ async function inicio(){for(let i=0;i<6;i++){const s=await est();if(s.v==="home"
     await toca("#"+m);await zz(700);let s=await est();
     if(s.m){await toca("#modal [data-l],#modal [data-lv],#modal .btn.gold");await zz(700);s=await est()}
     foto("modo-"+m);let resp=false;
-    if(s.v==="play"){resp=await js("(()=>{const b=[...document.querySelectorAll('.opt,.tfb,button')].find(b=>b.classList.contains('opt')&&!b.disabled);if(b){b.click();return true}return false})()");await zz(900);if(resp)foto("modo-"+m+"-respuesta")}
+    if(s.v==="play"){resp=await js("(()=>{const b=[...document.querySelectorAll('.opt,.tfb,button')].find(b=>b.classList.contains('opt')&&!b.disabled);if(b){b.click();return true}return false})()");await zz(m==="rush"?3500:900);if(resp)foto("modo-"+m+"-respuesta")}
     const an=await js("document.documentElement.scrollWidth-innerWidth");
     ok("modo "+m,s.v!=="home"&&an<=0,`pantalla ${s.v}${resp?" · respondió":""}`);
     ok("  atrás vuelve al inicio",await inicio())}
-  await js("__tb.settings()");await zz(600);foto("03-ajustes");await inicio();
+  await js("__tb.settings()");await zz(4000);foto("03-ajustes");await inicio();
   const voces=await js("speechSynthesis.getVoices().length");
   console.log("     voces en español del emulador:",voces,"| acepta leer:",await js("new Promise(r=>{const u=new SpeechSynthesisUtterance('Hola');u.onend=()=>r('terminó');u.onerror=()=>r('sin motor de voz');speechSynthesis.speak(u);setTimeout(()=>r('sin aviso de fin'),8000)})"));
   await toca("#vsh");await zz(2500);foto("04-versiculo");await toca("#modal .btn.gold");await zz(3000);foto("05-compartir");
@@ -55,7 +55,7 @@ async function inicio(){for(let i=0;i<6;i++){const s=await est();if(s.v==="home"
   if(red){ /* una sala de prueba en la base del juego; se sale y se borra lo creado */
     await toca("#onl");await zz(900);
     await js("(()=>{const r=Math.random().toString(36).slice(2,10);document.querySelector('#cd').value='prueba'+r;document.querySelector('#pw').value=r;document.querySelector('#cr').click()})()");await zz(6000);
-    const s=await est();foto("07-sala");console.log("     sala en línea:",s.v==="lobby"?"se creó bien":"NO se pudo crear → "+await js("(document.querySelector('#msg')||{}).textContent"));
+    const s=await est();foto("07-sala");ok("la sala no muestra código",!(await js("document.body.innerText.includes('${')")));console.log("     sala en línea:",s.v==="lobby"?"se creó bien":"NO se pudo crear → "+await js("(document.querySelector('#msg')||{}).textContent"));
     await inicio();await zz(1500);
     await js("fetch('https://trivia-biblica-ea536-default-rtdb.firebaseio.com/rooms/pr-'+__tb.D.fid+'/'+__tb.D.fid+'.json',{method:'DELETE'}).then(()=>1,()=>0)")}
   ws.close();sh(`am start -a android.intent.action.VIEW -d 'https://ahiopardini1522-sys.github.io/trivia-biblica/#sala=abc&clave=xyz' ${P}`);await conectar();await zz(1500);
