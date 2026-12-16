@@ -1,4 +1,4 @@
-/* Trivia Bíblica 4.12.1 */
+/* Trivia Bíblica 4.13.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -158,7 +158,7 @@ function burstAt(el,n=16){
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="4.12.1";
+const APPV="4.13.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -5564,19 +5564,46 @@ function rSync(){
 /* ============================================================
    EN LÍNEA: Firebase Realtime Database (REST + SSE) y salas
    ============================================================ */
-const FBURL=window.__TB_FB||"https://trivia-biblica-ea536-default-rtdb.firebaseio.com";
+const FBURL=window.__TB_FB||"https://trivia-biblica-ea536-default-rtdb.firebaseio.com",FBNS=window.__TB_NS?"ns="+window.__TB_NS:""; /* __TB_…: solo para las pruebas con el simulador */
+/* Sesión anónima: cada celular tiene su propia identidad en Firebase, sin cuenta ni datos personales, y las reglas (firebase-reglas.json) solo lo dejan
+   modificar lo suyo. La clave web no es secreta: solo dice qué proyecto es. Si el ingreso anónimo falla, se sigue sin sesión (lo que pase depende de las reglas). */
+const FBA={K:"AIzaSyDhOI75pmfzFVVPF_zwJlb24ROepRdBIAI",LS:"tb_fbauth",uid:"",tok:"",exp:0,rt:"",no:0,p:null,
+  url(k){return(window.__TB_AUTH||"https://")+(k==="t"?"securetoken.googleapis.com/v1/token":"identitytoolkit.googleapis.com/v1/accounts:signUp")+"?key="+this.K},
+  async post(k,type,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+    try{const r=await fetch(this.url(k),{method:"POST",headers:{"Content-Type":type},body,signal:c.signal});return{s:r.status,j:await r.json().catch(()=>({}))}}finally{clearTimeout(t)}},
+  set(uid,tok,rt,sec){this.uid=uid;this.tok=tok;this.rt=rt;this.exp=Date.now()+(+sec||3600)*1000;try{localStorage.setItem(this.LS,JSON.stringify({uid,rt}))}catch(e){}},
+  async go(){
+    if(!this.rt){try{const o=JSON.parse(localStorage.getItem(this.LS)||"null");if(o&&typeof o.rt==="string"&&typeof o.uid==="string"){this.rt=o.rt;this.uid=o.uid}}catch(e){}}
+    if(this.rt){
+      const a=await this.post("t","application/x-www-form-urlencoded","grant_type=refresh_token&refresh_token="+encodeURIComponent(this.rt));
+      if(a.s===200&&a.j.id_token){this.set(a.j.user_id,a.j.id_token,a.j.refresh_token,a.j.expires_in);return}
+      if(!/TOKEN_EXPIRED|USER_NOT_FOUND|USER_DISABLED|INVALID_REFRESH_TOKEN/.test(JSON.stringify(a.j)))throw new Error("fba"); /* falla pasajera: se conserva la identidad */
+      this.rt=this.uid=this.tok=""}
+    const b=await this.post("s","application/json",'{"returnSecureToken":true}');
+    if(b.s===200&&b.j.idToken)this.set(b.j.localId,b.j.idToken,b.j.refreshToken,b.j.expiresIn);else throw new Error("fba")},
+  /* deja lista la sesión (la renueva 5 minutos antes de que venza); nunca falla: si no se puede, espera un rato antes de volver a intentar */
+  ready(){
+    if(this.tok&&Date.now()<this.exp-3e5)return Promise.resolve();
+    if(Date.now()<this.no)return Promise.resolve();
+    return this.p||(this.p=this.go().catch(()=>{this.no=Date.now()+20000;if(Date.now()>=this.exp)this.tok=""}).then(()=>{this.p=null}))}};
+const fbq=u=>{const q=[FBNS,FBA.tok?"auth="+FBA.tok:""].filter(Boolean).join("&");return q?u+"?"+q:u};
+async function fbf(u,o){await FBA.ready();return fetch(fbq(u),o)}
 const STALE=window.__TB_STALE||60000,GONE=window.__TB_GONE||25000;
 const FB={async join(name){
-  const id=Math.random().toString(36).slice(2,10),url=FBURL+"/rooms/"+name,SV={".sv":"timestamp"};
+  await FBA.ready();
+  const id=(FBA.tok?FBA.uid+"-":"")+Math.random().toString(36).slice(2,10),url=FBURL+"/rooms/"+name,SV={".sv":"timestamp"};
   /* las fotos viven en una "sala hermana" (…-av) para que NO se descarguen en cada actualización de la sala */
   const avUrl=url+"-av";let avSent=0;
   let pr={},data={},cbs=[],q=Promise.resolve(),busy=0,again=0,dead=0,es=null,t1=0,t2=0,ok=true;
-  const put=d=>{q=q.then(()=>dead?0:fetch(url+"/"+id+".json",{method:"PATCH",body:JSON.stringify(d)}).then(r=>{ok=r.ok}).catch(()=>{ok=false}));return q};
+  const put=d=>{q=q.then(()=>dead?0:fbf(url+"/"+id+".json",{method:"PATCH",body:JSON.stringify(d)}).then(r=>{ok=r.ok}).catch(()=>{ok=false}));return q};
   const fire=()=>cbs.forEach(f=>{try{f()}catch(e){console.error(e)}});
-  const pull=async()=>{if(dead)return;if(busy){again=1;return}busy=1;try{const r=await fetch(url+".json");if(r.ok){data=(await r.json())||{};ok=true;fire()}else ok=false}catch(e){ok=false}busy=0;if(again&&!dead){again=0;pull()}};
-  const r0=await fetch(url+".json");if(!r0.ok)throw new Error("fb");data=(await r0.json())||{};
-  await put({t:SV});await pull();
-  try{es=new EventSource(url+".json");es.addEventListener("put",pull);es.addEventListener("patch",pull)}catch(e){}
+  const pull=async()=>{if(dead)return;if(busy){again=1;return}busy=1;try{const r=await fbf(url+".json");if(r.ok){data=(await r.json())||{};ok=true;fire()}else ok=false}catch(e){ok=false}busy=0;if(again&&!dead){again=0;pull()}};
+  const r0=await fbf(url+".json");if(!r0.ok)throw new Error("fb");data=(await r0.json())||{};
+  await put({t:SV});if(!ok){dead=1;throw new Error("fb")}await pull();
+  /* avisos al instante; la sesión dura una hora: cuando vence, se vuelve a conectar con la nueva (mientras tanto sigue la consulta cada 4 s) */
+  const listen=async()=>{await FBA.ready();if(dead)return;try{const s=es=new EventSource(fbq(url+".json")),re=()=>{if(es!==s)return;s.close();es=null;setTimeout(()=>{if(!dead&&!es)listen()},3000)};
+    s.addEventListener("put",pull);s.addEventListener("patch",pull);s.addEventListener("auth_revoked",re);s.addEventListener("cancel",re);s.onerror=()=>{if(s.readyState===2)re()}}catch(e){}};
+  listen();
   t1=setInterval(pull,4000);t2=setInterval(()=>put(Object.assign({},pr,{t:SV})),8000);
   const all=()=>{const mx=Math.max(0,...Object.values(data).map(v=>v&&v.t||0));
     return Object.entries(data).filter(([k,v])=>v&&typeof v==="object").map(([k,v])=>({id:k,kind:"viewer",isMe:k===id,presence:k===id?pr:v,stale:mx-(v.t||0)>STALE,gone:k!==id&&mx-(v.t||0)>GONE}))};
@@ -5585,10 +5612,10 @@ const FB={async join(name){
     presence:d=>{if(dead)return;Object.assign(pr,d);for(const k in pr)if(pr[k]===null)delete pr[k];put(Object.assign({},d,{t:SV}));setTimeout(fire,0)},
     peers:()=>all().filter(p=>p.isMe||!p.stale),
     /* sube mi foto chiquita una sola vez y avisa a los demás con una huella (ap) para que la bajen */
-    setAvatar:u=>{const h=hh(u);avSent=1;q=q.then(()=>dead?0:fetch(avUrl+"/"+id+".json",{method:"PUT",body:JSON.stringify(u)}).then(r=>{if(!r.ok||dead)return;pr.ap=h;return fetch(url+"/"+id+".json",{method:"PATCH",body:JSON.stringify({ap:h,t:SV})}).then(()=>{setTimeout(fire,0)})}).catch(()=>{}));return q},
-    getAvatar:async pid=>{const r=await fetch(avUrl+"/"+pid+".json");return r.ok?await r.json():null},
-    leaveNow(){try{fetch(url+"/"+id+".json",{method:"DELETE",keepalive:true}).catch(()=>{});if(avSent)fetch(avUrl+"/"+id+".json",{method:"DELETE",keepalive:true}).catch(()=>{})}catch(e){}},
-    leave(){if(dead)return;dead=1;clearInterval(t1);clearInterval(t2);try{es&&es.close()}catch(e){}cbs=[];q=q.then(()=>fetch(url+"/"+id+".json",{method:"DELETE"})).then(()=>avSent?fetch(avUrl+"/"+id+".json",{method:"DELETE"}):0).catch(()=>{})}}
+    setAvatar:u=>{const h=hh(u);avSent=1;q=q.then(()=>dead?0:fbf(avUrl+"/"+id+".json",{method:"PUT",body:JSON.stringify(u)}).then(r=>{if(!r.ok||dead)return;pr.ap=h;return fbf(url+"/"+id+".json",{method:"PATCH",body:JSON.stringify({ap:h,t:SV})}).then(()=>{setTimeout(fire,0)})}).catch(()=>{}));return q},
+    getAvatar:async pid=>{const r=await fbf(avUrl+"/"+pid+".json");return r.ok?await r.json():null},
+    leaveNow(){try{fetch(fbq(url+"/"+id+".json"),{method:"DELETE",keepalive:true}).catch(()=>{});if(avSent)fetch(fbq(avUrl+"/"+id+".json"),{method:"DELETE",keepalive:true}).catch(()=>{})}catch(e){}},
+    leave(){if(dead)return;dead=1;clearInterval(t1);clearInterval(t2);try{es&&es.close()}catch(e){}cbs=[];q=q.then(()=>fbf(url+"/"+id+".json",{method:"DELETE"})).then(()=>avSent?fbf(avUrl+"/"+id+".json",{method:"DELETE"}):0).catch(()=>{})}}
 }};
 let ME="",CUR=null,MODE="q",seen=0,lobbyHTML="";
 /* entrar a una sala (o crearla). Lo usan el formulario de «Con amigos», las invitaciones de un toque y «crear sala y invitar».
@@ -5799,7 +5826,7 @@ function torFinal(){ /* podio y tabla en la pantalla de resultado; el ganador se
    · «En línea»: cada celular con la app abierta avisa cada 30 s que está ahí (se puede apagar en Ajustes).
    · Chat de la sala: los mensajes viajan dentro de la presencia de cada jugador (campo ch), igual que las reacciones con emojis.
    Todo usa la misma base de datos y las mismas reglas de siempre (rooms/<sala>/<jugador>), sin tocar nada en Firebase:
-     rooms/pr-<código>/<código>        presencia: {n nombre, t hora del servidor, o en línea, h oculto, r en una sala}
+     rooms/pr-<código>/<código>        presencia: {u dueño (sesión anónima), n nombre, t hora del servidor, o en línea, h oculto, r en una sala}
      rooms/fr-<código>/<remitente>-i   invitación: {k, c, n, t, s sala, p clave, m modo}
      rooms/fr-<código>/<remitente>-f   pedido de amistad: {k, c, n, t}
    ============================================================ */
@@ -5834,28 +5861,31 @@ async function frBeat(){
   const on=D.set.fon===0?0:1;
   if(!on&&frQuiet)return;frQuiet=on?0:1; /* sin «en línea»: se avisa una sola vez que estoy oculto */
   try{
-    const r=await fetch(frUrl("pr-"+D.fid,D.fid),{method:"PUT",body:JSON.stringify({n:nmClean(D.name)||"Amigo",t:{".sv":"timestamp"},o:on,h:on?0:1,r:RM?1:0})});
-    if(!r.ok)return;const j=await r.json().catch(()=>null);frHas=1;
+    await FBA.ready();const r=await fetch(fbq(frUrl("pr-"+D.fid,D.fid)),{method:"PUT",body:JSON.stringify({u:FBA.uid||null,n:nmClean(D.name)||"Amigo",t:{".sv":"timestamp"},o:on,h:on?0:1,r:RM?1:0})});
+    if(!r.ok){if(r.status===401)frLost();return}const j=await r.json().catch(()=>null);frHas=1;
     if(j&&typeof j.t==="number")frOff=j.t-Date.now();else frClock()
   }catch(e){}}
-async function frClock(){try{const r=await fetch(frUrl("pr-"+D.fid,D.fid)),j=await r.json();if(j&&typeof j.t==="number")frOff=j.t-Date.now()}catch(e){}}
-function frOffline(){if(!fcOk(D.fid))return;frQuiet=0;try{fetch(frUrl("pr-"+D.fid,D.fid),{method:"PATCH",body:JSON.stringify({o:0,r:0,t:{".sv":"timestamp"}}),keepalive:true}).catch(()=>{})}catch(e){}}
+/* si este celular perdió su sesión (muy raro), su código de amigo quedó a nombre de la anterior: se crea uno nuevo. Solo si la base confirma que es de otra sesión */
+async function frLost(){try{const c=D.fid,r=await fbf(frUrl("pr-"+c,c));if(!r.ok||!FBA.uid)return;const j=await r.json();
+  if(j&&j.u&&j.u!==FBA.uid&&D.fid===c){D.fid="";frEnsure();toast("Tu código de amigo cambió. Compártelo otra vez con tus amigos.",{ms:7000})}}catch(e){}}
+async function frClock(){try{const r=await fbf(frUrl("pr-"+D.fid,D.fid)),j=await r.json();if(j&&typeof j.t==="number")frOff=j.t-Date.now()}catch(e){}}
+function frOffline(){if(!fcOk(D.fid))return;frQuiet=0;try{fetch(fbq(frUrl("pr-"+D.fid,D.fid)),{method:"PATCH",body:JSON.stringify({u:FBA.uid||null,o:0,r:0,t:{".sv":"timestamp"}}),keepalive:true}).catch(()=>{})}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!fcOk(D.fid))return;if(document.hidden)frOffline();else{frBeat();frPoll()}});
 addEventListener("pagehide",frOffline);
 function frReset(old){ /* «Borrar mi progreso»: también se borra lo de amigos de este celular */
   [INVS,REQS,FST,FSHOWN].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));FDIS.clear();frHas=0;frQuiet=0;frOff=0;
-  if(fcOk(old)){try{fetch(frUrl("pr-"+old,old),{method:"DELETE"}).catch(()=>{})}catch(e){}}
+  if(fcOk(old)){try{fbf(frUrl("pr-"+old,old),{method:"DELETE"}).catch(()=>{})}catch(e){}}
   const b=$("#invb");if(b)b.remove()}
 
 /* ---------- el buzón: invitaciones y pedidos de amistad ---------- */
 async function frPoll(){
   if(!fcOk(D.fid)||document.hidden||frBusy)return;frBusy=1;
-  try{if(!frHas)await frBeat();const r=await fetch(frUrl("fr-"+D.fid));if(r.ok){const d=await r.json();frIn(d&&typeof d==="object"?d:{})}}catch(e){console.error(e)}
+  try{if(!frHas)await frBeat();const r=await fbf(frUrl("fr-"+D.fid));if(r.ok){const d=await r.json();frIn(d&&typeof d==="object"?d:{})}}catch(e){console.error(e)}
   frBusy=0}
 function frIn(d){
   const now=frNow(),R2={},I2={};let fresh=0,auto=0;
   Object.keys(d).forEach(k=>{
-    const v=d[k],m=/^([a-hj-km-np-z2-9]{8})-([if])$/.exec(k),del=()=>{fetch(frUrl("fr-"+D.fid,k),{method:"DELETE"}).catch(()=>{})};
+    const v=d[k],m=/^([a-hj-km-np-z2-9]{8})-([if])$/.exec(k),del=()=>{fbf(frUrl("fr-"+D.fid,k),{method:"DELETE"}).catch(()=>{})};
     if(!m||!v||typeof v!=="object"){del();return}
     const c=m[1],kind=m[2],t=+v.t||0;
     if(v.c!==c||t<=0||now-t>(kind==="i"?INVTTL:REQTTL)){del();return} /* vencida o rara: se borra */
@@ -5880,7 +5910,7 @@ async function frStatusAll(){
   if(!D.fr.length)return;let ch=0;
   if(!frHas)await frBeat();
   await Promise.all(D.fr.map(async f=>{
-    try{const r=await fetch(frUrl("pr-"+f.i));if(!r.ok)return;const j=await r.json(),v=j&&j[f.i];
+    try{const r=await fbf(frUrl("pr-"+f.i));if(!r.ok)return;const j=await r.json(),v=j&&j[f.i];
       if(v&&typeof v==="object"){FST[f.i]={n:nmClean(v.n),t:+v.t||0,o:v.o?1:0,h:v.h?1:0,r:v.r?1:0};const n=FST[f.i].n;if(n&&n!==f.n){f.n=n;ch=1}}}catch(e){}}));
   if(ch)sv()}
 const frOn=f=>{const s=FST[f.i];return!!(s&&s.o&&frNow()-s.t<ONLMS)};
@@ -5893,18 +5923,18 @@ function frAdd(c,n){
   D.fr.push({i:c,n:nmClean(n)||"Amigo",t:Date.now()});sv();return true}
 function frDel(c){D.fr=D.fr.filter(f=>f.i!==c);delete FST[c];sv()}
 async function frSend(c,kind,extra){
-  if(!fcOk(c))return false;frEnsure();
-  try{const r=await fetch(frUrl("fr-"+c,D.fid+"-"+kind),{method:"PUT",body:JSON.stringify(Object.assign({k:kind,c:D.fid,n:nmClean(D.name)||"Amigo",t:{".sv":"timestamp"}},extra||{}))});return r.ok}catch(e){return false}}
+  if(!fcOk(c))return false;frEnsure();if(!frHas)await frBeat(); /* primero mi código tiene que estar a mi nombre */
+  try{const r=await fbf(frUrl("fr-"+c,D.fid+"-"+kind),{method:"PUT",body:JSON.stringify(Object.assign({k:kind,c:D.fid,n:nmClean(D.name)||"Amigo",t:{".sv":"timestamp"}},extra||{}))});return r.ok}catch(e){return false}}
 const frLink=()=>`${APPURL}#amigo=${D.fid}&n=${encodeURIComponent(nmClean(D.name)||"Amigo")}`;
 function frShare(){frEnsure();D.fsh=Date.now();sv();shareTxt(`👥 ¡Agrégame como amigo en Trivia Bíblica!\nMi código: ${fcFmt(D.fid)}\n${frLink()}`)}
 function frCopy(){frEnsure();D.fsh=Date.now();sv();const c=fcFmt(D.fid);(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast("Código copiado ✓"),()=>toast("Anota tu código: "+c,{ms:6000}))}
 function reqAccept(r){
   if(!frAdd(r.c,r.n))return;delete REQS[r.k];
   if(r.i)setTimeout(frPoll,50); /* la invitación que venía con el pedido ahora sí cuenta */
-  else{FDIS.add(r.id);fetch(frUrl("fr-"+D.fid,r.k),{method:"DELETE"}).catch(()=>{})}
+  else{FDIS.add(r.id);fbf(frUrl("fr-"+D.fid,r.k),{method:"DELETE"}).catch(()=>{})}
   toast("¡"+esc(r.n)+" ahora es tu amigo! 🎉");frPaint();frListPaint();frStatusAll().then(frListPaint)}
-function reqIgnore(r){delete REQS[r.k];FDIS.add(r.id);fetch(frUrl("fr-"+D.fid,r.k),{method:"DELETE"}).catch(()=>{});frPaint();frListPaint()}
-function invDrop(v){delete INVS[v.k];FDIS.add(v.id);fetch(frUrl("fr-"+D.fid,v.k),{method:"DELETE"}).catch(()=>{});frPaint();frListPaint()}
+function reqIgnore(r){delete REQS[r.k];FDIS.add(r.id);fbf(frUrl("fr-"+D.fid,r.k),{method:"DELETE"}).catch(()=>{});frPaint();frListPaint()}
+function invDrop(v){delete INVS[v.k];FDIS.add(v.id);fbf(frUrl("fr-"+D.fid,v.k),{method:"DELETE"}).catch(()=>{});frPaint();frListPaint()}
 function invJoin(v){
   invDrop(v);
   if(RM&&CUR&&CUR.cd===v.s){toast("Ya estás en esa sala");return}

@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && (!$room.beginsWith('fr-') || root.child('rooms').child($room.replace('fr-', 'pr-')).child($room.replace('fr-', '')).child('u').val() === auth.uid)",
+        "$player": {
+          ".write": "auth != null && (($room.beginsWith('trivia-') && $player.beginsWith(auth.uid + '-')) || ($room === 'pr-' + $player && (!data.child('u').exists() || data.child('u').val() === auth.uid || data.child('t').val() < now - 5184000000) && (!newData.exists() || newData.child('u').val() === auth.uid)) || ($room.beginsWith('fr-') && ((!newData.exists() && root.child('rooms').child($room.replace('fr-', 'pr-')).child($room.replace('fr-', '')).child('u').val() === auth.uid) || (newData.child('c').isString() && newData.child('k').isString() && $player === newData.child('c').val() + '-' + newData.child('k').val() && root.child('rooms').child('pr-' + newData.child('c').val()).child(newData.child('c').val()).child('u').val() === auth.uid))))",
+          ".validate": "(newData.isString() && newData.val().length < 16000) || newData.child('t').isNumber()"
+        }
+      }
+    }
+  }
+}

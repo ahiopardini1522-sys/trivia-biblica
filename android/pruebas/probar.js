@@ -57,7 +57,9 @@ async function inicio(){for(let i=0;i<6;i++){const s=await est();if(s.v==="home"
     await js("(()=>{const r=Math.random().toString(36).slice(2,10);document.querySelector('#cd').value='prueba'+r;document.querySelector('#pw').value=r;document.querySelector('#cr').click()})()");await zz(6000);
     const s=await est();foto("07-sala");ok("la sala no muestra código",!(await js("document.body.innerText.includes('${')")));console.log("     sala en línea:",s.v==="lobby"?"se creó bien":"NO se pudo crear → "+await js("(document.querySelector('#msg')||{}).textContent"));
     await inicio();await zz(1500);
-    await js("fetch('https://trivia-biblica-ea536-default-rtdb.firebaseio.com/rooms/pr-'+__tb.D.fid+'/'+__tb.D.fid+'.json',{method:'DELETE'}).then(()=>1,()=>0)")}
+    console.log("     sesión anónima en el Firebase real:",await js("FBA.ready().then(()=>FBA.tok?'activada':'NO activada')"));
+    await js("fbf(frUrl('pr-'+__tb.D.fid,__tb.D.fid),{method:'DELETE'}).then(()=>1,()=>0)");
+    await js("FBA.tok?fetch('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+FBA.K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:FBA.tok})}).then(()=>1,()=>0):0")} /* se borra el usuario de prueba */
   ws.close();sh(`am start -a android.intent.action.VIEW -d 'https://ahiopardini1522-sys.github.io/trivia-biblica/#sala=abc&clave=xyz' ${P}`);await conectar();await zz(1500);
   ok("abre un enlace de sala",(await est()).v==="menu"&&(await js("(document.querySelector('#cd')||{}).value"))==="abc");
   ok("sin errores en la app",!errs.length,errs.join("\n"));
