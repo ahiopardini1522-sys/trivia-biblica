@@ -595,6 +595,17 @@ QUÉ HAY EN ESTE ZIP
   icons/ ................ los 5 íconos de la app
 
 
+LA APP PARA ANDROID (APK)
+  - Cada vez que cambia la app (app.js, index.html…) GitHub arma solo una APK nueva, la prueba en un Android
+    emulado y, si pasa, la deja en «Releases» como TriviaBiblica.apk. El proyecto está en la carpeta android/.
+  - La APK trae todos los archivos adentro: los modos para jugar solo andan sin internet. «Con amigos» sí lo
+    necesita y es compatible con la versión web (mismas salas).
+  - La APK nueva se instala encima de la anterior sin perder el progreso. El progreso de la versión web y el
+    de la APK son distintos: para pasarlo, Ajustes → Copia de seguridad → Copiar código, y en la APK
+    «Recuperar progreso».
+  - La firma (android/app/trivia.keystore) no se cambia nunca: con otra, Android no deja actualizar.
+
+
 CÓMO PUBLICARLA O ACTUALIZARLA (GitHub Pages, desde el celular)
   1. Descomprime el zip.
   2. Entra a tu repositorio en github.com.

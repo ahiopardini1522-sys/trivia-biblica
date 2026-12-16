@@ -1,0 +1,34 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "io.github.ahiopardini.triviabiblica"
+    compileSdk 34
+    defaultConfig {
+        // No cambiar: si cambia, Android la toma como otra app.
+        applicationId "io.github.ahiopardini.triviabiblica"
+        minSdk 24
+        targetSdk 34
+        versionCode((project.findProperty("codigo") ?: "1") as int)
+        versionName((project.findProperty("version_app") ?: "0") as String)
+    }
+    signingConfigs {
+        // Siempre la misma firma: asi la APK nueva se instala encima de la anterior.
+        fija {
+            storeFile file("trivia.keystore")
+            storePassword "trivia-biblica"
+            keyAlias "trivia"
+            keyPassword "trivia-biblica"
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.fija; minifyEnabled false }
+        debug { signingConfig signingConfigs.fija }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint { checkReleaseBuilds false }
+}
+
+dependencies { implementation "androidx.core:core:1.13.1" }

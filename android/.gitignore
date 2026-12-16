@@ -1,0 +1,5 @@
+app/src/main/assets/
+build/
+.gradle/
+local.properties
+__pycache__/
