@@ -32,7 +32,7 @@ async function inicio(){for(let i=0;i<6;i++){const s=await est();if(s.v==="home"
   await js("(()=>{const i=document.querySelector('#modal input');if(i)i.value='Prueba'})()");await toca("#modal .btn.gold");await zz(600);foto("02-inicio");
   for(const m of["kd","daily","mix","duel","rush","cz","az","esc","tf","wh","rt","rl","lib"]){
     await toca("#"+m);await zz(700);let s=await est();
-    if(s.m){await toca("#modal .btn.gold");await zz(700);s=await est()}
+    if(s.m){await toca("#modal [data-l],#modal [data-lv],#modal .btn.gold");await zz(700);s=await est()}
     foto("modo-"+m);let resp=false;
     if(s.v==="play"){resp=await js("(()=>{const b=[...document.querySelectorAll('.opt,.tfb,button')].find(b=>b.classList.contains('opt')&&!b.disabled);if(b){b.click();return true}return false})()");await zz(900);if(resp)foto("modo-"+m+"-respuesta")}
     const an=await js("document.documentElement.scrollWidth-innerWidth");
@@ -58,7 +58,7 @@ async function inicio(){for(let i=0;i<6;i++){const s=await est();if(s.v==="home"
     const s=await est();foto("07-sala");console.log("     sala en línea:",s.v==="lobby"?"se creó bien":"NO se pudo crear → "+await js("(document.querySelector('#msg')||{}).textContent"));
     await inicio();await zz(1500);
     await js("fetch('https://trivia-biblica-ea536-default-rtdb.firebaseio.com/rooms/pr-'+__tb.D.fid+'/'+__tb.D.fid+'.json',{method:'DELETE'}).then(()=>1,()=>0)")}
-  ws.close();sh(`am start -a android.intent.action.VIEW -d 'https://ahiopardini1522-sys.github.io/trivia-biblica/#sala=abc\\&clave=xyz' ${P}`);await conectar();await zz(1500);
+  ws.close();sh(`am start -a android.intent.action.VIEW -d 'https://ahiopardini1522-sys.github.io/trivia-biblica/#sala=abc&clave=xyz' ${P}`);await conectar();await zz(1500);
   ok("abre un enlace de sala",(await est()).v==="menu"&&(await js("(document.querySelector('#cd')||{}).value"))==="abc");
   ok("sin errores en la app",!errs.length,errs.join("\n"));
   console.log(mal?`\n${mal} pruebas fallaron`:"\nTodo pasó");process.exit(mal?1:0)

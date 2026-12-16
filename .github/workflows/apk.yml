@@ -44,6 +44,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: pruebas, path: capturas/, if-no-files-found: ignore }
+      - name: Capturas en el registro
+        if: always()
+        run: |
+          pip install -q pillow && python3 android/pruebas/hoja.py
       - name: Publicar
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
