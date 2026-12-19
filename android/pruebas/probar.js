@@ -51,7 +51,7 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   console.log("     voces en español del emulador:",voces,"| acepta leer:",await js("new Promise(r=>{const u=new SpeechSynthesisUtterance('Hola');u.onend=()=>r('terminó');u.onerror=()=>r('sin motor de voz');speechSynthesis.speak(u);setTimeout(()=>r('sin aviso de fin'),8000)})"));
   await toca("#vsh");await zz(2500);foto("04-versiculo");await toca("#modal .btn.gold");await zz(3000);foto("05-compartir");
   const f=enfoque();ok("compartir abre el menú de Android",/Chooser|Resolver|intentresolver/i.test(f),f);sh("input keyevent 4");await zz(1200);await inicio();
-  await toca("#avb");await zz(2500);foto("06-foto");const g=enfoque();ok("la foto de perfil abre la galería",!g.includes(P),g);sh("input keyevent 4");await zz(1500);
+  await js("__tb.stats()");await zz(800);foto("08-perfil");await toca("#jpav");await zz(2500);foto("06-foto");const g=enfoque();ok("la foto de perfil abre la galería",!g.includes(P),g);sh("input keyevent 4");await zz(1500);
   await js("navigator.clipboard.writeText('hola')");ok("copiar",true);
   await inicio();const n0=await js("__tb.D.name");
   await atras();ok("atrás en el inicio sale de la app",!enfoque().includes(P),enfoque());
