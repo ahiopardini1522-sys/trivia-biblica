@@ -56,7 +56,7 @@ async function inicio(){for(let i=0;i<6;i++){const s=await est();if(s.v==="home"
   let red=false;for(let i=0;i<20&&!red;i++){await zz(2000);red=await js("fetch('https://api.github.com/repos/ahiopardini1522-sys/trivia-biblica',{cache:'no-store'}).then(r=>true,()=>false)")}
   console.log("     internet en el emulador:",red);
   if(red){ /* una sala de prueba en la base del juego; se sale y se borra lo creado */
-    await toca("#onl");await zz(900);
+    await js("__tb.modos()");await zz(500);await toca("#onl");await zz(900);
     await js("(()=>{const r=Math.random().toString(36).slice(2,10);document.querySelector('#cd').value='prueba'+r;document.querySelector('#pw').value=r;document.querySelector('#cr').click()})()");await zz(6000);
     const s=await est();foto("07-sala");ok("la sala no muestra código",!(await js("document.body.innerText.includes('${')")));console.log("     sala en línea:",s.v==="lobby"?"se creó bien":"NO se pudo crear → "+await js("(document.querySelector('#msg')||{}).textContent"));
     await inicio();await zz(1500);
