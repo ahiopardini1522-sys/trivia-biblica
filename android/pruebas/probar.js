@@ -23,6 +23,7 @@ let FUERA=0;const atras=async()=>{const f=enfoque();if(!f.includes(P)){FUERA++;c
 const enfoque=()=>sh("dumpsys window | grep -E 'mCurrentFocus'");
 let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=await est();tr.push(s.v+(s.m?"["+s.m+"]":"")+(await js("history.state?JSON.stringify(history.state):'-'"))+(await js("document.querySelector('.drw')?'drw':''")));if(s.v==="home"&&!s.m)return true;if(/Salir/.test(s.m)){await toca("#modal .btn.red");await zz(500)}else await atras()}ULT=tr.join(" > ");console.log("     recorrido:",ULT);return false}
 (async()=>{
+  sh("settings put secure immersive_mode_confirmations confirmed"); /* el aviso del sistema de «pantalla completa» del emulador tapaba la app y se comía las teclas */
   adb("install","-r",APK);
   sh("svc wifi disable");sh("svc data disable");await zz(3000);
   await abrir();await zz(4000);foto("01-primera-vez");
