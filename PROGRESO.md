@@ -1,3 +1,77 @@
+# Expansión de Trivia Bíblica 2.0 · versión 6.1.0
+
+Pedido: ocho juegos nuevos, renovación de la ruleta, cuatro ruletas de premios, inventario e historial.
+
+## Auditoría (antes de tocar)
+
+- La «Ruleta de coronas» es un juego por turnos (también en línea): la rueda elige un bloque de la Biblia, ya
+  decidía el resultado antes de girar y no daba premios. Como el juego en línea depende de ella, **se conservó
+  su mecánica** y se rediseñó la rueda (azul noche, aro dorado con luces, centro con corona y cruz).
+- No había premios, inventario ni giros: se armaron desde cero en `jsrc/f-ruletas.js`.
+
+## Ruletas de premios
+
+| Ruleta | Se desbloquea | Cómo se gira | Premios |
+|---|---|---|---|
+| Diaria | Siempre | 1 gratis por día | Monedas, XP, comodines, cofre de madera, giro de tesoros, misterioso |
+| De tesoros | Nivel 3 | Giros de tesoros: 1 cada 3 partidas terminadas | Monedas, XP, cofres de plata y oro, pregunta extra, comodines, ×2 monedas, giro legendario, misterioso |
+| De desafíos | Nivel 5 | 1 gratis por día + 1 por cada cofre de misiones diarias | Un desafío de un juego; al cumplirlo, monedas y XP |
+| Legendaria | Nivel 8 | Giros legendarios: pisos 5 y 10 de la Torre, cada 5 niveles, ruleta de tesoros o 300 monedas | 500 monedas, 1000 XP, cofre legendario, ×3, comodines, insignia legendaria única, 2 giros, misterioso |
+
+Seguridad de los premios:
+- El resultado se sortea con `crypto.getRandomValues` al tocar GIRAR, **antes** de la animación.
+- Primero se descuenta el giro y se guarda el premio; recién después gira la rueda. Si se cierra la app a mitad
+  del giro, el premio ya está en el inventario.
+- El giro diario queda atado a la fecha; los cofres se descuentan antes de abrirse; la pregunta extra queda fija
+  hasta responderla; las insignias legendarias no se repiten (si ya están las cuatro, se dan 300 monedas, y así
+  lo dice la tabla de probabilidades).
+- Cada ruleta muestra sus probabilidades. Nada se compra con dinero real.
+- Límite conocido: como todo se guarda en el celular, quien cambie la fecha del teléfono puede repetir el giro
+  diario. Sin servidor no hay forma segura de evitarlo.
+
+## Inventario
+
+Cofres (madera, plata, oro, legendario), giros de cada tipo, comodines extra (se usan solos en los juegos con
+comodines cuando se acaban los de la partida; no en línea ni en retos), preguntas extra, multiplicador de
+monedas e insignias. Historial de las últimas 40 recompensas.
+
+## Los ocho juegos nuevos (`jsrc/g-juegos2.js`)
+
+| Juego | Mecánica propia |
+|---|---|
+| El tesoro escondido | Mapa de 4×4 o 5×5, palas limitadas; cada pozo dice frío o caliente; gemas |
+| El enigma de las Escrituras | Nombre escondido letra por letra con teclado; lámparas como vidas; pistas a cambio de lámparas |
+| Viaje por la Biblia | Mapa de 12 etapas por los 6 bloques; camino del monte (difícil, avanza 2) o del valle (fácil, avanza 1); provisiones |
+| Encuentra el error | Versículo RV 1909 con una palabra cambiada: tocarla y después elegir la correcta |
+| Carrera contra el tiempo | 75 s, dos opciones, metas cada 5 aciertos que suman segundos, errores que restan, multiplicador por racha |
+| Los 66 libros | 3 rondas: testamento, ordenar libros en el estante y qué libro sigue |
+| Las puertas del conocimiento | Puertas de bronce, plata y oro; bolsa que crece con la racha; guardar o arriesgar; llaves |
+| Torneo bíblico | Llave de 8 tribus: cuartos, semifinal y final; rivales manejados por la app con su porcentaje a la vista; muerte súbita |
+
+Cada uno tiene portada, instrucciones, 3 dificultades, pausa, puntaje, estrellas, recompensas, resultados,
+récord, historial y estadísticas. Las preguntas salen de los bancos que ya tenía la app (con su cita).
+
+## Integración
+
+Nivel, XP, monedas (con multiplicador), misiones diarias de los juegos nuevos, 5 misiones especiales nuevas,
+13 medallas nuevas, récords en el perfil, botones de inventario y ruletas en el perfil, tarjeta de ruletas en el
+inicio y copia de seguridad (todo lo nuevo se guarda y se valida al recuperar).
+
+## Pruebas
+
+| Qué | Resultado |
+|---|---|
+| Los 8 juegos de punta a punta en el navegador (390 px Combinado oscuro y 320 px Épico claro) | Llegan al resultado, sin desbordes ni errores |
+| Ruleta diaria: guarda el premio antes de girar; no deja girar dos veces | Bien |
+| Ruletas de tesoros, desafíos y legendaria | Giran, descuentan y entregan |
+| Cofres de los 4 tipos, pregunta extra (no cambia al reabrir, se gasta) | Bien |
+| Recargar la app | No se pierde nada |
+| Copia de seguridad con inventario; datos falsos o inflados se corrigen | Bien |
+| Comodines del inventario en El Desafío del Saber | Se muestran y se gastan |
+| APK en Android emulado | Ver la compilación |
+
+---
+
 # Trivia Bíblica 2.0 · versión 6.0.0
 
 Registro del pedido «Trivia Bíblica 2.0»: qué se hizo en cada etapa, cómo se probó y qué falta.

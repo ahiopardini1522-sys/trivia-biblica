@@ -1,4 +1,4 @@
-/* Trivia Bíblica 6.0.0 */
+/* Trivia Bíblica 6.1.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -169,7 +169,7 @@ function burstAt(el,n=16){if(D.set.an===0)return;
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="6.0.0";
+const APPV="6.1.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -4076,7 +4076,7 @@ function statsHTML(){
 function stats(){
   if(VIEW!=="stats")pushView();view(jProfileHTML()+statsHTML().replace('<h1 class="h1">Tu progreso</h1>','<h2 class="h2" style="margin-top:.4rem">Tu progreso</h2>'),"stats");
   $("#shp").onclick=()=>{Snd.play("click");shareProgress()};
-  const pa=$("#jpav");if(pa)pa.onclick=()=>pickPhoto(stats);$$("[data-fg]").forEach(b=>b.onclick=()=>{Snd.play("click");jCover(b.dataset.fg)});
+  const pa=$("#jpav");if(pa)pa.onclick=()=>pickPhoto(stats);$$("[data-fg]").forEach(b=>b.onclick=()=>{Snd.play("click");jCover(b.dataset.fg)});const pi=$("#jpinv");if(pi)pi.onclick=()=>{Snd.play("click");jInventory()};const pw=$("#jpwh");if(pw)pw.onclick=()=>{Snd.play("click");jWheels()};
 }
 
 /* ============================================================
@@ -4529,7 +4529,7 @@ function czBuild(e){
       if(d.length<3&&!(sf&&same>=2)&&d.every(y=>y.n!==x.n&&y.n.slice(0,3)!==x.n.slice(0,3))){d.push(x);if(sf)same++}});
     if(d.length<3)continue;
     const bef=e.tk.slice(0,i).map(x=>x.raw).join(" "),aft=e.tk.slice(i+1).map(x=>x.raw).join(" "),b=B2I[bookOf(e.r)];
-    return{cz:1,id:"z"+(hstr(e.r+"|"+i)>>>0).toString(36),l:1,b:b===undefined?5:b,r:e.r,a:t.w,d:d.map(x=>x.w),
+    return{cz:1,id:"z"+(hstr(e.r+"|"+i)>>>0).toString(36),l:1,b:b===undefined?5:b,r:e.r,a:t.w,d:d.map(x=>x.w),tk:e.tk,wi:i,
       q:`<span class="czr">📖 ${esc(e.vi.label)}</span>«${esc((bef?bef+" ":"")+t.pre)}<span class="blank">_____</span>${esc(t.post+(aft?" "+aft:""))}»`}}
   return null}
 function czPool(n=13){ /* n preguntas, sin repetir versículo y con a lo sumo 2 por libro (si no alcanzan, se completa) */
@@ -5273,7 +5273,7 @@ function ask(){
   const d0=G.tor?Math.floor(G.i/TOR_N)*TOR_N:0,d1=G.tor?d0+TOR_N:G.qs.length; /* torneo: los puntitos son solo los de la ronda */
   const dots=G.lives!=null?`<span class="jhearts" role="img" aria-label="${G.lives} vidas">${"❤️".repeat(Math.max(0,G.lives))}${"🖤".repeat(Math.max(0,(G.lives0||3)-G.lives))}</span><span class="jqn">#${G.i+1}</span>`:G.qs.slice(d0,d1).map((_,j)=>{const i=d0+j;return`<i class="${i<G.i?(G.res[i]?"ok":"bad"):i===G.i?"cur":""}${lad&&(i===4||i===9)?" cp":""}"></i>`}).join("");
   const ring=tl?`<div class="ring" id="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="tr" cx="20" cy="20" r="16"/><circle class="pg" id="pg" cx="20" cy="20" r="16"/></svg><b id="rn">${tl}</b></div>`:"";
-  const lf=(online||rush||G.mode==="reto"||G.mode==="who"||G.mode==="tf")?"":`<div class="life"><button class="lf" data-k="f" ${G.life.f?"":"disabled"}><span>${ico(kids?"spark":"cut")}</span>${kids?"Ayuda":"50/50"}<em>${G.life.f}</em></button>${lad?`<button class="lf" data-k="p" ${G.life.p?"":"disabled"}><span>${ico("users")}</span>Público<em>${G.life.p}</em></button>`:tl?`<button class="lf" data-k="t" ${G.life.t?"":"disabled"}><span>${ico("timer")}</span>+10 s<em>${G.life.t}</em></button>`:""}<button class="lf" data-k="s" ${G.life.s&&(lad?G.sp[G.i]:G.spare.length)?"":"disabled"}><span>${ico("swap")}</span>${kids?"Otra":"Cambiar"}<em>${G.life.s}</em></button></div>`;
+  const lf=(online||rush||G.mode==="reto"||G.mode==="who"||G.mode==="tf")?"":`<div class="life"><button class="lf" data-k="f" ${G.life.f||jInvN("f")?"":"disabled"}><span>${ico(kids?"spark":"cut")}</span>${kids?"Ayuda":"50/50"}<em>${G.life.f+jInvN("f")}</em></button>${lad?`<button class="lf" data-k="p" ${G.life.p?"":"disabled"}><span>${ico("users")}</span>Público<em>${G.life.p}</em></button>`:tl?`<button class="lf" data-k="t" ${G.life.t||jInvN("t")?"":"disabled"}><span>${ico("timer")}</span>+10 s<em>${G.life.t+jInvN("t")}</em></button>`:""}<button class="lf" data-k="s" ${(G.life.s||jInvN("s"))&&(lad?G.sp[G.i]:G.spare.length)?"":"disabled"}><span>${ico("swap")}</span>${kids?"Otra":"Cambiar"}<em>${G.life.s+jInvN("s")}</em></button></div>`;
   const me=D.name||"Tú",vs=duel?`<div class="vs"><div class="p"><span class="${avCls(D.pic)}" style="--avc:${avc(me)}">${avIn(me,D.pic)}</span><b>${esc(me)}</b><span class="sc" id="my">${G.pts}</span></div><span class="x">VS</span><div class="p" id="rvp"><span class="av" style="--avc:${avc(G.rn)}">${esc(ini(G.rn))}</span><b>${esc(G.rn)}</b><span class="sc" id="rv">${G.rv}</span></div></div>`:"";
   const rl=rush&&G.i>0?Math.max(0,Tm.left):60;
   const bar=rush?`<div class="gtop"><button class="ibtn" id="ex" aria-label="Salir de la partida">✕</button><div class="rbar" role="timer" aria-label="Tiempo restante"><i id="gbar" style="width:${(rl/60*100).toFixed(1)}%"></i><b id="gtime">${Math.ceil(rl)}</b></div><div class="pill gold" id="sc">✅ ${G.ok}</div></div>`
@@ -5298,7 +5298,8 @@ function rivalAnswer(){
   if(G.rc)G.rv+=100+Math.round(Math.max(0,1-G.rt/(G.tl||15))*50);
   const e=$("#rv");if(e)e.textContent=G.rv;const p=$("#rvp");if(p){p.classList.remove("hit");void p.offsetWidth;p.classList.add("hit")}}
 function useLife(k){
-  if(!G||G.done||!G.life[k])return;
+  if(!G||G.done)return;
+  if(!G.life[k]){if(k==="s"&&!(G.mode==="lad"?G.sp&&G.sp[G.i]:G.spare.length))return;if(!jInvTake(k))return;G.life[k]++} /* sin comodines de la partida: se usa uno del inventario */
   if(k==="s"){if(G.mode==="lad"){const sq=G.sp&&G.sp[G.i];if(!sq)return;G.life.s--;G.qs[G.i]=sq;Snd.play("click");ask();return}if(!G.spare.length)return;G.life.s--;G.qs[G.i]=G.spare.shift();Snd.play("click");ask();return}
   G.life[k]--;Snd.play("click");
   if(k==="f"){const w=G.o.map((_,x)=>x).filter(x=>G.o[x]!==G.q.a&&!G.gone.includes(x));shuffle(w).slice(0,2).forEach(x=>{G.gone.push(x);const o=$$(".opt")[x];o.classList.add("gone");o.disabled=true})}
@@ -5490,18 +5491,8 @@ const TMN=["🔵 Equipo azul","🔴 Equipo rojo"]; /* ruleta por equipos: cada e
 let EV=[];
 /* La ruleta son tres capas para que girar sea barato: una sombra fija, la rueda (que gira como capa propia, sin volver a dibujarse en cada cuadro)
    y el aro con las lamparitas, el centro y la flecha, fijo por encima (el aro es un anillo hueco para que se vea la rueda por dentro). */
-function wheelSVG(){
-  const ring=(a,b)=>`M${-a} 0a${a} ${a} 0 1 0 ${2*a} 0a${a} ${a} 0 1 0 ${-2*a} 0zM${-b} 0a${b} ${b} 0 1 0 ${2*b} 0a${b} ${b} 0 1 0 ${-2*b} 0z`;
-  let w=`<svg class="whl" id="whl" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><defs><radialGradient id="sh" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs>`;
-  for(let i=0;i<6;i++){const a=(i*60-90)*Math.PI/180,b=((i+1)*60-90)*Math.PI/180,m=(a+b)/2,x=68*Math.cos(m),y=68*Math.sin(m);
-    w+=`<path d="M0 0L${(105*Math.cos(a)).toFixed(2)} ${(105*Math.sin(a)).toFixed(2)}A105 105 0 0 1 ${(105*Math.cos(b)).toFixed(2)} ${(105*Math.sin(b)).toFixed(2)}Z" fill="${BLK[i].c}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`;
-    w+=`<text x="${x.toFixed(1)}" y="${(y+10).toFixed(1)}" font-size="30" text-anchor="middle" transform="rotate(${i*60+30} ${x.toFixed(1)} ${y.toFixed(1)})">${BLK[i].e}</text>`}
-  w+='<circle r="105" fill="url(#sh)"/></svg>';
-  let s=`<div class="wsh" aria-hidden="true"></div>${w}<svg class="wheel" id="wsvg" viewBox="-122 -134 244 256" role="img" aria-label="Ruleta con los seis bloques de la Biblia"><defs><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe28f"/><stop offset=".5" stop-color="#e49b12"/><stop offset="1" stop-color="#8a5a06"/></linearGradient></defs><path d="${ring(119,106.25)}" fill="url(#rim)" fill-rule="evenodd"/><path d="${ring(109,106.25)}" fill="#2a1a00" fill-opacity=".55" fill-rule="evenodd"/>`;
-  for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180;s+=`<circle class="bulb ${i%2?"b2":""}" cx="${(114*Math.cos(a)).toFixed(1)}" cy="${(114*Math.sin(a)).toFixed(1)}" r="2.7" fill="#fff6cc"/>`}
-  s+='<circle r="24" fill="url(#rim)" stroke="#fff" stroke-width="2"/><circle r="18" fill="#fff6d6"/><path d="M-2.6-11h5.2v6.2h6.2v5.2h-6.2v9.6h-5.2v-9.6h-6.2v-5.2h6.2z" fill="#7a4a00"/>';
-  s+='<g id="ptr"><path d="M-12-127L12-127L0-96Z" fill="#fff" stroke="#7a4a00" stroke-width="3" stroke-linejoin="round"/><circle cy="-119" r="3.2" fill="#d93a40"/></g></svg>';
-  return s}
+function wheelSVG(){ /* rediseño: azul noche y dorado (se dibuja con la misma función que las ruletas de premios) */
+  return jWheelSVG(BLK.map(b=>({e:b.e,lb:b.s,c:b.c})),{label:"Ruleta con los seis bloques de la Biblia"})}
 function spinWheel(idx,done){
   const g=$("#whl"),ptr=$("#ptr"),box=$(".wheelbox");let fin=0;
   const dur=REDUCED?700:3400,th=360*5-(idx*60+30+(Math.random()-.5)*34),T0=performance.now();let lastK=0,pn=0,nf=0,slow=0;
@@ -6248,7 +6239,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     let had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch(()=>{});
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("Hay una versión nueva de la app",{act:"Actualizar",fn:()=>location.reload(),ms:15000});had=true})})}
-window.__tb={jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
+window.__tb={jWheels,jDoSpin,jInventory,jOpenChest,jExtraQ,jInv,jGive,jSpinsOf,J_WH,jTes,jEni,jVia,jErr,jCar,jLib,jPue,jTor,get J_T(){return J_T},get J_E(){return J_E},get J_V(){return J_V},get J_ER(){return J_ER},get J_K(){return J_K},get J_L(){return J_L},get J_P(){return J_P},get J_R(){return J_R},jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
 try{history.replaceState({tb:0},"")}catch(e){}
 home();
 const routed=route();

@@ -31,7 +31,7 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   ok("1927 preguntas",(await js("__tb.QS.length"))===1927,await js("__tb.QS.length"));
   ok("no ofrece instalarse",!(await js("/Instalar la app/.test(document.body.innerText)")));
   await js("(()=>{const i=document.querySelector('#modal input');if(i)i.value='Prueba'})()");await toca("#modal .btn.gold");await zz(600);foto("02-inicio");
-  const JG=["saber","quien","completa","vf","ordena","batalla","detective","memoria","superv","torre"];
+  const JG=["saber","quien","completa","vf","ordena","batalla","detective","memoria","superv","torre","tesoro","enigma","viaje","error","carrera","libros","puertas","torneo"];
   for(const m of[...JG,"kd","daily","mix","duel","rush","az","esc","rt","rl","lib"]){
     if(JG.includes(m)){await js(m==="torre"?"__tb.jTower()":`__tb.jCover("${m}")`);await zz(600);if(m==="ordena")foto("portada-ordena");await toca("#jgo");await zz(900)}
     else{await js("__tb.modos()");await zz(500);await toca("#"+m);await zz(700)}let s=await est();
@@ -44,6 +44,10 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
     const an=await js("document.documentElement.scrollWidth-innerWidth");
     ok("modo "+m,s.v!=="home"&&an<=0,`pantalla ${s.v}${resp?" · respondió":""}`);
     ok("  atrás vuelve al inicio",await inicio())}
+  /* ruletas de premios: el giro diario se cobra y se guarda */
+  await js("__tb.jWheels('d')");await zz(900);foto("07-ruleta");const h0=await js("__tb.D.phist.length");await toca("#jspin");await zz(6000);foto("07b-ruleta-premio");
+  ok("la ruleta diaria da y guarda un premio",(await js("__tb.D.phist.length"))===h0+1&&!!(await js("__tb.D.rd")),await js("(__tb.D.phist[0]||{}).t"));
+  await js("document.querySelector('#modal')&&document.querySelector('#modal').remove()");await inicio();
   await js("__tb.settings()");await zz(4000);foto("03-ajustes");await inicio();
   await toca("#mnu");await zz(900);foto("03b-menu");ok("el menú lateral se abre",await js("!!document.querySelector('.drw')"));await atras();ok("atrás cierra el menú",!(await js("!!document.querySelector('.drw')"))&&(await est()).v==="home");
   for(const st of["cel","gam","ele","com"]){await js(`__tb.D.set.st="${st}";__tb.settings("ap");document.querySelector('#sSt [data-v="${st}"]').click()`);await zz(1500);foto("03c-estilo-"+st);if(st==="cel")console.log("     muestra de estilo:",await js("(()=>{const i=document.querySelector('#sSt i');const c=i&&getComputedStyle(i);return c?c.backgroundImage.slice(0,40)+' '+c.height:'no está'})()"));ok("estilo "+st,(await js("document.documentElement.dataset.st"))===st)}
@@ -58,6 +62,7 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   await atras();ok("atrás en el inicio sale de la app",!enfoque().includes(P),enfoque());
   ws.close();sh(`am force-stop ${P}`);adb("install","-r",APK);await abrir();
   ok("guarda el progreso al cerrar y reinstalar encima",(await js("__tb.D.name"))===n0&&!!n0,n0);
+  ok("el premio de la ruleta sigue guardado",(await js("__tb.D.phist.length"))>0&&!!(await js("__tb.D.rd")),await js("__tb.D.rd"));
   sh("svc wifi enable");sh("svc data enable");
   let red=false;for(let i=0;i<20&&!red;i++){await zz(2000);red=await js("fetch('https://api.github.com/repos/ahiopardini1522-sys/trivia-biblica',{cache:'no-store'}).then(r=>true,()=>false)")}
   console.log("     internet en el emulador:",red);
