@@ -1222,13 +1222,14 @@ html[data-an="0"] *,html[data-an="0"] *:before,html[data-an="0"] *:after{animati
      +'<p>'+(why==="net"?"No se pudo descargar la app. Revisa tu conexi\u00F3n a internet y vuelve a intentarlo.":"La app no pudo arrancar en este navegador. Seguramente es una versi\u00F3n muy vieja: actualiza Chrome (Android) o el sistema del iPhone, o abre el enlace en otro navegador.")+'</p>'
      +'<button type="button" onclick="location.reload()" style="margin-top:1rem;padding:.8rem 1.4rem;border:0;border-radius:1rem;background:#f6c350;color:#2a1a00;font:700 1rem system-ui,sans-serif">Probar de nuevo</button></div>'}
   w.__tbFail=fail;
-  w.addEventListener("error",function(e){if(!w.__tbOk&&e&&(!e.filename||/app\.js/.test(e.filename)))fail()});
+  w.addEventListener("error",function(e){if(!w.__tbOk&&e&&(!e.filename||/(app|juegos)\.js/.test(e.filename)))fail()});
   w.addEventListener("load",function(){setTimeout(function(){if(!w.__tbOk)fail()},1500)});
 })(window,document);
 </script>
+<link rel="stylesheet" href="juegos.css?v=6.0.0">
 </head>
 <body>
-<div id="app" role="main" tabindex="-1"></div>
+<div id="app" role="main" tabindex="-1"><div class="jsplash" aria-label="Cargando Trivia Bíblica"><div class="jsp1">✝</div><div class="jsp2">TRIVIA<br>BÍBLICA</div><div class="jsp3">Aprende · Juega · Crece en la fe</div><div class="jsp4"><i></i></div><div class="jsp5">Cargando…</div></div></div>
 <nav id="nav" class="nav" hidden aria-label="Navegación principal"><div>
   <button type="button" data-go="home"><span>🏠</span>Inicio</button>
   <button type="button" data-go="modes"><span>▶️</span>Jugar</button>
@@ -1239,6 +1240,7 @@ html[data-an="0"] *,html[data-an="0"] *:before,html[data-an="0"] *:after{animati
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <input type="file" id="pf" accept="image/*" tabindex="-1" aria-hidden="true" style="position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none">
 <noscript>Esta app necesita JavaScript para funcionar.</noscript>
-<script src="app.js?v=5.0.0" onerror="window.__tbFail&&window.__tbFail('net')"></script>
+<script src="juegos.js?v=6.0.0" onerror="window.__tbFail&&window.__tbFail('net')"></script>
+<script src="app.js?v=6.0.0" onerror="window.__tbFail&&window.__tbFail('net')"></script>
 </body>
 </html>

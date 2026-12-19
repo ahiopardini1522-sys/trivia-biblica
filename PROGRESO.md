@@ -1,3 +1,79 @@
+# Trivia Bíblica 2.0 · versión 6.0.0
+
+Registro del pedido «Trivia Bíblica 2.0»: qué se hizo en cada etapa, cómo se probó y qué falta.
+Referencia visual: la lámina de seis pantallas (azul noche y dorado, estilo cinematográfico). Se usó como guía:
+cada pantalla está construida con elementos reales y botones que funcionan, no copiada como imagen.
+
+## Etapa 1 · Auditoría y arquitectura
+
+- La app es HTML, CSS y JavaScript sin frameworks dentro de un WebView de Android. `app.js` (motor de preguntas,
+  modos, juego en línea, ajustes, respaldo) e `index.html` (estilos).
+- El motor de preguntas (`startGame` → `ask` → `pick` → `endGame`) ya tenía reloj, comodines, rachas, puntos por
+  velocidad, hoja con el versículo y resultados. Se reutiliza para los juegos de preguntas.
+- Encontrado y corregido: al recuperar una copia de seguridad se perdían las preferencias de estilo de la 5.0.
+- Decisión: los juegos nuevos van en archivos aparte (`juegos.js`, `juegos.css`) que se cargan antes que
+  `app.js`. Todos sus nombres empiezan con `j` o `J`, así no chocan con los de `app.js`.
+
+## Etapas 2 a 9 · Lo que se construyó
+
+| Parte | Qué hay |
+|---|---|
+| Inicio | Perfil con nivel, experiencia y monedas; portada con la Biblia y luz; misiones diarias; desafío recomendado del día; continuar (Torre o última partida); los 10 juegos en tarjetas ilustradas; más formas de jugar; últimos logros; versículo del día |
+| Portada de cada juego | Ilustración y escenario propios, cómo se juega, dificultad (Fácil / Intermedio / Difícil), modo o categoría cuando corresponde, récord, favorito y «Comenzar juego» |
+| Resultados | Estrellas, puntaje, correctas, incorrectas, tiempo, mejor racha, XP, monedas, nivel nuevo, récord, medallas y misiones cumplidas; volver a jugar y compartir |
+| Progresión | Nivel = puntos de siempre (nivel n necesita 150·(n−1)·n). Monedas por partida y misiones (solo de la app, no se compran). Se gastan en una vida extra en Supervivencia o en «mirar todas» en Memoria |
+| Misiones | 3 diarias (las mismas todo el día, cofre de 50 monedas al completarlas) y 8 especiales permanentes |
+| Perfil | Foto, nombre, nivel, monedas, insignias, récords por juego, favoritos, historial de las últimas 30 partidas y las estadísticas de siempre |
+| Medallas nuevas | Primera victoria, Maestro del Pentateuco, Conocedor de los Evangelios, Superviviente bíblico, Maestro de los 66 libros, Historiador, Sabio en batalla, Investigador, Memoria privilegiada y las de la Torre |
+| Respaldo | El código guarda también monedas, torre, récords, historial, favoritos, misiones especiales y el estilo |
+
+## Los diez juegos
+
+| Juego | Cómo funciona | Motor |
+|---|---|---|
+| El Desafío del Saber | 10 preguntas por dificultad y tema, puntos por velocidad, rachas, comodines | El de siempre |
+| ¿Quién soy en la Biblia? | Pistas de a una; menos pistas, más puntos; dificultad elegible | El de siempre |
+| Completa el versículo | Clásico (30, 20 o 12 s) o Contrarreloj de 60 s | El de siempre |
+| ¿Verdadero o Falso? | 10 afirmaciones de la dificultad elegida, 5 y 5 | El de siempre |
+| Ordena la historia | 3 historias; tocar tarjetas para ubicarlas; 16 historias con cita en cada hecho | Nuevo |
+| Batalla de personajes | 3 batallas de 4 preguntas «¿de quién se habla?»; 12 parejas de personajes | Nuevo |
+| Detective bíblico | 5 casos (personaje, lugar o acontecimiento), pistas de a una; 18 casos | Nuevo |
+| Torre del Conocimiento | 10 pisos, jefes en el 5 y el 10, estrellas, recompensas, avance guardado | El de siempre |
+| Supervivencia bíblica | Preguntas sin fin, 3 vidas (4 con monedas), tabla de las 10 mejores marcas | El de siempre |
+| Memoria bíblica | 6, 8 o 10 parejas; personajes, libros, lugares, versículos o mezcla; sin textos repetidos | Nuevo |
+
+Se conservan la ruleta de coronas, el duelo, el juego en línea, los retos, el modo niños, el mapa, la escalera,
+la partida rápida, el contrarreloj, Arma el versículo y el repaso de errores.
+
+## Contenido bíblico
+
+- El banco de 1927 preguntas no se tocó. Ya trae dificultad, categoría, libro, capítulo y versículo; la
+  explicación es el versículo de la Reina-Valera 1909 que muestra la hoja de respuesta.
+- Contenido nuevo (historias, batallas, casos y parejas de memoria): cada dato lleva su cita y está redactado con
+  palabras propias a partir de la Reina-Valera 1909.
+- En Memoria, las autorías que no dice el propio libro (Génesis, Lamentaciones, Hechos, Mateo) se muestran como
+  «según la tradición».
+- **No se usó el texto de la RVR1960**: tiene derechos de autor y la app no puede copiarlo sin permiso.
+
+## Pruebas
+
+| Qué | Resultado |
+|---|---|
+| Los 10 juegos jugados de punta a punta en el navegador (respuestas buenas y malas, resultados, volver a jugar) | Sin errores |
+| Torre: conquistar el piso 1, fallar un jefe | Bien |
+| Supervivencia: pierde vidas y termina; tabla de marcas | Bien |
+| Contrarreloj de Completa: no pisa el récord del Contrarreloj normal | Bien |
+| Copia de seguridad: guardar y recuperar todo lo nuevo; códigos cortados o falsos | Bien |
+| Pantallas en Combinado oscuro (390 px) y Épico claro (320 px) | Sin desbordes |
+| APK en Android emulado y juego en línea con el simulador de Firebase | Ver la compilación |
+
+## Pendiente
+
+- Probar en el Moto G84 real.
+- Firma de la APK con GitHub Secrets: ver la nota en la respuesta de esta etapa.
+
+---
+
 # Rediseño premium · Trivia Bíblica 5.0.0
 
 Registro del rediseño visual: qué se hizo, cómo se probó y qué falta.

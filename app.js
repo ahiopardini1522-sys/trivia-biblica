@@ -1,10 +1,11 @@
-/* Trivia Bíblica 5.0.0 */
+/* Trivia Bíblica 6.0.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
    Los íconos usan currentColor: el color lo da el CSS donde se pone cada uno.
    ============================================================ */
 const ICO={
+  back:'<path d="M20 7l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
   menu:'<path d="M5 9h22M5 16h22M5 23h15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
   close:'<path d="M8 8l16 16M24 8L8 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
   play:'<path d="M10 5.5l16 10.5-16 10.5z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>',
@@ -168,7 +169,7 @@ function burstAt(el,n=16){if(D.set.an===0)return;
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="5.0.0";
+const APPV="6.0.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -3799,6 +3800,7 @@ const MEDALS=[
   {id:"tor1",e:"🎟️",t:"Competidor",d:"Juega un torneo completo con amigos",ok:()=>(D.tor||0)>=1},
   {id:"torw",e:"🥇",t:"Campeón",d:"Gana un torneo con amigos",ok:()=>(D.torw||0)>=1}
 ];
+MEDALS.push(...J_MEDALS()); /* 2.0: medallas de los juegos nuevos */
 function checkMedals(){const nw=[];for(const m of MEDALS)if(!D.medals[m.id]&&m.ok()){D.medals[m.id]=todayS();nw.push(m)}if(nw.length)sv();return nw}
 const AVC=["#2f6fe4","#14814f","#d93a41","#8648d8","#587f0e","#c4510d","#0f847b","#c2308f"]; /* v4.6: los 8 colores dan 4,5:1 o más con la letra blanca (antes el ámbar y el verde se leían mal) */
 const avc=n=>AVC[Math.abs(hstr(String(n)))%AVC.length];
@@ -3953,7 +3955,9 @@ const bindModes=root=>MODES.forEach(m=>{const b=$("#"+m.id,root);if(b)b.onclick=
 function quickRow(){const it=D.set.qk.map(qItem).filter(Boolean);
   return`<h2 class="h2">Accesos rápidos <button type="button" class="lnk" id="qke">Cambiar</button></h2><div class="qk">${it.map(m=>`<button type="button" class="qb" data-q="${m.id}" style="--tc:${m.c}"><span class="qi">${ico(m.i)}</span><span>${m.s}</span></button>`).join("")}${it.length<4?`<button type="button" class="qb add" id="qka"><span class="qi">${ico("plus")}</span><span>Agregar</span></button>`:""}</div>`}
 function bindQuick(root,after){$$("[data-q]",root).forEach(b=>b.onclick=()=>{after&&after();const m=qItem(b.dataset.q);if(m)m.go()})}
-function home(){
+/* 2.0: el inicio nuevo está en juegos.js (jHome); el de la 5.0 queda acá por si hace falta volver */
+function home(){jHome()}
+function homeV5(){
   stopAll();
   const rk=rank(),me=D.name||"Jugador",vr=verseOfDay(),acc=D.tot?Math.round(100*D.ok/D.tot):0,done=D.last===todayS();
   const canInstall=!standalone()&&(IP||isIOS);
@@ -3988,7 +3992,8 @@ function home(){
 }
 /* pantalla «Jugar»: niveles, tema y todos los modos, agrupados */
 let MF="all";
-function modos(){
+function modos(){jGames()}
+function modosV5(){
   if(VIEW!=="modes")pushView();
   const grp=g=>`<h2 class="h2">${MG[g]}</h2><div class="tiles">${MODES.filter(m=>m.g===g).map(modeTile).join("")}</div>`;
   view(`<h1 class="h1">Elige cómo jugar</h1><p class="sub">Todos los modos en un solo lugar</p>
@@ -4069,8 +4074,9 @@ function statsHTML(){
   <h2 class="h2">Logros <small>${got} de ${MEDALS.length}</small></h2>
   <div class="medals">${MEDALS.map(m=>`<div class="md ${D.medals[m.id]?"on":"off"}"><i>${m.e}</i><b>${m.t}</b><small>${m.d}</small></div>`).join("")}</div>`}
 function stats(){
-  pushView();view(statsHTML(),"stats");
+  if(VIEW!=="stats")pushView();view(jProfileHTML()+statsHTML().replace('<h1 class="h1">Tu progreso</h1>','<h2 class="h2" style="margin-top:.4rem">Tu progreso</h2>'),"stats");
   $("#shp").onclick=()=>{Snd.play("click");shareProgress()};
+  const pa=$("#jpav");if(pa)pa.onclick=()=>pickPhoto(stats);$$("[data-fg]").forEach(b=>b.onclick=()=>{Snd.play("click");jCover(b.dataset.fg)});
 }
 
 /* ============================================================
@@ -4085,7 +4091,7 @@ const b64e=u=>{let s="";u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).r
 const b64d=t=>{t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const bkZip=async(u,Cls)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new Cls("deflate-raw"))).arrayBuffer());
 async function bkMake(){
-  const o={};BK_NUM.concat(["last","st","pass","name","miss","bk","bq","bs","medals","set","kst"]).forEach(k=>{if(D[k]!==undefined)o[k]=D[k]});
+  const o={};jProg();BK_NUM.concat(["last","st","pass","name","miss","bk","bq","bs","medals","set","kst"],J_BK).forEach(k=>{if(D[k]!==undefined)o[k]=D[k]});
   const json=JSON.stringify(o),raw=new TextEncoder().encode(json);let mode="u",body=raw;
   if(typeof CompressionStream==="function"){try{body=await bkZip(raw,CompressionStream);mode="z"}catch(e){body=raw}}
   return"TBP1"+mode+"."+b64e(body)+"."+bkHash(json)}
@@ -4105,7 +4111,10 @@ function bkClean(o){
   R.kst=Array.isArray(o.kst)?[...new Set(o.kst.filter(i=>Number.isInteger(i)&&i>=0&&i<KST.length))].sort((a,b)=>a-b):[];
   R.medals={};if(o.medals&&typeof o.medals==="object")MEDALS.forEach(m=>{if(o.medals[m.id])R.medals[m.id]=String(o.medals[m.id]).replace(/[^\d-]/g,"").slice(0,10)});
   const s=o.set&&typeof o.set==="object"?o.set:{};
-  R.set={snd:s.snd===0||s.snd===false?0:1,vib:s.vib===0||s.vib===false?0:1,big:s.big===2?2:s.big===1||s.big===true?1:0,tts:s.tts===1||s.tts===true?1:0,vr:s.vr===1||s.vr===true?1:0,kv:s.kv===0||s.kv===false?0:1,fon:s.fon===0||s.fon===false?0:1,theme:["auto","light","dark"].includes(s.theme)?s.theme:"auto",time:[0,15,30].includes(+s.time)?+s.time:15,rv:Object.keys(RVN).includes(s.rv)?s.rv:"bt"};
+  R.set={snd:s.snd===0||s.snd===false?0:1,vib:s.vib===0||s.vib===false?0:1,big:s.big===2?2:s.big===1||s.big===true?1:0,tts:s.tts===1||s.tts===true?1:0,vr:s.vr===1||s.vr===true?1:0,kv:s.kv===0||s.kv===false?0:1,fon:s.fon===0||s.fon===false?0:1,theme:["auto","light","dark"].includes(s.theme)?s.theme:"auto",time:[0,15,30].includes(+s.time)?+s.time:15,rv:Object.keys(RVN).includes(s.rv)?s.rv:"bt",
+    st:["cel","gam","ele","com"].includes(s.st)?s.st:"com",ac:["oro","zafiro","esmeralda","granate","violeta"].includes(s.ac)?s.ac:"oro",nav:["bar","lat","rap","full"].includes(s.nav)?s.nav:"bar",an:[0,1,2].includes(s.an)?s.an:2,
+    qk:Array.isArray(s.qk)?[...new Set(s.qk.filter(x=>typeof x==="string"&&/^[a-z]{2,6}$/.test(x)))].slice(0,8):["daily","rl","esc","onl"]};
+  jBkClean(o,R); /* 2.0: monedas, historial, récords, favoritos, torre… */
   return R}
 async function bkRead(code){
   const m=String(code||"").match(/TBP1([zu])\.([A-Za-z0-9_\-\s]+)\.([0-9a-z]{7})/);
@@ -4117,7 +4126,7 @@ async function bkRead(code){
   if(bkHash(json)!==m[3])throw Object.assign(new Error("x"),{why:"el código está incompleto (se cortó al copiarlo)"});
   let o;try{o=JSON.parse(json)}catch(e){throw Object.assign(new Error("x"),{why:"el código está dañado"})}
   return bkClean(o)}
-const bkSum=R=>`<b>${esc(R.name||"Sin nombre")}</b> · ${R.pts} puntos · ${R.games} partidas · ${R.crowns} coronas · ${Object.keys(R.medals).length} logros`;
+const bkSum=R=>`<b>${esc(R.name||"Sin nombre")}</b> · ${R.pts} puntos · ${R.games} partidas · ${R.coins||0} monedas · ${Object.keys(R.medals).length} logros`;
 function bkShow(code){ /* si el teléfono no deja copiar solo, se muestra el código para copiarlo a mano */
   const o=modal(`<h3>💾 Tu código</h3><p>Mantén apretado el texto, elige «Copiar» y guárdalo en un lugar seguro (por ejemplo, en un mensaje para ti mismo).</p><textarea class="bkt" id="bkO" readonly rows="6"></textarea>`,[{t:"Listo",cls:"gold"}]);
   const t=$("#bkO",o);t.value=code;t.focus();t.select()}
@@ -4260,7 +4269,7 @@ function about(){
    repaso de errores, por libro y «solo preguntas» en línea
    ============================================================ */
 const MAXQ=10,BOTS=["Mateo","Lidia","Samuel","Rut","Daniel","Débora","Pablo","Ana"];
-const MODEN={daily:"⭐ Desafío diario",mix:"🎲 Partida rápida",duel:"⚔️ Duelo",online:"🌍 Con amigos",rush:"⏱️ Contrarreloj",rev:"🔁 Repaso",cloze:"✍️ Completa el versículo",who:"🕵️ Adivina el personaje",tf:"✅ Verdadero o Falso",reto:"⚔️ Reto",kids:"🧒 Modo niños",lad:"🧗 Escalera de la fe","0":"🌱 Fácil","1":"📖 Intermedio","2":"🔥 Difícil"};
+const MODEN={daily:"⭐ Desafío diario",mix:"🎲 Partida rápida",duel:"⚔️ Duelo",online:"🌍 Con amigos",rush:"⏱️ Contrarreloj",rev:"🔁 Repaso",cloze:"✍️ Completa el versículo",who:"🕵️ Adivina el personaje",tf:"✅ Verdadero o Falso",reto:"⚔️ Reto",kids:"🧒 Modo niños",lad:"🧗 Escalera de la fe",tower:"🏰 Torre",surv:"❤️ Supervivencia","0":"🌱 Fácil","1":"📖 Intermedio","2":"🔥 Difícil"};
 const modeLabel=g=>g.mode==="book"?"📖 "+g.book:MODEN[g.mode];
 const missed=()=>QS.filter(q=>D.miss[q.id]);
 const booksQ=k=>BQS[k]||[];
@@ -4283,7 +4292,7 @@ function rushEnd(){if(!G||G.over)return;G.over=1;clearTimeout(G.adv);Tm.stop();e
 function showSheet({good,title,q,btn,btnCls,wait,next,kid,auto,note}){ /* auto: undefined = lo normal (leer el versículo si está activado); un texto = leerlo; false = no leer nada */
   document.body.classList.add("sheeted");
   const el=document.createElement("div");el.className="sheet "+(good?"ok":"bad")+(kid?" kid":"");el.setAttribute("role","status");
-  el.innerHTML=`<div><h3>${title}</h3>${note?`<p class="lnote">${note}</p>`:""}${good||!q?"":`<p class="ans">Respuesta correcta: <b>${q.a}</b></p>`}${q?verseHTML(q):""}${btn?`<button class="btn ${btnCls||"blue"}" id="nx">${btn}</button>`:`<p class="sub" style="margin:.2rem 0 0">${wait||""}</p>`}</div>`;
+  el.innerHTML=`<div><h3>${title}</h3>${note?`<div class="lnote">${note}</div>`:""}${good||!q?"":`<p class="ans">Respuesta correcta: <b>${q.a}</b></p>`}${q?verseHTML(q):""}${btn?`<button class="btn ${btnCls||"blue"}" id="nx">${btn}</button>`:`<p class="sub" style="margin:.2rem 0 0">${wait||""}</p>`}</div>`;
   document.body.appendChild(el);
   const vb=$(".vsh",el);if(vb&&q){const v=verseInfo(q);vb.onclick=()=>shareVerse(v.label,v.text)}
   const rb=$(".vrv",el);if(rb&&q){const v=verseInfo(q);rb.onclick=()=>rvrRead(q.r,v.label)}
@@ -5262,7 +5271,7 @@ function ask(){
   const q=G.qs[G.i],b=BLK[q.b],online=G.mode==="online",duel=G.mode==="duel",rush=G.mode==="rush",kids=G.mode==="kids",lad=G.mode==="lad",tl=G.tl;
   G.q=q;G.o=optsOf(q);G.done=0;G.gone=[];G.wn=1;lastSec=0;
   const d0=G.tor?Math.floor(G.i/TOR_N)*TOR_N:0,d1=G.tor?d0+TOR_N:G.qs.length; /* torneo: los puntitos son solo los de la ronda */
-  const dots=G.qs.slice(d0,d1).map((_,j)=>{const i=d0+j;return`<i class="${i<G.i?(G.res[i]?"ok":"bad"):i===G.i?"cur":""}${lad&&(i===4||i===9)?" cp":""}"></i>`}).join("");
+  const dots=G.lives!=null?`<span class="jhearts" role="img" aria-label="${G.lives} vidas">${"❤️".repeat(Math.max(0,G.lives))}${"🖤".repeat(Math.max(0,(G.lives0||3)-G.lives))}</span><span class="jqn">#${G.i+1}</span>`:G.qs.slice(d0,d1).map((_,j)=>{const i=d0+j;return`<i class="${i<G.i?(G.res[i]?"ok":"bad"):i===G.i?"cur":""}${lad&&(i===4||i===9)?" cp":""}"></i>`}).join("");
   const ring=tl?`<div class="ring" id="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="tr" cx="20" cy="20" r="16"/><circle class="pg" id="pg" cx="20" cy="20" r="16"/></svg><b id="rn">${tl}</b></div>`:"";
   const lf=(online||rush||G.mode==="reto"||G.mode==="who"||G.mode==="tf")?"":`<div class="life"><button class="lf" data-k="f" ${G.life.f?"":"disabled"}><span>${ico(kids?"spark":"cut")}</span>${kids?"Ayuda":"50/50"}<em>${G.life.f}</em></button>${lad?`<button class="lf" data-k="p" ${G.life.p?"":"disabled"}><span>${ico("users")}</span>Público<em>${G.life.p}</em></button>`:tl?`<button class="lf" data-k="t" ${G.life.t?"":"disabled"}><span>${ico("timer")}</span>+10 s<em>${G.life.t}</em></button>`:""}<button class="lf" data-k="s" ${G.life.s&&(lad?G.sp[G.i]:G.spare.length)?"":"disabled"}><span>${ico("swap")}</span>${kids?"Otra":"Cambiar"}<em>${G.life.s}</em></button></div>`;
   const me=D.name||"Tú",vs=duel?`<div class="vs"><div class="p"><span class="${avCls(D.pic)}" style="--avc:${avc(me)}">${avIn(me,D.pic)}</span><b>${esc(me)}</b><span class="sc" id="my">${G.pts}</span></div><span class="x">VS</span><div class="p" id="rvp"><span class="av" style="--avc:${avc(G.rn)}">${esc(ini(G.rn))}</span><b>${esc(G.rn)}</b><span class="sc" id="rv">${G.rv}</span></div></div>`:"";
@@ -5271,7 +5280,7 @@ function ask(){
     :`<div class="gtop"><button class="ibtn" id="ex" aria-label="Salir de la partida">✕</button><div class="dots" role="img" aria-label="${G.tor?torAria():"Pregunta "+(G.i+1)+" de "+G.n}">${dots}</div>${online?rxBtn()+chBtn():""}${duel||online?"":`<div class="pill gold" id="sc">⭐ ${G.pts}</div>`}</div>`;
   const rto=G.mode==="reto"&&G.rival?`<div class="live"><span>⚔️ Contra ${esc(G.rival.n)} · ${G.rival.p} pts (${G.rival.a}/10)</span></div>`:"";
   view(`${bar}${vs}${rto}${lad?ladBar():""}${online?'<div class="live" id="sb"></div>':""}
-  <div class="qcard" style="${catStyle(b)}"><div class="qhead"><div><span class="qn">${G.tor?torLbl():modeLabel(G)+" · "+(rush?"#"+(G.i+1):(G.i+1)+"/"+G.n)}</span>${q.who?(q.b>=4?"✝️ Nuevo Testamento":"📜 Antiguo Testamento"):b.e+" "+b.n}</div><div class="qrt">${Tts.ok?'<button type="button" class="spk" id="spk" aria-label="Escuchar la pregunta">🔊</button>':""}${ring}</div></div>${q.who?whoHTML(q,1):`<p class="q${q.cz?" cz":q.tf?" tf":""}">${q.q}</p>`}</div>
+  <div class="qcard" style="${catStyle(b)}"><div class="qhead"><div><span class="qn">${G.tor?torLbl():modeLabel(G)+" · "+(rush||G.lives!=null?"#"+(G.i+1):(G.i+1)+"/"+G.n)}</span>${q.who?(q.b>=4?"✝️ Nuevo Testamento":"📜 Antiguo Testamento"):b.e+" "+b.n}</div><div class="qrt">${Tts.ok?'<button type="button" class="spk" id="spk" aria-label="Escuchar la pregunta">🔊</button>':""}${ring}</div></div>${q.who?whoHTML(q,1):`<p class="q${q.cz?" cz":q.tf?" tf":""}">${q.q}</p>`}</div>
   <div class="combo" id="cb" aria-live="polite">${G.combo>=3&&!rush?`<span>🔥 Racha de ${G.combo}</span>`:""}</div>
   <div class="opts${q.tf?" tf":""}" role="group" aria-label="Respuestas">${G.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="ltr">${q.tf?(i?"✕":"✓"):"ABCD"[i]}</span><span>${o}</span></button>`).join("")}</div>${q.who?`<button type="button" class="btn ghost sm" id="clue">${whoBtn(1)}</button>`:""}${lf}${lad&&G.i>=1?`<button type="button" class="btn ghost sm" id="ret">💰 Retirarme con ${G.pts} pts</button>`:""}`,"play",kids?"kids":lad?"lad":"");
   $("#ex").onclick=confirmExit;
@@ -5310,14 +5319,14 @@ function pick(i){
   let gain=0,bonus=0;
   if(good){G.combo++;G.best=Math.max(G.best,G.combo);if(!q.tf)D.combo=Math.max(D.combo||0,G.combo);
     const tb=rush?0:G.tl?Math.round(Math.min(1,Tm.left/G.tl)*50):25;bonus=G.combo>=2?Math.min(5,G.combo-1)*10:0;gain=((q.who?WHO_PTS[Math.min(4,Math.max(0,(G.wn||1)-1))]:q.tf?60+Math.round(tb*.8):100+tb)+bonus)*torX();G.pts+=gain;G.ok++;Snd.play("ok");vib(30)}
-  else{G.combo=0;Snd.play("bad");vib([60,40,60]);if(rush)Tm.left=Math.max(0,Tm.left-4)}
+  else{G.combo=0;Snd.play("bad");vib([60,40,60]);if(rush)Tm.left=Math.max(0,Tm.left-4);if(G.lives!=null){G.lives--;const h=$(".jhearts");if(h){h.innerHTML="❤️".repeat(Math.max(0,G.lives))+"🖤".repeat(Math.max(0,(G.lives0||3)-G.lives));h.classList.add("hit")}}}
   G.res[G.i]=good?1:0;logAnswer(q,good);
   if(G.mode==="online"&&RM)RM.presence(G.tor?torPres():{score:G.pts,i:G.i+1});
   const sc=$("#sc");if(sc)sc.textContent=rush?"✅ "+G.ok:"⭐ "+G.pts;const my=$("#my");if(my)my.textContent=G.pts;
   if(rush){const cb=$("#cb");if(cb)cb.innerHTML=good?`<span>✅ +${gain}${G.combo>=3?" · 🔥 x"+G.combo:""}</span>`:'<span style="background:linear-gradient(180deg,#d23f45,#b92b32);box-shadow:0 3px 0 #7d1b20">❌ −4 s</span>';
     G.adv=setTimeout(()=>{if(!G||G.over)return;G.i++;G.i<G.qs.length?ask():rushEnd()},good?420:950);return}
   if(good&&G.combo>=3)$("#cb").innerHTML=`<span>🔥 Racha de ${G.combo} · +${bonus}</span>`;else $("#cb").innerHTML="";
-  const last=G.i+1>=G.n,rend=!!G.tor&&!last&&(G.i+1)%TOR_N===0,kid=G.mode==="kids",kt=kid?kidPick(KID_OK):"";
+  const last=G.i+1>=G.n||(G.lives!=null&&G.lives<=0),rend=!!G.tor&&!last&&(G.i+1)%TOR_N===0,kid=G.mode==="kids",kt=kid?kidPick(KID_OK):"";
   showSheet({good,q,kid,note:q.tf?esc(q.x):q.who&&good?`Lo adivinaste con ${G.wn} pista${G.wn>1?"s":""}.`:good&&torX()>1?"🔥 Final: ¡los puntos valen doble!":"",auto:kid?(D.set.kv?(good?kt+" "+q.a+".":"¡Casi! La respuesta es: "+q.a+"."):false):undefined,
     title:kid?(good?`${kt} <b>+${gain}</b>`:"¡Casi! 💪"):good?`¡Correcto! <b>+${gain}</b>`:i<0?"¡Se acabó el tiempo!":"Incorrecto",
     btn:last?(G.tor?"Ver el podio":"Ver resultado"):rend?"Terminar la ronda":"Siguiente",btnCls:good?"green":"blue",next:()=>{G.i++;G.i<G.n?(rend?torBreak():ask()):endGame()}});
@@ -5325,11 +5334,11 @@ function pick(i){
 
 function countUp(el,to,ms=900){if(!el)return;if(REDUCED||!to){el.textContent=to;return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 function shareText(g){const n=g.mode==="rush"?g.res.length:g.n;
-  const nm={cloze:"Completa el versículo",who:"Adivina el personaje",tf:"Verdadero o Falso",reto:"Reto a un amigo",daily:"Desafío diario "+todayS(),mix:"Partida rápida",duel:"Duelo",online:g.tor?"Torneo con amigos":"Partida con amigos",rush:"Contrarreloj",rev:"Repaso de errores",kids:"Modo niños",lad:"Escalera de la fe",book:"Libro de "+g.book,"0":"Nivel Fácil","1":"Nivel Intermedio","2":"Nivel Difícil"};
+  const nm={tower:"Torre del Conocimiento",surv:"Supervivencia bíblica",cloze:"Completa el versículo",who:"Adivina el personaje",tf:"Verdadero o Falso",reto:"Reto a un amigo",daily:"Desafío diario "+todayS(),mix:"Partida rápida",duel:"Duelo",online:g.tor?"Torneo con amigos":"Partida con amigos",rush:"Contrarreloj",rev:"Repaso de errores",kids:"Modo niños",lad:"Escalera de la fe",book:"Libro de "+g.book,"0":"Nivel Fácil","1":"Nivel Intermedio","2":"Nivel Difícil"};
   const line=g.mode==="rush"?`⏱️ ${g.ok} aciertos en 60 s`:g.mode==="lad"?`🧗 Peldaño ${g.ok} de ${n} ${g.res.map(x=>x?"🟩":"🟥").join("")}`:`${g.res.map(x=>x?"🟩":"🟥").join("")} ${g.ok}/${n}`;
   return`✝️ Trivia Bíblica · ${nm[g.mode]}\n${line}\n⭐ ${g.pts} puntos${g.torPos?"\n"+g.torPos:""}\n${APPURL}`}
 function endGame(){
-  Tm.stop();const g=G,before=rank().i,rush=g.mode==="rush",n=rush?g.res.length:g.n;
+  Tm.stop();const g=G,before=rank().i,rush=g.mode==="rush",n=rush||g.mode==="surv"?g.res.length:g.n;
   D.pts+=g.pts;D.games++;if(!rush&&g.mode!=="tf"&&g.ok===n&&n>=10)D.perfect++;if(g.mode==="tf"){D.tfg=(D.tfg||0)+1;if(g.ok===n&&n>=10)D.tfp=(D.tfp||0)+1}
   let extra="",duelTxt="",kidSay="";
   if(/^[012]$/.test(g.mode)&&g.ok>=7){const m=+g.mode,nw=!D.pass[m]&&m<2;D.pass[m]=1;if(nw)extra+=`<span class="chip new">🔓 Nivel ${LN[m+1]} desbloqueado</span>`}
@@ -5346,7 +5355,7 @@ function endGame(){
     else if(k.full)extra+=`<span class="chip new">🏅 ¡Tienes todas las figuritas!</span>`}
   if(g.mode==="lad"){const rec=g.ok>(D.lad||0);if(rec)D.lad=g.ok;extra+=`<span class="chip new">🧗 Peldaño ${g.ok} de ${n}</span>${D.lad?`<span class="chip${rec?" new":""}">🏅 ${rec?"¡Nuevo récord! Peldaño":"Tu récord: peldaño"} ${D.lad}</span>`:""}`}
   if(g.mode==="tf")extra+=`<span class="chip">✅ ${D.tfo||0} aciertos en total</span>`;
-  if(rush){const rec=g.ok>(D.rush||0);if(rec)D.rush=g.ok;extra+=`<span class="chip new">🏅 ${rec?"¡Nuevo récord!":"Tu récord"}: ${D.rush}</span>`}
+  if(rush&&!g.czr){const rec=g.ok>(D.rush||0);if(rec)D.rush=g.ok;extra+=`<span class="chip new">🏅 ${rec?"¡Nuevo récord!":"Tu récord"}: ${D.rush}</span>`}
   const nm=checkMedals();
   const gs=mapInfo().stars-(g.st0||0);if(gs>0)extra+=`<span class="chip new">🗺️ +${gs} ⭐ en el mapa</span>`;
   if(g.mode==="rev"){const left=missed().length;extra+=`<span class="chip new">✅ ${g.ok} dominada${g.ok===1?"":"s"}</span><span class="chip">${left?left+" por repasar":"¡Sin pendientes!"}</span>`}
@@ -5370,7 +5379,7 @@ function endGame(){
   if(good){confetti();Snd.play("win")}else Snd.play(stars>=1?"ok":"lose");
   if(g.mode==="online")setTimeout(()=>updRank(),80);
   if(g.mode==="kids"){const ka=$("#kal");if(ka)ka.onclick=kidsAlbum;if(D.set.kv&&Tts.ok)setTimeout(()=>{if(VIEW==="result")Tts.say(kidMsg(ratio).replace(/[^\p{L}\p{N}\s¡!¿?.,]/gu,"").trim()+` Acertaste ${g.ok} de ${n}.`+kidSay,null,kidVoice())},700)}
-  const ag=$("#again");if(ag)ag.onclick=()=>{const m=g.mode;
+  const ag=$("#again");if(ag)ag.onclick=()=>{const m=g.mode;if(tb2Again(m,g))return;
     if(m==="kids")startKids();
     else if(m==="mix"||m==="duel"||m==="rush")startGame(shuffle(inF()),m);
     else if(m==="lad")startLadder();
@@ -5385,6 +5394,7 @@ function endGame(){
   const sh=$("#shr");if(sh)sh.onclick=()=>shareTxt(g.mode==="reto"&&g.rival?retoReply(g):shareText(g));
   const rs=$("#rsend");if(rs)rs.onclick=()=>retoShare(g);
   $("#hm").onclick=goHome;
+  tb2End(g,{stars,good}); /* 2.0: nivel, monedas, misiones y lo propio de la torre y Supervivencia */
 }
 
 /* ---------- Escalera de la fe (v4.1) ----------
@@ -6238,7 +6248,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     let had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch(()=>{});
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("Hay una versión nueva de la app",{act:"Actualizar",fn:()=>location.reload(),ms:15000});had=true})})}
-window.__tb={modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
+window.__tb={jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
 try{history.replaceState({tb:0},"")}catch(e){}
 home();
 const routed=route();

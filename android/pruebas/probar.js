@@ -30,10 +30,15 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   ok("1927 preguntas",(await js("__tb.QS.length"))===1927,await js("__tb.QS.length"));
   ok("no ofrece instalarse",!(await js("/Instalar la app/.test(document.body.innerText)")));
   await js("(()=>{const i=document.querySelector('#modal input');if(i)i.value='Prueba'})()");await toca("#modal .btn.gold");await zz(600);foto("02-inicio");
-  for(const m of["kd","daily","mix","duel","rush","cz","az","esc","tf","wh","rt","rl","lib"]){
-    await js("__tb.modos()");await zz(500);await toca("#"+m);await zz(700);let s=await est();
+  const JG=["saber","quien","completa","vf","ordena","batalla","detective","memoria","superv","torre"];
+  for(const m of[...JG,"kd","daily","mix","duel","rush","az","esc","rt","rl","lib"]){
+    if(JG.includes(m)){await js(m==="torre"?"__tb.jTower()":`__tb.jCover("${m}")`);await zz(600);if(m==="ordena")foto("portada-ordena");await toca("#jgo");await zz(900)}
+    else{await js("__tb.modos()");await zz(500);await toca("#"+m);await zz(700)}let s=await est();
     if(s.m){await toca("#modal [data-l],#modal [data-lv],#modal .btn.gold");await zz(700);s=await est()}
     foto("modo-"+m);let resp=false;
+    if(s.v==="play"&&await js("!!document.querySelector('#jbgo')")){await toca("#jbgo");await zz(600)}
+    if(m==="ordena"){await js("document.querySelector('#opool [data-e]').click()");await zz(400);foto("modo-ordena-tarjeta")}
+    if(m==="memoria"){await js("document.querySelectorAll('.jmc')[0].click()");await zz(500)}
     if(s.v==="play"){resp=await js("(()=>{const b=[...document.querySelectorAll('.opt,.tfb,button')].find(b=>b.classList.contains('opt')&&!b.disabled);if(b){b.click();return true}return false})()");await zz(m==="rush"?3500:900);if(resp)foto("modo-"+m+"-respuesta")}
     const an=await js("document.documentElement.scrollWidth-innerWidth");
     ok("modo "+m,s.v!=="home"&&an<=0,`pantalla ${s.v}${resp?" · respondió":""}`);

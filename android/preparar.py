@@ -6,7 +6,7 @@ M = R / "android/app/src/main"
 W = M / "assets/www"
 shutil.rmtree(W, ignore_errors=True)
 W.mkdir(parents=True)
-for f in ("app.js", "manifest.webmanifest"):
+for f in ("app.js", "juegos.js", "juegos.css", "manifest.webmanifest"):
     shutil.copy(R / f, W / f)
 shutil.copytree(R / "icons", W / "icons")
 shutil.copy(M / "puente/android.js", W / "android.js")

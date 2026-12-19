@@ -1,5 +1,19 @@
-TRIVIA BÍBLICA · versión 5.0.0
-==============================
+TRIVIA BÍBLICA · versión 6.0.0 (Trivia Bíblica 2.0)
+===================================================
+
+NOVEDADES DE LA 6.0.0 · TRIVIA BÍBLICA 2.0
+  - Diez juegos, cada uno con su portada, cómo se juega, dificultad, pausa y resultados: El Desafío del Saber,
+    ¿Quién soy en la Biblia?, Completa el versículo (clásico y contrarreloj), ¿Verdadero o Falso?, Ordena la
+    historia, Batalla de personajes, Detective bíblico, Torre del Conocimiento (10 pisos con jefes en el 5 y
+    el 10), Supervivencia bíblica (vidas y tabla de marcas) y Memoria bíblica.
+  - Progresión: nivel y experiencia, monedas (solo de la app, no se compran), misiones diarias y especiales,
+    récords por juego, historial, favoritos y medallas nuevas.
+  - Inicio nuevo, pestaña Juegos y perfil con récords e historial. Se conservan la ruleta, el duelo, el juego
+    en línea, los retos, el modo niños, el mapa, la escalera y lo demás.
+  - La copia de seguridad guarda también monedas, torre, récords, historial, favoritos y las preferencias de
+    estilo (antes se perdían al recuperar).
+  - Los juegos nuevos están en juegos.js y juegos.css. No cambiaron las preguntas ni Firebase.
+
 
 NOVEDADES DE LA 5.0.0 · REDISEÑO
   - Cuatro estilos visuales a elección (Configuración → Apariencia): Combinado (el de siempre, más pulido),

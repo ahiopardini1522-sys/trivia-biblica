@@ -198,6 +198,7 @@ public class MainActivity extends Activity {
     private static String tipo(String p) {
         if (p.endsWith(".html")) return "text/html";
         if (p.endsWith(".js")) return "text/javascript";
+        if (p.endsWith(".css")) return "text/css";
         if (p.endsWith(".png")) return "image/png";
         if (p.endsWith(".webmanifest")) return "application/manifest+json";
         return "application/octet-stream";
