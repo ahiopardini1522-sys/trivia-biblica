@@ -1,10 +1,20 @@
-/* Trivia Bíblica 4.13.0 */
+/* Trivia Bíblica 5.0.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
    Los íconos usan currentColor: el color lo da el CSS donde se pone cada uno.
    ============================================================ */
 const ICO={
+  menu:'<path d="M5 9h22M5 16h22M5 23h15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+  close:'<path d="M8 8l16 16M24 8L8 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+  play:'<path d="M10 5.5l16 10.5-16 10.5z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>',
+  grid:'<rect x="5" y="5" width="9.5" height="9.5" rx="2.6"/><rect x="17.5" y="5" width="9.5" height="9.5" rx="2.6"/><rect x="5" y="17.5" width="9.5" height="9.5" rx="2.6"/><rect x="17.5" y="17.5" width="9.5" height="9.5" rx="2.6"/>',
+  brush:'<path d="M16 4a12 12 0 100 24c2.4 0 3-1.8 2-3.4-1-1.8.3-3.6 2.3-3.6H24c2.5 0 4-2 4-5C28 9 22.6 4 16 4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="10.5" cy="14" r="2"/><circle cx="16" cy="9.5" r="2"/><circle cx="21.5" cy="13" r="2"/>',
+  up:'<path d="M8 19l8-8 8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  down:'<path d="M8 13l8 8 8-8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  plus:'<path d="M16 7v18M7 16h18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>',
+  book:'<path d="M16 9c-3-2.5-7-3-11-2.5v18c4-.5 8 0 11 2.5 3-2.5 7-3 11-2.5v-18C23 6 19 6.5 16 9zM16 9v18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>',
+  wheel:'<circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 4v24M5.6 10l20.8 12M5.6 22l20.8-12" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4"/>',
   star:'<path d="M16 4L19.29 12.47L28.36 12.98L21.33 18.73L23.64 27.52L16 22.6L8.36 27.52L10.67 18.73L3.64 12.98L12.71 12.47Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   swords:'<g><path d="M4.2 4.2L8.4 5.2L18.6 15.4L15.4 18.6L5.2 8.4Z"/><path d="M13.2 21.6L21.6 13.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.8 19.8L24.4 24.4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="25.9" cy="25.9" r="1.9"/></g><g transform="matrix(-1 0 0 1 32 0)"><path d="M4.2 4.2L8.4 5.2L18.6 15.4L15.4 18.6L5.2 8.4Z"/><path d="M13.2 21.6L21.6 13.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.8 19.8L24.4 24.4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="25.9" cy="25.9" r="1.9"/></g>',
   dice:'<rect x="4.5" y="4.5" width="23" height="23" rx="6.4"/><g class="cut"><circle cx="11" cy="11" r="2.2"/><circle cx="21" cy="11" r="2.2"/><circle cx="16" cy="16" r="2.2"/><circle cx="11" cy="21" r="2.2"/><circle cx="21" cy="21" r="2.2"/></g>',
@@ -133,7 +143,7 @@ function sceneFit(){
 addEventListener("resize",()=>{try{sceneFit()}catch(e){}});
 
 /* chispitas de colores al acertar: salen del centro de un botón y se borran solas (con «reducir movimiento» no se muestran) */
-function burstAt(el,n=16){
+function burstAt(el,n=16){if(D.set.an===0)return;
   if(REDUCED||!el||!document.body)return;
   if(LITE)n=Math.ceil(n*.5);
   const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight,dpr=LITE?1:Math.min(2,window.devicePixelRatio||1),c=document.createElement("canvas");
@@ -158,7 +168,7 @@ function burstAt(el,n=16){
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="4.13.0";
+const APPV="5.0.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -3703,11 +3713,14 @@ const VOD=["Juan 3:16","Salmos 23:1","Proverbios 3:5","Isaías 40:31","Filipense
 function verseOfDay(){const n=new Date(),i=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2026,0,1))/864e5);const r=VOD[((i%VOD.length)+VOD.length)%VOD.length];return{r,t:V[r]||"",url:rvUrl(r)}}
 
 /* ---------- progreso guardado ---------- */
-const DEF=()=>({pts:0,streak:0,best:0,last:"",st:{},pass:[0,0,0],name:"",pic:"",picS:"",yvk:"",miss:{},bq:{},fixed:0,rush:0,games:0,ok:0,tot:0,bk:{},wins:0,crowns:0,perfect:0,duels:0,online:0,combo:0,medals:{},set:{snd:1,vib:1,theme:"auto",time:15,big:0,tts:0,vr:0,kv:1,fon:1,rv:"bt",lite:0},kg:0,kst:[],lad:0,lai:0,whi:0,tfi:0,fid:"",fr:[],fsh:0,bs:null});
+const DEF=()=>({pts:0,streak:0,best:0,last:"",st:{},pass:[0,0,0],name:"",pic:"",picS:"",yvk:"",miss:{},bq:{},fixed:0,rush:0,games:0,ok:0,tot:0,bk:{},wins:0,crowns:0,perfect:0,duels:0,online:0,combo:0,medals:{},set:{snd:1,vib:1,theme:"auto",time:15,big:0,tts:0,vr:0,kv:1,fon:1,rv:"bt",lite:0,st:"com",ac:"oro",nav:"bar",an:2,qk:["daily","rl","esc","onl"]},kg:0,kst:[],lad:0,lai:0,whi:0,tfi:0,fid:"",fr:[],fsh:0,bs:null});
 let D=DEF();
 try{const s=JSON.parse(localStorage.getItem("tb")||"{}");Object.assign(D,s);D.set=Object.assign(DEF().set,s.set||{});delete D.set.mc;delete D.mcHi; /* ajustes de los compañeros (ya no existen) */
   if(!Array.isArray(D.pass))D.pass=[0,0,0];if(!D.medals||typeof D.medals!=="object")D.medals={};if(!D.bk)D.bk={};if(!D.st)D.st={};if(!D.miss||typeof D.miss!=="object")D.miss={};if(!D.bq||typeof D.bq!=="object"||Array.isArray(D.bq))D.bq={};D.kst=Array.isArray(D.kst)?[...new Set(D.kst.filter(i=>Number.isInteger(i)&&i>=0&&i<64))]:[];D.kg=Number.isFinite(+D.kg)&&+D.kg>0?Math.floor(+D.kg):0;D.lad=Number.isFinite(+D.lad)?Math.max(0,Math.min(15,Math.floor(+D.lad))):0;D.lai=D.lai?1:0;if(!okPic(D.pic)||!okPic(D.picS,12000)){D.pic="";D.picS=""}}catch(e){}
 try{const had=D.bs&&typeof D.bs==="object"&&!Array.isArray(D.bs);bsMigrate();if(!had&&localStorage.getItem("tb"))localStorage.setItem("tb",JSON.stringify(D))}catch(e){}
+/* rediseño: estilo, acento, navegación, animaciones y accesos rápidos (validados al leerlos) */
+{const S=D.set;if(!["cel","gam","ele","com"].includes(S.st))S.st="com";if(!["oro","zafiro","esmeralda","granate","violeta"].includes(S.ac))S.ac="oro";if(!["bar","lat","rap","full"].includes(S.nav))S.nav="bar";S.an=[0,1,2].includes(S.an)?S.an:2;
+  if(!Array.isArray(S.qk))S.qk=["daily","rl","esc","onl"];S.qk=[...new Set(S.qk.filter(x=>typeof x==="string"))].slice(0,8)}
 const sv=()=>{try{localStorage.setItem("tb",JSON.stringify(D))}catch(e){}};
 /* tamaño del texto: 0 normal · 1 grande · 2 muy grande (antes era un interruptor: true/1 sigue valiendo «grande») */
 const fsz=()=>D.set.big===2?2:D.set.big?1:0,FSN=["Texto normal","Texto grande","Texto muy grande"];
@@ -3731,7 +3744,7 @@ function liteProbe(){
   const thr=D.set.liteA===1?LITE_MS*.7:LITE_MS;let best=1e9,k=0;
   const fin=()=>{if(D.set.lite===1||D.set.lite===2)return; /* lo eligió a mano mientras se medía */
     const slow=best>=thr||liteMem();D.set.liteA=slow?1:0;sv();
-    if(slow&&!LITE){applyLite();if(!D.set.liteT){D.set.liteT=1;sv();toast("Se activó el Modo fluido para que la app vaya más suave en este celular. Lo cambias en Ajustes.",{ms:6000})}}};
+    if(slow&&!LITE){applyLite();if(!D.set.liteT){D.set.liteT=1;sv();toast("Se activaron los efectos livianos para que la app vaya más suave en este celular. Lo cambias en Configuración.",{ms:6000})}}};
   /* hasta 3 mediciones, cada una en su turno (así no traba la pantalla); en un celular claramente rápido alcanza con una y se queda con la mejor */
   const step=()=>{best=Math.min(best,cpuRun());if(++k>=3||best<thr*.5)fin();else setTimeout(step,40)};
   step()}
@@ -3739,7 +3752,9 @@ function liteProbe(){
    Mientras se aplica no se animan las transiciones: el cambio se ve al instante y se vuelve a lo normal en dos cuadros. */
 function quietly(fn){const r=document.documentElement,off=()=>r.classList.remove("nt");r.classList.add("nt");try{fn()}finally{requestAnimationFrame(()=>requestAnimationFrame(off));setTimeout(off,400)}}
 function applyTheme(){applyLite();const t=D.set.theme,r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.dataset.theme=t;r.classList.toggle("big",fsz()===1);r.classList.toggle("xbig",fsz()===2);
-  const dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);const m=$('meta[name="theme-color"]');if(m)m.content=dark?"#0b1536":"#f6efd9"}
+  r.dataset.st=D.set.st;r.dataset.ac=D.set.ac;r.dataset.an=D.set.an;
+  const m=$('meta[name="theme-color"]');if(m){let c="";try{c=getComputedStyle(r).getPropertyValue("--bar").trim()}catch(e){}if(!/^#[0-9a-f]{6}$/i.test(c)){const dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);c=dark?"#0b1536":"#f6efd9"}m.content=c}
+  try{navPaint()}catch(e){}}
 applyTheme();
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme)}catch(e){}
 
@@ -3860,7 +3875,7 @@ function modal(html,btns,cls){closeModal();const o=document.createElement("div")
   $$("button[data-i]",o).forEach(b=>b.onclick=()=>{const x=btns[+b.dataset.i];try{x.fn&&x.fn(o)}finally{if($("#modal")===o)closeModal()}});
   const f=$("input",o);if(f)f.focus();return o}
 const confirmBox=(title,msg,okT,okFn,cls="red")=>modal(`<h3>${title}</h3><p>${msg}</p>`,[{t:"Cancelar",cls:"ghost"},{t:okT,cls,fn:okFn}]);
-function confetti(n=140){if(REDUCED)return;if(LITE)n=Math.ceil(n*.4);const c=document.createElement("canvas");c.className="confetti";const W=c.width=innerWidth,H=c.height=innerHeight;document.body.appendChild(c);const x=c.getContext("2d");
+function confetti(n=140){if(REDUCED||D.set.an===0)return;if(D.set.an===1)n=Math.ceil(n*.5);if(LITE)n=Math.ceil(n*.4);const c=document.createElement("canvas");c.className="confetti";const W=c.width=innerWidth,H=c.height=innerHeight;document.body.appendChild(c);const x=c.getContext("2d");
   const cols=BLK.map(b=>b.c).concat(["#ffd466","#ffffff"]),T0=performance.now(),MAXT=LITE?3000:4500;
   const P=Array.from({length:n},()=>({x:W/2+(Math.random()-.5)*W*.4,y:H*.38,vx:(Math.random()-.5)*12,vy:-Math.random()*14-3,s:6+Math.random()*7,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,c:cols[Math.random()*cols.length|0]}));
   /* cada trocito se dibuja con una sola matriz (sin save/restore) y los que ya cayeron fuera de la pantalla no se dibujan: menos trabajo para el celular */
@@ -3877,14 +3892,22 @@ const APPURL=location.origin+location.pathname.replace(/index\.html$/,"");
 function view(html,name,cls=""){
   Tts.stop();VIEW=name;A.className=cls;$$(".sheet").forEach(s=>s.remove());document.body.classList.remove("sheeted");
   A.innerHTML=`<div class="screen">${html}</div>`;window.scrollTo(0,0);try{A.focus({preventScroll:true})}catch(e){}
-  const top=name==="home"||name==="stats"||name==="settings",nv=$("#nav");nv.hidden=!top;document.body.classList.toggle("hasnav",top);
-  if(top)$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===name));rxBind();frPaint();chBadge();
+  if(TOPV.includes(name)&&name!=="home"){A.firstChild.insertAdjacentHTML("afterbegin",`<div class="tbar"><button type="button" class="ibtn mnu" aria-label="Abrir el menú">${ico("menu")}</button></div>`);$(".tbar .mnu").onclick=drawer}
+  navPaint();rxBind();frPaint();chBadge();
   const qc=A.querySelector(".qcard"),bi=qc?parseInt(qc.style.getPropertyValue("--bi"),10):-1;setScene(qc&&!isNaN(bi)?bi:name in MENUSC?MENUSC[name]:-1)} /* la escena de fondo sigue al bloque de la pregunta; en las pantallas de preparación va el campamento o la pradera; si no, se apaga */
+const TOPV=["home","modes","libros","stats","settings"];
+/* navegación elegida en Configuración: barra inferior, solo menú lateral, botón de accesos rápidos o botón «Ver todo». El menú lateral (☰) está siempre arriba a la izquierda */
+function navPaint(){const nv=$("#nav");if(!nv)return;const top=TOPV.includes(VIEW)&&!!A.firstChild,mode=D.set.nav,bar=top&&mode==="bar";
+  nv.hidden=!bar;document.body.classList.toggle("hasnav",bar);let f=$("#fab");
+  const want=top&&(mode==="rap"||mode==="full");document.body.classList.toggle("hasfab",want);
+  if(!want){if(f)f.remove()}else{if(!f){f=document.createElement("button");f.type="button";f.id="fab";document.body.appendChild(f)}
+    f.className="fab"+(mode==="full"?" full":"");f.innerHTML=mode==="full"?ico("grid")+"Ver todo":ico("grid")+"Accesos";f.onclick=()=>{Snd.play("click");if(mode==="full"){if(VIEW!=="modes")modos()}else quickSheet()}}
+  if(bar)$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===VIEW||(b.dataset.go==="more"&&VIEW==="settings")))}
 const MENUSC={setup:6,menu:6,lobby:6,amigos:6,kids:7,kalbum:7};
 function pushView(){try{if(!(history.state&&history.state.tb))history.pushState({tb:1},"")}catch(e){}}
 function goHome(){const sub=history.state&&history.state.tb;VIEW="home";if(sub){try{history.back()}catch(e){}}home()}
 function confirmExit(){confirmBox("¿Salir de la partida?","Se perderá el avance de esta partida.","Salir",goHome)}
-addEventListener("popstate",()=>{if($("#chp")){chClose();pushView();return}if(VIEW==="home")return;if(VIEW==="play"){pushView();confirmExit();return}home()});
+addEventListener("popstate",()=>{if($(".drw")){ovClose();return}if($("#chp")){chClose();pushView();return}if(VIEW==="home")return;if(VIEW==="play"){pushView();confirmExit();return}home()});
 let wl=null;
 async function wake(on){try{if(on){if(!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}}else if(wl){const w=wl;wl=null;await w.release()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(G||R||RM||AR)&&!wl)wake(true)});
@@ -3900,70 +3923,108 @@ const lk=i=>i>0&&!D.pass[i-1];
 const miniWheel=()=>{let s='<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49" fill="#7a4a00"/><circle r="46" fill="#fff6d6"/>';
   for(let i=0;i<6;i++){const a=(i*60-90)*Math.PI/180,b=((i+1)*60-90)*Math.PI/180;s+=`<path d="M0 0L${(42*Math.cos(a)).toFixed(1)} ${(42*Math.sin(a)).toFixed(1)}A42 42 0 0 1 ${(42*Math.cos(b)).toFixed(1)} ${(42*Math.sin(b)).toFixed(1)}Z" fill="${BLK[i].c}" stroke="#fff" stroke-width="1.5"/>`}
   return s+'<circle r="10" fill="#fff6d6" stroke="#7a4a00" stroke-width="2"/><path d="M-1.8-6h3.6v4.2h4.2v3.6h-4.2v6.6h-3.6v-6.6h-4.2v-3.6h4.2z" fill="#7a4a00"/></svg>'};
+/* todos los modos, en un solo lugar: los usan el inicio (accesos rápidos), la pantalla «Jugar», el menú lateral y los enlaces */
+const MG={solo:"Jugar solo",vers:"Con la Palabra",amigos:"Con amigos y familia"};
+const MODES=[
+  {id:"daily",g:"solo",c:"#e49b12",i:"star",t:"Desafío diario",s:"Desafío diario",d:()=>D.last===todayS()?"¡Completado! Vuelve mañana":"10 preguntas · una vez al día",off:()=>D.last===todayS(),tag:()=>D.last===todayS()?"":"Nuevo",
+    go:()=>{if(D.last===todayS()){toast("Ya jugaste el desafío de hoy. ¡Vuelve mañana!");return}const q=shuffle(QS,rng(hstr(todayS())));startGame(q,"daily")}},
+  {id:"mix",g:"solo",c:"#8b47d9",i:"dice",t:"Partida rápida",s:"Rápida",d:()=>"10 preguntas al azar",go:()=>startGame(shuffle(inF()),"mix")},
+  {id:"rush",g:"solo",c:"#d4531a",i:"timer",t:"Contrarreloj",s:"Contrarreloj",d:()=>D.rush?"Tu récord: "+D.rush+" aciertos":"60 segundos, ¡a toda!",go:()=>startGame(shuffle(inF()),"rush")},
+  {id:"esc",g:"solo",c:"#a8641c",i:"ladder",t:"Escalera de la fe",s:"Escalera",d:()=>D.lad?"Tu récord: peldaño "+D.lad:"15 peldaños, ¡no te caigas!",tag:()=>D.lad?"":"Nuevo",go:()=>{Snd.play("click");ladGo()}},
+  {id:"tf",g:"solo",c:"#c2308f",i:"tf",t:"Verdadero o Falso",s:"Verdadero o Falso",d:()=>"¿Es cierto o no? Decide y aprende",tag:()=>D.tfi?"":"Nuevo",go:()=>{Snd.play("click");tfGo()}},
+  {id:"wh",g:"solo",c:"#6b46c1",i:"who",t:"Adivina el personaje",s:"Personajes",d:()=>"Pistas de a una: ¡mientras antes, más puntos!",tag:()=>D.whi?"":"Nuevo",go:()=>{Snd.play("click");whoGo()}},
+  {id:"rev",g:"solo",c:"#0f8a8a",i:"refresh",t:"Repaso de errores",s:"Repaso",d:()=>{const n=missed().length;return n?n+" pregunta"+(n>1?"s":"")+" por repasar":"¡Sin errores pendientes!"},off:()=>!missed().length,go:()=>{const m=missed();if(m.length)startGame(shuffle(m),"rev");else toast("¡No tienes errores para repasar!")}},
+  {id:"kd",g:"solo",c:"#e0732f",i:"smile",t:"Modo niños",s:"Niños",d:()=>"Preguntas fáciles, sin reloj"+(Tts.ok?" y con voz":""),go:()=>{Snd.play("click");kidsMenu()}},
+  {id:"lib",g:"vers",c:"#2f6fe0",i:"map",t:"Mapa de la Biblia",s:"Mapa",d:()=>{const m=mapInfo();return m.stars+" de "+NBOOKS*3+" ⭐ · practica por libro"},go:()=>{Snd.play("click");libros()}},
+  {id:"cz",g:"vers",c:"#b7791f",i:"pencil",t:"Completa el versículo",s:"Completa",d:()=>"Elige la palabra que falta",go:()=>{Snd.play("click");startCloze()}},
+  {id:"az",g:"vers",c:"#7a4fd0",i:"puzzle",t:"Arma el versículo",s:"Arma",d:()=>"Toca las palabras en orden",go:()=>armaMenu()},
+  {id:"rl",g:"amigos",c:"#c2308f",i:"wheel",t:"Ruleta de coronas",s:"Ruleta",d:()=>"Gira, responde y gana 3 coronas",go:()=>{Snd.play("click");rSetup()}},
+  {id:"duel",g:"amigos",c:"#d93a40",i:"swords",t:"Duelo",s:"Duelo",d:()=>"Contra un rival, en este celular",go:()=>startGame(shuffle(inF()),"duel")},
+  {id:"onl",g:"amigos",c:"#127850",i:"globe",t:"Con amigos",s:"En línea",d:()=>"Juega en línea",go:()=>{Snd.play("click");lobby()}},
+  {id:"rt",g:"amigos",c:"#d9541e",i:"mail",t:"Reta a un amigo",s:"Reto",d:()=>"Juegas y le mandas el enlace",go:()=>retoMenu()}];
+/* lugares que también pueden ir en los accesos rápidos */
+const PLACES=[{id:"fr",i:"users",c:"#127850",t:"Mis amigos",s:"Amigos",go:()=>{Snd.play("click");amigos()}},{id:"stats",i:"medal",c:"#b7791f",t:"Logros y estadísticas",s:"Logros",go:()=>{Snd.play("click");stats()}},{id:"set",i:"gear",c:"#5a6890",t:"Configuración",s:"Ajustes",go:()=>{Snd.play("click");settings()}}];
+const QITEMS=()=>[...MODES,...PLACES];
+const qItem=id=>QITEMS().find(m=>m.id===id);
+const mIcon=m=>`<span class="ic" style="--tc:${m.c}">${ico(m.i)}</span>`;
+const modeTile=m=>{const off=m.off&&m.off(),tag=m.tag?m.tag():"";
+  return`<button class="tile" id="${m.id}" ${off?'aria-disabled="true" data-off="1"':""} style="--tc:${m.c}">${mIcon(m)}<span class="tt"><b>${m.t}</b><small>${m.d()}</small></span>${tag?`<span class="tag">${tag}</span>`:""}</button>`};
+const bindModes=root=>MODES.forEach(m=>{const b=$("#"+m.id,root);if(b)b.onclick=()=>m.go()});
+function quickRow(){const it=D.set.qk.map(qItem).filter(Boolean);
+  return`<h2 class="h2">Accesos rápidos <button type="button" class="lnk" id="qke">Cambiar</button></h2><div class="qk">${it.map(m=>`<button type="button" class="qb" data-q="${m.id}" style="--tc:${m.c}"><span class="qi">${ico(m.i)}</span><span>${m.s}</span></button>`).join("")}${it.length<4?`<button type="button" class="qb add" id="qka"><span class="qi">${ico("plus")}</span><span>Agregar</span></button>`:""}</div>`}
+function bindQuick(root,after){$$("[data-q]",root).forEach(b=>b.onclick=()=>{after&&after();const m=qItem(b.dataset.q);if(m)m.go()})}
 function home(){
   stopAll();
-  const rk=rank(),me=D.name||"Jugador",done=D.last===todayS(),vr=verseOfDay(),acc=D.tot?Math.round(100*D.ok/D.tot):0,nmiss=missed().length;
+  const rk=rank(),me=D.name||"Jugador",vr=verseOfDay(),acc=D.tot?Math.round(100*D.ok/D.tot):0,done=D.last===todayS();
   const canInstall=!standalone()&&(IP||isIOS);
   view(`
-  <div class="hero">${heroArt()}<header class="top"><div class="brand"><img src="icons/icon-192.png" alt="" width="40" height="40"><b>Trivia Bíblica</b></div>
-    <button class="ibtn fz${fsz()?" on":""}" id="fzb" aria-label="${FSN[fsz()]}. Toca para cambiar el tamaño del texto">Aa</button>
+  <div class="hero">${heroArt()}<header class="top"><button class="ibtn mnu" id="mnu" aria-label="Abrir el menú">${ico("menu")}</button><div class="brand"><img src="icons/icon-192.png" alt="" width="40" height="40"><b>Trivia Bíblica</b></div>
     <button class="ibtn" id="snd" aria-label="${D.set.snd?"Silenciar":"Activar sonido"}">${ico(D.set.snd?"sound":"mute")}</button>
-    <button class="ibtn hq" id="hlp" aria-label="Cómo jugar">?</button></header></div>
+    <button class="ibtn" id="pers" aria-label="Personalizar el estilo">${ico("brush")}</button></header></div>
   <section class="card"><div class="prof"><div class="avw" style="--rkc:${RKC[rk.i]}"><button class="${avCls(D.pic)}" id="avb" style="--avc:${avc(me)}" aria-label="Elegir mi foto de perfil">${avIn(me,D.pic)}</button><span class="cam" aria-hidden="true">📷</span></div>
     <div style="min-width:0"><button class="nm" id="nmb" type="button" aria-label="Cambiar mi nombre">${esc(me)}</button><div class="rk">${rk.e} ${rk.n}</div><div class="xp"><i style="--w:${rk.pct}%"></i></div>
     <div class="xpl"><span>${D.pts.toLocaleString("es")} pts</span><span>${rk.next?"Sigue: "+rk.next:"¡Rango máximo!"}</span></div></div></div>
     <div class="stats3"><div class="st3"><b>🔥 ${streakNow()}</b><span>Racha diaria</span></div><div class="st3"><b>👑 ${D.crowns}</b><span>Coronas</span></div><div class="st3"><b>${acc}%</b><span>Aciertos</span></div></div></section>
+  <button class="btn gold play" id="go"><span class="pl">${ico("play")}</span><span><b>Partida rápida</b><small>10 preguntas al azar${F<0?"":" de "+BLK[F].s}</small></span></button>
+  ${quickRow()}
   <section class="vod"><small>Versículo del día</small><p>«${esc(vr.t.replace(/^\(\d+:\d+\)\s*/,""))}»</p><div class="vr"><span class="vref">${esc(vr.r)} · RV 1909</span><span class="vact">${rvrOn(vr.r)?'<button id="vrd" type="button">Leer</button>':`<a href="${vr.url}" target="_blank" rel="noopener">Leer ↗</a>`}${Tts.ok?'<button id="vsp" type="button" aria-label="Escuchar el versículo">🔊</button>':""}<button id="vsh" type="button" aria-label="Compartir versículo como imagen">Compartir</button></span></div></section>
-  <button class="cta" id="rl">${miniWheel()}<div><b>Ruleta de coronas</b><span>Gira, responde y gana ${3} coronas</span></div></button>
-  <div class="tiles">
-    <button class="tile wide kidt" id="kd" style="--tc:#e0732f"><span class="ic" style="--tc:#e0732f">${ico("smile")}</span><span><b>Modo niños</b><small>Preguntas fáciles, sin reloj${Tts.ok?" y con voz":""}</small></span><span class="tag">Nuevo</span></button>
-    <button class="tile" id="daily" ${done?"disabled":""} style="--tc:#e49b12"><span class="ic" style="--tc:#e49b12">${ico("star")}</span><b>Desafío diario</b><small>${done?"¡Completado! Vuelve mañana":"10 preguntas · una vez al día"}</small>${done?"":'<span class="tag">Nuevo</span>'}</button>
-    <button class="tile" id="duel" style="--tc:#d93a40"><span class="ic" style="--tc:#d93a40">${ico("swords")}</span><b>Duelo</b><small>Contra un rival</small></button>
-    <button class="tile" id="mix" style="--tc:#8b47d9"><span class="ic" style="--tc:#8b47d9">${ico("dice")}</span><b>Partida rápida</b><small>10 preguntas al azar</small></button>
-    <button class="tile" id="rush" style="--tc:#d4531a"><span class="ic" style="--tc:#d4531a">${ico("timer")}</span><b>Contrarreloj</b><small>${D.rush?"Tu récord: "+D.rush+" aciertos":"60 segundos, ¡a toda!"}</small></button>
-    <button class="tile" id="onl" style="--tc:#127850"><span class="ic" style="--tc:#127850">${ico("globe")}</span><b>Con amigos</b><small>Juega en línea</small></button>
-    <button class="tile" id="lib" style="--tc:#2f6fe0"><span class="ic" style="--tc:#2f6fe0">${ico("map")}</span><b>Mapa de la Biblia</b><small>${mapInfo().stars} de ${NBOOKS*3} ⭐ · practica por libro</small></button>
-    <button class="tile" id="cz" style="--tc:#b7791f"><span class="ic" style="--tc:#b7791f">${ico("pencil")}</span><b>Completa el versículo</b><small>Elige la palabra que falta</small></button>
-    <button class="tile" id="az" style="--tc:#7a4fd0"><span class="ic" style="--tc:#7a4fd0">${ico("puzzle")}</span><b>Arma el versículo</b><small>Toca las palabras en orden</small></button>
-    <button class="tile" id="rt" style="--tc:#d9541e"><span class="ic" style="--tc:#d9541e">${ico("mail")}</span><b>Reta a un amigo</b><small>Juegas y le mandas el enlace</small></button>
-    <button class="tile" id="esc" style="--tc:#a8641c"><span class="ic" style="--tc:#a8641c">${ico("ladder")}</span><b>Escalera de la fe</b><small>${D.lad?"Tu récord: peldaño "+D.lad:"15 peldaños, ¡no te caigas!"}</small>${D.lad?"":'<span class="tag">Nuevo</span>'}</button>
-    <button class="tile wide" id="tf" style="--tc:#c2308f"><span class="ic" style="--tc:#c2308f">${ico("tf")}</span><span><b>Verdadero o Falso</b><small>¿Es cierto o no? Decide y aprende</small></span>${D.tfi?"":'<span class="tag">Nuevo</span>'}</button>
-    <button class="tile wide" id="wh" style="--tc:#6b46c1"><span class="ic" style="--tc:#6b46c1">${ico("who")}</span><span><b>Adivina el personaje</b><small>Pistas de a una: ¡mientras antes aciertes, más puntos!</small></span>${D.whi?"":'<span class="tag">Nuevo</span>'}</button>
-    <button class="tile wide" id="rev" ${nmiss?"":"disabled"} style="--tc:#0f8a8a"><span class="ic" style="--tc:#0f8a8a">${ico("refresh")}</span><span><b>Repaso de errores</b><small>${nmiss?nmiss+" pregunta"+(nmiss>1?"s":"")+" por repasar":"¡Sin errores pendientes!"}</small></span></button>
-  </div>
-  ${canInstall?`<button class="tile" id="inst" style="width:100%;margin-top:.7rem;min-height:0;flex-direction:row;align-items:center;gap:.8rem"><span class="ic" style="--tc:#2f6fe0">📲</span><span><b style="display:block">Instalar la app</b><small>Ábrela desde tu pantalla de inicio, incluso sin internet</small></span></button>`:""}
-  <h2 class="h2">Niveles <small>10 preguntas · saca 7 para avanzar</small></h2>
-  <div class="lvls">${LN.map((n,i)=>{const s=D.st[n]||[0,0],l=lk(i);return`<button class="lv" data-l="${i}" style="--lc:${LC[i]}" ${l?"disabled":""}><i>${ico(l?"lock":"lv"+i)}</i><b>${n}</b><small>${l?"Saca 7/10 en "+LN[i-1]:s[1]?Math.round(100*s[0]/s[1])+"% aciertos":"Sin jugar"}</small></button>`}).join("")}</div>
-  <h2 class="h2">Tema <small>aplica a niveles, rápida, duelo y contrarreloj</small></h2>
-  <div class="pills" role="group" aria-label="Filtrar por bloque"><button class="pill ${F<0?"on":""}" data-f="-1">📖 Toda la Biblia</button>${BLK.map((b,i)=>`<button class="pill ${F===i?"on":""}" data-f="${i}">${b.e} ${b.s}</button>`).join("")}</div>`,"home");
+  <button class="cta" id="rlc">${miniWheel()}<div><b>Ruleta de coronas</b><span>Gira, responde y gana 3 coronas</span></div></button>
+  <button class="btn ghost allm" id="allm">${ico("grid")}Ver todos los modos y niveles</button>
+  ${canInstall?`<button class="tile" id="inst" style="width:100%;margin-top:.7rem"><span class="ic" style="--tc:#2f6fe0">📲</span><span class="tt"><b>Instalar la app</b><small>Ábrela desde tu pantalla de inicio, incluso sin internet</small></span></button>`:""}
+  <p class="hlp"><button type="button" id="hlp" class="lnk">❓ Cómo jugar</button>${done?"":' · <button type="button" id="dlh" class="lnk">⭐ El desafío de hoy te espera</button>'}</p>`,"home");
+  $("#mnu").onclick=drawer;$("#pers").onclick=()=>{Snd.play("click");settings("ap")};
   $("#snd").onclick=()=>{D.set.snd=D.set.snd?0:1;sv();Snd.play("click");home()};
-  $("#fzb").onclick=()=>{D.set.big=(fsz()+1)%3;sv();applyTheme();Snd.play("click");home();toast(FSN[fsz()])};
-  $("#hlp").onclick=help;
-  tintTiles();
+  $("#hlp").onclick=help;if($("#dlh"))$("#dlh").onclick=()=>qItem("daily").go();
   $("#avb").onclick=()=>pickPhoto(home);
   $("#nmb").onclick=()=>askName(home);
   $("#vsh").onclick=()=>shareVerse(vr.r,vr.t.replace(/^\(\d+:\d+\)\s*/,""));
   if($("#vsp"))$("#vsp").onclick=()=>Tts.toggle(ttsVerse(vr.r,vr.t.replace(/^\(\d+:\d+\)\s*/,"")),$("#vsp"));
   if($("#vrd"))$("#vrd").onclick=()=>rvrRead(vr.r);
-  $("#rl").onclick=()=>{Snd.play("click");rSetup()};
-  $("#daily").onclick=()=>{if(D.last===todayS())return;const q=shuffle(QS,rng(hstr(todayS())));startGame(q,"daily")};
-  $("#duel").onclick=()=>startGame(shuffle(inF()),"duel");
-  $("#rush").onclick=()=>startGame(shuffle(inF()),"rush");
-  $("#lib").onclick=()=>{Snd.play("click");libros()};
-  $("#cz").onclick=()=>{Snd.play("click");startCloze()};
-  $("#kd").onclick=()=>{Snd.play("click");kidsMenu()};
-  $("#az").onclick=armaMenu;
-  $("#rt").onclick=retoMenu;
-  $("#esc").onclick=()=>{Snd.play("click");ladGo()};
-  $("#wh").onclick=()=>{Snd.play("click");whoGo()};
-  $("#tf").onclick=()=>{Snd.play("click");tfGo()};
-  $("#rev").onclick=()=>{const m=missed();if(m.length)startGame(shuffle(m),"rev")};
-  $("#mix").onclick=()=>startGame(shuffle(inF()),"mix");
-  $("#onl").onclick=()=>{Snd.play("click");lobby()};
+  $("#go").onclick=()=>qItem("mix").go();
+  $("#rlc").onclick=()=>qItem("rl").go();
+  $("#allm").onclick=()=>{Snd.play("click");modos()};
+  bindQuick(A);$("#qke").onclick=()=>{Snd.play("click");settings("qk")};if($("#qka"))$("#qka").onclick=()=>{Snd.play("click");settings("qk")};
   if($("#inst"))$("#inst").onclick=installApp;
-  $$(".lv").forEach(b=>b.onclick=()=>{const l=+b.dataset.l;startGame(pool(l),String(l))});
-  $$(".pill[data-f]").forEach(b=>b.onclick=()=>{F=+b.dataset.f;Snd.play("click");home()});
 }
+/* pantalla «Jugar»: niveles, tema y todos los modos, agrupados */
+let MF="all";
+function modos(){
+  if(VIEW!=="modes")pushView();
+  const grp=g=>`<h2 class="h2">${MG[g]}</h2><div class="tiles">${MODES.filter(m=>m.g===g).map(modeTile).join("")}</div>`;
+  view(`<h1 class="h1">Elige cómo jugar</h1><p class="sub">Todos los modos en un solo lugar</p>
+  <div class="seg mf" role="group" aria-label="Mostrar">${[["all","Todos"],["solo","Solo"],["vers","Versículos"],["amigos","Amigos"]].map(([v,t])=>`<button type="button" data-mf="${v}" class="${MF===v?"on":""}" aria-pressed="${MF===v}">${t}</button>`).join("")}</div>
+  ${MF==="all"||MF==="solo"?`<h2 class="h2">Niveles <small>10 preguntas · saca 7 para avanzar</small></h2>
+  <div class="lvls">${LN.map((n,i)=>{const s=D.st[n]||[0,0],l=lk(i);return`<button class="lv" data-l="${i}" style="--lc:${LC[i]}" ${l?"disabled":""}><i>${ico(l?"lock":"lv"+i)}</i><b>${n}</b><small>${l?"Saca 7/10 en "+LN[i-1]:s[1]?Math.round(100*s[0]/s[1])+"% aciertos":"Sin jugar"}</small></button>`}).join("")}</div>
+  <h2 class="h2">Tema <small>niveles, rápida, duelo y contrarreloj</small></h2>
+  <div class="pills" role="group" aria-label="Filtrar por bloque"><button class="pill ${F<0?"on":""}" data-f="-1">📖 Toda la Biblia</button>${BLK.map((b,i)=>`<button class="pill ${F===i?"on":""}" data-f="${i}">${b.e} ${b.s}</button>`).join("")}</div>`:""}
+  ${(MF==="all"?Object.keys(MG):[MF]).map(grp).join("")}`,"modes");
+  tintTiles();bindModes(A);
+  $$("[data-mf]").forEach(b=>b.onclick=()=>{MF=b.dataset.mf;Snd.play("click");modos()});
+  $$(".lv").forEach(b=>b.onclick=()=>{const l=+b.dataset.l;startGame(pool(l),String(l))});
+  $$(".pill[data-f]").forEach(b=>b.onclick=()=>{F=+b.dataset.f;Snd.play("click");modos()});
+  frPaint()}
+/* ---------- menú lateral y hoja de accesos rápidos ---------- */
+function ovClose(){const o=$(".drw");if(!o)return;o.classList.add("out");const f=o.dataset.from;setTimeout(()=>o.remove(),LITE||D.set.an===0?0:180);if(f){const b=$("#"+f)||$(".mnu");try{b&&b.focus()}catch(e){}}}
+function ovOpen(cls,html,from){ovClose();const o=document.createElement("div");o.className="drw "+cls;o.dataset.from=from||"";o.innerHTML=`<div class="drb"></div>${html}`;document.body.appendChild(o);pushView();
+  $(".drb",o).onclick=()=>history.back();o.addEventListener("keydown",e=>{if(e.key==="Escape")history.back()});
+  const c=$(".drx",o);if(c)c.onclick=()=>history.back();setTimeout(()=>{const f=$(".drp button",o);try{f&&f.focus()}catch(e){}},30);return o}
+const go2=fn=>()=>{ovClose();Snd.play("click");setTimeout(fn,0)};
+function drawer(){
+  const me=D.name||"Jugador",rk=rank(),L=(i,t,id)=>`<button type="button" class="ln${VIEW===id?" on":""}" data-ln="${id}">${ico(i)}<span>${t}</span></button>`;
+  const o=ovOpen("side",`<nav class="drp" aria-label="Menú"><div class="drh"><span class="${avCls(D.pic)}" style="--avc:${avc(me)}">${avIn(me,D.pic)}</span><div><b>${esc(me)}</b><small>${rk.e} ${rk.n}</small></div><button type="button" class="ibtn drx" aria-label="Cerrar el menú">${ico("close")}</button></div>
+    ${L("home","Inicio","home")}
+    <div class="gr">Jugar</div>${L("grid","Todos los modos y niveles","modes")}${L("smile","Modo niños","kd")}${L("globe","Con amigos en línea","onl")}${L("wheel","Ruleta de coronas","rl")}
+    <div class="gr">Aprender</div>${L("map","Mapa de la Biblia","libros")}${L("book","Versículos","vers")}${L("refresh","Repaso de errores","rev")}
+    <div class="gr">Tú</div>${L("medal","Logros y estadísticas","stats")}${L("users","Mis amigos","fr")}${L("gear","Configuración","settings")}${L("tf","Cómo jugar","help")}</nav>`,"mnu");
+  const act={home:()=>{if(VIEW!=="home")goHome()},modes:()=>{MF="all";modos()},vers:()=>{MF="vers";modos()},libros,stats,settings:()=>settings(),help,fr:()=>amigos()};
+  $$("[data-ln]",o).forEach(b=>b.onclick=()=>{const k=b.dataset.ln;ovClose();Snd.play("click");setTimeout(()=>{if(act[k])act[k]();else{const m=qItem(k);if(m)m.go()}},0)})}
+function quickSheet(){
+  const it=D.set.qk.map(qItem).filter(Boolean);
+  const o=ovOpen("quick",`<section class="drp" aria-label="Accesos rápidos"><div class="drh"><b>Accesos rápidos</b><button type="button" class="ibtn drx" aria-label="Cerrar">${ico("close")}</button></div>
+    <div class="qk">${[{id:"home",i:"home",c:"#2f6fe0",s:"Inicio"},{id:"all",i:"grid",c:"#5a6890",s:"Todos"},...it].map(m=>`<button type="button" class="qb" data-qs="${m.id}" style="--tc:${m.c}"><span class="qi">${ico(m.i)}</span><span>${m.s}</span></button>`).join("")}</div>
+    <button type="button" class="btn ghost sm" id="qsc">Cambiar mis accesos</button></section>`,"fab");
+  $$("[data-qs]",o).forEach(b=>b.onclick=()=>{const k=b.dataset.qs;ovClose();Snd.play("click");setTimeout(()=>{if(k==="home"){if(VIEW!=="home")goHome()}else if(k==="all")modos();else{const m=qItem(k);if(m)m.go()}},0)});
+  $("#qsc",o).onclick=go2(()=>settings("qk"))}
 const inF=()=>QS.filter(q=>F<0||q.b===F);
 const pool=l=>{const b=inF();return[...shuffle(b.filter(q=>q.l===l)),...shuffle(b.filter(q=>q.l!==l))]};
 async function installApp(){
@@ -4089,7 +4150,10 @@ function bkApply(R){
   modal(`<h3>✅ Progreso recuperado</h3><p>${bkSum(R)}</p><p>Se guardó en este celular.</p>`,
    [{t:"Deshacer",cls:"ghost",fn:()=>{D=Object.assign(DEF(),JSON.parse(prev));sv();applyTheme();toast("Volviste a tu progreso anterior");goHome()}},{t:"Listo",cls:"gold",fn:goHome}])}
 
-const liteHint2=()=>`Para celulares lentos o viejos: quita brillos, fondos y animaciones para que todo vaya más suave. <b>Ahora: ${LITE?"activado":"desactivado"}</b>${D.set.lite===0&&LITE?" (la app notó que este celular es lento)":""}.`;
+const STYLES=[["com","Combinado","Lo mejor de los tres"],["cel","Celestial","Cielo y luz"],["gam","Épico","Tipo videojuego"],["ele","Elegante","Limpio y sereno"]];
+const ACCS=[["oro","Dorado","#f6c350"],["zafiro","Zafiro","#5b9bff"],["esmeralda","Esmeralda","#3fcf92"],["granate","Granate","#f07a78"],["violeta","Violeta","#b38cff"]];
+const navHint=()=>({bar:"Una barra abajo con Inicio, Jugar, Mapa, Logros y Más.",lat:"Sin barra abajo: todo está en el menú ☰, arriba a la izquierda.",rap:"Un botón abajo a la derecha abre tus accesos rápidos.",full:"Un botón abajo abre la lista completa de modos."})[D.set.nav];
+const liteHint2=()=>`«Livianos» quita fondos, brillos y sombras grandes para que todo vaya más suave en celulares lentos. <b>Ahora: ${LITE?"livianos":"completos"}</b>${D.set.lite===0&&LITE?" (la app notó que este celular es lento)":""}.`;
 function settingsHTML(){
   const s=D.set,inst=!standalone()&&(IP||isIOS);
   const sh=(c,e,t,d)=>`<div class="srow sch" style="--ic:${c}"><i class="sci" aria-hidden="true">${e}</i><div><b>${t}</b><small>${d}</small></div></div>`;
@@ -4098,12 +4162,20 @@ function settingsHTML(){
   <div class="card"><div class="srow" style="padding-top:0"><span class="${avCls(D.pic)}" id="sav" style="--avc:${avc(D.name||"Jugador")}">${avIn(D.name||"Jugador",D.pic)}</span><div style="flex:1;min-width:0"><b>Foto de perfil</b><small>La ven tus amigos en la ruleta, los duelos y las salas</small></div></div>
   <div class="two"><button class="btn ghost sm" id="sPic">📷 ${D.pic?"Cambiar foto":"Elegir foto"}</button><button class="btn ghost sm" id="sPicX" ${D.pic?"":"disabled"}>Quitar foto</button></div>
   <label class="lbl" for="sname">Mi nombre</label><input id="sname" maxlength="14" placeholder="Tu nombre" value="${esc(D.name||"")}"></div>
-  <div class="card" style="margin-top:.8rem">${sh("#ff9f43","🔔","Sonido y vibración","Efectos de juego y toques al responder")}${sw("sSnd",s.snd,"Sonidos","Efectos de acierto, error y ruleta")}${sw("sVib",s.vib,"Vibración","Al responder (solo en celulares compatibles)")}</div>
-  <div class="card" style="margin-top:.8rem">${sh("#5aa2ff","🎨","Pantalla y juego","Cómo se ve la app y cuánto tiempo tienes")}
-  <div class="srow" style="display:block"><b>Tamaño del texto</b><small>Para leer mejor en toda la app. También lo cambias con el botón <b>Aa</b> del inicio</small><div class="seg" id="sFs"><button data-v="0" style="font-size:16px">Normal</button><button data-v="1" style="font-size:19px">Grande</button><button data-v="2" style="font-size:22px">Muy grande</button></div></div>
+  <div class="card" id="ap" style="margin-top:.8rem">${sh("#5aa2ff","🎨","Apariencia","Cómo se ve la app. Todo se guarda en este celular")}
+  <div class="srow" style="display:block"><b>Estilo visual</b><div class="sty" id="sSt">${STYLES.map(([v,t,d])=>`<button type="button" data-v="${v}"><i class="sw-${v}" aria-hidden="true"></i><b>${t}</b><small>${d}</small></button>`).join("")}</div></div>
   <div class="srow" style="display:block"><b>Tema</b><div class="seg" id="sTh"><button data-v="auto">Automático</button><button data-v="light">Claro</button><button data-v="dark">Oscuro</button></div></div>
-  <div class="srow" style="display:block"><b>Modo fluido</b><small id="sLtH">${liteHint2()}</small><div class="seg" id="sLt"><button data-v="0">Automático</button><button data-v="1">Sí</button><button data-v="2">No</button></div></div>
+  <div class="srow" style="display:block"><b>Color de acento</b><div class="acs" id="sAc">${ACCS.map(([v,t,c])=>`<button type="button" data-v="${v}" aria-label="${t}" style="--ac:${c}"><i aria-hidden="true"></i><small>${t}</small></button>`).join("")}</div></div>
+  <div class="srow" style="display:block"><b>Tamaño del texto</b><small>Para leer mejor en toda la app</small><div class="seg" id="sFs"><button data-v="0" style="font-size:16px">Normal</button><button data-v="1" style="font-size:19px">Grande</button><button data-v="2" style="font-size:22px">Muy grande</button></div></div></div>
+  <div class="card" id="nv" style="margin-top:.8rem">${sh("#2cc2b3","🧭","Navegación","Cómo te mueves por la app. El menú ☰ de arriba está siempre")}
+  <div class="seg sg2" id="sNv"><button data-v="bar">Barra inferior</button><button data-v="lat">Solo menú ☰</button><button data-v="rap">Accesos rápidos</button><button data-v="full">Ver todo</button></div><p class="note" id="sNvH" style="margin-top:.6rem">${navHint()}</p>
+  <div class="srow" id="qk" style="display:block"><b>Tus accesos rápidos</b><small>Aparecen en el inicio${D.set.nav==="rap"?" y en el botón Accesos":""}. Hasta 8, en el orden que elijas</small><div id="qkl"></div></div></div>
+  <div class="card" style="margin-top:.8rem">${sh("#a06bff","✨","Movimiento y efectos","Para celulares modestos, baja las animaciones o los efectos")}
+  <div class="srow" style="display:block"><b>Animaciones</b><small>Transiciones, brillos que se mueven y celebraciones</small><div class="seg" id="sAn"><button data-v="2">Completas</button><button data-v="1">Suaves</button><button data-v="0">Ninguna</button></div></div>
+  <div class="srow" style="display:block"><b>Efectos visuales</b><small id="sLtH">${liteHint2()}</small><div class="seg" id="sLt"><button data-v="0">Automático</button><button data-v="2">Completos</button><button data-v="1">Livianos</button></div></div></div>
+  <div class="card" style="margin-top:.8rem">${sh("#e8a817","⏱️","Juego","Cuánto tiempo tienes para responder")}
   <div class="srow" style="display:block"><b>Tiempo por pregunta</b><small>Normal: 15 s · Relajado: 30 s. En línea siempre son 15 s</small><div class="seg" id="sTm"><button data-v="15">15 s</button><button data-v="30">30 s</button><button data-v="0">Sin tiempo</button></div></div></div>
+  <div class="card" style="margin-top:.8rem">${sh("#ff9f43","🔔","Sonido y vibración","Efectos de juego y toques al responder")}${sw("sSnd",s.snd,"Sonidos","Efectos de acierto, error y ruleta")}${sw("sVib",s.vib,"Vibración","Al responder (solo en celulares compatibles)")}</div>
   <div class="card" style="margin-top:.8rem">${sh("#35c98a","👥","Amigos","Agrégalos una vez y después los invitas a jugar con un toque.")}
   ${sw("sFon",s.fon!==0,"Aparecer en línea","Tus amigos ven que tienes la app abierta y pueden invitarte")}
   <button class="btn ghost sm" id="sFr" type="button" style="margin-top:.6rem;width:100%">👥 Mis amigos${D.fr.length?" ("+D.fr.length+")":""}</button></div>
@@ -4123,8 +4195,16 @@ function settingsHTML(){
     <p class="note" id="yvR" role="status"></p></details>`:""}
   <div style="margin-top:1rem">${inst?'<button class="btn green" id="sIn">📲 Instalar la app</button>':""}<button class="btn gold" id="sSh">📣 Compartir la app</button><button class="btn ghost" id="sHl">❓ Cómo jugar</button><button class="btn ghost" id="sAb">ℹ️ Acerca de</button><button class="btn ghost" id="sRs" style="color:var(--bad)">🗑️ Borrar mi progreso</button></div>
   <p class="sub" style="margin-top:1.2rem;font-size:.8rem">Versión ${APPV} · ${QS.length} preguntas</p>`}
-function settings(){
+function qkPaint(){const l=$("#qkl");if(!l)return;const q=D.set.qk,rest=QITEMS().filter(m=>!q.includes(m.id));
+  l.innerHTML=(q.length?`<ol class="qkl">${q.map((id,i)=>{const m=qItem(id);if(!m)return"";return`<li style="--tc:${m.c}"><span class="qi">${ico(m.i)}</span><span class="qn">${m.t}</span><button type="button" class="ibtn" data-mv="${i},-1" ${i?"":"disabled"} aria-label="Subir ${m.t}">${ico("up")}</button><button type="button" class="ibtn" data-mv="${i},1" ${i<q.length-1?"":"disabled"} aria-label="Bajar ${m.t}">${ico("down")}</button><button type="button" class="ibtn" data-rm="${i}" aria-label="Quitar ${m.t}">${ico("close")}</button></li>`}).join("")}</ol>`:'<p class="note">No tienes accesos rápidos. Agrega alguno abajo.</p>')
+   +(q.length<8&&rest.length?`<div class="qka"><label class="lbl" for="qks">Agregar un acceso</label><div class="two"><select id="qks">${rest.map(m=>`<option value="${m.id}">${m.t}</option>`).join("")}</select><button type="button" class="btn gold sm" id="qkb">${ico("plus")}Agregar</button></div></div>`:"");
+  $$("[data-mv]",l).forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.mv.split(",").map(Number),j=i+d;[q[i],q[j]]=[q[j],q[i]];sv();Snd.play("click");qkPaint();const n=$(`[data-mv="${j},${d}"]`,l)||$(`[data-mv="${j},${-d}"]`,l);try{n&&n.focus()}catch(e){}});
+  $$("[data-rm]",l).forEach(b=>b.onclick=()=>{q.splice(+b.dataset.rm,1);sv();Snd.play("click");qkPaint()});
+  const ab=$("#qkb",l);if(ab)ab.onclick=()=>{const v=$("#qks",l).value;if(v&&!q.includes(v)&&q.length<8){q.push(v);sv();Snd.play("ok");qkPaint();toast("Acceso agregado ✓")}}}
+function settings(sec){
   pushView();view(settingsHTML(),"settings");
+  if(sec){const t=$("#"+sec);if(t)setTimeout(()=>{try{t.scrollIntoView({block:"start",behavior:D.set.an===2&&!LITE?"smooth":"auto"})}catch(e){}},60)}
+  qkPaint();
   const seg=(id,cur,fn)=>{const mark=()=>$$("#"+id+" button").forEach(b=>b.classList.toggle("on",b.dataset.v===String(cur())));mark();$$("#"+id+" button").forEach(b=>b.onclick=()=>{fn(b.dataset.v);sv();Snd.play("click");mark()})};
   $("#sname").onchange=e=>{D.name=e.target.value.trim().slice(0,14);sv();toast("Nombre guardado ✓")};
   const paintPic=()=>{const a=$("#sav");if(a){a.className=avCls(D.pic);a.innerHTML=avIn(D.name||"Jugador",D.pic)}$("#sPic").textContent="📷 "+(D.pic?"Cambiar foto":"Elegir foto");$("#sPicX").disabled=!D.pic};
@@ -4140,6 +4220,8 @@ function settings(){
     $("#sTest").onclick=()=>{Tts.say("Hola, esta es la voz de Trivia Bíblica. «Lámpara es a mis pies tu palabra».");const v=Tts.voice(),r=$("#sTestR");r.hidden=false;
       r.textContent=v?"Voz: "+v.name+" ("+v.lang+")":"No encontré una voz en español instalada: se usa la que trae el teléfono. En Android puedes instalar una en Ajustes › Idioma › Texto a voz."}}
   seg("sTh",()=>D.set.theme,v=>{D.set.theme=v;quietly(applyTheme)});
+  seg("sSt",()=>D.set.st,v=>{D.set.st=v;quietly(applyTheme)});seg("sAc",()=>D.set.ac,v=>{D.set.ac=v;quietly(applyTheme)});
+  seg("sNv",()=>D.set.nav,v=>{D.set.nav=v;navPaint();$("#sNvH").textContent=navHint()});seg("sAn",()=>D.set.an,v=>{D.set.an=+v;quietly(applyTheme)});
   seg("sLt",()=>D.set.lite,v=>{D.set.lite=+v;applyLite();$("#sLtH").innerHTML=liteHint2();if(+v===0)setTimeout(liteProbe,50)});seg("sTm",()=>D.set.time,v=>D.set.time=+v);
   seg("sRv",rvKey,v=>{D.set.rv=v;$("#sRvH").textContent=rvHint()});
   if($("#sIn"))$("#sIn").onclick=installApp;
@@ -5416,7 +5498,7 @@ function spinWheel(idx,done){
   const put=a=>{g.style.transform="rotate("+a.toFixed(2)+"deg)"};
   const end=()=>{if(fin)return;fin=1;if(g){put(th);g.style.willChange=""}if(box)box.classList.remove("spinning");
     /* si la ruleta fue a tirones (más de 4 de cada 10 cuadros tardaron más de 25 ms, o sea que se saltaron al menos uno), el celular es lento: en automático se prende el Modo fluido */
-    if(!REDUCED&&!LITE&&D.set.lite===0&&nf>=25&&slow/nf>.4){D.set.liteA=1;sv();applyLite();if(!D.set.liteT){D.set.liteT=1;sv();toast("Se activó el Modo fluido para que la app vaya más suave en este celular. Lo cambias en Ajustes.",{ms:6000})}}
+    if(!REDUCED&&!LITE&&D.set.lite===0&&nf>=25&&slow/nf>.4){D.set.liteA=1;sv();applyLite();if(!D.set.liteT){D.set.liteT=1;sv();toast("Se activaron los efectos livianos para que la app vaya más suave en este celular. Lo cambias en Configuración.",{ms:6000})}}
     done()};
   if(!g){end();return}
   if(box)box.classList.add("spinning");
@@ -5947,7 +6029,7 @@ function frPaint(){
     const b=$("#invb"),now=Date.now(),nq=Object.keys(REQS).length,ni=Object.keys(INVS).length;
     const items=[...Object.values(REQS).map(x=>({r:1,x})),...Object.values(INVS).map(x=>({r:0,x}))].filter(o=>!FSHOWN[o.x.id]||now-FSHOWN[o.x.id]<30000);
     const hint=$("#onl small");
-    if(VIEW==="home"&&hint){const n=nq+ni;hint.textContent=n?"🔔 "+n+" aviso"+(n>1?"s":"")+" de amigos":"Juega en línea"}
+    if(VIEW==="modes"&&hint){const n=nq+ni;hint.textContent=n?"🔔 "+n+" aviso"+(n>1?"s":"")+" de amigos":"Juega en línea"}
     if(VIEW==="play"||VIEW==="amigos"||!items.length){if(b)b.remove();return}
     const o=items[0],id=o.x.id;
     if(b&&b.dataset.id===id)return;
@@ -6133,8 +6215,8 @@ if(fcOk(D.fid))setTimeout(frStart,600);
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();IP=e;if(VIEW==="home"&&!$("#modal"))home()});
 addEventListener("appinstalled",()=>{IP=null;toast("¡App instalada! 🎉");if(VIEW==="home")home()});
 addEventListener("pagehide",()=>{if(RM&&RM.leaveNow)RM.leaveNow()});
-{const nm={home:"home",stats:"medal",settings:"gear"};$$("#nav button").forEach(b=>{const sp=$("span",b);if(sp)sp.innerHTML=ico(nm[b.dataset.go])})} /* íconos propios en el menú de abajo */
-$$("#nav button").forEach(b=>b.onclick=()=>{Snd.play("click");const t=b.dataset.go;if(t==="home"){if(VIEW!=="home")goHome()}else if(t==="stats")stats();else settings()});
+{const nm={home:"home",modes:"play",libros:"map",stats:"medal",more:"menu"};$$("#nav button").forEach(b=>{const sp=$("span",b);if(sp)sp.innerHTML=ico(nm[b.dataset.go])})} /* íconos propios en el menú de abajo */
+$$("#nav button").forEach(b=>b.onclick=()=>{Snd.play("click");const t=b.dataset.go;if(t==="home"){if(VIEW!=="home")goHome()}else if(t==="modes"){if(VIEW!=="modes")modos()}else if(t==="libros"){if(VIEW!=="libros")libros()}else if(t==="stats"){if(VIEW!=="stats")stats()}else drawer()});
 document.addEventListener("keydown",e=>{
   if(VIEW!=="play"||$("#modal")||e.target.tagName==="INPUT"||e.ctrlKey||e.metaKey||e.altKey)return;
   const k=e.key.toLowerCase();let i="abcd".indexOf(k);if(i<0)i="1234".indexOf(k);
@@ -6146,7 +6228,7 @@ function route(){
   if(p.get("sala")){lobby({sala:p.get("sala"),clave:p.get("clave")||""});return true}
   if(p.get("reto")){retoOpen(p);return true}
   if(p.get("amigo")){amigoOpen(p);return true}
-  if(h==="daily"){const b=$("#daily");if(b&&!b.disabled)b.click()}
+  if(h==="daily"){if(D.last!==todayS())qItem("daily").go()}
   else if(h==="ruleta")rSetup();
   else if(h==="amigos")lobby();
   return true}
@@ -6156,7 +6238,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     let had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch(()=>{});
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("Hay una versión nueva de la app",{act:"Actualizar",fn:()=>location.reload(),ms:15000});had=true})})}
-window.__tb={get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
+window.__tb={modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
 try{history.replaceState({tb:0},"")}catch(e){}
 home();
 const routed=route();

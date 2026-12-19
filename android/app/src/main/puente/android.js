@@ -36,6 +36,7 @@ if(m){const p=()=>{const c=m.content;A.barras(c,parseInt(c.slice(1,3),16)<128)};
 /* botón «atrás»: cierra la ventana abierta, vuelve al inicio o pregunta si salir de la partida. false = salir de la app */
 window.__atras=()=>{
   const T=window.__tb;if(!T)return false;
+  const dw=document.querySelector(".drw");if(dw){history.back();return true} /* menú lateral o accesos rápidos abiertos: se cierran */
   const o=document.getElementById("modal");
   if(o){const bs=o.querySelectorAll(".mbtns button"),g=o.querySelector(".mbtns button.ghost")||(bs.length===1?bs[0]:null);if(g){g.click();return true}}
   if(T.VIEW==="home")return false;

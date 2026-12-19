@@ -31,7 +31,7 @@ async function inicio(){for(let i=0;i<6;i++){const s=await est();if(s.v==="home"
   ok("no ofrece instalarse",!(await js("/Instalar la app/.test(document.body.innerText)")));
   await js("(()=>{const i=document.querySelector('#modal input');if(i)i.value='Prueba'})()");await toca("#modal .btn.gold");await zz(600);foto("02-inicio");
   for(const m of["kd","daily","mix","duel","rush","cz","az","esc","tf","wh","rt","rl","lib"]){
-    await toca("#"+m);await zz(700);let s=await est();
+    await js("__tb.modos()");await zz(500);await toca("#"+m);await zz(700);let s=await est();
     if(s.m){await toca("#modal [data-l],#modal [data-lv],#modal .btn.gold");await zz(700);s=await est()}
     foto("modo-"+m);let resp=false;
     if(s.v==="play"){resp=await js("(()=>{const b=[...document.querySelectorAll('.opt,.tfb,button')].find(b=>b.classList.contains('opt')&&!b.disabled);if(b){b.click();return true}return false})()");await zz(m==="rush"?3500:900);if(resp)foto("modo-"+m+"-respuesta")}
@@ -39,6 +39,9 @@ async function inicio(){for(let i=0;i<6;i++){const s=await est();if(s.v==="home"
     ok("modo "+m,s.v!=="home"&&an<=0,`pantalla ${s.v}${resp?" · respondió":""}`);
     ok("  atrás vuelve al inicio",await inicio())}
   await js("__tb.settings()");await zz(4000);foto("03-ajustes");await inicio();
+  await toca("#mnu");await zz(900);foto("03b-menu");ok("el menú lateral se abre",await js("!!document.querySelector('.drw')"));await atras();ok("atrás cierra el menú",!(await js("!!document.querySelector('.drw')"))&&(await est()).v==="home");
+  for(const st of["cel","gam","ele","com"]){await js(`__tb.D.set.st="${st}";__tb.settings("ap");document.querySelector('#sSt [data-v="${st}"]').click()`);await zz(1500);foto("03c-estilo-"+st);ok("estilo "+st,(await js("document.documentElement.dataset.st"))===st)}
+  await inicio();
   const voces=await js("speechSynthesis.getVoices().length");
   console.log("     voces en español del emulador:",voces,"| acepta leer:",await js("new Promise(r=>{const u=new SpeechSynthesisUtterance('Hola');u.onend=()=>r('terminó');u.onerror=()=>r('sin motor de voz');speechSynthesis.speak(u);setTimeout(()=>r('sin aviso de fin'),8000)})"));
   await toca("#vsh");await zz(2500);foto("04-versiculo");await toca("#modal .btn.gold");await zz(3000);foto("05-compartir");
