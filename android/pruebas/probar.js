@@ -21,7 +21,7 @@ const toca=s=>js(`(()=>{const b=document.querySelector(${JSON.stringify(s)});if(
 const est=()=>js("({v:__tb.VIEW,m:(document.querySelector('#modal h3')||{}).textContent||''})");
 const atras=async()=>{sh("input keyevent 4");await zz(700)};
 const enfoque=()=>sh("dumpsys window | grep -E 'mCurrentFocus'");
-async function inicio(){for(let i=0;i<6;i++){const s=await est();if(s.v==="home"&&!s.m)return true;if(/Salir/.test(s.m)){await toca("#modal .btn.red");await zz(500)}else await atras()}return false}
+let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=await est();tr.push(s.v+(s.m?"["+s.m+"]":"")+(await js("history.state?JSON.stringify(history.state):'-'"))+(await js("document.querySelector('.drw')?'drw':''")));if(s.v==="home"&&!s.m)return true;if(/Salir/.test(s.m)){await toca("#modal .btn.red");await zz(500)}else await atras()}ULT=tr.join(" > ");console.log("     recorrido:",ULT);return false}
 (async()=>{
   adb("install","-r",APK);
   sh("svc wifi disable");sh("svc data disable");await zz(3000);
