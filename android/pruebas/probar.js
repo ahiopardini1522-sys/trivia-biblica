@@ -40,7 +40,7 @@ async function inicio(){for(let i=0;i<6;i++){const s=await est();if(s.v==="home"
     ok("  atrás vuelve al inicio",await inicio())}
   await js("__tb.settings()");await zz(4000);foto("03-ajustes");await inicio();
   await toca("#mnu");await zz(900);foto("03b-menu");ok("el menú lateral se abre",await js("!!document.querySelector('.drw')"));await atras();ok("atrás cierra el menú",!(await js("!!document.querySelector('.drw')"))&&(await est()).v==="home");
-  for(const st of["cel","gam","ele","com"]){await js(`__tb.D.set.st="${st}";__tb.settings("ap");document.querySelector('#sSt [data-v="${st}"]').click()`);await zz(1500);foto("03c-estilo-"+st);ok("estilo "+st,(await js("document.documentElement.dataset.st"))===st)}
+  for(const st of["cel","gam","ele","com"]){await js(`__tb.D.set.st="${st}";__tb.settings("ap");document.querySelector('#sSt [data-v="${st}"]').click()`);await zz(1500);foto("03c-estilo-"+st);if(st==="cel")console.log("     muestra de estilo:",await js("(()=>{const i=document.querySelector('#sSt i');const c=i&&getComputedStyle(i);return c?c.backgroundImage.slice(0,40)+' '+c.height:'no está'})()"));ok("estilo "+st,(await js("document.documentElement.dataset.st"))===st)}
   await inicio();
   const voces=await js("speechSynthesis.getVoices().length");
   console.log("     voces en español del emulador:",voces,"| acepta leer:",await js("new Promise(r=>{const u=new SpeechSynthesisUtterance('Hola');u.onend=()=>r('terminó');u.onerror=()=>r('sin motor de voz');speechSynthesis.speak(u);setTimeout(()=>r('sin aviso de fin'),8000)})"));

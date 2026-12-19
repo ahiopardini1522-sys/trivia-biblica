@@ -4150,7 +4150,7 @@ function bkApply(R){
   modal(`<h3>✅ Progreso recuperado</h3><p>${bkSum(R)}</p><p>Se guardó en este celular.</p>`,
    [{t:"Deshacer",cls:"ghost",fn:()=>{D=Object.assign(DEF(),JSON.parse(prev));sv();applyTheme();toast("Volviste a tu progreso anterior");goHome()}},{t:"Listo",cls:"gold",fn:goHome}])}
 
-const STYLES=[["com","Combinado","Lo mejor de los tres"],["cel","Celestial","Cielo y luz"],["gam","Épico","Tipo videojuego"],["ele","Elegante","Limpio y sereno"]];
+const STYLES=[["com","Combinado","Lo mejor de los tres","linear-gradient(135deg,#0b1536 0%,#0b1536 45%,#f6c350 45%,#f6c350 62%,#3b3b97 62%,#3b3b97 100%)"],["cel","Celestial","Cielo y luz","radial-gradient(70% 90% at 50% 105%,#f3d48b,#8c5bd0 45%,#17154f 75%,#060821)"],["gam","Épico","Tipo videojuego","linear-gradient(125deg,#15161e 0%,#15161e 48%,#ff9a2e 48%,#ff9a2e 58%,#2b3040 58%,#2b3040 100%)"],["ele","Elegante","Limpio y sereno","linear-gradient(90deg,#ffffff 0%,#ffffff 60%,#17265c 60%,#17265c 100%)"]];
 const ACCS=[["oro","Dorado","#f6c350"],["zafiro","Zafiro","#5b9bff"],["esmeralda","Esmeralda","#3fcf92"],["granate","Granate","#f07a78"],["violeta","Violeta","#b38cff"]];
 const navHint=()=>({bar:"Una barra abajo con Inicio, Jugar, Mapa, Logros y Más.",lat:"Sin barra abajo: todo está en el menú ☰, arriba a la izquierda.",rap:"Un botón abajo a la derecha abre tus accesos rápidos.",full:"Un botón abajo abre la lista completa de modos."})[D.set.nav];
 const liteHint2=()=>`«Livianos» quita fondos, brillos y sombras grandes para que todo vaya más suave en celulares lentos. <b>Ahora: ${LITE?"livianos":"completos"}</b>${D.set.lite===0&&LITE?" (la app notó que este celular es lento)":""}.`;
@@ -4163,7 +4163,7 @@ function settingsHTML(){
   <div class="two"><button class="btn ghost sm" id="sPic">📷 ${D.pic?"Cambiar foto":"Elegir foto"}</button><button class="btn ghost sm" id="sPicX" ${D.pic?"":"disabled"}>Quitar foto</button></div>
   <label class="lbl" for="sname">Mi nombre</label><input id="sname" maxlength="14" placeholder="Tu nombre" value="${esc(D.name||"")}"></div>
   <div class="card" id="ap" style="margin-top:.8rem">${sh("#5aa2ff","🎨","Apariencia","Cómo se ve la app. Todo se guarda en este celular")}
-  <div class="srow" style="display:block"><b>Estilo visual</b><div class="sty" id="sSt">${STYLES.map(([v,t,d])=>`<button type="button" data-v="${v}"><i class="sw-${v}" aria-hidden="true"></i><b>${t}</b><small>${d}</small></button>`).join("")}</div></div>
+  <div class="srow" style="display:block"><b>Estilo visual</b><div class="sty" id="sSt">${STYLES.map(([v,t,d,g])=>`<button type="button" data-v="${v}"><i class="sw-${v}" style="background:${g}" aria-hidden="true"></i><b>${t}</b><small>${d}</small></button>`).join("")}</div></div>
   <div class="srow" style="display:block"><b>Tema</b><div class="seg" id="sTh"><button data-v="auto">Automático</button><button data-v="light">Claro</button><button data-v="dark">Oscuro</button></div></div>
   <div class="srow" style="display:block"><b>Color de acento</b><div class="acs" id="sAc">${ACCS.map(([v,t,c])=>`<button type="button" data-v="${v}" aria-label="${t}" style="--ac:${c}"><i aria-hidden="true"></i><small>${t}</small></button>`).join("")}</div></div>
   <div class="srow" style="display:block"><b>Tamaño del texto</b><small>Para leer mejor en toda la app</small><div class="seg" id="sFs"><button data-v="0" style="font-size:16px">Normal</button><button data-v="1" style="font-size:19px">Grande</button><button data-v="2" style="font-size:22px">Muy grande</button></div></div></div>
