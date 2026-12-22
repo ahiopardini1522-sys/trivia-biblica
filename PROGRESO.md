@@ -18,6 +18,10 @@ Pedido: «Quiero más» → eligió **cartas lindas en todos**, **más contenido
   David, Ester, Pedro y Pablo en Hechos. Cada una con su cita; los datos se revisaron uno por uno contra el
   texto de la Reina-Valera 1909 y se descartaron las repetidas. Cuando la cita no tiene el versículo en la
   app, se ve la referencia y el enlace para leerla, sin inventar texto.
+- **Compatibilidad en línea:** lo que se juega con una semilla compartida (salas en línea, Carrera en línea,
+  ruleta de coronas en línea, torneo en línea, retos por enlace y desafío del día) usa solo las 1.927 preguntas
+  de siempre (`QSN`), así un celular con la 6.7.0 y otro con una versión anterior sacan las mismas preguntas.
+  Las 81 nuevas se juegan en todo lo demás. (La prueba de CI «4.13 con 4.12.1: mismas preguntas» lo detectó.)
 - **Modo historia: segundo camino «Grandes personajes»**, 12 capítulos con 3 etapas cada uno: Abraham; Jacob y
   José; Moisés; Josué y Caleb; Débora, Gedeón y Sansón; Rut y Noemí; Samuel y Saúl; David; Elías y Eliseo;
   Daniel, Ester y Nehemías; Pedro; Pablo. Cada capítulo usa solo preguntas de sus libros y capítulos

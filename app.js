@@ -3620,6 +3620,10 @@ const BOOKN={};QS.forEach(q=>{const k=bookOf(q.r);BOOKN[k]=(BOOKN[k]||0)+1});
 /* ---------- Mapa de la Biblia: estrellas por libro ----------
    D.bq guarda, por libro, las preguntas DISTINTAS que acertaste (los últimos 4 caracteres del id de cada una). Las estrellas del libro:
    ⭐ con 1 acierto, ⭐⭐ con el 40 % de sus preguntas (mínimo 2) y ⭐⭐⭐ con el 80 % (mínimo 4). Las preguntas que ya no existan se ignoran. */
+/* 6.7.0: lo que se juega con una semilla compartida (en línea, retos, desafío del día, torneo) usa SOLO las
+   preguntas que ya tenían las versiones anteriores, para que todos los celulares saquen las mismas preguntas.
+   Las preguntas nuevas (de NETN en adelante) se juegan en todo lo demás. */
+const NETN=1927,QSN=QS.slice(0,NETN);
 const BQS={};QS.forEach(q=>{const k=bookOf(q.r);(BQS[k]||(BQS[k]=[])).push(q)});
 const NBOOKS=Object.keys(B2I).length;
 const sid=q=>q.id.slice(-4);
@@ -4011,7 +4015,7 @@ const miniWheel=()=>{let s='<svg viewBox="-50 -50 100 100" aria-hidden="true"><c
 const MG={solo:"Jugar solo",vers:"Con la Palabra",amigos:"Con amigos y familia"};
 const MODES=[
   {id:"daily",g:"solo",c:"#e49b12",i:"star",t:"Desafío diario",s:"Desafío diario",d:()=>D.last===todayS()?"¡Completado! Vuelve mañana":"10 preguntas · una vez al día",off:()=>D.last===todayS(),tag:()=>D.last===todayS()?"":"Nuevo",
-    go:()=>{if(D.last===todayS()){toast("Ya jugaste el desafío de hoy. ¡Vuelve mañana!");return}const q=shuffle(QS,rng(hstr(todayS())));startGame(q,"daily")}},
+    go:()=>{if(D.last===todayS()){toast("Ya jugaste el desafío de hoy. ¡Vuelve mañana!");return}const q=shuffle(QSN,rng(hstr(todayS())));startGame(q,"daily")}},
   {id:"mix",g:"solo",c:"#8b47d9",i:"dice",t:"Partida rápida",s:"Rápida",d:()=>"10 preguntas al azar",go:()=>startGame(shuffle(inF()),"mix")},
   {id:"rush",g:"solo",c:"#d4531a",i:"timer",t:"Contrarreloj",s:"Contrarreloj",d:()=>D.rush?"Tu récord: "+D.rush+" aciertos":"60 segundos, ¡a toda!",go:()=>startGame(shuffle(inF()),"rush")},
   {id:"esc",g:"solo",c:"#a8641c",i:"ladder",t:"Escalera de la fe",s:"Escalera",d:()=>D.lad?"Tu récord: peldaño "+D.lad:"15 peldaños, ¡no te caigas!",tag:()=>D.lad?"":"Nuevo",go:()=>{Snd.play("click");ladGo()}},
@@ -5535,7 +5539,7 @@ const ladMsg=g=>g.how==="top"?"¡Llegaste a la cima! Eres un erudito de la fe.":
    Las 10 preguntas salen de un número («semilla») con el que se mezcla el banco: quien abre el enlace recibe las MISMAS 10, en el mismo orden.
    El enlace lleva la semilla, el nombre y el puntaje del retador, y la versión de las preguntas (NETV). Todo se valida antes de usarlo.
    Reto: 15 s por pregunta y sin comodines para los dos, así los puntos se pueden comparar. */
-const retoQs=seed=>shuffle(QS,rng((parseInt(seed,36)||1)^0x5bd1e995));
+const retoQs=seed=>shuffle(QSN,rng((parseInt(seed,36)||1)^0x5bd1e995));
 const retoSeed=()=>{let s;do{s=(Math.floor(Math.random()*1e9)+1e5).toString(36)}while(!/^[0-9a-z]{3,8}$/.test(s));return s};
 const retoGet=seed=>(D.rts||[]).find(x=>x[0]===seed); /* retos que ya jugaste: [semilla, puntos, 1 si lo armaste tú] (los últimos 40) */
 function retoSaved(seed,pts,own){if(!Array.isArray(D.rts))D.rts=[];if(!retoGet(seed))D.rts.push([seed,pts,own?1:0]);while(D.rts.length>40)D.rts.shift()}
@@ -5640,7 +5644,7 @@ function ruleta(ps,win,on,seed,mi,teams){
   if(teams)tmInit();
   wake(true);pushView();rTurn("¡Comienza la partida!")}
 function emit(e){if(!R)return;if(R.on){EV.push(e);R.ps[R.mi].k++;if(RM)RM.presence({ev:EV.slice()})}rApply(e)}
-function pickQ(b,min){const all=QS.filter(q=>q.b===b&&q.l>=min);let p=all.filter(q=>!R.used.has(q.q));if(!p.length){all.forEach(q=>R.used.delete(q.q));p=all}const q=p[Math.floor(R.rg()*p.length)];R.used.add(q.q);return q}
+function pickQ(b,min){const all=(R.on?QSN:QS).filter(q=>q.b===b&&q.l>=min);let p=all.filter(q=>!R.used.has(q.q));if(!p.length){all.forEach(q=>R.used.delete(q.q));p=all}const q=p[Math.floor(R.rg()*p.length)];R.used.add(q.q);return q}
 function rMake(i,cr){const q=pickQ(i,cr?1:0);return{q,o:optsOf(q,R.rg),i,cr}}
 function botPick(){const q=R.q.q,o=R.q.o,ci=o.indexOf(q.a);if(Math.random()<[.85,.7,.5][q.l])return ci;const w=o.map((_,i)=>i).filter(i=>i!==ci);return w[Math.floor(Math.random()*w.length)]}
 function rApply(e){
@@ -5856,7 +5860,7 @@ function startFromGo(g){
   if(g.m==="w"){startTor(g);return}
   if(g.m==="k"){jCarOnline(g);return}
   if(g.m==="r"||g.m==="t"){const mi=g.pl.indexOf(ME);if(mi<0)return;ruleta(g.pl.map((n,i)=>({n,tm:g.tm?g.tm[i]:0})),3,true,g.s,mi,g.m==="t")}
-  else startGame(shuffle(QS,rng(g.s)),"online")}
+  else startGame(shuffle(QSN,rng(g.s)),"online")}
 function upd(){
   if(!RM)return;wantPics();rxPeers();chSync();
   if(R&&R.on&&VIEW==="play"){rSync();return}
@@ -5916,7 +5920,7 @@ function updRank(){const rk=$("#rk");if(!rk||!RM)return;if(G&&G.tor){torFinal();
             en el podio), br: ronda cuya pantalla de posiciones está abierta, fin: el final ya se anunció}.
    ============================================================ */
 const TOR_N=5,TOR_RE=["🌱","📖","🔥"];
-const torQs=s=>[0,1,2].flatMap(l=>shuffle(QS.filter(q=>q.l===l),rng(s+l*7919)).slice(0,TOR_N));
+const torQs=s=>[0,1,2].flatMap(l=>shuffle(QSN.filter(q=>q.l===l),rng(s+l*7919)).slice(0,TOR_N));
 const torRd=()=>Math.min(2,Math.floor(G.i/TOR_N));
 const torX=()=>G&&G.tor&&G.i>=TOR_N*2?2:1;
 const torLbl=()=>{const r=torRd();return`${TOR_RE[r]} ${r===2?"Final ×2":"Ronda "+(r+1)+"/3"} · ${G.i%TOR_N+1}/${TOR_N}`};

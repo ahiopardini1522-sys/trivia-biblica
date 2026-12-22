@@ -1361,7 +1361,7 @@ function jCarOnline(g){
   if(!RM||g.pl.indexOf(ME)<0)return;
   G=null; /* que la clasificación no confunda esta carrera con un torneo anterior */
   RM.presence({score:0,i:0,done:0,rd:0,rs:""});
-  J_K={lv:1,on:1,s:g.s,pl:g.pl.slice(),qs:shuffle(QS,rng(g.s)),used:new Set(),dist:0,run:0,best:0,pts:0,ok:0,bad:0,t0:Date.now(),cp:8};
+  J_K={lv:1,on:1,s:g.s,pl:g.pl.slice(),qs:shuffle(QSN,rng(g.s)),used:new Set(),dist:0,run:0,best:0,pts:0,ok:0,bad:0,t0:Date.now(),cp:8};
   pushView();jCarQ();Tm.start(75,jCarTick,jCarEnd)}
 /* los corredores de los demás, sobre la misma pista */
 function jCarRivalsHTML(){
