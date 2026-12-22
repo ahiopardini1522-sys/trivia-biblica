@@ -85,3 +85,4 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   ok("sin errores en la app",!errs.length,errs.join("\n"));
   console.log(mal?`\n${mal} pruebas fallaron`:"\nTodo pasó");process.exit(mal?1:0)
 })().catch(e=>{console.error("FALLA",e);try{foto("error")}catch(x){}process.exit(1)});
+/* y2 */
