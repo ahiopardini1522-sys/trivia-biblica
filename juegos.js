@@ -282,9 +282,9 @@ function jAward(o){
     if(m.p>=m.n)done.push(m)});
   const lv1=jLevel().n;for(let k=lv0+1;k<=lv1;k++)if(k%5===0&&!D.rlg["l"+k]){D.rlg["l"+k]=1;I.sp.l++;spins.push("🌟 +1 giro legendario (nivel "+k+")")}
   if(spins.length){D.phist.unshift({ts:Date.now(),w:"g",t:spins.join(", ").replace(/[🎟️🌟] ?/gu,"")});D.phist=D.phist.slice(0,40)}
-  const meds=checkMedals();sv();
+  const meds=checkMedals(),cos=typeof jCosCheck==="function"?jCosCheck():[],ev=typeof jEvGain==="function"?jEvGain(o):null;sv(); /* 6.7.0: logros de la colección y fichas del evento */
   if(D.fr&&D.fr.length&&typeof frBeat==="function")setTimeout(()=>frBeat().catch(()=>{}),1500); /* los amigos ven el puntaje nuevo */
-  return{xp:o.noPts?0:sc,coins,mul,lvUp:lv1>lv0?lv1:0,meds,done,recNew,spins,chal}}
+  return{xp:o.noPts?0:sc,coins,mul,lvUp:lv1>lv0?lv1:0,meds,done,recNew,spins,chal,cos,ev}}
 function jClaim(m){if(m.cl||m.p<m.n)return 0;m.cl=1;D.coins+=m.c;D.pts+=50;
   const M=D.mis;let extra=0;if(!M.all&&M.l.every(x=>x.cl)){M.all=1;extra=50;D.coins+=extra;jInv().sp.c++}sv();return m.c+extra}
 
@@ -302,9 +302,11 @@ function J_MEDALS(){const bk=i=>(D.bk&&D.bk[i])||[0,0];return[
   {id:"jtw5",e:"🏰",t:"Vencedor del primer jefe",d:"Conquista el piso 5 de la Torre",ok:()=>(D.tower||0)>=5},
   {id:"jtw10",e:"🗼",t:"En la cima de la Torre",d:"Conquista los 10 pisos de la Torre",ok:()=>(D.tower||0)>=10},
   {id:"jall",e:"🎮",t:"Jugador completo",d:"Juega los 10 juegos",ok:()=>D.jst&&J_G.slice(0,J_N10).every(g=>D.jst[g.id]&&D.jst[g.id].n>0)},
-  {id:"jh1",e:"📖",t:"Primer capítulo",d:"Completa un capítulo del Camino de la Biblia",ok:()=>typeof jHisDone==="function"&&jHisDone()>=1},
-  {id:"jh6",e:"🗺️",t:"Mitad del camino",d:"Completa 6 capítulos del Camino de la Biblia",ok:()=>typeof jHisDone==="function"&&jHisDone()>=6},
-  {id:"jh12",e:"🌟",t:"Camino completo",d:"Completa los 12 capítulos, del Génesis al Apocalipsis",ok:()=>typeof jHisDone==="function"&&jHisDone()>=12},
+  {id:"jh1",e:"📖",t:"Primer capítulo",d:"Completa un capítulo del Camino de la Biblia",ok:()=>typeof jHisDone==="function"&&jHisDone(0)>=1},
+  {id:"jh6",e:"🗺️",t:"Mitad del camino",d:"Completa 6 capítulos del Camino de la Biblia",ok:()=>typeof jHisDone==="function"&&jHisDone(0)>=6},
+  {id:"jh12",e:"🌟",t:"Camino completo",d:"Completa los 12 capítulos, del Génesis al Apocalipsis",ok:()=>typeof jHisDone==="function"&&jHisDone(0)>=12},
+  {id:"jhp1",e:"⭐",t:"Siguiendo sus pasos",d:"Completa un capítulo de Grandes personajes",ok:()=>typeof jHisDone==="function"&&jHisDone(1)>=1},
+  {id:"jhp12",e:"🦁",t:"Nube de testigos",d:"Completa los 12 capítulos de Grandes personajes",ok:()=>typeof jHisDone==="function"&&jHisDone(1)>=12},
   {id:"jexp",e:"🌈",t:"Explorador",d:"Juega los 8 juegos nuevos",ok:()=>D.jst&&J_G.slice(J_N10).every(g=>D.jst[g.id]&&D.jst[g.id].n>0)},
   {id:"jtes",e:"🧰",t:"Buscador de tesoros",d:"Encuentra 3 tesoros escondidos",ok:()=>jSt("tesoro").win>=3},
   {id:"jvia",e:"🧭",t:"Peregrino",d:"Termina el Viaje por la Biblia",ok:()=>jSt("viaje").win>=1},
@@ -316,7 +318,7 @@ function J_MEDALS(){const bk=i=>(D.bk&&D.bk[i])||[0,0];return[
   ...J_BDG.map(b=>({id:"jb_"+b.id,e:b.e,t:b.t,d:"Insignia de la ruleta legendaria",ok:()=>!!(D.inv&&Array.isArray(D.inv.bdg)&&D.inv.bdg.includes(b.id))}))]}
 
 /* copia de seguridad: campos nuevos (se validan al recuperar) */
-const J_BK=["coins","hist","rec","fav","jst","msp","sv","tw","tower","memD","inv","phist","rd","rcd","chal","gpr","rsp","chO","chW","rlg","qxq","wk","his"];
+const J_BK=["coins","hist","rec","fav","jst","msp","sv","tw","tower","memD","inv","phist","rd","rcd","chal","gpr","rsp","chO","chW","rlg","qxq","wk","his","cos","ev"];
 function jBkClean(o,R){
   const n=(v,max=1e8)=>Number.isFinite(+v)?Math.max(0,Math.min(max,Math.floor(+v))):0,gid=new Set(J_G.map(g=>g.id));
   R.coins=n(o.coins);R.tower=Math.min(10,n(o.tower));R.memD=n(o.memD,1e4);
@@ -338,7 +340,11 @@ function jBkClean(o,R){
   const C=o.chal,cg=C&&J_CHAL.find(x=>x.g===C.g&&x.k===C.k&&x.n===C.n);R.chal=cg?{g:cg.g,k:cg.k,n:cg.n,t:cg.t,rc:Math.min(250,n(C.rc)),rx:Math.min(300,n(C.rx)),ts:n(C.ts,4e12)}:null;
   R.qxq=typeof o.qxq==="string"&&/^[a-z0-9]{1,12}$/.test(o.qxq)?o.qxq:"";
   R.wk=o.wk&&typeof o.wk==="object"&&dd(o.wk.id)?{id:o.wk.id,b:n(o.wk.b,1e9)}:null;
-  R.his={};if(o.his&&typeof o.his==="object")Object.keys(o.his).filter(k=>/^([0-9]|1[01])-[012]$/.test(k)).forEach(k=>{const v=n(o.his[k],3);if(v)R.his[k]=v})}
+  R.his={};if(o.his&&typeof o.his==="object")Object.keys(o.his).filter(k=>/^([0-9]|1[0-9]|2[0-3])-[012]$/.test(k)) /* 0-11 Camino de la Biblia, 12-23 Grandes personajes */.forEach(k=>{const v=n(o.his[k],3);if(v)R.his[k]=v});
+  /* 6.7.0 · colección y evento */
+  const cs=o.cos&&typeof o.cos==="object"?o.cos:{},idl=(l,L)=>Array.isArray(l)?[...new Set(l.filter(x=>L.some(i=>i.id===x)))]:[];
+  R.cos={a:idl(cs.a,J_AVT),f:idl(cs.f,J_FRM),av:"",fr:""};if(R.cos.a.includes(cs.av))R.cos.av=cs.av;if(R.cos.f.includes(cs.fr))R.cos.fr=cs.fr;
+  R.ev=o.ev&&typeof o.ev==="object"&&/^((nav|pas|pen)-\d{4}|mes-\d{4}-\d{1,2})$/.test(o.ev.id)?{id:o.ev.id,p:n(o.ev.p,999),cl:[0,1,2,3].map(k=>Array.isArray(o.ev.cl)&&o.ev.cl[k]?1:0)}:null}
 
 /* ---------- ilustraciones (SVG dibujado acá: no hay imágenes que descargar) ---------- */
 let J_ID=0;
@@ -396,13 +402,14 @@ function jHome(){
   const cont=D.tower>0&&D.tower<10?{t:"Torre del Conocimiento",s:"Sigue en el piso "+(D.tower+1)+(D.tower+1===5||D.tower+1===10?" · ¡jefe!":""),g:"torre"}:lg&&lg.id!==rec.id?{t:lg.t,s:"Tu última partida: "+last.s.toLocaleString("es")+" puntos",g:lg.id}:null;
   const meds=MEDALS.filter(m=>D.medals[m.id]).sort((a,b)=>String(D.medals[b.id]).localeCompare(String(D.medals[a.id]))).slice(0,3);
   view(`<header class="jtop"><button class="ibtn mnu" id="mnu" aria-label="Abrir el menú">${ico("menu")}</button>
-    <button type="button" class="jme" id="jme" aria-label="Mi perfil: ${esc(me)}, nivel ${L.n}"><span class="${avCls(D.pic)}" style="--avc:${avc(me)}">${avIn(me,D.pic)}</span><span class="jmn"><b>${esc(me)}</b><small>Nivel ${L.n}</small><span class="jxp"><i style="width:${L.pct}%"></i></span><small class="jxt">${L.cur.toLocaleString("es")} / ${L.need.toLocaleString("es")}</small></span></button>
+    <button type="button" class="jme" id="jme" aria-label="Mi perfil: ${esc(me)}, nivel ${L.n}"><span class="${avCls(jMyPic())}${jMyFr()}" style="--avc:${avc(me)}">${avIn(me,jMyPic())}</span><span class="jmn"><b>${esc(me)}</b><small>Nivel ${L.n}</small><span class="jxp"><i style="width:${L.pct}%"></i></span><small class="jxt">${L.cur.toLocaleString("es")} / ${L.need.toLocaleString("es")}</small></span></button>
     ${jCoins()}<button class="ibtn" id="pers" aria-label="Configuración">${ico("gear")}</button></header>
   <section class="jhero">${jScene("#1b2c76","#070d2e",200)}<div class="jhi">${jArt("book","jhb")}<h1 class="jtt"><span>Trivia</span> <span>Bíblica</span></h1><p class="jrib">Aprende · Juega · Crece en la fe</p></div></section>
   <button type="button" class="jmis" id="jmis"><span class="jmi" aria-hidden="true">📅</span><span><b>Misiones diarias</b><small>${toClaim?`¡${toClaim} recompensa${toClaim>1?"s":""} para reclamar!`:md+" de 3 completadas"}</small></span><span class="jpr" aria-hidden="true"><i style="width:${Math.round(md/3*100)}%"></i></span><span class="jchev" aria-hidden="true">›</span></button>
   <section class="jrec" style="--gc:${rec.c};--gc2:${rec.c2}">${jScene(rec.c,rec.c2,150)}${jArt(rec.art,"jra")}<div class="jrt"><small>Desafío recomendado</small><b>${rec.t}</b><button type="button" class="btn gold sm" id="jrp">Jugar ahora ${ico("play")}</button></div></section>
-  <button type="button" class="jwhc jhome" id="jhis"><span class="jwm jhm2" aria-hidden="true">📖</span><span class="jwx"><small>Modo historia</small><b>Camino de la Biblia</b><small>${jHisDone()}/12 capítulos · del Génesis al Apocalipsis</small></span><span class="jchev" aria-hidden="true">›</span></button>
+  <button type="button" class="jwhc jhome" id="jhis"><span class="jwm jhm2" aria-hidden="true">📖</span><span class="jwx"><small>Modo historia</small><b>Camino de la Biblia y Grandes personajes</b><small>${jHisDone(0)}/12 del Génesis al Apocalipsis · ${jHisDone(1)}/12 grandes personajes</small></span><span class="jchev" aria-hidden="true">›</span></button>
   <button type="button" class="jwhc" id="jwhc"><span class="jwm">${jWheelSVG(J_WH[0].segs,{id:"jwmi",ptr:"jpmi",label:"Ruletas"})}</span><span class="jwx"><small>Ruletas de premios</small><b>${jSpinsOf("d")?"¡Tu giro diario te espera!":"Ruletas y premios"}</b><small>${(n=>n===1?"1 giro guardado":n+" giros guardados")(["t","c","l"].map(k=>jSpinsOf(k)).reduce((a,b)=>a+b,0))} · 🎒 inventario</small></span><span class="jchev" aria-hidden="true">›</span></button>
+  ${jEvCard()}
   ${jRunCard()}
   ${cont?`<button type="button" class="jcont" id="jcont" style="--gc:${jG(cont.g).c};--gc2:${jG(cont.g).c2}">${jArt(jG(cont.g).art,"jca")}<span><small>Continuar</small><b>${cont.t}</b><small>${cont.s}</small></span><span class="jchev" aria-hidden="true">›</span></button>`:""}
   <h2 class="h2">Nuestros juegos <button type="button" class="lnk" id="allg">Ver todos</button></h2>
@@ -417,7 +424,7 @@ function jHome(){
   <section class="vod jvod"><small>Versículo del día</small><p>«${esc(vt)}»</p><div class="vr"><span class="vref">${esc(vr.r)} · RV 1909</span><span class="vact">${Tts.ok?'<button id="vsp" type="button" aria-label="Escuchar el versículo">🔊</button>':""}<button id="vsh" type="button" aria-label="Compartir versículo como imagen">Compartir</button></span></div></section>
   <p class="hlp"><button type="button" id="hlp" class="lnk">❓ Cómo jugar</button></p>`,"home");
   $("#mnu").onclick=drawer;$("#pers").onclick=()=>{Snd.play("click");settings("ap")};$("#jme").onclick=()=>{Snd.play("click");stats()};
-  $("#jmis").onclick=()=>{Snd.play("click");jMissions()};$("#jhis").onclick=()=>{Snd.play("click");jHistoria()};$("#jwhc").onclick=()=>{Snd.play("click");jWheels(jSpinsOf("d")?"d":J_WSEL)};$("#jrp").onclick=()=>{Snd.play("click");jCover(rec.id)};
+  $("#jmis").onclick=()=>{Snd.play("click");jMissions()};$("#jhis").onclick=()=>{Snd.play("click");jHistoria()};$("#jwhc").onclick=()=>{Snd.play("click");jWheels(jSpinsOf("d")?"d":J_WSEL)};$("#jevc").onclick=()=>{Snd.play("click");jEvento()};$("#jrp").onclick=()=>{Snd.play("click");jCover(rec.id)};
   jRunBind();
   if($("#jcont"))$("#jcont").onclick=()=>{Snd.play("click");cont.g==="torre"?jTower():jCover(cont.g)};
   $("#allg").onclick=()=>{Snd.play("click");modos()};if($("#allmed"))$("#allmed").onclick=()=>{Snd.play("click");stats()};
@@ -477,7 +484,7 @@ function jStart(id){
 
 /* ---------- resultados (para los juegos nuevos) ---------- */
 function jRewards(a){
-  return`<div class="jrw">${a.xp?`<span class="chip new">✨ +${a.xp.toLocaleString("es")} XP</span>`:""}<span class="chip new">${jArt("coin")} +${a.coins} monedas</span>${a.mul>1?`<span class="chip new">✖️ Monedas ×${a.mul}</span>`:""}${(a.spins||[]).map(x=>`<span class="chip new">${x}</span>`).join("")}${a.chal?`<span class="chip new">⚔️ ¡Desafío cumplido! +${a.chal.rc} monedas y +${a.chal.rx} XP</span>`:""}${a.lvUp?`<span class="chip new">⬆️ ¡Subiste al nivel ${a.lvUp}!</span>`:""}${a.recNew?'<span class="chip new">🏆 ¡Nuevo récord!</span>':""}${a.meds.map(m=>`<span class="chip new">${m.e} ${m.t}</span>`).join("")}${a.done.map(m=>`<span class="chip new">📅 Misión cumplida: ${m.t}</span>`).join("")}</div>`}
+  return`<div class="jrw">${a.xp?`<span class="chip new">✨ +${a.xp.toLocaleString("es")} XP</span>`:""}<span class="chip new">${jArt("coin")} +${a.coins} monedas</span>${a.mul>1?`<span class="chip new">✖️ Monedas ×${a.mul}</span>`:""}${a.ev?`<span class="chip new jevch">${a.ev.e} +${a.ev.n} ${a.ev.tn}${a.ev.ready?" · 🎁 premio listo":""}</span>`:""}${(a.cos||[]).map(x=>`<span class="chip new">${x}</span>`).join("")}${(a.spins||[]).map(x=>`<span class="chip new">${x}</span>`).join("")}${a.chal?`<span class="chip new">⚔️ ¡Desafío cumplido! +${a.chal.rc} monedas y +${a.chal.rx} XP</span>`:""}${a.lvUp?`<span class="chip new">⬆️ ¡Subiste al nivel ${a.lvUp}!</span>`:""}${a.recNew?'<span class="chip new">🏆 ¡Nuevo récord!</span>':""}${a.meds.map(m=>`<span class="chip new">${m.e} ${m.t}</span>`).join("")}${a.done.map(m=>`<span class="chip new">📅 Misión cumplida: ${m.t}</span>`).join("")}</div>`}
 function jResult(o){
   jRunClear(); /* la partida terminó: ya no hay nada que retomar */
   const a=jAward(o),g=jG(o.g),st=o.stars||0,ttl=st>=3?"¡Excelente!":st===2?"¡Muy bien!":st===1?"¡Buen intento!":"¡Sigue practicando!";
@@ -508,8 +515,8 @@ function tb2End(g,x){
     box.insertAdjacentHTML("beforeend",`${tw?tw.html:""}${hs?hs.html:""}${extra}<div class="card jsum jsm"><div><span>⏱️ Tiempo</span><b>${jFmt(secs)}</b></div><div><span>❌ Incorrectas</span><b>${n-g.ok}</b></div></div>${jRewards(a)}`);
     if(tw){const ag=$("#again");if(ag){ag.textContent=tw.next?"Subir al piso "+tw.next:"Reintentar el piso";ag.onclick=()=>jFloor(tw.next||g.tw)}
       const b=document.createElement("button");b.className="btn ghost";b.textContent="🏰 Ver la torre";b.onclick=()=>jTower();$("#hm").before(b)}
-    if(hs){const ag=$("#again"),n=hs.next;if(ag){ag.textContent=!n?"📖 Ver el camino":n.c===g.hs.c&&n.s===g.hs.s?"Reintentar la etapa":n.c!==g.hs.c?"Siguiente capítulo":"Siguiente etapa";ag.onclick=()=>n?jHisPlay(n.c,n.s):jHistoria()}
-      const b=document.createElement("button");b.className="btn ghost";b.textContent="📖 Ver el camino";b.onclick=()=>jHistoria();$("#hm").before(b)}
+    if(hs){const ag=$("#again"),n=hs.next;if(ag){ag.textContent=!n?"📖 Ver el camino":n.c===g.hs.c&&n.s===g.hs.s?"Reintentar la etapa":n.c!==g.hs.c?"Siguiente capítulo":"Siguiente etapa";ag.onclick=()=>n?jHisPlay(n.c,n.s):jHistoria(jHisPt(g.hs.c))}
+      const b=document.createElement("button");b.className="btn ghost";b.textContent="📖 Ver el camino";b.onclick=()=>jHistoria(jHisPt(g.hs.c));$("#hm").before(b)}
   }catch(e){console.error(e)}}
 /* «jugar de nuevo» de los modos nuevos que usan el motor de siempre */
 function tb2Again(m,g){
@@ -537,10 +544,11 @@ function jMissions(){
 function jProfileHTML(){
   jProg();const me=D.name||"Jugador",L=jLevel(),rk=rank(),got=MEDALS.filter(m=>D.medals[m.id]).length,acc=D.tot?Math.round(100*D.ok/D.tot):0;
   const fav=D.fav.map(jG).filter(Boolean),hist=(D.hist||[]).slice(0,10);
-  return`<section class="card jpf"><button type="button" class="${avCls(D.pic)} jpa" id="jpav" style="--avc:${avc(me)}" aria-label="Cambiar mi foto">${avIn(me,D.pic)}</button>
+  return`<section class="card jpf"><button type="button" class="${avCls(jMyPic())}${jMyFr()} jpa" id="jpav" style="--avc:${avc(me)}" aria-label="Cambiar mi foto">${avIn(me,jMyPic())}</button>
     <div class="jpn"><b>${esc(me)}</b><small>${rk.e} ${rk.n}</small><small>Nivel <b>${L.n}</b> · ${L.cur.toLocaleString("es")} / ${L.need.toLocaleString("es")} XP</small><span class="jxp"><i style="width:${L.pct}%"></i></span></div></section>
   <div class="stats3"><div class="st3"><b>${jArt("coin")} ${D.coins.toLocaleString("es")}</b><span>Monedas</span></div><div class="st3"><b>🏅 ${got}</b><span>Insignias</span></div><div class="st3"><b>${acc}%</b><span>Precisión</span></div></div>
   <button type="button" class="btn gold jpvit" id="jpvit">🏆 Vitrina de trofeos <small>${got} medallas</small></button>
+  <button type="button" class="btn ghost jpvit" id="jpcol">🎭 Avatares y marcos <small>${jCos().a.length+jCos().f.length} de ${J_AVT.length+J_FRM.length}</small></button>
   <button type="button" class="btn ghost jpvit" id="jprk">📊 Ranking semanal con amigos <small>${jWkPts().toLocaleString("es")} XP esta semana</small></button>
   <div class="two jpbt"><button type="button" class="btn ghost sm" id="jpinv">🎒 Inventario</button><button type="button" class="btn ghost sm" id="jpwh">🎡 Ruletas</button></div>
   <h2 class="h2">Récords</h2><div class="card jrecs">${J_G.map(g=>`<div><span class="jri" style="--gc:${g.c}">${jArt(g.art)}</span><span>${g.t}</span><b>${D.rec[g.id]?D.rec[g.id].toLocaleString("es"):"—"}</b></div>`).join("")}</div>
@@ -803,19 +811,22 @@ function jPrizeTxt(p){
   case"com":return p.v==="all"?"1 comodín de cada tipo":"Comodín "+J_COM[p.v];case"qx":return p.v>1?p.v+" preguntas extra":"Pregunta extra";
   case"mul":return"Monedas ×"+p.v+" por 3 partidas";case"sp":return(p.n||1)+" "+J_SPN[p.v]+((p.n||1)>1?"s":"").replace("giro de","giros de").replace("legendarios","legendarios");
   case"bdg":{const b=J_BDG.find(x=>x.id===p.v);return"Insignia «"+(b?b.t:p.v)+"»"}
-  case"chal":return"Desafío: "+p.v.t;case"myst":return"Premio misterioso";default:return""}}
+  case"chal":return"Desafío: "+p.v.t;case"myst":return"Premio misterioso";
+  case"avt":return p.id?"Avatar «"+jAvt(p.id).n+"»":"Avatar sorpresa";case"frm":return p.id?"Marco «"+jFrm(p.id).n+"»":"Marco sorpresa";default:return""}}
 /* Aplica un premio y lo deja guardado. Devuelve el premio final (el misterioso se convierte en uno real). */
 function jGive(p,src){
   const I=jInv();
   if(p.k==="myst"){const M=[{k:"ch",v:2,w:30},{k:"coin",v:150,w:25},{k:"com",v:"all",w:20},{k:"mul",v:2,w:15},{k:"sp",v:"l",w:10}];p=Object.assign({myst:1},M[jPickW(M)])}
   if(p.k==="bdg"){const left=J_BDG.filter(b=>!I.bdg.includes(b.id));if(!left.length)p={k:"coin",v:300,was:"bdg"};else p={k:"bdg",v:left[Math.floor(jRnd()*left.length)].id}}
+  /* 6.7.0: avatar o marco sorpresa (uno que no tengas; si ya los tienes todos, monedas) */
+  if(p.k==="avt"||p.k==="frm"){const it=jCosGive(p.k==="avt"?"a":"f",p.id);p=it?{k:p.k,id:it.id}:{k:"coin",v:p.k==="avt"?150:300,was:p.k}}
   switch(p.k){
   case"coin":D.coins+=p.v;break;case"xp":D.pts+=p.v;break;case"ch":I.ch[p.v]++;break;
   case"com":if(p.v==="all")["f","t","s"].forEach(k=>I.com[k]++);else I.com[p.v]++;break;
   case"qx":I.qx+=p.v;break;case"mul":I.mul={x:Math.max(p.v,I.mul?I.mul.x:0),n:Math.min(30,(I.mul?I.mul.n:0)+3)};break;
   case"sp":I.sp[p.v]+=p.n||1;break;case"bdg":I.bdg.push(p.v);break;
   case"chal":D.chal={g:p.v.g,k:p.v.k,n:p.v.n,t:p.v.t,rc:p.v.rc,rx:p.v.rx,ts:Date.now()};break}
-  D.phist.unshift({ts:Date.now(),w:src,t:(p.myst?"🎁 Misterioso: ":"")+jPrizeTxt(p)+(p.was?" (ya tenías todas las insignias)":"")});D.phist=D.phist.slice(0,40);
+  D.phist.unshift({ts:Date.now(),w:src,t:(p.myst?"🎁 Misterioso: ":"")+jPrizeTxt(p)+(p.was?(p.was==="bdg"?" (ya tenías todas las insignias)":p.was==="avt"?" (ya tenías todos los avatares)":" (ya tenías todos los marcos)"):"")});D.phist=D.phist.slice(0,40);
   sv();return p}
 
 /* ---------- las cuatro ruletas ---------- */
@@ -828,18 +839,18 @@ const J_WH=[
   {id:"d",t:"Ruleta diaria",s:"Un giro gratis cada día",e:"☀️",c:"#2f6fe0",lv:1,
     rule:"Un giro gratis por día. Se renueva a la medianoche de tu celular.",
     segs:[{k:"coin",v:20,w:20,e:"🪙",lb:"20"},{k:"xp",v:50,w:18,e:"✨",lb:"50 XP"},{k:"com",v:"f",w:7,e:"✂️",lb:"50/50"},{k:"coin",v:50,w:12,e:"🪙",lb:"50"},
-      {k:"ch",v:0,w:12,e:"🧰",lb:"Cofre"},{k:"xp",v:100,w:10,e:"✨",lb:"100 XP"},{k:"com",v:"t",w:7,e:"⏱️",lb:"+10 s"},{k:"sp",v:"t",w:8,e:"🎟️",lb:"Giro"},{k:"myst",w:6,e:"🎁",lb:"???"}]},
+      {k:"ch",v:0,w:12,e:"🧰",lb:"Cofre"},{k:"xp",v:100,w:10,e:"✨",lb:"100 XP"},{k:"com",v:"t",w:7,e:"⏱️",lb:"+10 s"},{k:"sp",v:"t",w:8,e:"🎟️",lb:"Giro"},{k:"avt",w:5,e:"🎭",lb:"Avatar"},{k:"myst",w:6,e:"🎁",lb:"???"}]},
   {id:"t",t:"Ruleta de tesoros",s:"Premios más grandes",e:"💰",c:"#e8a817",lv:3,
     rule:"Cada giro usa 1 giro de tesoros. Ganas 1 cada 3 partidas terminadas y también en la ruleta diaria.",
     segs:[{k:"coin",v:100,w:18,e:"🪙",lb:"100"},{k:"xp",v:200,w:16,e:"✨",lb:"200 XP"},{k:"ch",v:1,w:14,e:"🥈",lb:"Plata"},{k:"qx",v:1,w:14,e:"❓",lb:"Pregunta"},
-      {k:"com",v:"all",w:12,e:"🃏",lb:"Comodines"},{k:"mul",v:2,w:10,e:"✖️",lb:"×2"},{k:"ch",v:2,w:6,e:"👑",lb:"Oro"},{k:"sp",v:"l",w:4,e:"🌟",lb:"Legend."},{k:"myst",w:6,e:"🎁",lb:"???"}]},
+      {k:"com",v:"all",w:12,e:"🃏",lb:"Comodines"},{k:"mul",v:2,w:10,e:"✖️",lb:"×2"},{k:"ch",v:2,w:6,e:"👑",lb:"Oro"},{k:"sp",v:"l",w:4,e:"🌟",lb:"Legend."},{k:"avt",w:8,e:"🎭",lb:"Avatar"},{k:"myst",w:6,e:"🎁",lb:"???"}]},
   {id:"c",t:"Ruleta de desafíos",s:"Retos con recompensa doble",e:"⚔️",c:"#d93a40",lv:5,
     rule:"1 giro gratis por día, más 1 por cada cofre de misiones diarias. Te toca un desafío: cúmplelo en una partida y cobras el premio. Solo puedes tener un desafío a la vez.",
     segs:J_CHAL.map(c=>({k:"chal",v:c,w:1,e:"⚔️",lb:jG0(c.g),c:(jG(c.g)||{}).c}))},
   {id:"l",t:"Ruleta legendaria",s:"Los premios más raros",e:"🌟",c:"#7f5cff",lv:8,
     rule:"Cada giro usa 1 giro legendario. Se ganan al conquistar los pisos 5 y 10 de la Torre, cada 5 niveles y en la ruleta de tesoros. También puedes cambiar 300 monedas por uno.",
     segs:[{k:"coin",v:500,w:20,e:"🪙",lb:"500"},{k:"xp",v:1000,w:18,e:"✨",lb:"1000 XP"},{k:"ch",v:3,w:12,e:"💎",lb:"Legend."},{k:"mul",v:3,w:10,e:"✖️",lb:"×3"},
-      {k:"com",v:"all",w:15,e:"🃏",lb:"Comodines"},{k:"bdg",w:10,e:"🏅",lb:"Insignia"},{k:"sp",v:"t",n:2,w:10,e:"🎟️",lb:"2 giros"},{k:"myst",w:5,e:"🎁",lb:"???"}]}];
+      {k:"com",v:"all",w:15,e:"🃏",lb:"Comodines"},{k:"bdg",w:10,e:"🏅",lb:"Insignia"},{k:"sp",v:"t",n:2,w:10,e:"🎟️",lb:"2 giros"},{k:"frm",w:10,e:"🖼️",lb:"Marco"},{k:"myst",w:5,e:"🎁",lb:"???"}]}];
 function jG0(id){const n={ordena:"Ordena",detective:"Detective",superv:"Superviv.",error:"Error",tesoro:"Tesoro",puertas:"Puertas",carrera:"Carrera",viaje:"Viaje"};return n[id]||id}
 const jWh=id=>J_WH.find(w=>w.id===id);
 function jSpinsOf(id){const I=jInv(),t=todayS();if(id==="d")return D.rd===t?0:1;if(id==="c")return(D.rcd===t?0:1)+I.sp.c;return I.sp[id]}
@@ -904,7 +915,7 @@ function jWheels(id){
   if($("#jchx"))$("#jchx").onclick=()=>modal(`<h3>Abandonar el desafío</h3><p>Pierdes este desafío y su premio. ¿Seguro?</p>`,[{t:"No",cls:"ghost"},{t:"Abandonar",cls:"red",fn:()=>{D.chal=null;sv();jWheels()}}])}
 function jOdds(w){
   const tot=w.segs.reduce((s,x)=>s+x.w,0);
-  modal(`<h3>📊 Probabilidades · ${w.t}</h3><table class="jodds">${w.segs.map(s=>`<tr><td>${s.e} ${esc(s.k==="chal"?s.v.t:s.k==="myst"?"Premio misterioso":s.k==="bdg"?"Insignia legendaria (si ya tienes las 4: 300 monedas)":jPrizeTxt(s))}</td><td>${(100*s.w/tot).toFixed(1).replace(".0","")} %</td></tr>`).join("")}</table>
+  modal(`<h3>📊 Probabilidades · ${w.t}</h3><table class="jodds">${w.segs.map(s=>`<tr><td>${s.e} ${esc(s.k==="chal"?s.v.t:s.k==="myst"?"Premio misterioso":s.k==="bdg"?"Insignia legendaria (si ya tienes las 4: 300 monedas)":s.k==="avt"?"Avatar sorpresa (si ya los tienes todos: 150 monedas)":s.k==="frm"?"Marco sorpresa (si ya los tienes todos: 300 monedas)":jPrizeTxt(s))}</td><td>${(100*s.w/tot).toFixed(1).replace(".0","")} %</td></tr>`).join("")}</table>
     ${w.segs.some(s=>s.k==="myst")?'<p class="note">El premio misterioso es: cofre de oro 30 %, 150 monedas 25 %, comodines 20 %, monedas ×2 15 % o giro legendario 10 %.</p>':""}<p class="note">El resultado se decide al tocar GIRAR, con un sorteo aleatorio del celular, y queda guardado antes de que la rueda se mueva.</p>`,[{t:"Entendido",cls:"gold"}])}
 /* descuenta el giro, sortea y guarda el premio. Devuelve {idx,got,meds} o null. No anima nada. */
 /* sd: fecha del servidor (giro diario y desafío gratis); noFree: sin internet, solo se puede usar un giro guardado */
@@ -955,7 +966,9 @@ function jParticles(){
 function jInventory(){
   if(VIEW!=="inv")pushView();jProg();const I=jInv();
   const row=(e,t,s,n,btn)=>`<div class="jiv"><i aria-hidden="true">${e}</i><span><b>${t}</b><small>${s}</small></span><em>${n}</em>${btn||""}</div>`;
+  const C=jCos();
   view(`${jBack("Inventario")}
+  <button type="button" class="btn ghost jpvit" id="jgocol">🎭 Avatares y marcos <small>${C.a.length} de ${J_AVT.length} avatares · ${C.f.length} de ${J_FRM.length} marcos</small></button>
   <section class="card"><h2 class="h2" style="margin-top:0">Cofres</h2>${J_CH.map((c,i)=>row(c.e,c.n,["Monedas y XP","Monedas, XP y quizás un comodín","Monedas, XP, comodín y quizás un giro","Grandes premios y quizás un giro legendario"][i],I.ch[i],I.ch[i]?`<button type="button" class="btn gold sm" data-och="${i}">Abrir</button>`:"")).join("")}</section>
   <section class="card"><h2 class="h2" style="margin-top:0">Giros</h2>${row("🎟️","Giros de tesoros","Para la ruleta de tesoros",I.sp.t)}${row("⚔️","Giros de desafíos","Para la ruleta de desafíos (además del gratis del día)",I.sp.c)}${row("🌟","Giros legendarios","Para la ruleta legendaria",I.sp.l)}
     <button type="button" class="btn ghost sm" id="jgow" style="margin-top:.6rem">🎡 Ir a las ruletas</button></section>
@@ -963,8 +976,8 @@ function jInventory(){
   <section class="card"><h2 class="h2" style="margin-top:0">Otros premios</h2>${row("❓","Preguntas extra","Una pregunta difícil: si aciertas, 150 XP y 40 monedas",I.qx,I.qx?'<button type="button" class="btn gold sm" id="jqx">Responder</button>':"")}
     ${row("✖️","Multiplicador de monedas",I.mul?"×"+I.mul.x+" en tus próximas "+I.mul.n+" partidas":"No tienes uno activo",I.mul?"×"+I.mul.x:"—")}
     ${row("🏅","Insignias legendarias",I.bdg.length?I.bdg.map(x=>{const b=J_BDG.find(y=>y.id===x);return b.e+" "+b.t}).join(" · "):"Salen en la ruleta legendaria",I.bdg.length+" / 4")}</section>
-  <h2 class="h2">Historial de recompensas</h2>${D.phist.length?`<div class="card jhis">${D.phist.slice(0,25).map(h=>`<div><span>${esc(h.t)}<small>${(jWh(h.w)||{t:h.w==="ch"?"Cofre":h.w==="qx"?"Pregunta extra":h.w==="chal"?"Desafío cumplido":h.w==="g"?"Partidas":"Premio"}).t} · ${new Date(h.ts).toLocaleDateString("es",{day:"numeric",month:"short"})}</small></span></div>`).join("")}</div>`:'<p class="sub">Todavía no ganaste premios. ¡Gira la ruleta diaria!</p>'}`,"inv");
-  jBindBack();$("#jgow").onclick=()=>jWheels();
+  <h2 class="h2">Historial de recompensas</h2>${D.phist.length?`<div class="card jhis">${D.phist.slice(0,25).map(h=>`<div><span>${esc(h.t)}<small>${(jWh(h.w)||{t:h.w==="ch"?"Cofre":h.w==="qx"?"Pregunta extra":h.w==="chal"?"Desafío cumplido":h.w==="g"?"Partidas":h.w==="ev"?"Evento":h.w==="lg"?"Logro":"Premio"}).t} · ${new Date(h.ts).toLocaleDateString("es",{day:"numeric",month:"short"})}</small></span></div>`).join("")}</div>`:'<p class="sub">Todavía no ganaste premios. ¡Gira la ruleta diaria!</p>'}`,"inv");
+  jBindBack();$("#jgocol").onclick=()=>{Snd.play("click");jColeccion()};$("#jgow").onclick=()=>jWheels();
   $$("[data-och]").forEach(b=>b.onclick=()=>jOpenChest(+b.dataset.och));
   if($("#jqx"))$("#jqx").onclick=jExtraQ}
 function jOpenChest(t){
@@ -1456,8 +1469,10 @@ const J_TROF=()=>[
   {e:"🛡️",t:"Campeón de las tribus",d:"Torneos bíblicos ganados",v:jSt("torneo").win||0},
   {e:"👑",t:"Coronas",d:"Coronas ganadas en la ruleta",v:D.crowns||0},
   {e:"🗼",t:"Cima de la Torre",d:"Pisos conquistados",v:D.tower||0,of:10},
-  {e:"📖",t:"Camino de la Biblia",d:"Capítulos completados",v:typeof jHisDone==="function"?jHisDone():0,of:typeof J_HIS!=="undefined"?J_HIS.length:0},
-  {e:"🔥",t:"Mejor racha",d:"Respuestas seguidas",v:D.best||0}];
+  {e:"📖",t:"Camino de la Biblia",d:"Capítulos completados",v:typeof jHisDone==="function"?jHisDone(0):0,of:12},
+  {e:"🌟",t:"Grandes personajes",d:"Capítulos completados",v:typeof jHisDone==="function"?jHisDone(1):0,of:12},
+  {e:"🔥",t:"Mejor racha",d:"Respuestas seguidas",v:D.best||0},
+  {e:"🎭",t:"Colección",d:"Avatares y marcos",v:typeof jCos==="function"?jCos().a.length+jCos().f.length:0,of:typeof J_AVT!=="undefined"?J_AVT.length+J_FRM.length:0}];
 function jVitrina(){
   if(VIEW!=="vitrina")pushView();jProg();
   const got=MEDALS.filter(m=>D.medals[m.id]),tro=J_TROF();
@@ -1555,7 +1570,7 @@ async function jRanking(){
     const mon=new Date(wk+"T00:00:00"),end=new Date(mon);end.setDate(end.getDate()+7);const left=Math.max(0,Math.ceil((end-Date.now())/864e5));
     view(`${jBack("Ranking de la semana")}
     <section class="jrk">${jScene("#2f6fe0","#0b1a45",200)}<div class="jrkh"><span>🏆</span><h1>Ranking semanal</h1><p>Semana del ${mon.toLocaleDateString("es",{day:"numeric",month:"long"})} · termina en ${left} día${left===1?"":"s"}</p></div></section>
-    ${D.fr.length?`<div class="card jrkl">${all.map((p,i)=>{if(p.p!==last){pos=i+1;last=p.p}return`<div class="${p.me?"me":""}"><span class="jrkp">${["🥇","🥈","🥉"][pos-1]||pos+"."}</span><span class="${avCls(p.me?D.pic:"")}" style="--avc:${avc(p.n)}">${avIn(p.n,p.me?D.pic:"")}</span><span class="jrkn">${esc(p.n)}${p.me?" (tú)":""}${p.none&&!p.me?"<small>sin puntos esta semana</small>":""}</span><b>${p.p.toLocaleString("es")}</b></div>`}).join("")}</div>`
+    ${D.fr.length?`<div class="card jrkl">${all.map((p,i)=>{if(p.p!==last){pos=i+1;last=p.p}return`<div class="${p.me?"me":""}"><span class="jrkp">${["🥇","🥈","🥉"][pos-1]||pos+"."}</span><span class="${avCls(p.me?jMyPic():"")}${p.me?jMyFr():""}" style="--avc:${avc(p.n)}">${avIn(p.n,p.me?jMyPic():"")}</span><span class="jrkn">${esc(p.n)}${p.me?" (tú)":""}${p.none&&!p.me?"<small>sin puntos esta semana</small>":""}</span><b>${p.p.toLocaleString("es")}</b></div>`}).join("")}</div>`
       :`<div class="card"><p>Todavía no tienes amigos agregados. Agrégalos con tu código y compiten cada semana.</p><button type="button" class="btn gold" id="jrka">👥 Agregar amigos</button></div>`}
     ${load?'<p class="sub" style="text-align:center">Buscando los puntos de tus amigos…</p>':""}
     ${D.set.fon===0?'<p class="note">Tienes oculto tu estado «en línea», así que tus amigos no ven tu puntaje semanal. Lo cambias en Configuración.</p>':""}
@@ -1567,9 +1582,11 @@ async function jRanking(){
 
 /* =====================================================================
    MODO HISTORIA · «Camino de la Biblia»
-   12 capítulos en el orden de la Biblia, cada uno con 3 etapas (Descubre, Profundiza y el Jefe).
-   Usa el motor de preguntas de siempre (modo «hist») con preguntas SOLO de los libros de ese capítulo.
-   Progreso en D.his = {"capítulo-etapa": estrellas}.
+   Dos caminos de 12 capítulos, cada uno con 3 etapas (Descubre, Profundiza y el Jefe):
+   · capítulos 0-11: «Camino de la Biblia», en el orden de los libros (desde la 6.5.0);
+   · capítulos 12-23: «Grandes personajes» (6.7.0), un personaje o grupo por capítulo.
+   Usa el motor de preguntas de siempre (modo «hist») con preguntas SOLO de los libros (y capítulos) de ese capítulo.
+   Progreso en D.his = {"capítulo-etapa": estrellas}; los capítulos nuevos usan claves nuevas, el progreso anterior no cambia.
    ===================================================================== */
 const J_HIS=[
   {t:"La creación y los comienzos",e:"🌍",b:0,bk:["Génesis"],cap:[1,11],d:"De la creación al diluvio y la torre de Babel."},
@@ -1583,28 +1600,50 @@ const J_HIS=[
   {t:"La vida de Jesús",e:"✝️",b:4,bk:["Mateo","Marcos","Lucas","Juan"],d:"Los cuatro evangelios: nacimiento, enseñanzas, muerte y resurrección."},
   {t:"La iglesia primitiva",e:"🕊️",b:4,bk:["Hechos"],d:"Pentecostés, los apóstoles y los viajes de Pablo."},
   {t:"Las cartas",e:"✉️",b:5,bk:["Romanos","1 Corintios","2 Corintios","Gálatas","Efesios","Filipenses","Colosenses","1 Tesalonicenses","2 Tesalonicenses","1 Timoteo","2 Timoteo","Tito","Filemón","Hebreos","Santiago","1 Pedro","2 Pedro","1 Juan","2 Juan","3 Juan","Judas"],d:"Lo que los apóstoles escribieron a las iglesias."},
-  {t:"La revelación",e:"🌟",b:5,bk:["Apocalipsis"],d:"La visión de Juan y la esperanza final."}];
+  {t:"La revelación",e:"🌟",b:5,bk:["Apocalipsis"],d:"La visión de Juan y la esperanza final."},
+  /* 6.7.0 · segundo camino: Grandes personajes (rg = libro, capítulo desde, capítulo hasta) */
+  {t:"Abraham, el padre de la fe",e:"⭐",b:0,rg:[["Génesis",12,25]],d:"El llamado, la promesa, Isaac y el monte Moriah."},
+  {t:"Jacob y José",e:"🧥",b:0,rg:[["Génesis",25,50]],d:"La escalera de Betel, las doce tribus y José en Egipto."},
+  {t:"Moisés",e:"🔥",b:0,rg:[["Éxodo",1,40],["Números",1,36],["Deuteronomio",31,34]],d:"De la zarza que ardía al monte Nebo."},
+  {t:"Josué y Caleb",e:"🎺",b:1,rg:[["Josué",1,24],["Números",13,14]],d:"Los espías fieles, el Jordán y los muros de Jericó."},
+  {t:"Débora, Gedeón y Sansón",e:"⚔️",b:1,rg:[["Jueces",1,21]],d:"Los jueces que Dios levantó para librar a su pueblo."},
+  {t:"Rut y Noemí",e:"🌾",b:1,rg:[["Rut",1,4]],d:"Lealtad, espigas en el campo de Booz y un redentor."},
+  {t:"Samuel y Saúl",e:"🪔",b:1,rg:[["1 Samuel",1,15]],d:"El niño que oyó la voz de Dios y el primer rey de Israel."},
+  {t:"David, el rey pastor",e:"🐑",b:1,rg:[["1 Samuel",16,31],["2 Samuel",1,24]],d:"De pastor en Belén a rey de todo Israel."},
+  {t:"Elías y Eliseo",e:"🌪️",b:1,rg:[["1 Reyes",17,22],["2 Reyes",1,13]],d:"Fuego en el Carmelo, un carro de fuego y un manto doble."},
+  {t:"Daniel, Ester y Nehemías",e:"🦁",b:3,rg:[["Daniel",1,12],["Ester",1,10],["Nehemías",1,13]],d:"Fieles a Dios lejos de casa: el foso, el palacio y los muros."},
+  {t:"Pedro, el pescador",e:"🎣",b:4,rg:[["Hechos",1,12]],d:"Pentecostés, milagros y la iglesia en Jerusalén."},
+  {t:"Pablo, apóstol de los gentiles",e:"✉️",b:4,rg:[["Hechos",13,28]],d:"Los viajes misioneros, las cárceles y el camino a Roma."}];
+/* los dos caminos */
+const J_HPT=[{t:"Camino de la Biblia",s:"Del Génesis al Apocalipsis",e:"📖",a:0},{t:"Grandes personajes",s:"De Abraham a Pablo",e:"🌟",a:12}];
+const jHisPt=c=>c>=12?1:0;let J_HPART=0;
 const J_HST=[{t:"Descubre",e:"🌱",n:6,need:4,lv:[0,1]},{t:"Profundiza",e:"📖",n:6,need:4,lv:[1,2]},{t:"Jefe del capítulo",e:"👑",n:8,need:6,lv:[2,1],tl:20}];
 function jHis(){if(!D.his||typeof D.his!=="object"||Array.isArray(D.his))D.his={};return D.his}
 const jHisSt=(c,s)=>+jHis()[c+"-"+s]||0;
-const jHisOpen=c=>c===0||jHisSt(c-1,2)>0;
-const jHisDone=()=>J_HIS.filter((_,c)=>jHisSt(c,2)>0).length;
+const jHisOpen=c=>c%12===0||jHisSt(c-1,2)>0; /* el primer capítulo de cada camino está abierto */
+/* capítulos completados: de un camino (p = 0 o 1) o de los dos */
+const jHisDone=p=>J_HIS.filter((_,c)=>(p===undefined||jHisPt(c)===p)&&jHisSt(c,2)>0).length;
+const jHisBk=C=>C.rg?C.rg.map(r=>r[0]):C.bk;
 function jHisQs(c,s){
   const C=J_HIS[c],S=J_HST[s],cap=r=>{const m=String(r).match(/\s(\d+)(?::|$)/);return m?+m[1]:0};
-  const all=QS.filter(q=>!q.who&&!q.cz&&!q.tf&&C.bk.includes(bookOf(q.r))&&(!C.cap||(cap(q.r)>=C.cap[0]&&cap(q.r)<=C.cap[1])));
+  const inC=q=>{const b=bookOf(q.r);if(C.rg)return C.rg.some(([k,a,z])=>k===b&&cap(q.r)>=a&&cap(q.r)<=z);return C.bk.includes(b)&&(!C.cap||(cap(q.r)>=C.cap[0]&&cap(q.r)<=C.cap[1]))};
+  const all=QS.filter(q=>!q.who&&!q.cz&&!q.tf&&inC(q));
   return[...shuffle(all.filter(q=>q.l===S.lv[0])),...shuffle(all.filter(q=>q.l===S.lv[1])),...shuffle(all.filter(q=>!S.lv.includes(q.l)))]}
-function jHistoria(){
-  if(VIEW!=="hist")pushView();const done=jHisDone(),stars=Object.values(jHis()).reduce((a,b)=>a+(+b||0),0);
-  view(`${jBack("Camino de la Biblia")}
-  <section class="jhs">${jScene("#5b3fb3","#0b0a2e",220)}<div class="jhsh"><span>📖</span><h1>Camino de la Biblia</h1><p>Del Génesis al Apocalipsis en 12 capítulos</p>
+function jHistoria(pt){
+  if(pt===0||pt===1)J_HPART=pt;if(VIEW!=="hist")pushView();const P=J_HPT[J_HPART],cs=J_HIS.map((C,c)=>[C,c]).filter(([,c])=>jHisPt(c)===J_HPART),done=jHisDone(J_HPART),
+    stars=cs.reduce((a,[,c])=>a+jHisSt(c,0)+jHisSt(c,1)+jHisSt(c,2),0);
+  view(`${jBack("Modo historia")}
+  <div class="seg jhpt" role="tablist" aria-label="Caminos">${J_HPT.map((x,i)=>`<button type="button" role="tab" data-p="${i}" aria-selected="${i===J_HPART}" class="${i===J_HPART?"on":""}">${x.e} ${x.t} <small>${jHisDone(i)}/12</small></button>`).join("")}</div>
+  <section class="jhs">${jScene(J_HPART?"#b3532f":"#5b3fb3",J_HPART?"#2a0c06":"#0b0a2e",220)}<div class="jhsh"><span>${P.e}</span><h1>${P.t}</h1><p>${P.s} en 12 capítulos</p>
     <div class="jhsc"><b>${done}/12</b> capítulos · <b>⭐ ${stars}/108</b></div></div></section>
-  <ol class="jhpath">${J_HIS.map((C,c)=>{const open=jHisOpen(c),fin=jHisSt(c,2)>0,es=J_ESC[J_ESCB[C.b]];
-    return`<li><button type="button" class="jhc${open?"":" lock"}${fin?" fin":""}" data-c="${c}" style="--ha:${es.a};--hb:${es.b};--hc:${es.c}" ${open?"":"disabled"} aria-label="Capítulo ${c+1}: ${C.t}${open?"":", bloqueado"}">
-      <span class="jhn">${open?C.e:"🔒"}</span><span class="jht"><small>Capítulo ${c+1} · ${es.e} ${es.n}</small><b>${C.t}</b><span class="jhst">${J_HST.map((_,s)=>`<i class="${jHisSt(c,s)?"on":""}">${"★".repeat(jHisSt(c,s))||"☆"}</i>`).join("")}</span></span></button></li>`}).join("")}</ol>`,"hist");
-  jBindBack();$$(".jhc:not(.lock)").forEach(b=>b.onclick=()=>{Snd.play("click");jHisCap(+b.dataset.c)})}
+  <ol class="jhpath">${cs.map(([C,c])=>{const open=jHisOpen(c),fin=jHisSt(c,2)>0,es=J_ESC[J_ESCB[C.b]];
+    return`<li><button type="button" class="jhc${open?"":" lock"}${fin?" fin":""}" data-c="${c}" style="--ha:${es.a};--hb:${es.b};--hc:${es.c}" ${open?"":"disabled"} aria-label="Capítulo ${c%12+1}: ${C.t}${open?"":", bloqueado"}">
+      <span class="jhn">${open?C.e:"🔒"}</span><span class="jht"><small>Capítulo ${c%12+1} · ${es.e} ${es.n}</small><b>${C.t}</b><span class="jhst">${J_HST.map((_,s)=>`<i class="${jHisSt(c,s)?"on":""}">${"★".repeat(jHisSt(c,s))||"☆"}</i>`).join("")}</span></span></button></li>`}).join("")}</ol>`,"hist");
+  jBindBack();$$(".jhc:not(.lock)").forEach(b=>b.onclick=()=>{Snd.play("click");jHisCap(+b.dataset.c)});
+  $$(".jhpt [data-p]").forEach(b=>b.onclick=()=>{const p=+b.dataset.p;if(p===J_HPART)return;Snd.play("click");J_HPART=p;jHistoria();scrollTo(0,0)})}
 function jHisCap(c){
   const C=J_HIS[c],es=J_ESC[J_ESCB[C.b]];if(!jHisOpen(c))return;
-  modal(`<div class="jhm" style="--ha:${es.a};--hb:${es.b};--hc:${es.c}"><span class="jhme">${C.e}</span><small>Capítulo ${c+1} · ${C.bk.length>3?C.bk[0]+" a "+C.bk[C.bk.length-1]:C.bk.join(", ")}${C.cap?" "+C.cap[0]+"-"+C.cap[1]:""}</small><h3>${C.t}</h3><p>${C.d}</p></div>
+  modal(`<div class="jhm" style="--ha:${es.a};--hb:${es.b};--hc:${es.c}"><span class="jhme">${C.e}</span><small>Capítulo ${c%12+1} · ${C.rg?C.rg.map(([k,a,z])=>k+" "+(a===z?a:a+"-"+z)).join(" · "):(C.bk.length>3?C.bk[0]+" a "+C.bk[C.bk.length-1]:C.bk.join(", "))+(C.cap?" "+C.cap[0]+"-"+C.cap[1]:"")}</small><h3>${C.t}</h3><p>${C.d}</p></div>
     <div class="jhsg">${J_HST.map((S,s)=>{const open=s===0||jHisSt(c,s-1)>0,st=jHisSt(c,s);return`<button type="button" class="jhs1${open?"":" lock"}" data-s="${s}" ${open?"":"disabled"}><i>${open?S.e:"🔒"}</i><span><b>${S.t}</b><small>${S.n} preguntas · ${S.need} para pasar${S.tl?" · "+S.tl+" s":""}</small></span><em>${st?"★".repeat(st):""}</em></button>`}).join("")}</div>`,
     [{t:"Cerrar",cls:"ghost"}]);
   $$(".jhs1:not(.lock)").forEach(b=>b.onclick=()=>{const m=$("#modal");if(m)m.remove();jHisPlay(c,+b.dataset.s)})}
@@ -1618,9 +1657,188 @@ function jHisEnd(g){
   let msg;
   if(pass){jHis()[k]=Math.max(jHisSt(c,s),st);
     if(first){const coins=20+s*20;D.coins+=coins;msg=`📖 ¡Etapa superada! +${coins} monedas`;
-      if(s===2){D.coins+=100;jInv().sp.t++;msg=`👑 ¡Completaste «${J_HIS[c].t}»! +${coins+100} monedas y 1 giro de tesoros${c<11?" · se abrió el capítulo "+(c+2):""}`;if(c===11)setTimeout(confetti,600)}}
+      if(s===2){const last=c%12===11;D.coins+=100;jInv().sp.t++;msg=`👑 ¡Completaste «${J_HIS[c].t}»! +${coins+100} monedas y 1 giro de tesoros${last?"":" · se abrió el capítulo "+(c%12+2)}`;if(last)setTimeout(confetti,600)}}
     else msg=`📖 Etapa superada otra vez (${"★".repeat(st)})`}
   else msg=`Te faltaron ${S.need-ok} para pasar la etapa`;
   sv();checkMedals();
-  const next=pass?(s<2?{c,s:s+1}:c<11?{c:c+1,s:0}:null):{c,s};
+  const next=pass?(s<2?{c,s:s+1}:c%12<11?{c:c+1,s:0}:null):{c,s};
   return{html:`<p class="msg jtwm">${msg}</p>`,next}}
+
+/* =====================================================================
+   6.7.0 · CARTAS EN TODOS LOS JUEGOS
+   Las respuestas de todos los juegos se dibujan como cartas de pergamino (el estilo de Ordena y Memoria).
+   Acá solo se decide la forma: si todas las respuestas son cortas van en dos columnas (o tres, si son tres
+   palabras sueltas); si alguna es larga, van en una columna para que se lean enteras.
+   Corre antes de que la pantalla se pinte (MutationObserver), así no se ve ningún salto.
+   ===================================================================== */
+function jCardsFit(){
+  const H=document.documentElement,k=H.classList.contains("xbig")?.55:H.classList.contains("big")?.75:1,nw=innerWidth<360?.85:1;
+  document.querySelectorAll(".opts:not([data-cd])").forEach(o=>{
+    o.dataset.cd="1";if(o.classList.contains("tf"))return;
+    const b=[...o.children].filter(x=>x.classList&&x.classList.contains("opt"));if(!b.length)return;
+    const L=b.map(x=>{const s=x.querySelector(".ltr+span")||x;return s.textContent.trim().length}),mx=Math.max(...L),n=b.length;
+    let c="jcd1";
+    if(n===3&&mx<=Math.round(12*k*nw))c="jcd3";else if((n===2||n===4)&&mx<=Math.round(34*k*nw))c="jcd2";
+    o.classList.add(c);
+    b.forEach((x,i)=>{const t=L[i],z=c==="jcd1"?(t>80?"jcz2":t>55?"jcz1":""):(t>24?"jcz3":t>16?"jcz2":t>10?"jcz1":"");if(z)x.classList.add(z)})})}
+(function(){
+  const go=()=>{try{jCardsFit();new MutationObserver(jCardsFit).observe(document.body,{childList:true,subtree:true})}catch(e){}};
+  if(document.body)go();else document.addEventListener("DOMContentLoaded",go)})();
+
+/* =====================================================================
+   6.7.0 · COLECCIÓN: avatares, marcos de perfil y eventos especiales
+   - Los avatares y los marcos se ganan en las ruletas, con logros de los juegos y en los eventos.
+   - Todo se guarda en el progreso del celular (D.cos y D.ev) y entra en la copia de seguridad.
+     No se toca Firebase: en línea los demás siguen viendo tu foto o tu inicial, como siempre.
+   - Los eventos se calculan con la fecha del celular: Navidad, Semana Santa y Pascua, Pentecostés
+     y, el resto del año, un evento por mes. Sus premios son cosméticos, monedas y giros.
+   ===================================================================== */
+const J_RAR=[{n:"Común",c:"#8fa3c7"},{n:"Raro",c:"#3fa3ff"},{n:"Épico",c:"#b064ff"},{n:"De evento",c:"#f2b01e"}];
+/* src: free = se tiene desde el principio · w = ruletas y premios sorpresa · lg = logro · ev = evento */
+const J_AVT=[
+  {id:"paloma",e:"🕊️",n:"Paloma de paz",r:0,c:["#e3eeff","#4f7fd9"],src:"free"},
+  {id:"oveja",e:"🐑",n:"Ovejita del redil",r:0,c:["#eefbe6","#5aa04a"],src:"free"},
+  {id:"rollo",e:"📜",n:"Rollo de las Escrituras",r:0,c:["#fff4d2","#b8862e"],src:"free"},
+  {id:"pez",e:"🐟",n:"Pez de Galilea",r:0,c:["#d8f6ff","#1f8aa8"],src:"w"},
+  {id:"olivo",e:"🌿",n:"Rama de olivo",r:0,c:["#ecf8d6","#4f8f2a"],src:"w"},
+  {id:"lampara",e:"🪔",n:"Lámpara encendida",r:0,c:["#ffeac0","#c46a12"],src:"w"},
+  {id:"pan",e:"🍞",n:"Pan de vida",r:0,c:["#fff0d6","#b9772f"],src:"w"},
+  {id:"espiga",e:"🌾",n:"Espigas de Booz",r:0,c:["#fff6cc","#b99a1d"],src:"w"},
+  {id:"arco",e:"🌈",n:"Arco del pacto",r:1,c:["#e6f4ff","#5a8fe0"],src:"w"},
+  {id:"racimo",e:"🍇",n:"Racimo de Canaán",r:1,c:["#f1e2ff","#6b3fb5"],src:"w"},
+  {id:"barca",e:"⛵",n:"Barca de Galilea",r:1,c:["#dcf0ff","#205f9e"],src:"w"},
+  {id:"cantaro",e:"🏺",n:"Cántaro de agua",r:1,c:["#ffe4d2","#a8512a"],src:"w"},
+  {id:"leon",e:"🦁",n:"León de Judá",r:1,c:["#ffe8b8","#c07a12"],src:"lg",how:"Llega al nivel 10",ok:()=>jLevel().n>=10},
+  {id:"trompeta",e:"🎺",n:"Trompeta de Jericó",r:1,c:["#fff3d0","#c08a1a"],src:"lg",how:"Conquista el piso 5 de la Torre",ok:()=>(D.tower||0)>=5},
+  {id:"llaves",e:"🗝️",n:"Llaves del reino",r:2,c:["#fff4c8","#8a6410"],src:"w"},
+  {id:"zarza",e:"🔥",n:"Zarza ardiente",r:2,c:["#ffdcc0","#d0441a"],src:"lg",how:"Completa 6 capítulos del Camino de la Biblia",ok:()=>jHisDone(0)>=6},
+  {id:"corona",e:"👑",n:"Corona de vida",r:2,c:["#fff5c4","#d19a12"],src:"lg",how:"Gana 10 coronas",ok:()=>(D.crowns||0)>=10},
+  {id:"estrella",e:"⭐",n:"Estrella de Belén",r:3,c:["#3b4fae","#0b1240"],src:"ev",ev:"nav"},
+  {id:"amanecer",e:"🌅",n:"Amanecer de Pascua",r:3,c:["#ffe0b8","#c94f6d"],src:"ev",ev:"pas"},
+  {id:"viento",e:"🌬️",n:"Viento del Espíritu",r:3,c:["#e2f6ff","#3a7bd5"],src:"ev",ev:"pen"}];
+const J_FRM=[
+  {id:"oro",n:"Marco dorado",r:0,src:"lg",how:"Termina 25 partidas",ok:()=>(D.games||0)>=25},
+  {id:"celeste",n:"Cielo azul",r:0,src:"w"},
+  {id:"laurel",n:"Corona de laurel",r:1,src:"lg",how:"Gana un Torneo bíblico",ok:()=>(jSt("torneo").win||0)>=1},
+  {id:"fuego",n:"Llamas de fe",r:1,src:"lg",how:"Logra una racha de 15 respuestas seguidas",ok:()=>(D.best||0)>=15},
+  {id:"pergamino",n:"Pergamino antiguo",r:1,src:"lg",how:"Completa 3 capítulos de Grandes personajes",ok:()=>jHisDone(1)>=3},
+  {id:"pacto",n:"Arcoíris del pacto",r:2,src:"w"},
+  {id:"real",n:"Corona real",r:2,src:"w"},
+  {id:"belen",n:"Noche de Belén",r:3,src:"ev",ev:"nav"},
+  {id:"flores",n:"Flores de Pascua",r:3,src:"ev",ev:"pas"},
+  {id:"pente",n:"Lenguas de fuego",r:3,src:"ev",ev:"pen"}];
+const jAvt=id=>J_AVT.find(a=>a.id===id),jFrm=id=>J_FRM.find(f=>f.id===id);
+
+/* lo que tienes y lo que llevas puesto */
+function jCos(){
+  let C=D.cos;if(!C||typeof C!=="object"||Array.isArray(C))C=D.cos={};
+  const ok=(l,L)=>Array.isArray(l)?[...new Set(l.filter(x=>L.some(i=>i.id===x)))]:[];
+  C.a=ok(C.a,J_AVT);C.f=ok(C.f,J_FRM);J_AVT.forEach(a=>{if(a.src==="free"&&!C.a.includes(a.id))C.a.push(a.id)});
+  C.av=C.a.includes(C.av)?C.av:"";C.fr=C.f.includes(C.fr)?C.fr:"";return C}
+/* tu foto para dibujar en tu propio perfil: el avatar elegido (av:id) o la foto de siempre */
+function jMyPic(){try{const C=jCos();return C.av?"av:"+C.av:D.pic}catch(e){return D.pic}}
+function jMyFr(){try{const C=jCos();return C.fr?" jfr jfr-"+C.fr:""}catch(e){return""}}
+function jAvtHTML(id){const a=jAvt(id);return a?`<span class="jemo" style="--e1:${a.c[0]};--e2:${a.c[1]}" aria-hidden="true">${a.e}</span>`:""}
+
+/* da un avatar o un marco: con id, ese; sin id, uno sorpresa de las ruletas que no tengas */
+function jCosGive(kind,id){
+  const C=jCos(),L=kind==="a"?J_AVT:J_FRM,own=C[kind];
+  if(id){if(own.includes(id))return null;own.push(id);return(kind==="a"?jAvt(id):jFrm(id))}
+  const left=L.filter(x=>x.src==="w"&&!own.includes(x.id));if(!left.length)return null;
+  const pick=left[jPickW(left.map(x=>({w:[3,2,1,1][x.r]})))];own.push(pick.id);return pick}
+/* avatares y marcos que se ganan con logros: se revisan al terminar cada partida y al abrir la colección */
+function jCosCheck(){
+  const C=jCos(),out=[];
+  J_AVT.forEach(a=>{if(a.src==="lg"&&!C.a.includes(a.id)){try{if(a.ok()){C.a.push(a.id);out.push("🎭 Avatar «"+a.n+"»")}}catch(e){}}});
+  J_FRM.forEach(f=>{if(f.src==="lg"&&!C.f.includes(f.id)){try{if(f.ok()){C.f.push(f.id);out.push("🖼️ Marco «"+f.n+"»")}}catch(e){}}});
+  if(out.length){D.phist.unshift({ts:Date.now(),w:"lg",t:"Logro: "+out.join(", ").replace(/[🎭🖼️] ?/gu,"")});D.phist=D.phist.slice(0,40)}
+  return out}
+
+/* ---------- eventos ---------- */
+/* fecha de Pascua (calendario gregoriano, algoritmo anónimo) */
+function jEaster(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da)}
+const J_EVK={
+  nav:{t:"La estrella de Belén",e:"⭐",tn:"estrellas",ic:"🎄",c:["#1b3a8c","#06123a"],d:"Celebra el nacimiento de Jesús: «os ha nacido hoy, en la ciudad de David, un Salvador» (Lucas 2:11).",av:"estrella",fr:"belen"},
+  pas:{t:"La tumba vacía",e:"🌿",tn:"ramas",ic:"✝️",c:["#c94f6d","#3a0d22"],d:"De la entrada en Jerusalén a la resurrección: «No está aquí; porque ha resucitado» (Mateo 28:6).",av:"amanecer",fr:"flores"},
+  pen:{t:"Lenguas de fuego",e:"🔥",tn:"llamas",ic:"🕊️",c:["#d0441a","#3a0b04"],d:"El Espíritu Santo vino sobre los discípulos el día de Pentecostés (Hechos 2:1-4).",av:"viento",fr:"pente"}};
+const J_EVMES=[["Un año con la Palabra","📖"],["Los patriarcas","⛺"],["El camino del éxodo","🔥"],["La tierra prometida","🏹"],["Los reyes de Israel","👑"],["Salmos y alabanza","🎵"],
+  ["Los profetas","📜"],["Héroes de la fe","🛡️"],["Los evangelios","✝️"],["La iglesia primitiva","🕊️"],["Las cartas de los apóstoles","✉️"],["Gratitud y esperanza","🌟"]];
+const J_EVN=[5,12,20,30];
+const jD0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()),jAddD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function jEvNow(now){
+  now=now||new Date();const y=now.getFullYear(),m=now.getMonth(),d=now.getDate(),t=jD0(now),E=jEaster(y);
+  let k=null,st,en;
+  if(m===11&&d>=15){k="nav";st=new Date(y,11,15);en=new Date(y+1,0,6)}
+  else if(m===0&&d<=6){k="nav";st=new Date(y-1,11,15);en=new Date(y,0,6)}
+  else if(t>=jAddD(E,-7)&&t<=jAddD(E,7)){k="pas";st=jAddD(E,-7);en=jAddD(E,7)}
+  else if(t>=jAddD(E,45)&&t<=jAddD(E,56)){k="pen";st=jAddD(E,45);en=jAddD(E,56)}
+  const left=en?Math.round((en-t)/864e5)+1:0;
+  if(k){const K=J_EVK[k];return Object.assign({id:k+"-"+st.getFullYear(),k,left,end:en,
+    rw:[{n:5,k:"coin",v:150},{n:12,k:"sp",v:"t"},{n:20,k:"frm",id:K.fr},{n:30,k:"avt",id:K.av}]},K)}
+  const M=J_EVMES[m],last=new Date(y,m+1,0);
+  return{id:"mes-"+y+"-"+(m+1),k:"mes",t:M[0],e:"📜",tn:"pergaminos",ic:M[1],c:["#5b3fb3","#120a35"],end:last,left:last.getDate()-d+1,
+    d:"El evento de este mes: termina partidas de cualquier juego para juntar pergaminos y cobrar los premios.",
+    rw:[{n:5,k:"coin",v:100},{n:12,k:"sp",v:"t"},{n:20,k:"avt"},{n:30,k:"sp",v:"l"}]}}
+/* estado del evento actual (si cambió el evento, se empieza de cero) */
+function jEvSt(){
+  const E=jEvNow();let S=D.ev;if(!S||typeof S!=="object"||S.id!==E.id)S=D.ev={id:E.id,p:0,cl:[0,0,0,0]};
+  S.p=Number.isFinite(+S.p)?Math.max(0,Math.min(999,Math.floor(+S.p))):0;S.cl=Array.isArray(S.cl)&&S.cl.length===4?S.cl.map(x=>x?1:0):[0,0,0,0];return{E,S}}
+const jEvTxt=r=>r.k==="coin"?r.v+" monedas":r.k==="sp"?"1 "+J_SPN[r.v]:r.k==="avt"?(r.id?"Avatar «"+jAvt(r.id).n+"»":"Avatar sorpresa"):r.k==="frm"?"Marco «"+jFrm(r.id).n+"»":"";
+const jEvIc=r=>r.k==="coin"?"🪙":r.k==="sp"?(r.v==="l"?"🌟":"🎟️"):r.k==="avt"?(r.id?jAvt(r.id).e:"🎭"):"🖼️";
+/* al terminar una partida: 1 por jugar, +1 con 2 estrellas, +1 más con 3 */
+function jEvGain(o){
+  const{E,S}=jEvSt(),st=o.stars||0,n=1+(st>=2?1:0)+(st>=3?1:0);S.p=Math.min(999,S.p+n);
+  const nx=J_EVN.find(x=>x>S.p);return{e:E.e,n,tn:E.tn,p:S.p,next:nx||0,ready:E.rw.some((r,i)=>S.p>=r.n&&!S.cl[i])}}
+function jEvClaim(i){
+  const{E,S}=jEvSt(),r=E.rw[i];if(!r||S.p<r.n||S.cl[i])return null;S.cl[i]=1;let txt;
+  if(r.k==="avt"||r.k==="frm"){const it=jCosGive(r.k==="avt"?"a":"f",r.id);
+    if(it)txt=(r.k==="avt"?"Avatar «":"Marco «")+it.n+"»";else{D.coins+=r.id?200:150;txt=(r.id?200:150)+" monedas (ya lo tenías)"}
+    D.phist.unshift({ts:Date.now(),w:"ev",t:"Evento «"+E.t+"»: "+txt});D.phist=D.phist.slice(0,40)}
+  else{const p=jGive({k:r.k,v:r.v},"ev");txt=jPrizeTxt(p)}
+  sv();return txt}
+const jEvReady=()=>{try{const{E,S}=jEvSt();return E.rw.some((r,i)=>S.p>=r.n&&!S.cl[i])}catch(e){return false}};
+
+/* tarjeta del evento en el inicio */
+function jEvCard(){
+  const{E,S}=jEvSt(),nx=E.rw.find((r,i)=>!S.cl[i]),ready=jEvReady(),goal=nx?nx.n:30,pct=Math.min(100,Math.round(S.p/goal*100));
+  return`<button type="button" class="jwhc jevc${ready?" rdy":""}" id="jevc" style="--ea:${E.c[0]};--eb:${E.c[1]}"><span class="jwm jevm" aria-hidden="true">${E.ic}</span>
+    <span class="jwx"><small>${E.k==="mes"?"Evento del mes":"Evento especial"} · ${E.left===1?"último día":"quedan "+E.left+" días"}</small><b>${E.t}</b>
+    <small>${ready?"🎁 ¡Tienes un premio para reclamar!":nx?`${E.e} ${S.p} de ${nx.n} · ${jEvTxt(nx)}`:`${E.e} ${S.p} · ¡completaste el evento!`}</small><span class="jpr" aria-hidden="true"><i style="width:${nx?pct:100}%"></i></span></span><span class="jchev" aria-hidden="true">›</span></button>`}
+
+/* ---------- pantalla del evento ---------- */
+function jEvento(){
+  if(VIEW!=="evento")pushView();jProg();const{E,S}=jEvSt();
+  const fin=E.end.toLocaleDateString("es",{day:"numeric",month:"long"});
+  view(`${jBack(E.k==="mes"?"Evento del mes":"Evento especial")}
+  <section class="jevh" style="--ea:${E.c[0]};--eb:${E.c[1]}">${jScene(E.c[0],E.c[1],230)}<div class="jevt"><span class="jevb">${E.ic}</span><h1>${E.t}</h1><p>${esc(E.d)}</p>
+    <div class="jevp"><b>${E.e} ${S.p}</b> ${E.tn} · termina el ${fin}</div></div></section>
+  <section class="card jevx"><b>Cómo se juntan ${E.e} ${E.tn}</b><ul><li>Termina una partida de cualquier juego: <b>+1</b></li><li>Con 2 estrellas: <b>+1</b> más</li><li>Con 3 estrellas: <b>+1</b> más</li></ul></section>
+  <h2 class="h2">Premios del evento</h2>
+  <ol class="jevr">${E.rw.map((r,i)=>{const ok=S.p>=r.n,cl=S.cl[i];return`<li class="${cl?"cl":ok?"ok":""}"><span class="jevi" aria-hidden="true">${jEvIc(r)}</span><span class="jevn"><small>${r.n} ${E.tn}</small><b>${jEvTxt(r)}</b><span class="jpr" aria-hidden="true"><i style="width:${Math.min(100,Math.round(S.p/r.n*100))}%"></i></span></span>
+    ${cl?'<span class="jevd">✓ Cobrado</span>':ok?`<button type="button" class="btn gold sm" data-ec="${i}">Reclamar</button>`:`<span class="jevd">Faltan ${r.n-S.p}</span>`}</li>`}).join("")}</ol>
+  <button type="button" class="btn gold" id="jevg">${ico("play")} Jugar ahora</button>
+  <p class="hlp">Los eventos especiales son en Navidad, en Semana Santa y Pascua y en Pentecostés. El resto del año hay un evento por mes.</p>`,"evento");
+  jBindBack();$("#jevg").onclick=()=>{Snd.play("click");jGames()};
+  $$("[data-ec]").forEach(b=>b.onclick=()=>{const t=jEvClaim(+b.dataset.ec);if(!t)return;Snd.play("win");vib([30,40,90]);confetti(60);toast("🎁 "+t);jEvento()})}
+
+/* ---------- pantalla: Mi colección (avatares y marcos) ---------- */
+let J_CTAB="a";
+function jColeccion(tab){
+  if(tab)J_CTAB=tab;if(VIEW!=="coleccion")pushView();jProg();const nw=jCosCheck();if(nw.length)sv();
+  const C=jCos(),me=D.name||"Jugador",A=J_CTAB==="a",L=A?J_AVT:J_FRM,own=A?C.a:C.f,cur=A?C.av:C.fr;
+  const how=x=>x.src==="w"?"Sale en las ruletas":x.src==="ev"?"Evento: "+J_EVK[x.ev].t:x.how||"";
+  const prev=(x)=>A?`<span class="av jem${jMyFr()}">${jAvtHTML(x.id)}</span>`:`<span class="${avCls(jMyPic())} jfr jfr-${x.id}" style="--avc:${avc(me)}">${avIn(me,jMyPic())}</span>`;
+  view(`${jBack("Mi colección")}
+  <section class="card jcpv"><span class="${avCls(jMyPic())}${jMyFr()}" style="--avc:${avc(me)}">${avIn(me,jMyPic())}</span><div><b>${esc(me)}</b><small>${C.av?"Avatar: "+jAvt(C.av).n:okPic(D.pic)?"Con tu foto":"Con tu inicial"} · ${C.fr?"Marco: "+jFrm(C.fr).n:"Sin marco"}</small>
+    <small>🎭 ${C.a.length} de ${J_AVT.length} avatares · 🖼️ ${C.f.length} de ${J_FRM.length} marcos</small></div></section>
+  <div class="seg jcsg" role="tablist"><button type="button" role="tab" data-t="a" class="${A?"on":""}" aria-selected="${A}">🎭 Avatares</button><button type="button" role="tab" data-t="f" class="${A?"":"on"}" aria-selected="${!A}">🖼️ Marcos</button></div>
+  <div class="jcgr">
+    <button type="button" class="jcit${!cur?" on":""}" data-x=""><span class="${A?avCls(D.pic):avCls(jMyPic())}" style="--avc:${avc(me)}">${A?avIn(me,D.pic):avIn(me,jMyPic())}</span><b>${A?(okPic(D.pic)?"Mi foto":"Mi inicial"):"Sin marco"}</b><small>Siempre disponible</small></button>
+    ${L.map(x=>{const has=own.includes(x.id);return`<button type="button" class="jcit${has?"":" lock"}${cur===x.id?" on":""}" data-x="${x.id}" aria-label="${esc(x.n)}${has?"":", bloqueado: "+esc(how(x))}">
+      ${prev(x)}<b>${x.n}</b><small class="jcnm" style="--rc:${J_RAR[x.r].c}">${J_RAR[x.r].n}</small>${has?"":`<small class="jclk">🔒 ${esc(how(x))}</small>`}</button>`}).join("")}</div>
+  <p class="hlp">Tu avatar y tu marco se ven en tu perfil, en el menú y en tus partidas en este celular. En línea, los demás siguen viendo tu foto o tu inicial.</p>`,"coleccion");
+  jBindBack();if(nw.length)toast("🎁 ¡Nuevo! "+nw.join(" · "));
+  $$(".jcsg [data-t]").forEach(b=>b.onclick=()=>{if(b.dataset.t===J_CTAB)return;Snd.play("click");jColeccion(b.dataset.t)});
+  $$(".jcit").forEach(b=>b.onclick=()=>{const id=b.dataset.x,x=id&&(A?jAvt(id):jFrm(id));
+    if(x&&!own.includes(id)){Snd.play("bad");toast("🔒 "+how(x));return}
+    if(A)C.av=id;else C.fr=id;sv();Snd.play("click");toast(id?(A?"Avatar puesto: ":"Marco puesto: ")+x.n:A?"Vuelves a usar tu "+(okPic(D.pic)?"foto":"inicial"):"Sin marco");jColeccion()})}

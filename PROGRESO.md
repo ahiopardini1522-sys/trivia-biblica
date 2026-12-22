@@ -1,3 +1,52 @@
+# Cartas en todos los juegos, más contenido y premios · versión 6.7.0
+
+Pedido: «Quiero más» → eligió **cartas lindas en todos**, **más contenido bíblico** y **más premios**.
+
+## 1 · Cartas en todos los juegos (`jsrc/p-cartas.js`, `juegos.css`)
+- Las respuestas de todos los juegos son cartas de pergamino con borde dorado y una moneda con la letra
+  (el estilo de Ordena y Memoria): Desafío, ¿Quién soy?, Completa, Verdadero o Falso, Batalla, Detective,
+  Supervivencia, Tesoro, Viaje, Error, Puertas, Torneo, Torre, Carrera, Los 66 libros y el modo en línea.
+- Si todas las respuestas son cortas van en 2 columnas (o 3 si son tres palabras); si alguna es larga, en una
+  columna. Lo decide un MutationObserver antes de pintar la pantalla (no hay saltos). Con letra grande o
+  pantalla angosta pasa antes a una columna.
+- Verdadero o Falso: dos cartas grandes con moneda verde y roja. Batalla: cartas de personaje con el color
+  de cada lado. Carrera y Los 66 libros: carta azul y carta naranja.
+- Se reparten con una animación corta (sin animación si están apagadas). El modo para chicos no cambia.
+
+## 2 · Más contenido bíblico
+- **81 preguntas nuevas** en el banco (el banco pasa de 1.927 a 2.008): Jacob, Abraham, José, Saúl,
+  David, Ester, Pedro y Pablo en Hechos. Cada una con su cita; los datos se revisaron uno por uno contra el
+  texto de la Reina-Valera 1909 y se descartaron las repetidas. Cuando la cita no tiene el versículo en la
+  app, se ve la referencia y el enlace para leerla, sin inventar texto.
+- **Modo historia: segundo camino «Grandes personajes»**, 12 capítulos con 3 etapas cada uno: Abraham; Jacob y
+  José; Moisés; Josué y Caleb; Débora, Gedeón y Sansón; Rut y Noemí; Samuel y Saúl; David; Elías y Eliseo;
+  Daniel, Ester y Nehemías; Pedro; Pablo. Cada capítulo usa solo preguntas de sus libros y capítulos
+  (entre 21 y 99 por capítulo). Pestañas para cambiar de camino. Medallas nuevas «Siguiendo sus pasos» y
+  «Nube de testigos». El progreso del primer camino no cambia (los capítulos nuevos usan claves 12-23) y la
+  copia de seguridad acepta las claves nuevas.
+
+## 3 · Más premios (`jsrc/q-coleccion.js`)
+- **Mi colección**: 20 avatares y 10 marcos de perfil, con rareza (común, raro, épico, de evento).
+  3 avatares vienen desde el principio; el resto sale en las ruletas, con logros (nivel 10, piso 5 de la
+  Torre, 6 capítulos del Camino, 10 coronas, 25 partidas, un Torneo ganado, racha de 15, 3 capítulos de
+  Grandes personajes) o en los eventos.
+- El avatar y el marco se ven en el inicio, el perfil, el menú, el ranking semanal y el duelo en este celular.
+  **No se tocó Firebase**: en línea los demás siguen viendo la foto o la inicial. Elegir una foto nueva
+  vuelve a mostrar la foto.
+- Ruletas: «Avatar sorpresa» en la diaria (peso 5) y en la de tesoros (peso 8), «Marco sorpresa» en la
+  legendaria (peso 10). Las probabilidades se muestran tal cual. Si ya tienes todos: monedas.
+- **Eventos**: Navidad «La estrella de Belén» (15 de diciembre al 6 de enero), Semana Santa y Pascua
+  «La tumba vacía» (Domingo de Ramos a una semana después de Pascua; la fecha de Pascua se calcula),
+  Pentecostés «Lenguas de fuego» y, el resto del año, un evento por mes. Cada partida terminada da fichas
+  (+1, +1 con 2 estrellas, +1 con 3) y hay 4 premios: monedas, giro de tesoros, marco del evento y avatar
+  del evento (en los del mes: avatar sorpresa y giro legendario). Tarjeta en el inicio y pantalla propia.
+- Vitrina: trofeos nuevos «Grandes personajes» y «Colección». Todo entra en la copia de seguridad (`cos`, `ev`).
+
+Probado: capturas de todos los juegos en 412 px oscuro y 360 px claro con letra grande; colección, evento,
+reclamar premios, ruletas, logros, copia de seguridad, fechas de Pascua 2025-2027 y regresiones de juegos.
+
+---
+
 # Arreglo de la tarjeta «Partida a medias» · versión 6.6.1
 
 Pedido (con capturas del Moto G84): «Repará esto, se ve feo».

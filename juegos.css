@@ -525,3 +525,164 @@ html[data-esc] .screen .cats .cat{border:2px solid rgba(246,207,106,.55);box-sha
 .oslot.bad .ocard::after{content:"✗";color:#d23f45;font-size:.95rem;font-weight:900;opacity:1}
 .oslot.ok .onum{background:#22a869;color:#fff}.oslot.bad .onum{background:#d23f45;color:#fff}
 @media (max-width:359px){.oslot,.oslot .oempty,.oslot .ocard,.opool .ocard{min-height:5.6rem}.oslot .ocard,.opool .ocard{font-size:.82rem}.oslot .ocard.tx2,.opool .ocard.tx2,.oslot .ocard.tx3,.opool .ocard.tx3{font-size:.7rem}}
+
+/* =====================================================================
+   6.7.0 · Cartas en todos los juegos
+   Las respuestas de todos los juegos (Desafío, ¿Quién soy?, Completa, Verdadero o Falso, Batalla, Detective,
+   Supervivencia, Tesoro, Viaje, Error, Puertas, Torneo, Torre, Carrera, Los 66 libros y el modo en línea)
+   son cartas de pergamino con borde dorado y una moneda con la letra. El modo para chicos queda como estaba.
+   ===================================================================== */
+#app:not(.kids) .opts{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
+#app:not(.kids) .opts.jcd2{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem .65rem}
+#app:not(.kids) .opts.jcd3{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem .5rem}
+#app:not(.kids) :is(.opts,.jbo) .opt{position:relative;display:flex;align-items:center;gap:.75rem;min-height:3.9rem;margin:0;padding:.7rem 1rem .7rem .7rem;border:0;border-radius:1rem;text-align:left;
+  background:radial-gradient(130% 90% at 50% 0%,#fffdf6,#f3e2b6);color:#3a2500;font:700 1.02rem/1.25 var(--f-btn);opacity:1;
+  box-shadow:inset 0 0 0 2px #c48a12,inset 0 0 0 4px #fffaf0,inset 0 0 0 5px rgba(196,138,18,.5),0 4px 0 rgba(90,58,0,.45),0 7px 14px rgba(0,0,0,.22);
+  transition:transform .12s,box-shadow .12s,opacity .25s,filter .25s}
+#app:not(.kids) :is(.opts,.jbo) .opt>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+/* la moneda con la letra */
+#app:not(.kids) :is(.opts,.jbo) .opt .ltr{flex:none;width:2.15rem;height:2.15rem;border:0;border-radius:50%;display:grid;place-items:center;font:900 1rem/1 var(--f-btn);
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#f2b01e 55%,#8a5a00);color:#2b1a02;box-shadow:0 0 0 2px #fff8e0,0 0 0 3.5px #a86d07,0 2px 4px rgba(0,0,0,.3)}
+/* adornos: una estrellita en la esquina y una viñeta en las cartas de dos columnas */
+#app:not(.kids) .opts .opt::before{content:"✦";position:absolute;top:.38rem;right:.5rem;font-size:.6rem;line-height:1;color:#c48a12;opacity:.65}
+/* dos o tres columnas: carta parada con la moneda arriba */
+#app:not(.kids) .opts:is(.jcd2,.jcd3) .opt{flex-direction:column;justify-content:center;text-align:center;gap:.45rem;min-height:6.3rem;padding:.85rem .55rem 1rem}
+#app:not(.kids) .opts.jcd3 .opt{min-height:5.4rem;font-size:.95rem}
+#app:not(.kids) .opts:is(.jcd2,.jcd3) .opt>span:nth-child(2){flex:none;width:100%}
+#app:not(.kids) .opts:is(.jcd2,.jcd3) .opt:not(.ok):not(.bad)::after{content:"❧";position:absolute;bottom:.15rem;left:50%;transform:translateX(-50%);font-size:.7rem;line-height:1;color:#c48a12;opacity:.7}
+#app:not(.kids) .opts:is(.jcd2,.jcd3) .opt .pc{margin:0}
+/* tamaños de letra según el largo de la respuesta */
+#app:not(.kids) .opts .opt.jcz1{font-size:.94rem}#app:not(.kids) .opts .opt.jcz2{font-size:.86rem;line-height:1.2}#app:not(.kids) .opts .opt.jcz3{font-size:.78rem;line-height:1.18}
+#app:not(.kids) .opts.jcd1 .opt.jcz1{font-size:.96rem}#app:not(.kids) .opts.jcd1 .opt.jcz2{font-size:.9rem}
+/* repartir las cartas */
+#app:not(.kids) :is(.opts,.jbo) .opt{animation:jdeal .38s cubic-bezier(.2,1.3,.4,1) both}
+#app:not(.kids) :is(.opts,.jbo) .opt:nth-child(2){animation-delay:.06s}#app:not(.kids) .opts .opt:nth-child(3){animation-delay:.12s}#app:not(.kids) .opts .opt:nth-child(4){animation-delay:.18s}
+@keyframes jdeal{from{opacity:0;transform:translateY(14px) rotate(-2deg) scale(.94)}to{opacity:1;transform:none}}
+html[data-an="0"] #app :is(.opts,.jbo) .opt{animation:none!important}
+@media (prefers-reduced-motion:reduce){#app :is(.opts,.jbo) .opt{animation:none!important}}
+#app:not(.kids) :is(.opts,.jbo) .opt:not(:disabled):active{transform:translateY(3px) scale(.985);box-shadow:inset 0 0 0 2px #c48a12,inset 0 0 0 4px #fffaf0,0 1px 0 rgba(90,58,0,.45)}
+#app:not(.kids) :is(.opts,.jbo) .opt:focus-visible{outline:3px solid #ffd75e;outline-offset:3px}
+/* acertada, equivocada, apagada y quitada por el 50/50 */
+#app:not(.kids) :is(.opts,.jbo) .opt.ok{background:radial-gradient(130% 90% at 50% 0%,#f3fff8,#bff0d6);color:#063a22;animation:bounce .5s;
+  box-shadow:inset 0 0 0 3px #22a869,inset 0 0 0 5px #f3fff8,0 0 0 2px #22a869,0 0 18px rgba(34,168,105,.55)}
+#app:not(.kids) :is(.opts,.jbo) .opt.bad{background:radial-gradient(130% 90% at 50% 0%,#fff5f5,#ffd0d3);color:#5c0d16;animation:shake .45s;
+  box-shadow:inset 0 0 0 3px #d23f45,inset 0 0 0 5px #fff5f5,0 0 0 2px #d23f45,0 0 14px rgba(210,63,69,.4)}
+#app:not(.kids) :is(.opts,.jbo) .opt.ok .ltr{background:radial-gradient(circle at 35% 30%,#8ff0bf,#22a869 55%,#0b5a37);color:#fff;box-shadow:0 0 0 2px #eafff3,0 0 0 3.5px #0b5a37}
+#app:not(.kids) :is(.opts,.jbo) .opt.bad .ltr{background:radial-gradient(circle at 35% 30%,#ffb3b7,#d23f45 55%,#7a1419);color:#fff;box-shadow:0 0 0 2px #fff0f0,0 0 0 3.5px #7a1419}
+#app:not(.kids) :is(.opts,.jbo) .opt:is(.ok,.bad)::before{display:none}
+#app:not(.kids) :is(.opts,.jbo) .opt:is(.ok,.bad)::after{position:absolute;top:.3rem;right:.3rem;left:auto;bottom:auto;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;
+  font:900 .9rem/1 var(--f-ui);transform:none;opacity:1;animation:pop .4s .1s both;box-shadow:0 2px 5px rgba(0,0,0,.3);z-index:2}
+#app:not(.kids) :is(.opts,.jbo) .opt.ok::after{content:"✓";background:#22a869;color:#fff}
+#app:not(.kids) :is(.opts,.jbo) .opt.bad::after{content:"✕";background:#d23f45;color:#fff}
+#app:not(.kids) :is(.opts,.jbo) .opt.dim{opacity:.5;filter:saturate(.55)}
+#app:not(.kids) :is(.opts,.jbo) .opt.gone{opacity:.14;transform:scale(.95);pointer-events:none}
+/* Verdadero o Falso: dos cartas grandes, con moneda verde y roja */
+#app:not(.kids) .opts.tf{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+#app:not(.kids) .opts.tf .opt{flex-direction:column;justify-content:center;text-align:center;gap:.55rem;min-height:8rem;font-size:1.12rem}
+#app:not(.kids) .opts.tf .opt>span:nth-child(2){flex:none}
+#app:not(.kids) .opts.tf .opt .ltr{width:3.3rem;height:3.3rem;font-size:1.6rem;width:min(3.3rem,15vw);height:min(3.3rem,15vw)}
+#app:not(.kids) .opts.tf .opt:nth-child(1):not(.bad) .ltr{background:radial-gradient(circle at 35% 30%,#8ff0bf,#22a869 55%,#0b5a37);color:#fff;box-shadow:0 0 0 2px #eafff3,0 0 0 3.5px #0b5a37}
+#app:not(.kids) .opts.tf .opt:nth-child(2):not(.ok) .ltr{background:radial-gradient(circle at 35% 30%,#ffb3b7,#d23f45 55%,#7a1419);color:#fff;box-shadow:0 0 0 2px #fff0f0,0 0 0 3.5px #7a1419}
+/* Batalla de personajes: cartas de personaje con el color de cada lado */
+#app:not(.kids) .jbo .opt{flex-direction:column;justify-content:center;text-align:center;gap:.45rem;min-height:6.4rem;padding:.9rem .55rem;
+  box-shadow:inset 0 0 0 3px var(--bc,#c48a12),inset 0 0 0 5px #fffaf0,inset 0 0 0 6px color-mix(in srgb,var(--bc,#c48a12) 55%,transparent),0 4px 0 rgba(60,30,0,.45),0 7px 14px rgba(0,0,0,.22)}
+#app:not(.kids) .jbo .opt>span:nth-child(2){flex:none;width:100%}
+#app:not(.kids) .jbo .jba{--bc:var(--ca)}#app:not(.kids) .jbo .jbb{--bc:var(--cb)}
+#app:not(.kids) .jbo .opt:not(.ok):not(.bad) .ltr{width:2.5rem;height:2.5rem;font-size:1.15rem;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bc) 45%,#fff),var(--bc) 60%,color-mix(in srgb,var(--bc) 60%,#000));box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--bc)}
+/* Carrera contra el tiempo y Los 66 libros: dos cartas, una azul y una naranja */
+#app:not(.kids) .jbo2{position:relative;min-height:5.4rem;padding:.8rem .6rem;border:0;border-radius:1rem;font:800 1.02rem/1.25 var(--f-btn);overflow-wrap:anywhere;
+  background:radial-gradient(130% 90% at 50% 0%,#fffdf6,#f3e2b6);color:#3a2500;
+  box-shadow:inset 0 0 0 3px var(--bc),inset 0 0 0 5px #fffaf0,inset 0 0 0 6px color-mix(in srgb,var(--bc) 50%,transparent),0 4px 0 rgba(60,30,0,.45),0 7px 14px rgba(0,0,0,.22)}
+#app:not(.kids) .jbo2::before{content:"";position:absolute;top:0;left:12%;right:12%;height:.38rem;border-radius:0 0 .4rem .4rem;background:var(--bc)}
+#app:not(.kids) .jbo2.l{--bc:#2f6fe0}#app:not(.kids) .jbo2.r{--bc:#e0732f}
+#app:not(.kids) .jbo2.ok{background:radial-gradient(130% 90% at 50% 0%,#f3fff8,#bff0d6);color:#063a22;--bc:#22a869}
+#app:not(.kids) .jbo2.bad{background:radial-gradient(130% 90% at 50% 0%,#fff5f5,#ffd0d3);color:#5c0d16;--bc:#d23f45}
+#app:not(.kids) .jbo2:not(:disabled):active{transform:translateY(3px)}
+@media (max-width:359px){#app:not(.kids) .opts.jcd2 .opt{min-height:5.6rem;font-size:.9rem}#app:not(.kids) .opts .opt.jcz2{font-size:.8rem}#app:not(.kids) .opts .opt.jcz3{font-size:.72rem}
+  #app:not(.kids) :is(.opts,.jbo) .opt .ltr{width:1.9rem;height:1.9rem;font-size:.9rem}}
+html.xbig #app:not(.kids) .opts:is(.jcd2,.jcd3) .opt{min-height:7rem}
+
+/* 6.7.0 · Modo historia: pestañas de los dos caminos */
+.jhpt{margin:.2rem 0 .8rem}
+.jhpt button{display:flex;flex-direction:column;align-items:center;gap:.1rem;line-height:1.15;font-size:.84rem}
+.jhpt button small{font-size:.7rem;font-weight:700;opacity:.85}
+
+/* =====================================================================
+   6.7.0 · Colección: avatares, marcos de perfil y eventos
+   ===================================================================== */
+/* avatar de la colección: un emoji sobre un círculo de color */
+.av.jem{padding:0;overflow:hidden;background:transparent;text-shadow:none}
+.jemo{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;font-size:1.3em;line-height:1;
+  background:radial-gradient(circle at 34% 28%,#fff 0,var(--e1) 22%,var(--e2) 100%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.22),inset 0 2px 3px rgba(255,255,255,.5)}
+/* marcos: borde con degradé (el truco padding-box / border-box) y adornos opcionales */
+.av.jfr{position:relative;overflow:visible;border-width:max(3px,.2em);border-color:transparent;
+  background:linear-gradient(var(--avc),var(--avc)) padding-box,var(--frg) border-box}
+.av.jfr.jem{background:var(--frg) border-box}
+.av.jfr.ph{background:linear-gradient(var(--panel2),var(--panel2)) padding-box,var(--frg) border-box}
+.av.jfr::after{position:absolute;left:50%;transform:translateX(-50%);font-size:.62em;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.jfr-oro{--frg:linear-gradient(135deg,#fff6c8,#f2b01e 35%,#8a5a00 62%,#ffe08a 85%,#c48a12);box-shadow:0 0 0 2px rgba(255,215,94,.3),0 0 14px rgba(242,176,30,.55)!important}
+.jfr-celeste{--frg:linear-gradient(135deg,#e6f4ff,#62a8ff 45%,#1d4fb0 75%,#bfe0ff);box-shadow:0 0 12px rgba(98,168,255,.55)!important}
+.jfr-laurel{--frg:repeating-conic-gradient(#1f8a4c 0 14deg,#7fd08f 14deg 22deg);box-shadow:0 0 10px rgba(63,180,110,.45)!important}
+.jfr-laurel::before{content:"🌿";position:absolute;left:-.42em;bottom:-.22em;font-size:.58em;transform:scaleX(-1) rotate(20deg);line-height:1;pointer-events:none}
+.jfr-laurel::after{content:"🌿";bottom:-.22em;left:auto!important;right:-.42em;transform:rotate(20deg)!important;font-size:.58em!important}
+.jfr-fuego{--frg:conic-gradient(#ffe27a,#ff7a1a,#d0241a,#ff9a2e,#ffe27a,#ff7a1a,#d0241a,#ffe27a);animation:jfrf 1.6s ease-in-out infinite alternate}
+@keyframes jfrf{from{box-shadow:0 0 6px rgba(255,122,26,.45)}to{box-shadow:0 0 18px rgba(255,90,20,.85),0 0 0 2px rgba(255,200,90,.35)}}
+.jfr-pergamino{--frg:linear-gradient(135deg,#fffaf0,#e9cf8f 40%,#a8741c 70%,#f3e2b6);box-shadow:0 0 0 2px rgba(120,80,10,.35)!important}
+.jfr-pergamino::after{content:"📜";bottom:-.5em}
+.jfr-pacto{--frg:conic-gradient(#e5484d,#ff9f1a,#ffd24a,#46c46b,#2f9ee0,#6b4fd8,#c2308f,#e5484d);box-shadow:0 0 14px rgba(180,120,255,.45)!important}
+.jfr-real{--frg:linear-gradient(135deg,#e6ccff,#7a3fc8 40%,#f2b01e 75%,#4a1d85);box-shadow:0 0 12px rgba(160,90,240,.55)!important}
+.jfr-real::after{content:"👑";top:-.62em}
+.jfr-belen{--frg:repeating-conic-gradient(#ffd75e 0 7deg,#1b2a6b 7deg 30deg);box-shadow:0 0 14px rgba(255,215,94,.5)!important}
+.jfr-belen::after{content:"⭐";top:-.6em}
+.jfr-flores{--frg:linear-gradient(135deg,#ffffff,#ffd3e2 35%,#7bc47f 70%,#fff3c4);box-shadow:0 0 12px rgba(255,180,210,.55)!important}
+.jfr-flores::after{content:"🌷";top:-.6em}
+.jfr-pente{--frg:linear-gradient(135deg,#fff7d6,#ffb02e 40%,#e0401a 70%,#fff0b0);box-shadow:0 0 14px rgba(255,120,40,.55)!important}
+.jfr-pente::after{content:"🔥";top:-.62em}
+html[data-an="0"] .jfr-fuego{animation:none;box-shadow:0 0 12px rgba(255,122,26,.6)}
+@media (prefers-reduced-motion:reduce){.jfr-fuego{animation:none}}
+html.lite .jfr-fuego{animation:none}
+/* encabezado del inicio: el avatar pequeño también lleva su marco */
+.jme .av.jfr{border-width:2.5px}
+/* tarjeta del evento en el inicio */
+.jevc{background:radial-gradient(80% 120% at 0% 50%,rgba(255,215,110,.32),transparent 60%),linear-gradient(135deg,var(--ea),var(--eb))}
+.jevm{display:grid!important;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;font-size:2.1rem;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(0,0,0,.25));box-shadow:0 0 0 3px #f2c94c inset}
+.jevc .jpr{width:100%;margin-top:.35rem;background:rgba(255,255,255,.2)}.jevc .jpr i{background:linear-gradient(90deg,#ffe08a,#f2b01e)}
+.jevc.rdy{animation:jevpulse 1.8s ease-in-out infinite}
+@keyframes jevpulse{50%{box-shadow:0 0 0 3px rgba(255,215,94,.45),0 0 22px rgba(255,215,94,.55)}}
+html[data-an="0"] .jevc.rdy,html.lite .jevc.rdy{animation:none}
+.chip.jevch{background:linear-gradient(180deg,#fff3c4,#f2c94c);color:#3a2500}
+/* pantalla del evento */
+.jevh{position:relative;overflow:hidden;border-radius:1.3rem;margin-top:.4rem;color:#fff;border:2px solid #f2c94c;background:linear-gradient(160deg,var(--ea),var(--eb))}
+.jevt{position:relative;text-align:center;padding:1.2rem 1rem 1.1rem}
+.jevb{display:inline-grid;place-items:center;width:4.6rem;height:4.6rem;border-radius:50%;font-size:2.5rem;background:radial-gradient(circle,rgba(255,255,255,.25),rgba(0,0,0,.2));box-shadow:0 0 0 3px #f2c94c inset,0 0 24px rgba(255,215,94,.45)}
+.jevt h1{margin:.45rem 0 .2rem;font:800 1.6rem/1.15 var(--f-disp);color:#ffe7a3;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.jevt p{margin:0 auto;max-width:26rem;font-size:.86rem;opacity:.92}
+.jevp{display:inline-block;margin-top:.7rem;padding:.35rem .9rem;border-radius:2rem;background:rgba(0,0,0,.3);font-size:.85rem}
+.jevp b{font-size:1.05rem;color:#ffe08a}
+.jevx ul{margin:.4rem 0 0;padding-left:1.2rem;font-size:.88rem;line-height:1.5}
+.jevr{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.jevr li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.7rem;padding:.7rem .8rem;border-radius:1rem;background:var(--panel);border:1px solid var(--line)}
+.jevr li.ok{border-color:#f2c94c;box-shadow:0 0 0 2px rgba(242,201,76,.25)}
+.jevr li.cl{opacity:.7}
+.jevi{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;font-size:1.5rem;background:radial-gradient(circle at 35% 30%,#fff3c4,#f2b01e 60%,#8a5a00);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.jevn{display:flex;flex-direction:column;min-width:0}.jevn small{font-size:.72rem;color:var(--mut);font-weight:700}.jevn b{font-size:.95rem;overflow-wrap:anywhere}
+.jevn .jpr{width:100%;margin-top:.35rem}
+.jevd{font-size:.78rem;font-weight:800;color:var(--mut);white-space:nowrap}
+.jevr li.cl .jevd{color:var(--ok)}
+/* pantalla «Mi colección» */
+.jcpv{display:flex;align-items:center;gap:1rem}
+.jcpv .av{width:4.6rem;height:4.6rem;font-size:1.8rem}
+.jcpv>div{display:flex;flex-direction:column;min-width:0;gap:.15rem}.jcpv b{font-size:1.1rem}.jcpv small{font-size:.78rem;color:var(--mut)}
+.jcsg{margin:.2rem 0 .9rem}
+.jcgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.jcit{position:relative;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.9rem .35rem .65rem;border-radius:1rem;text-align:center;background:var(--panel);border:2px solid var(--line);color:inherit}
+.jcit .av{width:3.4rem;height:3.4rem;font-size:1.35rem}
+.jcit b{font-size:.78rem;line-height:1.15;overflow-wrap:anywhere}
+.jcnm{font-size:.64rem;font-weight:800;color:var(--rc);text-transform:uppercase;letter-spacing:.03em}
+.jclk{font-size:.64rem;line-height:1.15;color:var(--mut)}
+.jcit.lock .av{filter:grayscale(1) brightness(.75);opacity:.55}
+.jcit.on{border-color:#f2c94c;box-shadow:0 0 0 2px rgba(242,201,76,.35)}
+.jcit.on::after{content:"✓";position:absolute;top:.35rem;right:.4rem;width:1.3rem;height:1.3rem;border-radius:50%;display:grid;place-items:center;background:#22a869;color:#fff;font:900 .75rem/1 var(--f-ui)}
+.jcit:not(.lock):active{transform:scale(.97)}
+@media (max-width:359px){.jcgr{gap:.45rem}.jcit .av{width:2.9rem;height:2.9rem}}
+html.xbig .jcgr{grid-template-columns:repeat(2,minmax(0,1fr))}

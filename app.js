@@ -1,4 +1,4 @@
-/* Trivia Bíblica 6.6.1 */
+/* Trivia Bíblica 6.7.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -169,7 +169,7 @@ function burstAt(el,n=16){if(D.set.an===0)return;
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="6.6.1";
+const APPV="6.7.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -2140,7 +2140,88 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 2|¿Qué mago resistió a Pablo y a Bernabé en Pafos?|Elimas|Simón;Demetrio;Sceva|Hechos 13:8
 1|¿A quién tomó Pablo en Listra para acompañarlo, hijo de una judía creyente?|A Timoteo|A Tito;A Lucas;A Apolos|Hechos 16:3
 1|¿A quién apeló Pablo para ser juzgado?|A César|A Agripa;A Festo;A Félix|Hechos 25:11
-2|¿Cómo se llamaba el viento tempestuoso que azotó la nave de Pablo?|Euroclidón|Boreas;Aquilón;Siroco|Hechos 27:14`;
+2|¿Cómo se llamaba el viento tempestuoso que azotó la nave de Pablo?|Euroclidón|Boreas;Aquilón;Siroco|Hechos 27:14
+1|¿De qué se tenía asido Jacob cuando nació?|Del calcañar de Esaú|De la mano de su madre;Del cuello de Esaú;De la túnica de Esaú|Génesis 25:26
+1|¿Cómo describe Génesis 25:27 a Esaú?|Diestro en la caza, hombre del campo|Varón quieto que habitaba en tiendas;Pastor de ovejas;Labrador de la tierra|Génesis 25:27
+0|¿A cuál de sus dos hijos amaba más Rebeca?|Jacob|Esaú;José;Benjamín|Génesis 25:28
+1|¿Por qué oró Isaac a Jehová por Rebeca?|Porque era estéril|Porque estaba enferma;Porque tenía miedo de Esaú;Porque se había perdido|Génesis 25:21
+2|¿Cuántos años tenía Isaac cuando tomó por esposa a Rebeca?|40|20;60;100|Génesis 25:20
+2|¿Cuántos años tenía Isaac cuando nacieron Esaú y Jacob?|60|40;80;100|Génesis 25:26
+1|¿Con qué se cubrió Jacob las manos y el cuello para parecerse a Esaú?|Con pieles de cabritos|Con lana de ovejas;Con pelo de camello;Con un manto de Esaú|Génesis 27:16
+1|¿Qué dijo Isaac al palpar a Jacob disfrazado de Esaú?|La voz es la voz de Jacob, mas las manos son las manos de Esaú|Tus manos son suaves como las de tu hermano;Tu voz es la de Esaú, mas tus manos son de Jacob;Hijo mío, no te conozco|Génesis 27:22
+1|¿Adónde le dijo Rebeca a Jacob que huyera de Esaú?|A Harán, a casa de Labán|A Egipto;A Sodoma;A Ur de los caldeos|Génesis 27:43
+1|¿Qué nombre puso Jacob al lugar donde soñó con la escalera?|Betel|Peniel;Mahanaim;Siquem|Génesis 28:19
+1|¿Qué prometió Jacob darle a Dios en Betel?|El diezmo de todo|Su primer hijo;La mitad de sus ovejas;Un altar de oro|Génesis 28:22
+1|¿Dónde conoció Jacob a Raquel?|Junto a un pozo|Junto a un río;En una viña;En la puerta de la ciudad|Génesis 29:10
+2|¿Qué hizo Jacob al ver llegar a Raquel con las ovejas de Labán?|Removió la piedra de la boca del pozo|Le regaló un anillo;Tocó el arpa;Le pidió agua|Génesis 29:10
+2|¿Cómo describe Génesis 29:17 a Raquel?|De lindo semblante y de hermoso parecer|De ojos tiernos;Mayor que su hermana;De voz suave y dulce|Génesis 29:17
+1|¿Qué le robó Raquel a su padre Labán cuando huyeron?|Sus ídolos|Su anillo;Su manto;Sus ovejas|Génesis 31:19
+2|¿Dónde escondió Raquel los ídolos de Labán?|En la albarda de un camello|En una tienda vacía;Debajo de una piedra;En un pozo|Génesis 31:34
+2|¿Qué parte del cuerpo de Jacob tocó el varón con quien luchó?|El encaje de su muslo|Su hombro;Su cabeza;Su mano derecha|Génesis 32:25
+1|Según Génesis 32:28, ¿por qué el nombre de Jacob pasó a ser Israel?|Porque peleó con Dios y con los hombres, y venció|Porque engañó a su hermano;Porque tuvo doce hijos;Porque levantó un altar|Génesis 32:28
+1|¿Cómo murió Raquel?|Al dar a luz a Benjamín|De una enfermedad;Picada por una serpiente;De vejez|Génesis 35:18
+2|¿Qué nombre le puso Raquel a su hijo menor antes de morir?|Benoni|Benjamín;Rubén;Leví|Génesis 35:18
+2|¿Dónde fue sepultada Raquel?|En el camino de Efrata, que es Belén|En la cueva de Macpela;En Harán;En Siquem|Génesis 35:19
+2|¿Con qué nombre llamó Agar al Dios que le habló en el desierto?|Tú eres el Dios de la vista|Jehová proveerá;El Dios Todopoderoso;El Dios del cielo|Génesis 16:13
+1|¿Qué nombre dio Abraham al lugar donde Dios proveyó el carnero?|Jehová proveerá|Betel;Peniel;Eben-ezer|Génesis 22:14
+0|¿Qué nuevo nombre le dio Dios a Sarai?|Sara|Rebeca;Raquel;Agar|Génesis 17:15
+1|¿Qué señal del pacto mandó Dios a Abraham y a su descendencia?|La circuncisión|El arco en las nubes;El día de reposo;Una columna de piedra|Génesis 17:11
+1|Cuando Abraham intercedió por Sodoma, ¿con cuántos justos terminó su ruego?|Diez|Cincuenta;Veinte;Cinco|Génesis 18:32
+2|¿Cuántos años tenía Abram cuando salió de Harán?|75|40;99;100|Génesis 12:4
+2|¿Qué edad tenía Abram cuando Jehová le dijo «Yo soy el Dios Todopoderoso»?|99|75;86;100|Génesis 17:1
+2|¿Qué edad tenía Abram cuando Agar le dio a luz a Ismael?|86|75;99;100|Génesis 16:16
+1|¿A quién envió Abraham a buscar esposa para Isaac?|A su siervo, el más viejo de su casa|A Lot, su sobrino;A Ismael, su hijo;Fue Isaac mismo|Génesis 24:2
+1|¿Qué señal pidió el siervo de Abraham para reconocer a la esposa de Isaac?|Que le diera de beber a él y a sus camellos|Que llevara un velo;Que supiera el nombre de Abraham;Que tuviera un cántaro de oro|Génesis 24:14
+2|¿Qué hizo Rebeca cuando vio a Isaac por primera vez?|Tomó el velo y se cubrió|Corrió a abrazarlo;Se escondió en la tienda;Le ofreció agua|Génesis 24:65
+2|¿Con quién se casó Abraham después de la muerte de Sara?|Cetura|Agar;Milca;Rebeca|Génesis 25:1
+2|¿Cuántos años vivió Abraham?|175|120;150;100|Génesis 25:7
+2|¿Quiénes sepultaron a Abraham en la cueva de Macpela?|Isaac e Ismael|Isaac y Jacob;Lot e Isaac;Esaú y Jacob|Génesis 25:9
+2|¿Cuánto pagó Abraham por el campo y la cueva de Macpela?|400 siclos de plata|30 piezas de plata;100 siclos de oro;Nada, se los regalaron|Génesis 23:16
+1|¿Adónde descendió Abram cuando hubo hambre en Canaán?|A Egipto|A Harán;A Moab;A Babilonia|Génesis 12:10
+1|¿Qué dijo Abram en Egipto que era Sarai, para protegerse?|Su hermana|Su sierva;Su hija;Una viuda|Génesis 12:13
+1|¿Qué soñó José en su primer sueño?|Que los manojos de sus hermanos se inclinaban al suyo|Que el sol y la luna se inclinaban;Siete vacas gordas y siete flacas;Una escalera que llegaba al cielo|Génesis 37:7
+1|¿Qué se inclinaba ante José en su segundo sueño?|El sol, la luna y once estrellas|Doce manojos de trigo;Siete vacas gordas;Doce columnas|Génesis 37:9
+1|¿Qué hicieron los hermanos con la túnica de José?|La tiñeron con la sangre de un cabrito|La quemaron;La vendieron;La enterraron|Génesis 37:31
+0|¿Quién compró a José en Egipto?|Potifar|Faraón;El copero;El panadero|Génesis 39:1
+2|¿Qué cargo tenía Potifar en Egipto?|Capitán de los de la guardia|Copero del rey;Sacerdote de On;Panadero del rey|Génesis 39:1
+1|¿Por qué metieron a José en la cárcel?|La mujer de Potifar lo acusó falsamente|Robó una copa de plata;Desobedeció a Faraón;Interpretó mal un sueño|Génesis 39:20
+2|¿Qué soñó el panadero de Faraón?|Tres canastillos y las aves comían de ellos|Una vid con tres sarmientos;Siete espigas llenas;Siete vacas flacas|Génesis 40:17
+2|¿Cuánto tiempo pasó desde que salió el copero hasta el sueño de Faraón?|Dos años|Siete años;Un mes;Diez años|Génesis 41:1
+2|¿Qué nombre le puso Faraón a José?|Zafnat-panea|Potifera;Asenat;Ramesés|Génesis 41:45
+2|¿Cómo llamó José a su primer hijo, porque Dios le hizo olvidar su trabajo?|Manasés|Efraín;Benjamín;Rubén|Génesis 41:51
+2|¿Qué hermano se ofreció a quedarse como siervo de José en lugar de Benjamín?|Judá|Rubén;Simeón;Leví|Génesis 44:33
+2|¿Dónde se escondió Saúl cuando lo iban a proclamar rey?|Entre el bagaje|En una cueva;Detrás del altar;En el campo|1 Samuel 10:22
+2|¿Cómo se llamaba el padre de Saúl?|Cis|Isaí;Elcana;Abner|1 Samuel 9:1
+1|¿De qué tribu era Saúl?|Benjamín|Judá;Leví;Efraín|1 Samuel 9:21
+2|¿Qué hizo Saúl en Gilgal, sin esperar a Samuel?|Ofreció el holocausto|Ungió a otro rey;Derribó el altar;Huyó del ejército|1 Samuel 13:9
+1|¿Qué hijo de Saúl atacó a los filisteos solo con su paje de armas?|Jonatán|Abner;Isboset;Abinadab|1 Samuel 14:1
+2|¿Qué tomó David de junto a la cabecera de Saúl mientras dormía?|La lanza y la botija de agua|Su corona;Su espada;Su manto real|1 Samuel 26:12
+2|¿Quién llevó a David ante Saúl con la cabeza del filisteo en la mano?|Abner|Jonatán;Samuel;Joab|1 Samuel 17:57
+1|¿Cómo murió el rey Saúl en la batalla del monte Gilboa?|Tomó su espada y se echó sobre ella|Lo mató Goliat;Cayó de su caballo;Lo mató David|1 Samuel 31:4
+2|¿Cómo se llamaba la esposa de Amán?|Zeres|Vasti;Hadasa;Abigail|Ester 5:10
+2|¿En casa de quién posó Pedro muchos días en Jope?|De Simón, curtidor|De Cornelio;De Lidia;De Aquila|Hechos 9:43
+2|¿Qué paralítico de Lida, que llevaba ocho años en cama, sanó Pedro?|Eneas|Bartimeo;Malco;Agabo|Hechos 9:34
+1|¿Qué hombre de Samaria quiso comprar con dinero el poder de dar el Espíritu Santo?|Simón|Elimas;Demetrio;Esceva|Hechos 8:18
+2|¿Qué le respondió Pedro a Simón cuando le ofreció dinero?|Tu dinero perezca contigo|Vete en paz;Levántate y anda;Sígueme|Hechos 8:20
+2|¿Cuántas personas estaban reunidas cuando Pedro propuso elegir un sustituto de Judas?|Como ciento veinte|Doce;Setenta;Quinientas|Hechos 1:15
+2|¿A qué hora subían Pedro y Juan al templo cuando sanaron al cojo?|A la hora novena, la de la oración|A la hora tercera;A la hora sexta;Al amanecer|Hechos 3:1
+2|¿Qué procónsul creyó al ver lo que le pasó al mago Elimas?|Sergio Paulo|Galión;Félix;Festo|Hechos 13:12
+2|¿Quién dejó a Pablo y Bernabé en Perge y volvió a Jerusalén?|Juan Marcos|Timoteo;Silas;Tito|Hechos 13:13
+1|¿En qué ciudad apedrearon a Pablo y lo dejaron por muerto?|Listra|Derbe;Iconio;Atenas|Hechos 14:19
+2|¿Por qué se separaron Pablo y Bernabé?|No se pusieron de acuerdo en llevar a Juan Marcos|Discutieron sobre la ley;Bernabé se enfermó;Pablo fue llevado preso|Hechos 15:39
+0|¿Qué hacían Pablo y Silas a medianoche en la cárcel de Filipos?|Oraban y cantaban himnos a Dios|Dormían;Planeaban escapar;Lloraban|Hechos 16:25
+1|¿Qué preguntó el carcelero de Filipos a Pablo y Silas?|¿Qué es menester que yo haga para ser salvo?|¿Quiénes sois vosotros?;¿Por qué cantáis?;¿Adónde iréis ahora?|Hechos 16:30
+2|¿Por qué metieron presos a Pablo y Silas en Filipos?|Pablo echó fuera un espíritu de adivinación de una muchacha|Predicaron en la sinagoga;No pagaron el tributo;Entraron al templo de Diana|Hechos 16:19
+2|¿En qué lugar de Atenas habló Pablo a los atenienses?|En el Areópago|En la sinagoga de Corinto;En el templo de Diana;En el foro de Roma|Hechos 17:22
+2|¿Qué platero de Éfeso alborotó a la ciudad contra Pablo?|Demetrio|Alejandro;Elimas;Tértulo|Hechos 19:24
+2|¿Qué pasaba cuando llevaban sobre los enfermos los pañuelos de Pablo?|Las enfermedades se iban de ellos|Se dormían profundamente;No pasaba nada;Se iban de la ciudad|Hechos 19:12
+2|¿Qué profeta se ató los pies y las manos con el cinto de Pablo?|Agabo|Silas;Ananías;Felipe|Hechos 21:11
+1|¿Qué ciudadanía tenía Pablo, que hizo que no lo azotaran?|Romana|Griega;Egipcia;Persa|Hechos 22:25
+2|¿Quién avisó del plan de los judíos para matar a Pablo?|El hijo de la hermana de Pablo|Silas;Bernabé;Un centurión|Hechos 23:16
+2|¿Qué gobernador tuvo preso a Pablo en Cesarea durante dos años?|Félix|Festo;Pilato;Galión|Hechos 24:27
+2|¿Qué principal de la isla de Malta tenía al padre enfermo, y Pablo lo sanó?|Publio|Julio;Festo;Aristarco|Hechos 28:8
+2|¿Qué centurión de la compañía Augusta llevó a Pablo preso a Italia?|Julio|Cornelio;Publio;Lisias|Hechos 27:1
+2|¿A qué ancianos hizo llamar Pablo a Mileto para despedirse?|A los de la iglesia de Éfeso|A los de Jerusalén;A los de Roma;A los de Corinto|Hechos 20:17`;
 const VERSES=`Génesis 7:12|Y hubo lluvia sobre la tierra cuarenta días y cuarenta noches.
 Génesis 37|(37:28) Y como pasaban los Midianitas mercaderes, sacaron ellos á José de la cisterna, y trajéronle arriba, y le vendieron á los Ismaelitas por veinte piezas de plata. Y llevaron á José á Egipto.
 Éxodo 14|(14:21) Y extendió Moisés su mano sobre la mar, é hizo Jehová que la mar se retirase por recio viento oriental toda aquella noche; y tornó la mar en seco, y las aguas quedaron divididas.
@@ -3806,8 +3887,8 @@ const AVC=["#2f6fe4","#14814f","#d93a41","#8648d8","#587f0e","#c4510d","#0f847b"
 const avc=n=>AVC[Math.abs(hstr(String(n)))%AVC.length];
 const ini=n=>(String(n).trim()[0]||"?").toUpperCase();
 /* círculo de jugador: foto si la hay, si no la inicial del nombre */
-const avCls=p=>okPic(p)?"av ph":"av";
-const avIn=(n,p)=>okPic(p)?`<img src="${p}" alt="" draggable="false">`:esc(ini(n));
+const avCls=p=>okPic(p)?"av ph":typeof p==="string"&&p.startsWith("av:")?"av jem":"av"; /* 6.7.0: "av:id" = avatar de la colección (solo en tu propio perfil) */
+const avIn=(n,p)=>okPic(p)?`<img src="${p}" alt="" draggable="false">`:typeof p==="string"&&p.startsWith("av:")&&typeof jAvtHTML==="function"?jAvtHTML(p.slice(3)):esc(ini(n));
 
 /* ---------- sonido y vibración ---------- */
 const Snd=(()=>{let c=null;
@@ -4017,7 +4098,7 @@ function ovOpen(cls,html,from){ovClose();const o=document.createElement("div");o
 const go2=fn=>()=>{ovClose();Snd.play("click");setTimeout(fn,0)};
 function drawer(){
   const me=D.name||"Jugador",rk=rank(),L=(i,t,id)=>`<button type="button" class="ln${VIEW===id?" on":""}" data-ln="${id}">${ico(i)}<span>${t}</span></button>`;
-  const o=ovOpen("side",`<nav class="drp" aria-label="Menú"><div class="drh"><span class="${avCls(D.pic)}" style="--avc:${avc(me)}">${avIn(me,D.pic)}</span><div><b>${esc(me)}</b><small>${rk.e} ${rk.n}</small></div><button type="button" class="ibtn drx" aria-label="Cerrar el menú">${ico("close")}</button></div>
+  const o=ovOpen("side",`<nav class="drp" aria-label="Menú"><div class="drh"><span class="${avCls(jMyPic())}${jMyFr()}" style="--avc:${avc(me)}">${avIn(me,jMyPic())}</span><div><b>${esc(me)}</b><small>${rk.e} ${rk.n}</small></div><button type="button" class="ibtn drx" aria-label="Cerrar el menú">${ico("close")}</button></div>
     ${L("home","Inicio","home")}
     <div class="gr">Jugar</div>${L("grid","Todos los modos y niveles","modes")}${L("smile","Modo niños","kd")}${L("globe","Con amigos en línea","onl")}${L("wheel","Ruleta de coronas","rl")}
     <div class="gr">Aprender</div>${L("map","Mapa de la Biblia","libros")}${L("book","Versículos","vers")}${L("refresh","Repaso de errores","rev")}
@@ -4050,7 +4131,7 @@ function fitJpeg(img,n,qs,max){let u="";for(const q of qs){u=squareJpeg(img,n,q)
 async function setPhoto(file){
   try{const img=await loadImg(file);if(!(img.naturalWidth>0&&img.naturalHeight>0))throw 0;
     const big=fitJpeg(img,160,[.82,.7,.58,.46,.36],24000),small=fitJpeg(img,80,[.7,.55,.42,.3],6000);if(!okPic(big)||!okPic(small,12000))throw 0;
-    D.pic=big;D.picS=small;sv();return true}
+    D.pic=big;D.picS=small;if(D.cos&&D.cos.av)D.cos.av=""; /* eligió una foto nueva: se ve la foto, no el avatar */sv();return true}
   catch(e){toast("No se pudo usar esa foto. Prueba con otra.");return false}}
 function pickPhoto(after){
   const f=$("#pf");if(!f)return;f.value="";
@@ -4077,7 +4158,7 @@ function statsHTML(){
 function stats(){
   if(VIEW!=="stats")pushView();view(jProfileHTML()+statsHTML().replace('<h1 class="h1">Tu progreso</h1>','<h2 class="h2" style="margin-top:.4rem">Tu progreso</h2>'),"stats");
   $("#shp").onclick=()=>{Snd.play("click");shareProgress()};
-  const pa=$("#jpav");if(pa)pa.onclick=()=>pickPhoto(stats);$$("[data-fg]").forEach(b=>b.onclick=()=>{Snd.play("click");jCover(b.dataset.fg)});const pi=$("#jpinv");if(pi)pi.onclick=()=>{Snd.play("click");jInventory()};const pw=$("#jpwh");if(pw)pw.onclick=()=>{Snd.play("click");jWheels()};const pv=$("#jpvit");if(pv)pv.onclick=()=>{Snd.play("click");jVitrina()};const pk=$("#jprk");if(pk)pk.onclick=()=>{Snd.play("click");jRanking()};
+  const pa=$("#jpav");if(pa)pa.onclick=()=>pickPhoto(stats);$$("[data-fg]").forEach(b=>b.onclick=()=>{Snd.play("click");jCover(b.dataset.fg)});const pi=$("#jpinv");if(pi)pi.onclick=()=>{Snd.play("click");jInventory()};const pw=$("#jpwh");if(pw)pw.onclick=()=>{Snd.play("click");jWheels()};const pv=$("#jpvit");if(pv)pv.onclick=()=>{Snd.play("click");jVitrina()};const pk=$("#jprk");if(pk)pk.onclick=()=>{Snd.play("click");jRanking()};const pc=$("#jpcol");if(pc)pc.onclick=()=>{Snd.play("click");jColeccion()};
 }
 
 /* ============================================================
@@ -5275,7 +5356,7 @@ function ask(){
   const dots=G.lives!=null?`<span class="jhearts" role="img" aria-label="${G.lives} vidas">${"❤️".repeat(Math.max(0,G.lives))}${"🖤".repeat(Math.max(0,(G.lives0||3)-G.lives))}</span><span class="jqn">#${G.i+1}</span>`:G.qs.slice(d0,d1).map((_,j)=>{const i=d0+j;return`<i class="${i<G.i?(G.res[i]?"ok":"bad"):i===G.i?"cur":""}${lad&&(i===4||i===9)?" cp":""}"></i>`}).join("");
   const ring=tl?`<div class="ring" id="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="tr" cx="20" cy="20" r="16"/><circle class="pg" id="pg" cx="20" cy="20" r="16"/></svg><b id="rn">${tl}</b></div>`:"";
   const lf=(online||rush||G.mode==="reto"||G.mode==="who"||G.mode==="tf")?"":`<div class="life"><button class="lf" data-k="f" ${G.life.f||jInvN("f")?"":"disabled"}><span>${ico(kids?"spark":"cut")}</span>${kids?"Ayuda":"50/50"}<em>${G.life.f+jInvN("f")}</em></button>${lad?`<button class="lf" data-k="p" ${G.life.p?"":"disabled"}><span>${ico("users")}</span>Público<em>${G.life.p}</em></button>`:tl?`<button class="lf" data-k="t" ${G.life.t||jInvN("t")?"":"disabled"}><span>${ico("timer")}</span>+10 s<em>${G.life.t+jInvN("t")}</em></button>`:""}<button class="lf" data-k="s" ${(G.life.s||jInvN("s"))&&(lad?G.sp[G.i]:G.spare.length)?"":"disabled"}><span>${ico("swap")}</span>${kids?"Otra":"Cambiar"}<em>${G.life.s+jInvN("s")}</em></button></div>`;
-  const me=D.name||"Tú",vs=duel?`<div class="vs"><div class="p"><span class="${avCls(D.pic)}" style="--avc:${avc(me)}">${avIn(me,D.pic)}</span><b>${esc(me)}</b><span class="sc" id="my">${G.pts}</span></div><span class="x">VS</span><div class="p" id="rvp"><span class="av" style="--avc:${avc(G.rn)}">${esc(ini(G.rn))}</span><b>${esc(G.rn)}</b><span class="sc" id="rv">${G.rv}</span></div></div>`:"";
+  const me=D.name||"Tú",vs=duel?`<div class="vs"><div class="p"><span class="${avCls(jMyPic())}${jMyFr()}" style="--avc:${avc(me)}">${avIn(me,jMyPic())}</span><b>${esc(me)}</b><span class="sc" id="my">${G.pts}</span></div><span class="x">VS</span><div class="p" id="rvp"><span class="av" style="--avc:${avc(G.rn)}">${esc(ini(G.rn))}</span><b>${esc(G.rn)}</b><span class="sc" id="rv">${G.rv}</span></div></div>`:"";
   const rl=rush&&G.i>0?Math.max(0,Tm.left):60;
   const bar=rush?`<div class="gtop"><button class="ibtn" id="ex" aria-label="Salir de la partida">✕</button><div class="rbar" role="timer" aria-label="Tiempo restante"><i id="gbar" style="width:${(rl/60*100).toFixed(1)}%"></i><b id="gtime">${Math.ceil(rl)}</b></div><div class="pill gold" id="sc">✅ ${G.ok}</div></div>`
     :`<div class="gtop"><button class="ibtn" id="ex" aria-label="Salir de la partida">✕</button><div class="dots" role="img" aria-label="${G.tor?torAria():"Pregunta "+(G.i+1)+" de "+G.n}">${dots}</div>${online?rxBtn()+chBtn():""}${duel||online?"":`<div class="pill gold" id="sc">⭐ ${G.pts}</div>`}</div>`;
@@ -6247,7 +6328,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     let had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch(()=>{});
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("Hay una versión nueva de la app",{act:"Actualizar",fn:()=>location.reload(),ms:15000});had=true})})}
-window.__tb={jHistoria,jHisPlay,jHisEnd,jHisDone,jServerNow,jMusApply,get JM(){return JM},jRanking,jWkPts,jWkId,jVitrina,jMedalFx,jEsc,jEscOff,jCrownFx,get J_ESCNOW(){return J_ESCNOW},jWheels,jDoSpin,jInventory,jOpenChest,jExtraQ,jInv,jGive,jSpinsOf,J_WH,jTes,jEni,jVia,jErr,jCar,jLib,jPue,jTor,get J_T(){return J_T},get J_E(){return J_E},get J_V(){return J_V},get J_ER(){return J_ER},get J_K(){return J_K},get J_L(){return J_L},get J_P(){return J_P},get J_R(){return J_R},jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
+window.__tb={jColeccion,jEvento,jEvNow,jEvSt,jEvClaim,jEvGain,jCos,jCosGive,jCosCheck,jEaster,jCardsFit,jHistoria,jHisPlay,jHisEnd,jHisDone,jServerNow,jMusApply,get JM(){return JM},jRanking,jWkPts,jWkId,jVitrina,jMedalFx,jEsc,jEscOff,jCrownFx,get J_ESCNOW(){return J_ESCNOW},jWheels,jDoSpin,jInventory,jOpenChest,jExtraQ,jInv,jGive,jSpinsOf,J_WH,jTes,jEni,jVia,jErr,jCar,jLib,jPue,jTor,get J_T(){return J_T},get J_E(){return J_E},get J_V(){return J_V},get J_ER(){return J_ER},get J_K(){return J_K},get J_L(){return J_L},get J_P(){return J_P},get J_R(){return J_R},jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
 try{history.replaceState({tb:0},"")}catch(e){}
 home();
 const routed=route();
