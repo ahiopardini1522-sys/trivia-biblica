@@ -537,18 +537,18 @@ html[data-esc] .screen .cats .cat{border:2px solid rgba(246,207,106,.55);box-sha
 #app:not(.kids) :is(.opts,.jbo) .opt{position:relative;overflow:hidden;margin:0;min-height:3.9rem;gap:.85rem;padding:.6rem 1rem .6rem .6rem;border-radius:2rem;text-align:left;
   color:#fff;font:700 1.08rem/1.25 var(--f-btn);opacity:1;
   background:linear-gradient(90deg,rgba(242,201,76,.35),rgba(242,201,76,.05) 26%,transparent 60%),linear-gradient(180deg,#3a2470,#140c3a);border:2px solid #f2c94c;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 rgba(5,6,30,.6),0 0 16px rgba(242,201,76,.35);transition:transform .12s,box-shadow .12s,opacity .25s}
+  box-shadow:0 4px 0 rgba(5,6,30,.6);transition:transform .12s,box-shadow .12s,opacity .25s}
 /* brillo fino en el borde de arriba */
 #app:not(.kids) :is(.opts,.jbo) .opt::before{content:"";position:absolute;left:3.4rem;right:1rem;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,240,190,.75),transparent);pointer-events:none}
 #app:not(.kids) :is(.opts,.jbo) .opt>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
 /* la moneda dorada con la letra */
 #app:not(.kids) :is(.opts,.jbo) .opt .ltr{flex:none;width:2.5rem;height:2.5rem;border:0;border-radius:50%;display:grid;place-items:center;font:900 1.1rem/1 var(--f-btn);
-  background:radial-gradient(circle at 35% 30%,#fff3c4,#f2b01e 55%,#8a5a00);color:#2b1a02;box-shadow:0 0 0 2px #fff8e0,0 2px 4px rgba(0,0,0,.35)}
-#app:not(.kids) :is(.opts,.jbo) .opt:not(:disabled):active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 rgba(5,6,30,.6),0 0 22px rgba(242,201,76,.55)}
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#f2b01e 55%,#8a5a00);color:#2b1a02;box-shadow:0 4px 0 rgba(5,6,30,.6)}
+#app:not(.kids) :is(.opts,.jbo) .opt:not(:disabled):active{transform:translateY(3px);box-shadow:0 4px 0 rgba(5,6,30,.6)}
 #app:not(.kids) :is(.opts,.jbo) .opt:focus-visible{outline:3px solid #ffd75e;outline-offset:3px}
 /* acertada, equivocada, apagada y quitada por el 50/50 */
-#app:not(.kids) :is(.opts,.jbo) .opt.ok{background:linear-gradient(180deg,#3fd18f,#16865a);color:#fff;border-color:#b8ffd9;box-shadow:0 0 0 3px rgba(120,255,190,.35),0 0 22px rgba(80,230,160,.5)}
-#app:not(.kids) :is(.opts,.jbo) .opt.bad{background:linear-gradient(180deg,#e0505a,#a51f2a);color:#fff;border-color:#ffc2c7;box-shadow:0 0 14px rgba(224,80,90,.45)}
+#app:not(.kids) :is(.opts,.jbo) .opt.ok{background:linear-gradient(180deg,#3fd18f,#16865a);color:#fff;border-color:#b8ffd9;box-shadow:0 4px 0 rgba(5,6,30,.6)}
+#app:not(.kids) :is(.opts,.jbo) .opt.bad{background:linear-gradient(180deg,#e0505a,#a51f2a);color:#fff;border-color:#ffc2c7;box-shadow:0 4px 0 rgba(5,6,30,.6)}
 #app:not(.kids) :is(.opts,.jbo) .opt.ok .ltr{background:#0b5a37;color:#fff;box-shadow:0 0 0 2px #b8ffd9}
 #app:not(.kids) :is(.opts,.jbo) .opt.bad .ltr{background:#fff;color:#a02027;box-shadow:0 0 0 2px #ffc2c7}
 #app:not(.kids) :is(.opts,.jbo) .opt:is(.ok,.bad)::before{display:none}
@@ -570,7 +570,7 @@ html[data-esc] .screen .cats .cat{border:2px solid rgba(246,207,106,.55);box-sha
 #app:not(.kids) .jbo .opt:not(.ok):not(.bad) .ltr{color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bc) 45%,#fff),var(--bc) 60%,color-mix(in srgb,var(--bc) 60%,#000));box-shadow:0 0 0 2px #fff}
 /* Carrera contra el tiempo y Los 66 libros: los mismos colores, con una franja azul o naranja arriba */
 #app:not(.kids) .jbo2{position:relative;overflow:hidden;min-height:5.2rem;padding:.8rem .6rem;border-radius:1.4rem;color:#fff;font:800 1.05rem/1.25 var(--f-btn);overflow-wrap:anywhere;
-  background:linear-gradient(180deg,#3a2470,#140c3a);border:2px solid #f2c94c;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 rgba(5,6,30,.6),0 0 16px rgba(242,201,76,.35)}
+  background:linear-gradient(180deg,#3a2470,#140c3a);border:2px solid #f2c94c;box-shadow:0 4px 0 rgba(5,6,30,.6)}
 #app:not(.kids) .jbo2::before{content:"";position:absolute;top:0;left:15%;right:15%;height:.35rem;border-radius:0 0 .4rem .4rem;background:var(--bc)}
 #app:not(.kids) .jbo2.l{--bc:#3a7bd5}#app:not(.kids) .jbo2.r{--bc:#e0732f}
 #app:not(.kids) .jbo2.ok{background:linear-gradient(180deg,#3fd18f,#16865a);border-color:#b8ffd9;--bc:#b8ffd9}
