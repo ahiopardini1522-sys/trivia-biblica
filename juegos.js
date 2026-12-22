@@ -1821,3 +1821,24 @@ function jColeccion(tab){
   $$(".jcit").forEach(b=>b.onclick=()=>{const id=b.dataset.x,x=id&&(A?jAvt(id):jFrm(id));
     if(x&&!own.includes(id)){Snd.play("bad");toast("🔒 "+how(x));return}
     if(A)C.av=id;else C.fr=id;sv();Snd.play("click");toast(id?(A?"Avatar puesto: ":"Marco puesto: ")+x.n:A?"Vuelves a usar tu "+(okPic(D.pic)?"foto":"inicial"):"Sin marco");jColeccion()})}
+
+/* =====================================================================
+   6.7.0 · CARTAS EN TODOS LOS JUEGOS
+   Las respuestas de todos los juegos se dibujan como cartas de pergamino (el estilo de Ordena y Memoria).
+   Acá solo se decide la forma: si todas las respuestas son cortas van en dos columnas (o tres, si son tres
+   palabras sueltas); si alguna es larga, van en una columna para que se lean enteras.
+   Corre antes de que la pantalla se pinte (MutationObserver), así no se ve ningún salto.
+   ===================================================================== */
+function jCardsFit(){
+  const H=document.documentElement,k=H.classList.contains("xbig")?.55:H.classList.contains("big")?.75:1,nw=innerWidth<360?.85:1;
+  document.querySelectorAll(".opts:not([data-cd])").forEach(o=>{
+    o.dataset.cd="1";if(o.classList.contains("tf"))return;
+    const b=[...o.children].filter(x=>x.classList&&x.classList.contains("opt"));if(!b.length)return;
+    const L=b.map(x=>{const s=x.querySelector(".ltr+span")||x;return s.textContent.trim().length}),mx=Math.max(...L),n=b.length;
+    let c="jcd1";
+    if(n===3&&mx<=Math.round(12*k*nw))c="jcd3";else if((n===2||n===4)&&mx<=Math.round(34*k*nw))c="jcd2";
+    o.classList.add(c);
+    b.forEach((x,i)=>{const t=L[i],z=c==="jcd1"?(t>80?"jcz2":t>55?"jcz1":""):(t>24?"jcz3":t>16?"jcz2":t>10?"jcz1":"");if(z)x.classList.add(z)})})}
+(function(){
+  const go=()=>{try{jCardsFit();new MutationObserver(jCardsFit).observe(document.body,{childList:true,subtree:true})}catch(e){}};
+  if(document.body)go();else document.addEventListener("DOMContentLoaded",go)})();
