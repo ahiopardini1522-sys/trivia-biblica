@@ -19,11 +19,12 @@ const js=async e=>{const r=await cdp("Runtime.evaluate",{expression:e,awaitPromi
 const abrir=async()=>{sh(`am start -W -n ${P}/.MainActivity`);await conectar();await zz(1200)};
 const toca=s=>js(`(()=>{const b=document.querySelector(${JSON.stringify(s)});if(!b)return false;b.click();return true})()`);
 const est=()=>js("({v:__tb.VIEW,m:(document.querySelector('#modal h3')||{}).textContent||''})");
-let FUERA=0;const atras=async()=>{const f=enfoque();if(!f.includes(P)){FUERA++;console.log("     (la app no estaba al frente: "+f.trim().slice(0,140)+")");sh("input keyevent 4");await zz(500);sh(`am start -n ${P}/.MainActivity`);await zz(1200)}sh("input keyevent 4");await zz(700)};
+let FUERA=0;const atras=async()=>{const f=enfoque();if(!f.includes(P)){FUERA++;console.log("     (la app no estaba al frente: "+f.trim().slice(0,140)+")");if(/Not Responding/.test(f)){sh("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS");sh("input keyevent 66")}sh("input keyevent 4");await zz(500);sh(`am start -n ${P}/.MainActivity`);await zz(1200)}sh("input keyevent 4");await zz(700)};
 const enfoque=()=>sh("dumpsys window | grep -E 'mCurrentFocus'");
 let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=await est();tr.push(s.v+(s.m?"["+s.m+"]":"")+(await js("history.state?JSON.stringify(history.state):'-'"))+(await js("document.querySelector('.drw')?'drw':''")));if(s.v==="home"&&!s.m)return true;if(/Salir/.test(s.m)){await toca("#modal .btn.red");await zz(500)}else await atras()}ULT=tr.join(" > ");console.log("     recorrido:",ULT);return false}
 (async()=>{
-  sh("settings put secure immersive_mode_confirmations confirmed"); /* el aviso del sistema de «pantalla completa» del emulador tapaba la app y se comía las teclas */
+  sh("settings put secure immersive_mode_confirmations confirmed");
+  sh("settings put global hide_error_dialogs 1");sh("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS"); /* el emulador a veces muestra «no responde» de su propio lanzador y tapa la app */ /* el aviso del sistema de «pantalla completa» del emulador tapaba la app y se comía las teclas */
   adb("install","-r",APK);
   sh("svc wifi disable");sh("svc data disable");await zz(3000);
   await abrir();await zz(4000);foto("01-primera-vez");
