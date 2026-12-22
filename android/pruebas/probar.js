@@ -29,7 +29,8 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   sh("svc wifi disable");sh("svc data disable");await zz(3000);
   await abrir();await zz(4000);foto("01-primera-vez");
   ok("abre sin internet",true,await js("__tb.APPV+' · '+navigator.userAgent.match(/Chrome.[0-9]+/)[0]"));
-  ok("1927 preguntas",(await js("__tb.QS.length"))===1927,await js("__tb.QS.length"));
+  /* 6.7.0: 2008 preguntas; las partidas con semilla compartida usan las 1927 de siempre (compatibles con las versiones anteriores) */
+  ok("2008 preguntas, 1927 compartidas en línea",(await js("__tb.QS.length"))===2008&&(await js("__tb.QSN.length"))===1927&&(await js("__tb.QSN.every((q,i)=>q===__tb.QS[i])")),await js("__tb.QS.length+'/'+__tb.QSN.length"));
   ok("no ofrece instalarse",!(await js("/Instalar la app/.test(document.body.innerText)")));
   await js("(()=>{const i=document.querySelector('#modal input');if(i)i.value='Prueba'})()");await toca("#modal .btn.gold");await zz(600);foto("02-inicio");
   const JG=["saber","quien","completa","vf","ordena","batalla","detective","memoria","superv","torre","tesoro","enigma","viaje","error","carrera","libros","puertas","torneo"];
