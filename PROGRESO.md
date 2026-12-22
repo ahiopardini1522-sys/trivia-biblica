@@ -11,6 +11,10 @@ Pedido (con captura de la Ruleta de coronas): «No me gustan las tarjetas». Se 
   naranja arriba).
 - Acierto en verde, error en rojo, como antes. Memoria y Ordena la historia siguen con sus cartas.
 - Se quitó `jsrc/p-cartas.js` (decidía dos columnas para las cartas; con barras ya no hace falta).
+- **Cuelgue encontrado en la prueba del Android emulado (WebView Chrome 113):** con el fondo de dos capas
+  (un brillo dorado a la izquierda encima del degradé) el WebView se colgaba al abrir la primera partida y el
+  emulador dejaba de responder. Se aisló con ramas de prueba (`prueba-*`): con un solo degradé pasa todo. El
+  fondo quedó de una sola capa; el brillo dorado alrededor, la línea de luz y la moneda siguen igual.
 
 ---
 
