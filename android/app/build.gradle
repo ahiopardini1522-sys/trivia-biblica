@@ -21,7 +21,12 @@ android {
         }
     }
     buildTypes {
-        release { signingConfig signingConfigs.fija; minifyEnabled false }
+        release {
+            signingConfig signingConfigs.fija   // la misma clave de siempre (trivia.keystore)
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
         debug { signingConfig signingConfigs.fija }
     }
     compileOptions {

@@ -45,6 +45,7 @@ jobs:
       - name: Armar la APK
         run: |
           V=$(python3 android/preparar.py)
+          test -f android/app/src/main/assets/www/vendor/three.module.js || { echo "Falta el bundle 3D local"; exit 1; }
           echo "V=$V" >> "$GITHUB_ENV"
           gradle -p android :app:assembleRelease -Pcodigo=${{ github.run_number }} -Pversion_app=$V --no-daemon
           cp android/app/build/outputs/apk/release/app-release.apk TriviaBiblica.apk

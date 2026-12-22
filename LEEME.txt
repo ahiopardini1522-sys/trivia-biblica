@@ -1,4 +1,4 @@
-TRIVIA BÍBLICA · versión 6.1.0 (Trivia Bíblica 2.0 + expansión)
+TRIVIA BÍBLICA · versión 6.2.0 (Trivia Bíblica 2.0 + expansión + vista 3D)
 ===================================================
 
 NOVEDADES DE LA 6.0.0 · TRIVIA BÍBLICA 2.0
@@ -711,3 +711,6 @@ PARA AGREGAR PREGUNTAS
   versión (APPV y NETV en app.js, y V en sw.js: tienen que decir lo mismo), así todos se actualizan y
   el modo con amigos sigue sincronizado. Si solo cambias el diseño, sube APPV y
   V (sw.js) pero deja NETV como está.
+
+
+Three.js r160 (vendor/three.module.js) se distribuye con licencia MIT: ver vendor/LICENSE-three.txt.

@@ -6,9 +6,11 @@ M = R / "android/app/src/main"
 W = M / "assets/www"
 shutil.rmtree(W, ignore_errors=True)
 W.mkdir(parents=True)
-for f in ("app.js", "juegos.js", "juegos.css", "manifest.webmanifest"):
+for f in ("app.js", "juegos.js", "juegos-3d.js", "juegos.css", "manifest.webmanifest"):
     shutil.copy(R / f, W / f)
 shutil.copytree(R / "icons", W / "icons")
+shutil.copytree(R / "vendor", W / "vendor")  # Three.js local: el 3D anda sin internet
+assert (W / "vendor/three.module.js").stat().st_size > 500_000, "falta Three.js en vendor/"
 shutil.copy(M / "puente/android.js", W / "android.js")
 h = (R / "index.html").read_text(encoding="utf-8")
 tag = '<script src="app.js?v='

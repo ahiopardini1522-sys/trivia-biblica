@@ -672,21 +672,23 @@ function jMemPaint(){
   const M=J_M,cols=M.cards.length<=12?3:4,catN={p:"Personajes y hechos",l:"Libros y autores",g:"Lugares y hechos",v:"Versículos y citas",mix:"Mezcla"}[M.cat];
   view(`<div class="gtop"><button class="ibtn" id="ex" aria-label="Pausa">${ico("close")}</button><div class="ttl">Memoria · ${catN}</div><div class="sc" id="sc">🔁 <span id="jmv">${M.mv}</span></div></div>
   <p class="sub jmh">Une cada tarjeta <b class="ta">dorada</b> con su pareja <b class="tb">azul</b>. Parejas: <b id="jmf">${M.found}</b> de ${M.np}</p>
-  <div class="jmg" style="--cols:${cols}" role="grid" aria-label="Tarjetas">${M.cards.map(c=>`<button type="button" class="jmc s${c.s}${c.up||c.ok?" up":""}${c.ok?" ok":""}" data-c="${c.i}" aria-label="${c.up||c.ok?esc(c.s==="a"?c.p.a:c.p.b):"Tarjeta boca abajo"}"><span class="jmb" aria-hidden="true">✝</span><span class="jmf2">${esc(c.s==="a"?c.p.a:c.p.b)}${c.s==="b"&&c.p.t?'<small>según la tradición</small>':""}</span></button>`).join("")}</div>
+  <div class="jm3d" id="jm3d" hidden></div><div class="jmg" style="--cols:${cols}" role="grid" aria-label="Tarjetas">${M.cards.map(c=>`<button type="button" class="jmc s${c.s}${c.up||c.ok?" up":""}${c.ok?" ok":""}" data-c="${c.i}" aria-label="${c.up||c.ok?esc(c.s==="a"?c.p.a:c.p.b):"Tarjeta boca abajo"}"><span class="jmb" aria-hidden="true">✝</span><span class="jmf2">${esc(c.s==="a"?c.p.a:c.p.b)}${c.s==="b"&&c.p.t?'<small>según la tradición</small>':""}</span></button>`).join("")}</div>
   <button type="button" class="btn ghost sm" id="jpk" ${M.peek||D.coins<20?"disabled":""}>👀 Mirar todas 2 segundos (20 monedas)</button>`,"play");
   $("#ex").onclick=()=>jPause(jMemPaint,"memoria");
   $$(".jmc").forEach(b=>b.onclick=()=>jMemFlip(+b.dataset.c));
-  $("#jpk").onclick=()=>{if(M.peek||D.coins<20)return;M.peek=1;D.coins-=20;sv();M.lock=1;$$(".jmc").forEach(b=>b.classList.add("up"));setTimeout(()=>{M.lock=0;M.cards.forEach(c=>c.up=0);jMemPaint()},2000)}}
+  {const h=$("#jm3d");h.hidden=false; /* visible antes de medir el lienzo */
+   if(j3dMem(h))$(".jmg").classList.add("j3d-oculto");else h.hidden=true}
+  $("#jpk").onclick=()=>{if(M.peek||D.coins<20)return;M.peek=1;D.coins-=20;sv();M.lock=1;$$(".jmc").forEach(b=>b.classList.add("up"));j3dMemSync(true);setTimeout(()=>{M.lock=0;M.cards.forEach(c=>c.up=0);jMemPaint()},2000)}}
 function jMemFlip(i){
   const M=J_M,c=M.cards[i];if(M.lock||c.up||c.ok)return;c.up=1;M.open.push(c);Snd.play("click");
-  const el=$(`.jmc[data-c="${i}"]`);if(el){el.classList.add("up");el.setAttribute("aria-label",c.s==="a"?c.p.a:c.p.b)}
+  const el=$(`.jmc[data-c="${i}"]`);if(el){el.classList.add("up");el.setAttribute("aria-label",c.s==="a"?c.p.a:c.p.b)}j3dMemSync();
   if(M.open.length<2)return;M.mv++;$("#jmv").textContent=M.mv;
   const[x,y]=M.open;M.open=[];
   if(x.p===y.p){x.ok=y.ok=1;M.found++;M.run++;M.best=Math.max(M.best,M.run);$("#jmf").textContent=M.found;
     [x,y].forEach(k=>{const e=$(`.jmc[data-c="${k.i}"]`);if(e)e.classList.add("ok")});Snd.play("ok");vib(30);burstAt($(`.jmc[data-c="${y.i}"]`),10);
-    toast(`${x.p.a} → ${x.p.b} · ${x.p.r}`,{ms:2200});
+    toast(`${x.p.a} → ${x.p.b} · ${x.p.r}`,{ms:2200});j3dMemSync();
     if(M.found===M.np)setTimeout(jMemEnd,700)}
-  else{M.run=0;M.bad++;M.lock=1;Snd.play("bad");setTimeout(()=>{x.up=y.up=0;[x,y].forEach(k=>{const e=$(`.jmc[data-c="${k.i}"]`);if(e){e.classList.remove("up");e.setAttribute("aria-label","Tarjeta boca abajo")}});M.lock=0},900)}}
+  else{M.run=0;M.bad++;M.lock=1;Snd.play("bad");setTimeout(()=>{x.up=y.up=0;[x,y].forEach(k=>{const e=$(`.jmc[data-c="${k.i}"]`);if(e){e.classList.remove("up");e.setAttribute("aria-label","Tarjeta boca abajo")}});M.lock=0;j3dMemSync()},900)}}
 function jMemEnd(){
   const M=J_M,secs=(Date.now()-M.t0)/1000,st=M.mv<=M.np*1.5?3:M.mv<=M.np*2.2?2:1,score=Math.max(100,M.np*120-Math.max(0,M.mv-M.np)*15-Math.round(secs)+M.lv*150);
   if(M.lv===2)D.memD=(D.memD||0)+1;
@@ -825,7 +827,9 @@ function jWheels(id){
   ${ch}${btn}
   <section class="card jwr"><p>${w.rule}</p><button type="button" class="lnk" id="jodd">📊 Ver probabilidades</button></section>
   <div class="jwi"><span>🎟️ ${I.sp.t} tesoros</span><span>⚔️ ${I.sp.c} desafíos</span><span>🌟 ${I.sp.l} legendarios</span>${jCoins()}</div>
-  <p class="sub" style="text-align:center">Partidas para el próximo giro de tesoros: <b>${D.gpr%3} / 3</b></p>`,"wheels");
+  <p class="sub" style="text-align:center">Partidas para el próximo giro de tesoros: <b>${D.gpr%3} / 3</b></p>
+  ${window.Trivia3D&&j3dWebGL()?`<button type="button" class="j3dt" id="j3dt" aria-pressed="${j3dOk()}">🧊 Vista 3D: <b>${j3dOk()?"activada":"desactivada"}</b></button>`:""}`,"wheels");
+  if($("#j3dt"))$("#j3dt").onclick=()=>{j3dSetPref(!j3dOk());Snd.play("click");jWheels()};
   jBindBack(()=>{if(J_SPINNING)return;if(history.state&&history.state.tb)history.back();else goHome()});
   $$("[data-w]").forEach(b=>b.onclick=()=>{if(J_SPINNING)return;Snd.play("click");jWheels(b.dataset.w)});
   $("#jinv").onclick=()=>{if(!J_SPINNING)jInventory()};$("#jodd").onclick=()=>jOdds(w);
@@ -837,23 +841,32 @@ function jOdds(w){
   const tot=w.segs.reduce((s,x)=>s+x.w,0);
   modal(`<h3>📊 Probabilidades · ${w.t}</h3><table class="jodds">${w.segs.map(s=>`<tr><td>${s.e} ${esc(s.k==="chal"?s.v.t:s.k==="myst"?"Premio misterioso":s.k==="bdg"?"Insignia legendaria (si ya tienes las 4: 300 monedas)":jPrizeTxt(s))}</td><td>${(100*s.w/tot).toFixed(1).replace(".0","")} %</td></tr>`).join("")}</table>
     ${w.segs.some(s=>s.k==="myst")?'<p class="note">El premio misterioso es: cofre de oro 30 %, 150 monedas 25 %, comodines 20 %, monedas ×2 15 % o giro legendario 10 %.</p>':""}<p class="note">El resultado se decide al tocar GIRAR, con un sorteo aleatorio del celular, y queda guardado antes de que la rueda se mueva.</p>`,[{t:"Entendido",cls:"gold"}])}
-function jDoSpin(w){
-  if(J_SPINNING||jWhLocked(w))return;const I=jInv(),t=todayS();
+/* descuenta el giro, sortea y guarda el premio. Devuelve {idx,got,meds} o null. No anima nada. */
+function jSpinCore(w){
+  if(J_SPINNING||jWhLocked(w))return null;const I=jInv(),t=todayS();
   /* 1) se descuenta el giro */
-  if(w.id==="d"){if(D.rd===t)return;D.rd=t}
-  else if(w.id==="c"){if(D.chal)return;if(D.rcd!==t)D.rcd=t;else if(I.sp.c>0)I.sp.c--;else return}
-  else{if(I.sp[w.id]<1)return;I.sp[w.id]--}
+  if(w.id==="d"){if(D.rd===t)return null;D.rd=t}
+  else if(w.id==="c"){if(D.chal)return null;if(D.rcd!==t)D.rcd=t;else if(I.sp.c>0)I.sp.c--;else return null}
+  else{if(I.sp[w.id]<1)return null;I.sp[w.id]--}
   /* 2) se sortea y se guarda el premio */
   let idx=jPickW(w.segs),seg=Object.assign({},w.segs[idx]);
   if(seg.k==="chal")seg.v=Object.assign({},seg.v,{rc:150+jRi(0,3)*25,rx:200+jRi(0,4)*25});
   const got=jGive(seg,w.id);D.rsp[w.id]=(D.rsp[w.id]||0)+1;const meds=checkMedals();sv();
+  return{idx,got,meds}}
+function jDoSpin(w){
+  /* en 3D: se abre la rueda 3D y el sorteo ocurre al tocar «Girar» dentro de ella */
+  if(j3dOk()&&!J_SPINNING&&!jWhLocked(w)&&jSpinsOf(w.id)>0){let r=null;
+    if(abrirRuleta3D(w.segs,{titulo:w.t,cat:w.t,onGirar:()=>{r=jSpinCore(w);if(!r)return null;J_SPINNING=1;return r.idx},
+      alTerminar:()=>setTimeout(()=>{J_SPINNING=0;cerrarRuleta3D();jWheels();jSpinShow(w,r)},REDUCED?150:900),alCerrar:()=>{}}))return}
+  const r=jSpinCore(w);if(!r)return;
   /* 3) recién ahora gira */
   J_SPINNING=1;$$(".jspin,.jwt,#jbk,#jinv").forEach(b=>b.disabled=true);Snd.play("click");vib(20);
-  jSpinTo(w.segs.length,idx,()=>{J_SPINNING=0;Snd.play("win");vib([40,30,80]);jParticles();
+  jSpinTo(w.segs.length,r.idx,()=>{J_SPINNING=0;Snd.play("win");vib([40,30,80]);jParticles();jSpinShow(w,r)})}
+function jSpinShow(w,r){const{idx,got,meds}=r;{
     modal(`<div class="jprz"><div class="jpze" aria-hidden="true">${got.k==="bdg"?(J_BDG.find(b=>b.id===got.v)||{}).e:got.myst?"🎁":w.segs[idx].e}</div><h3>${got.k==="chal"?"¡Nuevo desafío!":"¡Ganaste!"}</h3><p class="jpzt">${esc(got.myst?"Premio misterioso: "+jPrizeTxt(got):jPrizeTxt(got))}</p>
       ${got.k==="chal"?`<p>Cúmplelo en una partida y cobras <b>${got.v.rc} monedas</b> y <b>${got.v.rx} XP</b>.</p>`:got.was?"<p>Ya tenías las cuatro insignias legendarias, así que recibes 300 monedas.</p>":"<p>Ya está guardado en tu inventario.</p>"}
       ${meds.length?`<p>🏅 Nueva insignia: <b>${meds.map(m=>m.t).join(", ")}</b></p>`:""}</div>`,
-      [got.k==="chal"?{t:"Jugar el desafío",cls:"gold",fn:()=>jCover(got.v.g)}:{t:"Ver inventario",cls:"ghost",fn:jInventory},{t:"Seguir",cls:got.k==="chal"?"ghost":"gold",fn:()=>jWheels()}])})}
+      [got.k==="chal"?{t:"Jugar el desafío",cls:"gold",fn:()=>jCover(got.v.g)}:{t:"Ver inventario",cls:"ghost",fn:jInventory},{t:"Seguir",cls:got.k==="chal"?"ghost":"gold",fn:()=>jWheels()}])}}
 function jParticles(){
   const b=$("#jpart");if(!b||D.set.an===0)return;let h="";
   for(let i=0;i<28;i++){const a=jRnd()*Math.PI*2,d=70+jRnd()*110;h+=`<i style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--d:${(jRnd()*.3).toFixed(2)}s;--c:${["#ffd75e","#fff1b0","#f2b01e","#ffffff"][i%4]}"></i>`}
@@ -890,13 +903,14 @@ function jExtraQ(){
   const I=jInv();if(I.qx<1)return;
   let q=QS.find(x=>x.id===D.qxq);if(!q){q=shuffle(QS.filter(x=>x.l===2))[0];D.qxq=q.id;sv()}
   const o=shuffle([q.a,...q.d]);
-  view(`${jBack("Pregunta extra")}<section class="jxq"><span class="jdk">❓ Pregunta extra · difícil</span><p class="qtx">${esc(q.q)}</p></section>
+  view(`${jBack("Pregunta extra")}<div class="jq3d" id="jq3d" hidden></div><section class="jxq"><span class="jdk">❓ Pregunta extra · difícil</span><p class="qtx">${esc(q.q)}</p></section>
   <div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}"><span class="ltr">${"ABCD"[i]}</span><span>${esc(x)}</span></button>`).join("")}</div>`,"play");
   jBindBack(()=>jInventory());
+  {const h=$("#jq3d");h.hidden=false;if(!mostrarPregunta3D("Pregunta extra · difícil",0xf2b01e,h))h.hidden=true}
   $$(".opt").forEach(b=>b.onclick=()=>{
     const I=jInv();if(I.qx<1||D.qxq!==q.id)return;const good=o[+b.dataset.i]===q.a;I.qx--;D.qxq="";logAnswer(q,good);
     const xp=good?150:20,c=good?40:0;D.pts+=xp;D.coins+=c;D.phist.unshift({ts:Date.now(),w:"qx",t:good?"Pregunta extra acertada: 150 XP y 40 monedas":"Pregunta extra: 20 XP"});sv();
-    $$(".opt").forEach((e,k)=>{e.disabled=true;e.classList.add(o[k]===q.a?"ok":k===+b.dataset.i?"bad":"dim")});Snd.play(good?"ok":"bad");
+    $$(".opt").forEach((e,k)=>{e.disabled=true;e.classList.add(o[k]===q.a?"ok":k===+b.dataset.i?"bad":"dim")});Snd.play(good?"ok":"bad");resolverPregunta3D(good);
     showSheet({good,q,title:good?"¡Correcto! +150 XP y 40 monedas":"Esta vez no · +20 XP",btn:"Volver al inventario",btnCls:good?"green":"blue",next:jInventory})})}
 
 /* el desafío activo: se revisa al terminar cada partida */
@@ -1184,3 +1198,66 @@ function jTorEnd(champ){const R=J_R,reach=champ?3:R.rd-1;
   jResult({g:"torneo",score:R.pts,ok:R.ok,bad:R.bad,secs:(Date.now()-R.t0)/1000,best:R.best,win:champ?1:0,stars:champ?3:reach>=2?2:reach>=1?1:0,
     msg:champ?`¡${J_TRI[R.me]} es campeona del torneo!`:`${J_TRI[R.me]} quedó en ${J_RN[R.rd-1].toLowerCase()}.`,
     rows:`<div><span>🏆 Llegaste a</span><b>${champ?"Campeón":J_RN[R.rd-1]}</b></div>`,again:()=>jTor(R.lv)})}
+
+/* =====================================================================
+   VISTA 3D (juegos-3d.js + Three.js local). Una sola escena para toda la app.
+   Vuelve a 2D si: localStorage trivia_3d_lite === "1", no hay WebGL, el módulo no cargó,
+   o el modo liviano está activo y la persona no eligió 3D a mano (trivia_3d_lite === "0").
+   Solo dibuja: el sorteo, las respuestas y los puntajes siguen en el motor de siempre.
+   ===================================================================== */
+let J3S=null,J3GL=null,J3R=null,J3MEM=null;
+function j3dPref(){try{return localStorage.getItem("trivia_3d_lite")}catch(e){return null}}
+function j3dSetPref(on){try{localStorage.setItem("trivia_3d_lite",on?"0":"1")}catch(e){}}
+function j3dWebGL(){if(J3GL===null){try{const c=document.createElement("canvas");J3GL=!!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){J3GL=false}}return J3GL}
+function j3dOk(){const p=j3dPref();if(p==="1")return false;if(!window.Trivia3D||!j3dWebGL()||(J3S&&J3S.lost))return false;if(p!=="0"&&typeof LITE!=="undefined"&&LITE)return false;return true}
+function j3dScene(el){
+  if(!J3S){try{J3S=new window.Trivia3D.TriviaScene3D(el);J3S.onTick=()=>{if(!REDUCED)Snd.play("tick")};
+    J3S.onContextLost=()=>{cerrarRuleta3D();j3dRescue();toast("El 3D se apagó por falta de memoria; seguimos en 2D")}}catch(e){J3GL=false;J3S=null;return null}}
+  else J3S.attach(el);return J3S}
+/* los lienzos con id fijo viven en #j3d-banco; antes de cambiar de pantalla vuelven ahí */
+function j3dRescue(){
+  const b=document.getElementById("j3d-banco");if(!b)return;
+  ["pregunta-3d-canvas","tablero-3d-canvas"].forEach(id=>{const e=document.getElementById(id);if(e&&e.parentNode!==b)b.appendChild(e)});
+  if(J3S&&!J3R){J3S.pause();J3S.clearCard3D();J3S.clearBoard3D()}J3MEM=null}
+function j3dPlace(id,host){const e=document.getElementById(id);if(!e||!host)return null;host.appendChild(e);return e}
+
+/* ---------- ruleta 3D ---------- */
+function abrirRuleta3D(segs,o={}){
+  const m=document.getElementById("ruleta-3d-modal"),cv=document.getElementById("ruleta-3d-canvas");if(!m||!cv)return false;
+  m.hidden=false;document.documentElement.classList.add("j3d-on");
+  const S=j3dScene(cv);if(!S){m.hidden=true;document.documentElement.classList.remove("j3d-on");return false}
+  S.clearCard3D();S.clearBoard3D();S.createWheel3D(segs);
+  const cat=document.getElementById("ruleta-3d-categoria"),gi=document.getElementById("ruleta-3d-girar"),ce=document.getElementById("ruleta-3d-cerrar");
+  cat.textContent=o.cat||o.titulo||"Ruleta";gi.hidden=o.auto!=null;gi.disabled=false;ce.hidden=o.auto!=null;
+  J3R={o,busy:false};
+  const spin=idx=>{J3R.busy=true;gi.disabled=true;ce.disabled=true;
+    S.spinWheel(idx,segs.length,()=>{if(o.catDe)cat.textContent=o.catDe(idx);Snd.play("win");vib([40,30,80]);if(J3R)J3R.busy=false;ce.disabled=false;if(o.alTerminar)o.alTerminar(idx)})};
+  gi.onclick=()=>{if(J3R.busy)return;const idx=o.onGirar?o.onGirar():null;if(idx==null){gi.disabled=true;return}spin(idx)};
+  ce.onclick=()=>{if(!J3R||J3R.busy)return;cerrarRuleta3D();if(o.alCerrar)o.alCerrar()};
+  if(o.auto!=null)setTimeout(()=>spin(o.auto),250);
+  return true}
+function cerrarRuleta3D(){
+  const m=document.getElementById("ruleta-3d-modal");if(m)m.hidden=true;document.documentElement.classList.remove("j3d-on");
+  if(J3S){J3S.clearWheel3D();J3S.pause()}J3R=null}
+/* atrás de Android: cierra la ruleta 3D si está abierta (true) o deja que siga el «atrás» de siempre (false) */
+window.triviaOnBack=()=>{if(J3R){if(!J3R.busy&&!J3R.o.auto){cerrarRuleta3D();if(J3R&&J3R.o.alCerrar)J3R.o.alCerrar()}return true}return false};
+
+/* ---------- tarjeta de pregunta 3D ---------- */
+function mostrarPregunta3D(titulo,acento,host){
+  if(!j3dOk())return false;const e=j3dPlace("pregunta-3d-canvas",host);if(!e)return false;
+  const S=j3dScene(e);if(!S)return false;S.clearBoard3D();S.createQuestionCard3D(titulo,acento||0xf2b01e);S.flipCard3D(true);return true}
+function resolverPregunta3D(ok){if(J3S&&J3S.cardGroup)J3S.pulseFeedback(!!ok)}
+
+/* ---------- tablero 3D ---------- items: [{id,label,color}] · alElegir(índice) */
+function abrirTablero3D(items,modo,alElegir,host){
+  if(!j3dOk())return false;const e=j3dPlace("tablero-3d-canvas",host);if(!e)return false;
+  const S=j3dScene(e);if(!S)return false;S.clearCard3D();S.createBoard3D(items,modo||"memory");
+  e.onpointerup=ev=>{const t=S.pickBoardTile(ev.clientX,ev.clientY);if(t&&alElegir)alElegir(t.userData.index)};return true}
+
+/* Memoria bíblica en 3D: el motor de la memoria no cambia; esto refleja su estado en las fichas */
+function j3dMem(host){
+  const M=J_M;if(!M||!abrirTablero3D(M.cards.map(c=>({id:c.i,label:c.s==="a"?c.p.a:c.p.b,color:c.s==="a"?"#fff8e6":"#e8f0ff"})),"memory",i=>jMemFlip(M.cards[i].i),host))return false;
+  J3MEM=M;j3dMemSync();return true}
+function j3dMemSync(peek){
+  if(!J3S||!J3MEM||J3MEM!==J_M)return;
+  J3MEM.cards.forEach((c,k)=>J3S.setTileState3D(J3S.tileAt(k),{revealed:!!(peek||c.up),matched:!!c.ok}))}

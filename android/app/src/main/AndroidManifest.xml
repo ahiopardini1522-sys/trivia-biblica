@@ -9,6 +9,7 @@
         android:label="Trivia Bíblica"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="true"
+        android:hardwareAccelerated="true"
         android:theme="@style/Tema">
         <activity
             android:name=".MainActivity"

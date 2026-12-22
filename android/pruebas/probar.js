@@ -45,9 +45,19 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
     ok("modo "+m,s.v!=="home"&&an<=0,`pantalla ${s.v}${resp?" · respondió":""}`);
     ok("  atrás vuelve al inicio",await inicio())}
   /* ruletas de premios: el giro diario se cobra y se guarda */
-  await js("__tb.jWheels('d')");await zz(900);foto("07-ruleta");const h0=await js("__tb.D.phist.length");await toca("#jspin");await zz(6000);foto("07b-ruleta-premio");
+  await js("__tb.jWheels('d')");await zz(900);foto("07-ruleta");const h0=await js("__tb.D.phist.length");await toca("#jspin");await zz(1500);
+  const r3=await js("!document.getElementById('ruleta-3d-modal').hidden");if(r3){foto("07a-ruleta-3d");await toca("#ruleta-3d-girar");await zz(2500);foto("07a2-ruleta-3d-girando")}
+  ok("3D: Three.js y WebGL",await js("!!window.Trivia3D&&__tb.j3dOk()"),await js("(()=>{const c=document.createElement('canvas');return 'WebGL '+!!(c.getContext('webgl2')||c.getContext('webgl'))+' · Three '+(window.Trivia3D&&Trivia3D.REVISION)+' · puente '+(typeof AndroidTB)+' · atrás '+(typeof triviaOnBack)})()"));
+  await zz(5000);foto("07b-ruleta-premio");
   ok("la ruleta diaria da y guarda un premio",(await js("__tb.D.phist.length"))===h0+1&&!!(await js("__tb.D.rd")),await js("(__tb.D.phist[0]||{}).t"));
   await js("document.querySelector('#modal')&&document.querySelector('#modal').remove()");await inicio();
+  /* memoria en 3D: tocar el lienzo da vuelta una ficha */
+  await js("__tb.jCover('memoria')");await zz(600);await toca("#jgo");await zz(2500);foto("09-memoria-3d");
+  const m3=await js("(()=>{const e=document.getElementById('jm3d');return !!(e&&!e.hidden&&e.querySelector('canvas'))})()");
+  if(m3){const t=await js("(()=>{const S=__tb.J3S,c=document.querySelector('#jm3d canvas').getBoundingClientRect();for(let k=0;k<60;k++){const x=c.left+c.width*(.2+.6*Math.random()),y=c.top+c.height*(.2+.6*Math.random()),h=S.pickBoardTile(x,y);if(h){c.dispatchEvent?0:0;const ev=new PointerEvent('pointerup',{clientX:x,clientY:y,bubbles:true});document.querySelector('#tablero-3d-canvas').dispatchEvent(ev);return h.userData.index}}return -1})()");await zz(900);foto("09b-memoria-3d-ficha");
+    ok("3D: la memoria se juega tocando las fichas",t>=0&&await js(`!!__tb.J_M.cards[${t}].up`),"ficha "+t)}
+  else ok("3D: la memoria se juega tocando las fichas",false,"no se abrió en 3D");
+  await inicio();
   await js("__tb.settings()");await zz(4000);foto("03-ajustes");await inicio();
   await toca("#mnu");await zz(900);foto("03b-menu");ok("el menú lateral se abre",await js("!!document.querySelector('.drw')"));await atras();ok("atrás cierra el menú",!(await js("!!document.querySelector('.drw')"))&&(await est()).v==="home");
   for(const st of["cel","gam","ele","com"]){await js(`__tb.D.set.st="${st}";__tb.settings("ap");document.querySelector('#sSt [data-v="${st}"]').click()`);await zz(1500);foto("03c-estilo-"+st);if(st==="cel")console.log("     muestra de estilo:",await js("(()=>{const i=document.querySelector('#sSt i');const c=i&&getComputedStyle(i);return c?c.backgroundImage.slice(0,40)+' '+c.height:'no está'})()"));ok("estilo "+st,(await js("document.documentElement.dataset.st"))===st)}

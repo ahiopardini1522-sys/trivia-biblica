@@ -1,3 +1,51 @@
+# Vista 3D y blindaje de la APK · versión 6.2.0
+
+Pedido: «actualización 3D, offline y de blindaje release» (núcleo 3D con Three.js local, ruleta, tarjeta y
+tablero en 3D, vuelta a 2D, ajustes nativos y compilación optimizada).
+
+## Qué se hizo
+
+| Parte | Archivo | Detalle |
+|---|---|---|
+| Three.js local | `vendor/three.module.js` (r160) + `vendor/LICENSE-three.txt` (MIT) | Sin internet. `preparar.py` copia `vendor/` a la APK y falla si falta; la compilación vuelve a controlarlo |
+| Núcleo 3D | `juegos-3d.js` (módulo) | `TriviaScene3D`: niebla, ACES, luces, pixelRatio ≤ 2, ajuste de tamaño, pérdida de WebGL, `dispose()`; rueda, tarjeta con grosor y vuelta, tablero memoria/línea de tiempo con toque por rayo |
+| Uso en la app | `jsrc/h-3d.js` → `juegos.js` | Una sola escena. `abrirRuleta3D`, `mostrarPregunta3D`, `resolverPregunta3D`, `abrirTablero3D`, `window.triviaOnBack` |
+| Dónde se ve | — | Las 4 ruletas de premios, la ruleta de coronas (sin conexión), Memoria bíblica y la pregunta extra |
+| Vuelta a 2D | — | Sin WebGL, con `trivia_3d_lite = "1"`, en modo liviano (salvo que se elija 3D a mano) o si Android quita la GPU. Botón «Vista 3D» en la pantalla de ruletas |
+| Android | `MainActivity.java`, `AndroidManifest.xml` | Aceleración por hardware, capa de hardware, sin contenido mixto, relojes en pausa en segundo plano, recuperación limpia si Android cierra la página, «atrás» cierra primero la ruleta 3D |
+| Compilación | `build.gradle`, `proguard-rules.pro` | `minifyEnabled` y `shrinkResources` con reglas que conservan el puente `MainActivity$Puente` |
+
+## Diferencias con el pedido (a propósito)
+
+- **No se usó el `sw.js` propuesto**: con un nombre de caché fijo y «primero el caché», la web no recibiría nunca
+  más una actualización. Se mantuvo el service worker con versión y se agregaron `juegos-3d.js` y Three.js.
+  En la APK el service worker no se usa (los archivos vienen adentro).
+- **No se fijó `versionCode 610`**: el número lo pone la compilación (crece solo). Uno fijo impediría instalar
+  las versiones siguientes encima. La versión pasa a 6.2.0 porque el contenido cambió.
+- **No hay `AndroidBridge.java` ni `window.Android`**: el puente real es `MainActivity$Puente`, expuesto como
+  `window.AndroidTB`. Las reglas de ProGuard usan ese nombre.
+- **El WebView no se destruye en `onPause`**: se pausa (si se destruyera, se perdería la partida al cambiar de app).
+  Se libera en `onDestroy` y cuando Android cierra la página.
+- **«Atrás»**: la app no usa AndroidX Activity, así que se mantiene `onBackPressed`, que ahora consulta
+  `triviaOnBack()` antes del «atrás» de siempre.
+- En línea, la ruleta de coronas sigue en 2D para que todos los jugadores vean lo mismo al mismo tiempo.
+
+## Pruebas
+
+| Qué | Resultado |
+|---|---|
+| Chrome con WebGL por software: Three.js r160 carga, `triviaOnBack` existe | Bien |
+| Ruleta 3D: no cobra al abrir; al tocar Girar guarda el premio al instante; muestra el premio y se cierra | Bien |
+| «Atrás» con la ruleta abierta sin girar: la cierra sin gastar el giro; durante el giro no hace nada | Bien |
+| Memoria 3D: tocar una ficha la da vuelta; las parejas se marcan en 3D | Bien |
+| Pregunta extra con tarjeta 3D; ruleta de coronas gira sola en 3D y sigue la partida | Bien |
+| `trivia_3d_lite = "1"`: todo vuelve a 2D | Bien |
+| Al salir, la escena queda en pausa y sin texturas en la memoria de video | Bien |
+| Pruebas de la 6.1.0 (juegos nuevos, ruletas, comodines, respaldo) | Siguen pasando |
+| APK en Android emulado | Ver la compilación |
+
+---
+
 # Expansión de Trivia Bíblica 2.0 · versión 6.1.0
 
 Pedido: ocho juegos nuevos, renovación de la ruleta, cuatro ruletas de premios, inventario e historial.

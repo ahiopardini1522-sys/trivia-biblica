@@ -1,4 +1,4 @@
-/* Trivia Bíblica 6.1.0 */
+/* Trivia Bíblica 6.2.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -169,7 +169,7 @@ function burstAt(el,n=16){if(D.set.an===0)return;
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="6.1.0";
+const APPV="6.2.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -3892,6 +3892,7 @@ const APPURL=location.origin+location.pathname.replace(/index\.html$/,"");
 
 /* ---------- pantallas y botón «atrás» ---------- */
 function view(html,name,cls=""){
+  if(typeof j3dRescue==="function")j3dRescue(); /* los lienzos 3D vuelven a su lugar antes de borrar la pantalla */
   Tts.stop();VIEW=name;A.className=cls;$$(".sheet").forEach(s=>s.remove());document.body.classList.remove("sheeted");
   A.innerHTML=`<div class="screen">${html}</div>`;window.scrollTo(0,0);try{A.focus({preventScroll:true})}catch(e){}
   if(TOPV.includes(name)&&name!=="home"){A.firstChild.insertAdjacentHTML("afterbegin",`<div class="tbar"><button type="button" class="ibtn mnu" aria-label="Abrir el menú">${ico("menu")}</button></div>`);$(".tbar .mnu").onclick=drawer}
@@ -5494,6 +5495,8 @@ let EV=[];
 function wheelSVG(){ /* rediseño: azul noche y dorado (se dibuja con la misma función que las ruletas de premios) */
   return jWheelSVG(BLK.map(b=>({e:b.e,lb:b.s,c:b.c})),{label:"Ruleta con los seis bloques de la Biblia"})}
 function spinWheel(idx,done){
+  /* vista 3D (solo sin conexión: en línea se mantiene la rueda 2D para que todos vean lo mismo al mismo tiempo) */
+  if(!(R&&R.on)&&j3dOk()&&abrirRuleta3D(BLK.map(b=>({e:b.e,lb:b.s,c:b.c})),{cat:"Ruleta de coronas",auto:idx,catDe:i=>BLK[i].e+" "+BLK[i].n,alTerminar:()=>setTimeout(()=>{cerrarRuleta3D();done()},REDUCED?200:900)}))return;
   const g=$("#whl"),ptr=$("#ptr"),box=$(".wheelbox");let fin=0;
   const dur=REDUCED?700:3400,th=360*5-(idx*60+30+(Math.random()-.5)*34),T0=performance.now();let lastK=0,pn=0,nf=0,slow=0;
   const put=a=>{g.style.transform="rotate("+a.toFixed(2)+"deg)"};
@@ -6239,7 +6242,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     let had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch(()=>{});
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("Hay una versión nueva de la app",{act:"Actualizar",fn:()=>location.reload(),ms:15000});had=true})})}
-window.__tb={jWheels,jDoSpin,jInventory,jOpenChest,jExtraQ,jInv,jGive,jSpinsOf,J_WH,jTes,jEni,jVia,jErr,jCar,jLib,jPue,jTor,get J_T(){return J_T},get J_E(){return J_E},get J_V(){return J_V},get J_ER(){return J_ER},get J_K(){return J_K},get J_L(){return J_L},get J_P(){return J_P},get J_R(){return J_R},jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
+window.__tb={j3dOk,abrirRuleta3D,cerrarRuleta3D,mostrarPregunta3D,resolverPregunta3D,abrirTablero3D,get J3S(){return J3S},jWheels,jDoSpin,jInventory,jOpenChest,jExtraQ,jInv,jGive,jSpinsOf,J_WH,jTes,jEni,jVia,jErr,jCar,jLib,jPue,jTor,get J_T(){return J_T},get J_E(){return J_E},get J_V(){return J_V},get J_ER(){return J_ER},get J_K(){return J_K},get J_L(){return J_L},get J_P(){return J_P},get J_R(){return J_R},jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
 try{history.replaceState({tb:0},"")}catch(e){}
 home();
 const routed=route();

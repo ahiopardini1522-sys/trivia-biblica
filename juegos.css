@@ -333,3 +333,22 @@ html:not([data-an="0"]):not(.lite) .jsc .tw{animation:twk2 2.6s ease-in-out infi
 
 @media (max-width:359px){.jkeys{grid-template-columns:repeat(7,1fr)}.jtrib{grid-template-columns:repeat(2,1fr)}.jwt b{font-size:.68rem}.jbrk{font-size:.58rem}}
 html.lite .jwm .whl,html.lite .btn.gold.jspin{animation:none}
+
+/* =====================================================================
+   Vista 3D
+   ===================================================================== */
+.juego-3d-wrap{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:1fr auto;background:radial-gradient(80% 60% at 50% 35%,#1b2c76,#050a26 75%)}
+.juego-3d-wrap[hidden]{display:none}
+.juego-3d-canvas{width:100%;height:100%;touch-action:none;position:relative;overflow:hidden}
+.juego-3d-canvas canvas{display:block}
+.juego-3d-hud{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.9rem 1rem calc(1rem + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(5,10,38,.95),rgba(5,10,38,0))}
+.juego-3d-hud span{grid-column:1/-1;text-align:center;font:800 1.35rem var(--f-disp);color:#ffe7a3;text-shadow:0 2px 0 #3a2400;min-height:1.6rem}
+.juego-3d-hud button[hidden]{display:none}
+.juego-3d-hud .btn.gold:only-of-type{grid-column:1/-1}
+#ruleta-3d-girar{font-size:1.25rem;letter-spacing:.08em;font-weight:900}
+html.j3d-on body{overflow:hidden}
+.jm3d{width:100%;height:min(62vh,34rem);border-radius:1.2rem;overflow:hidden;border:2px solid #f2c94c;background:radial-gradient(80% 60% at 50% 30%,#1b2c76,#050a26);margin:.3rem 0 .7rem}
+.jq3d{width:100%;height:12rem;margin-bottom:.6rem;border-radius:1.2rem;overflow:hidden}
+.j3d-oculto{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+.j3dt{display:block;margin:.4rem auto 0;padding:.45rem .9rem;border-radius:2rem;background:var(--panel);border:1px solid var(--line);font-size:.85rem}
+.modo-2d-fallback .juego-3d-canvas{display:none}

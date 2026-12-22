@@ -72,6 +72,8 @@ public class MainActivity extends Activity {
             });
             js("window.__vozLista&&__vozLista()");
         });
+        // el 3D (WebGL) necesita la GPU
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);
         crearWeb();
         web.loadUrl(BASE + parte(getIntent()));
     }
@@ -80,9 +82,12 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(11, 21, 54));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
@@ -136,13 +141,15 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        web.evaluateJavascript("!!(window.__atras&&window.__atras())", r -> {
+        // primero se cierra la ruleta 3D si está abierta; si no, el «atrás» de siempre
+        web.evaluateJavascript("!!((window.triviaOnBack&&window.triviaOnBack())||(window.__atras&&window.__atras()))", r -> {
             if (!"true".equals(r)) moveTaskToBack(true);
         });
     }
 
-    @Override protected void onPause() { super.onPause(); web.onPause(); }
-    @Override protected void onResume() { super.onResume(); web.onResume(); }
+    // en segundo plano se detienen la página y sus relojes (y con ellos el dibujo 3D)
+    @Override protected void onPause() { super.onPause(); if (web != null) { web.onPause(); web.pauseTimers(); } }
+    @Override protected void onResume() { super.onResume(); if (web != null) { web.resumeTimers(); web.onResume(); } }
 
     @Override
     protected void onDestroy() {
@@ -190,7 +197,11 @@ public class MainActivity extends Activity {
 
         @Override
         public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
-            recreate(); // Android cerro la pagina por falta de memoria: se vuelve a abrir
+            // Android cerro la pagina (por ejemplo, por falta de memoria con el 3D): se suelta el WebView viejo y se vuelve a abrir
+            if (web == v) web = null;
+            if (v.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) v.getParent()).removeView(v);
+            v.destroy();
+            recreate();
             return true;
         }
     }
