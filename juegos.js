@@ -622,8 +622,8 @@ function jOrdRound(){
   const O=J_O,R=O.rounds[O.i];R.pl=[];R.t0=Date.now();jRunSave("ordena");
   const paint=()=>{
     const done=R.pl.length===O.k;
-    $("#oslots").innerHTML=R.ev.map((_,j)=>{const e=R.pl[j];return`<li class="oslot${e!==undefined?" fill":""}"><span class="onum">${j+1}</span>${e!==undefined?`<button type="button" class="ocard" data-back="${j}"><span>${esc(R.ev[e].t)}</span></button>`:'<span class="oempty">Toca una tarjeta</span>'}</li>`}).join("");
-    $("#opool").innerHTML=R.sh.map(e=>R.pl.includes(e)?"":`<button type="button" class="ocard" data-e="${e}"><span>${esc(R.ev[e].t)}</span></button>`).join("");
+    $("#oslots").innerHTML=R.ev.map((_,j)=>{const e=R.pl[j];return`<li class="oslot${e!==undefined?" fill":""}"><span class="onum">${j+1}</span>${e!==undefined?`<button type="button" class="ocard${jCsz(R.ev[e].t)}" data-back="${j}" aria-label="${j+1}: ${esc(R.ev[e].t)}. Tocar para sacarla"><span>${esc(R.ev[e].t)}</span></button>`:`<span class="oempty"><b>${j+1}</b>${j===R.pl.length?"Toca una carta de abajo":""}</span>`}</li>`}).join("");
+    $("#opool").innerHTML=R.sh.map(e=>R.pl.includes(e)?"":`<button type="button" class="ocard${jCsz(R.ev[e].t)}" data-e="${e}"><span>${esc(R.ev[e].t)}</span></button>`).join("");
     $("#ochk").disabled=!done;
     $$("#opool [data-e]").forEach(b=>b.onclick=()=>{R.pl.push(+b.dataset.e);Snd.play("click");paint()});
     $$("#oslots [data-back]").forEach(b=>b.onclick=()=>{R.pl.splice(+b.dataset.back,1);Snd.play("click");paint()});};
@@ -729,6 +729,9 @@ function jDetEnd(){
 
 /* ---------- Memoria bíblica ---------- */
 let J_M=null;
+/* dorso de las cartas: medallón dorado con una Biblia abierta y rayos de luz (en vez de la cruz sola) */
+const J_CB='<svg class="jcbe" viewBox="0 0 60 60" aria-hidden="true" focusable="false">'+Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return`<path d="M${(30+Math.cos(a)*21).toFixed(1)} ${(30+Math.sin(a)*21).toFixed(1)}L${(30+Math.cos(a)*28).toFixed(1)} ${(30+Math.sin(a)*28).toFixed(1)}" stroke="#f6c350" stroke-width="${i%3?1.2:2.2}" stroke-linecap="round" opacity="${i%3?.55:.9}"/>`}).join("")+'<circle cx="30" cy="30" r="18" fill="#f2b01e" stroke="#fff3c4" stroke-width="1.5"/><circle cx="30" cy="30" r="14.5" fill="#1b2160"/><path d="M18.5 24.5q5.5-2 11 1.5v12q-5.5-3.2-11-1.5zM41.5 24.5q-5.5-2-11 1.5v12q5.5-3.2 11-1.5z" fill="#fff3c4" stroke="#f2b01e" stroke-width=".8"/><path d="M30 19.5v4.2M28 21.6h4" stroke="#f6c350" stroke-width="1.4" stroke-linecap="round"/></svg>';
+const J_CK={p:"👤",l:"📚",g:"📍",v:"📖"},jCsz=t=>{const n=String(t).length;return n>48?" tx3":n>30?" tx2":n>16?" tx1":""};
 function jMem(lv,cat){
   const np=[6,8,10][lv],all=jData().mem,src=cat==="mix"?all.filter(m=>m.c!=="g"):all.filter(m=>m.c===cat);
   const seen=new Set(),pairs=[];for(const m of shuffle(src)){const ka=czNorm(m.a),kb=czNorm(m.b);if(seen.has(ka)||seen.has(kb)||ka===kb&&m.c!=="l")continue;seen.add(ka);seen.add(kb);pairs.push(m);if(pairs.length===np)break} /* sin textos repetidos: así ninguna tarjeta tiene dos parejas posibles */
@@ -738,7 +741,7 @@ function jMemPaint(){
   jRunSave("memoria");const M=J_M,cols=M.cards.length<=12?3:4,catN={p:"Personajes y hechos",l:"Libros y autores",g:"Lugares y hechos",v:"Versículos y citas",mix:"Mezcla"}[M.cat];
   view(`<div class="gtop"><button class="ibtn" id="ex" aria-label="Pausa">${ico("close")}</button><div class="ttl">Memoria · ${catN}</div><div class="sc" id="sc">🔁 <span id="jmv">${M.mv}</span></div></div>
   <p class="sub jmh">Une cada tarjeta <b class="ta">dorada</b> con su pareja <b class="tb">azul</b>. Parejas: <b id="jmf">${M.found}</b> de ${M.np}</p>
-  <div class="jmg" style="--cols:${cols}" role="grid" aria-label="Tarjetas">${M.cards.map(c=>`<button type="button" class="jmc s${c.s}${c.up||c.ok?" up":""}${c.ok?" ok":""}" data-c="${c.i}" aria-label="${c.up||c.ok?esc(c.s==="a"?c.p.a:c.p.b):"Tarjeta boca abajo"}"><span class="jmb" aria-hidden="true">✝</span><span class="jmf2">${esc(c.s==="a"?c.p.a:c.p.b)}${c.s==="b"&&c.p.t?'<small>según la tradición</small>':""}</span></button>`).join("")}</div>
+  <div class="jmg" style="--cols:${cols}" role="grid" aria-label="Tarjetas">${M.cards.map(c=>`<button type="button" class="jmc s${c.s}${c.up||c.ok?" up":""}${c.ok?" ok":""}" data-c="${c.i}" aria-label="${c.up||c.ok?esc(c.s==="a"?c.p.a:c.p.b):"Tarjeta boca abajo"}"><span class="jmb" aria-hidden="true">${J_CB}</span><span class="jmf2${jCsz(c.s==="a"?c.p.a:c.p.b)}"><i class="jmk" aria-hidden="true">${J_CK[c.p.c]||"✦"}</i><span class="jmtx">${esc(c.s==="a"?c.p.a:c.p.b)}</span>${c.s==="b"&&c.p.t?'<small>según la tradición</small>':""}</span></button>`).join("")}</div>
   <button type="button" class="btn ghost sm" id="jpk" ${M.peek||D.coins<20?"disabled":""}>👀 Mirar todas 2 segundos (20 monedas)</button>`,"play");
   $("#ex").onclick=()=>jPause(jMemPaint,"memoria");
   $$(".jmc").forEach(b=>b.onclick=()=>jMemFlip(+b.dataset.c));

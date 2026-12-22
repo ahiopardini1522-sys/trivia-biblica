@@ -1,3 +1,18 @@
+# Cartas nuevas en Memoria y Ordena la historia · versión 6.6.0
+
+Pedido (por voz, con capturas): que las cartas se vean mucho más lindas y ordenadas; en Ordena, que las opciones
+salgan como cartas; y en vez de la cruz, una carta más bonita en cada lugar.
+
+| Juego | Antes | Ahora |
+|---|---|---|
+| Memoria | Rectángulos azules con una cruz chica | Cartas con forma de naipe: dorso azul y morado con trama dorada, marco doble, estrellitas en las esquinas y un medallón dorado con una Biblia abierta y rayos de luz. El frente es de pergamino con el ícono de su tipo (👤 personaje, 📚 libro, 📍 lugar, 📖 versículo) y borde dorado o azul según su lado; la letra se ajusta al largo del texto. Las parejas encontradas se marcan con verde y ✓ |
+| Ordena la historia | Renglones uno debajo del otro | Casilleros y opciones como cartas de pergamino en dos columnas. Cada casillero tiene su número en una medalla dorada; los vacíos muestran el número grande y «Toca una carta de abajo». Al comprobar, cada carta se pinta de verde ✓ o rojo ✗ |
+
+Solo cambió la presentación (`jsrc/e-juegos.js` y `juegos.css`): las reglas, los puntos y las partidas a medias
+siguen igual. Probado en 412 px oscuro, 390 px claro y 320 px.
+
+---
+
 # Sin 3D y seis mejoras nuevas · versión 6.5.0
 
 Pedido: «Quiero todo menos lo de la firma (eso lo haremos después) y sacá la función 3D: dejá el juego en 2D».
