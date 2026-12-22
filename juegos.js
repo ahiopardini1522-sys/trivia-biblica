@@ -889,7 +889,7 @@ function jWheels(id){
     :`<button type="button" class="btn jspin" disabled>${w.id==="d"?"Vuelve mañana por tu giro gratis":w.id==="t"?"Termina "+(3-D.gpr%3)+" partida"+(3-D.gpr%3>1?"s":"")+" más para ganar un giro":w.id==="c"?"Mañana tienes otro giro gratis":"Te faltan "+(300-D.coins)+" monedas o un giro legendario"}</button>`;
   view(`${jBack("Ruletas",`<button type="button" class="ibtn" id="jinv" aria-label="Inventario">🎒</button>`)}
   <div class="jwtabs" role="group" aria-label="Elegir ruleta">${tabs}</div>
-  <section class="jwstage" style="--wc:${w.c}">${jScene("#1b2c76","#050a26",300)}<div class="jwh"><h1>${w.t}</h1><p>${w.s}</p></div>
+  <section class="jwstage" style="--wc:${w.c}">${jScene("#1b2c76","#050a26",300)}<div class="jwhd"><h1>${w.t}</h1><p>${w.s}</p></div>
     <div class="wheelbox jwb${lk?" lk":""}">${jWheelSVG(w.segs,{id:"jwhl",ptr:"jptr",label:w.t})}</div><div class="jpart" id="jpart" aria-hidden="true"></div></section>
   ${ch}${btn}
   <section class="card jwr"><p>${w.rule}</p><button type="button" class="lnk" id="jodd">📊 Ver probabilidades</button></section>
@@ -1333,7 +1333,7 @@ function jResume(){
   X.go()}
 function jRunCard(){
   const R=jRunInfo();if(!R)return"";const g=jG(R.g),X=J_RUN[R.g];
-  return`<div class="jcont jmed" style="--gc:${g.c};--gc2:${g.c2}"><button type="button" class="jrgo" id="jrgo">${jArt(g.art,"jca")}<span><small>⏸ Partida a medias</small><b>${g.t}</b><small>${esc(X.lbl(R.S))}${R.S.pend?" · se cerró en una pregunta":""}</small></span><span class="jchev" aria-hidden="true">›</span></button><button type="button" class="jrx" id="jrx" aria-label="Descartar la partida a medias">✕</button></div>`}
+  return`<div class="jcont jmed" style="--gc:${g.c};--gc2:${g.c2}"><button type="button" class="jrgo" id="jrgo">${jArt(g.art,"jca")}<span><small>⏸ Partida a medias</small><b>${g.t}</b><small>${esc(X.lbl(R.S))}${R.S.pend?" · se cerró en una pregunta":""}</small></span><span class="jchev" aria-hidden="true">›</span></button><button type="button" class="jmedx" id="jrx" aria-label="Descartar la partida a medias">✕</button></div>`}
 function jRunBind(){
   if($("#jrgo"))$("#jrgo").onclick=jResume;
   if($("#jrx"))$("#jrx").onclick=()=>modal(`<h3>Descartar la partida</h3><p>Se pierde lo que llevabas en esta partida. ¿Seguro?</p>`,[{t:"No",cls:"ghost"},{t:"Descartar",cls:"red",fn:()=>{jRunClear();jHome()}}])}
@@ -1463,10 +1463,10 @@ function jVitrina(){
   const got=MEDALS.filter(m=>D.medals[m.id]),tro=J_TROF();
   const fd=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("es",{day:"numeric",month:"short",year:"numeric"})}catch(e){return d}};
   view(`${jBack("Vitrina de trofeos")}
-  <section class="jvit">${jScene("#3b1f6b","#0b0a2e",260)}<div class="jvh"><span class="jvc">🏆</span><h1>Tu vitrina</h1><p><b>${got.length}</b> de ${MEDALS.length} medallas</p>
+  <section class="jvit">${jScene("#3b1f6b","#0b0a2e",260)}<div class="jvh"><span class="jvtc">🏆</span><h1>Tu vitrina</h1><p><b>${got.length}</b> de ${MEDALS.length} medallas</p>
     <span class="jxp"><i style="width:${Math.round(100*got.length/MEDALS.length)}%"></i></span></div></section>
   <h2 class="h2">Trofeos</h2><div class="jtro">${tro.map(t=>`<div class="jtr${t.v?" on":""}"><i aria-hidden="true">${t.e}</i><b>${t.v}${t.of?"<small>/"+t.of+"</small>":""}</b><span>${t.t}</span><small>${t.d}</small></div>`).join("")}</div>
-  <h2 class="h2">Medallas</h2><div class="jmed">${MEDALS.map(m=>{const on=D.medals[m.id];return`<button type="button" class="jmd${on?" on":""}" data-m="${m.id}" aria-label="${esc(m.t)}${on?", ganada":", bloqueada"}"><i aria-hidden="true">${on?m.e:"🔒"}</i><b>${esc(m.t)}</b></button>`}).join("")}</div>`,"vitrina");
+  <h2 class="h2">Medallas</h2><div class="jvmd">${MEDALS.map(m=>{const on=D.medals[m.id];return`<button type="button" class="jmd${on?" on":""}" data-m="${m.id}" aria-label="${esc(m.t)}${on?", ganada":", bloqueada"}"><i aria-hidden="true">${on?m.e:"🔒"}</i><b>${esc(m.t)}</b></button>`}).join("")}</div>`,"vitrina");
   jBindBack();
   $$(".jmd").forEach(b=>b.onclick=()=>{const m=MEDALS.find(x=>x.id===b.dataset.m);if(!m)return;const on=D.medals[m.id];Snd.play("click");
     modal(`<div class="jprz"><div class="jpze${on?"":" off"}" aria-hidden="true">${on?m.e:"🔒"}</div><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><p class="note">${on?"Ganada el "+fd(on):"Todavía no la ganaste."}</p></div>`,[{t:"Cerrar",cls:"gold"}])})}

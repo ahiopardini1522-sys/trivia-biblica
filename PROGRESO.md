@@ -1,3 +1,23 @@
+# Arreglo de la tarjeta «Partida a medias» · versión 6.6.1
+
+Pedido (con capturas del Moto G84): «Repará esto, se ve feo».
+
+**Causa:** dos cosas distintas tenían el mismo nombre de estilo. La tarjeta «Partida a medias» (`.jmed`) y la grilla
+de medallas de la Vitrina (`.jmed`, de 4 columnas) chocaban: desde la 6.5.0 la tarjeta se armaba como una grilla de
+4 columnas y el texto quedaba apretado en una columnita.
+
+Se revisaron todos los nombres repetidos y se separaron los que chocaban:
+| Antes | Ahora | Qué arregla |
+|---|---|---|
+| `.jmed` (grilla de la Vitrina) | `.jvmd` | La tarjeta «Partida a medias» vuelve a ocupar todo el ancho |
+| `.jvc` (ícono de la Vitrina) | `.jvtc` | Las cartas del «VS» de Batalla ya no toman el tamaño del trofeo |
+| `.jrx` (botón ✕ de la partida a medias) | `.jmedx` | No pisa el estilo de otra tarjeta del inicio |
+| `.jwh` (título de la ruleta) | `.jwhd` | Separado del dibujo de la ruleta en la grilla de juegos |
+
+Probado en 412 px oscuro, 412 px claro con letra muy grande y 360 px con letra grande.
+
+---
+
 # Cartas nuevas en Memoria y Ordena la historia · versión 6.6.0
 
 Pedido (por voz, con capturas): que las cartas se vean mucho más lindas y ordenadas; en Ordena, que las opciones
