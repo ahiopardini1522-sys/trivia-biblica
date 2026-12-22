@@ -1,4 +1,4 @@
-TRIVIA BÍBLICA · versión 6.4.0 (Trivia Bíblica 2.0 + expansión + 3D + partidas a medias + Carrera en línea + fantasía cristiana)
+TRIVIA BÍBLICA · versión 6.5.0 (Trivia Bíblica 2.0 + expansión + partidas a medias + Carrera en línea + fantasía cristiana + Camino de la Biblia)
 ===================================================
 
 NOVEDADES DE LA 6.0.0 · TRIVIA BÍBLICA 2.0
@@ -712,5 +712,3 @@ PARA AGREGAR PREGUNTAS
   el modo con amigos sigue sincronizado. Si solo cambias el diseño, sube APPV y
   V (sw.js) pero deja NETV como está.
 
-
-Three.js r160 (vendor/three.module.js) se distribuye con licencia MIT: ver vendor/LICENSE-three.txt.

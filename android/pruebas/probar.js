@@ -45,22 +45,10 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
     const an=await js("document.documentElement.scrollWidth-innerWidth");
     ok("modo "+m,s.v!=="home"&&an<=0,`pantalla ${s.v}${resp?" · respondió":""}`);
     ok("  atrás vuelve al inicio",await inicio())}
-  /* ruletas de premios: el giro diario se cobra y se guarda */
-  console.log("     modo liviano automático del emulador:",await js("String(LITE)"),"→ se elige «Vista 3D» a mano para probarla");
-  await js("localStorage.setItem('trivia_3d_lite','0')");
-  await js("__tb.jWheels('d')");await zz(900);foto("07-ruleta");const h0=await js("__tb.D.phist.length");await toca("#jspin");await zz(1500);
-  const r3=await js("!document.getElementById('ruleta-3d-modal').hidden");if(r3){foto("07a-ruleta-3d");await toca("#ruleta-3d-girar");await zz(2500);foto("07a2-ruleta-3d-girando")}
-  ok("3D: Three.js y WebGL",await js("!!window.Trivia3D&&__tb.j3dOk()"),await js("(()=>{const c=document.createElement('canvas');return 'WebGL '+!!(c.getContext('webgl2')||c.getContext('webgl'))+' · Three '+(window.Trivia3D&&Trivia3D.REVISION)+' · puente '+(typeof AndroidTB)+' · atrás '+(typeof triviaOnBack)})()"));
-  await zz(5000);foto("07b-ruleta-premio");
-  ok("la ruleta diaria da y guarda un premio",(await js("__tb.D.phist.length"))===h0+1&&!!(await js("__tb.D.rd")),await js("(__tb.D.phist[0]||{}).t"));
+  /* ruletas de premios: sin internet, el giro diario avisa y no se gasta (la fecha la da Firebase) */
+  await js("__tb.jWheels('d')");await zz(900);foto("07-ruleta");const h0=await js("__tb.D.phist.length");await toca("#jspin");await zz(9500);foto("07b-ruleta-sin-internet");
+  ok("sin internet el giro diario avisa y no se gasta",(await js("__tb.D.phist.length"))===h0&&!(await js("__tb.D.rd"))&&/internet/i.test(await js("(document.querySelector('#modal h3')||{}).textContent||''")),await js("(document.querySelector('#modal h3')||{}).textContent"));
   await js("document.querySelector('#modal')&&document.querySelector('#modal').remove()");await inicio();
-  /* memoria en 3D: tocar el lienzo da vuelta una ficha */
-  await js("__tb.jCover('memoria')");await zz(600);await toca("#jgo");await zz(2500);foto("09-memoria-3d");
-  const m3=await js("(()=>{const e=document.getElementById('jm3d');return !!(e&&!e.hidden&&e.querySelector('canvas'))})()");
-  if(m3){const t=await js("(()=>{const S=__tb.J3S,c=document.querySelector('#jm3d canvas').getBoundingClientRect();for(let k=0;k<60;k++){const x=c.left+c.width*(.2+.6*Math.random()),y=c.top+c.height*(.2+.6*Math.random()),h=S.pickBoardTile(x,y);if(h){c.dispatchEvent?0:0;const ev=new PointerEvent('pointerup',{clientX:x,clientY:y,bubbles:true});document.querySelector('#tablero-3d-canvas').dispatchEvent(ev);return h.userData.index}}return -1})()");await zz(900);foto("09b-memoria-3d-ficha");
-    ok("3D: la memoria se juega tocando las fichas",t>=0&&await js(`!!__tb.J_M.cards[${t}].up`),"ficha "+t)}
-  else ok("3D: la memoria se juega tocando las fichas",false,"no se abrió en 3D");
-  await inicio();
   await js("__tb.settings()");await zz(4000);foto("03-ajustes");await inicio();
   await toca("#mnu");await zz(900);foto("03b-menu");ok("el menú lateral se abre",await js("!!document.querySelector('.drw')"));await atras();ok("atrás cierra el menú",!(await js("!!document.querySelector('.drw')"))&&(await est()).v==="home");
   for(const st of["cel","gam","ele","com"]){await js(`__tb.D.set.st="${st}";__tb.settings("ap");document.querySelector('#sSt [data-v="${st}"]').click()`);await zz(1500);foto("03c-estilo-"+st);if(st==="cel")console.log("     muestra de estilo:",await js("(()=>{const i=document.querySelector('#sSt i');const c=i&&getComputedStyle(i);return c?c.backgroundImage.slice(0,40)+' '+c.height:'no está'})()"));ok("estilo "+st,(await js("document.documentElement.dataset.st"))===st)}
@@ -75,7 +63,6 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   await atras();ok("atrás en el inicio sale de la app",!enfoque().includes(P),enfoque());
   ws.close();sh(`am force-stop ${P}`);adb("install","-r",APK);await abrir();
   ok("guarda el progreso al cerrar y reinstalar encima",(await js("__tb.D.name"))===n0&&!!n0,n0);
-  ok("el premio de la ruleta sigue guardado",(await js("__tb.D.phist.length"))>0&&!!(await js("__tb.D.rd")),await js("__tb.D.rd"));
   sh("svc wifi enable");sh("svc data enable");
   let red=false;for(let i=0;i<20&&!red;i++){await zz(2000);red=await js("fetch('https://api.github.com/repos/ahiopardini1522-sys/trivia-biblica',{cache:'no-store'}).then(r=>true,()=>false)")}
   console.log("     internet en el emulador:",red);
@@ -84,6 +71,11 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
     await js("(()=>{const r=Math.random().toString(36).slice(2,10);document.querySelector('#cd').value='prueba'+r;document.querySelector('#pw').value=r;document.querySelector('#cr').click()})()");await zz(6000);
     const s=await est();foto("07-sala");ok("la sala no muestra código",!(await js("document.body.innerText.includes('${')")));console.log("     sala en línea:",s.v==="lobby"?"se creó bien":"NO se pudo crear → "+await js("(document.querySelector('#msg')||{}).textContent"));
     await inicio();await zz(1500);
+    /* con internet, el giro diario usa la fecha de Firebase y da el premio */
+    await js("__tb.jWheels('d')");await zz(900);const h1=await js("__tb.D.phist.length");await toca("#jspin");await zz(9000);foto("07c-ruleta-premio");
+    ok("con internet el giro diario da y guarda un premio",(await js("__tb.D.phist.length"))===h1+1&&!!(await js("__tb.D.rd")),await js("(__tb.D.phist[0]||{}).t"));
+    await js("document.querySelector('#modal')&&document.querySelector('#modal').remove()");await inicio();
+    console.log("     reglas del Firebase real:",await js("fetch('https://trivia-biblica-ea536-default-rtdb.firebaseio.com/rooms.json?shallow=true',{cache:'no-store'}).then(r=>r.status===401?'SEGURAS (sin sesión no se lee nada)':r.status===200?'ABIERTAS (cualquiera puede leer y escribir)':'respuesta '+r.status,()=>'no se pudo consultar')"));
     console.log("     sesión anónima en el Firebase real:",await js("FBA.ready().then(()=>FBA.tok?'activada':'NO activada')"));
     await js("fbf(frUrl('pr-'+__tb.D.fid,__tb.D.fid),{method:'DELETE'}).then(()=>1,()=>0)");
     await js("FBA.tok?fetch('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+FBA.K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:FBA.tok})}).then(()=>1,()=>0):0")} /* se borra el usuario de prueba */

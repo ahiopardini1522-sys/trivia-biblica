@@ -335,34 +335,12 @@ html:not([data-an="0"]):not(.lite) .jsc .tw{animation:twk2 2.6s ease-in-out infi
 html.lite .jwm .whl,html.lite .btn.gold.jspin{animation:none}
 
 /* =====================================================================
-   Vista 3D
-   ===================================================================== */
-.juego-3d-wrap{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:1fr auto;background:radial-gradient(80% 60% at 50% 35%,#1b2c76,#050a26 75%)}
-.juego-3d-wrap[hidden]{display:none}
-.juego-3d-canvas{width:100%;height:100%;touch-action:none;position:relative;overflow:hidden}
-.juego-3d-canvas canvas{display:block}
-.juego-3d-hud{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.9rem 1rem calc(1rem + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(5,10,38,.95),rgba(5,10,38,0))}
-.juego-3d-hud span{grid-column:1/-1;text-align:center;font:800 1.35rem var(--f-disp);color:#ffe7a3;text-shadow:0 2px 0 #3a2400;min-height:1.6rem}
-.juego-3d-hud button[hidden]{display:none}
-.juego-3d-hud .btn.gold:only-of-type{grid-column:1/-1}
-#ruleta-3d-girar{font-size:1.25rem;letter-spacing:.08em;font-weight:900}
-html.j3d-on body{overflow:hidden}
-.jm3d{width:100%;height:min(62vh,34rem);border-radius:1.2rem;overflow:hidden;border:2px solid #f2c94c;background:radial-gradient(80% 60% at 50% 30%,#1b2c76,#050a26);margin:.3rem 0 .7rem}
-.jq3d{width:100%;height:12rem;margin-bottom:.6rem;border-radius:1.2rem;overflow:hidden}
-.j3d-oculto{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
-.j3dt{display:block;margin:.4rem auto 0;padding:.45rem .9rem;border-radius:2rem;background:var(--panel);border:1px solid var(--line);font-size:.85rem}
-.modo-2d-fallback .juego-3d-canvas{display:none}
-
-/* =====================================================================
-   6.3.0: partidas a medias, carrera en línea y más 3D
+   6.3.0: partidas a medias y carrera en línea
    ===================================================================== */
 .jmed{display:grid;grid-template-columns:1fr auto;align-items:stretch;padding:0;gap:0;overflow:hidden}
 .jmed .jrgo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.6rem .4rem .6rem .7rem;text-align:left;color:inherit;background:none;border:0;min-width:0}
 .jmed .jrgo span:not(.jchev){display:flex;flex-direction:column;min-width:0}
 .jrx{width:2.9rem;border:0;border-left:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.18);color:inherit;font-size:1rem}
-.jo3d{width:100%;height:min(46vh,19rem);border-radius:1.1rem;overflow:hidden;margin:.3rem 0 .7rem;border:2px solid #e0732f;background:radial-gradient(80% 70% at 50% 30%,#4a2410,#1a0a03)}
-.jt3d{width:100%;height:min(52vh,22rem);border-radius:1rem;overflow:hidden;margin:0 auto .3rem;background:radial-gradient(80% 70% at 50% 40%,#f6deaa,#b48a45)}
-.jtw3d{position:relative;width:100%;height:min(64vh,30rem);z-index:1}
 .jtrack .jriv{position:absolute;top:8%;z-index:2;display:grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;font-style:normal;font-size:.72rem;font-weight:800;color:#fff;background:var(--avc,#2f6fe0);border:2px solid #fff;transition:left .4s ease-out}
 .jtrack .jriv small{position:absolute;right:-.7rem;top:-.5rem;font-size:.55rem;background:#5a2600;border-radius:.5rem;padding:0 .2rem}
 .jksb{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;margin:-.2rem 0 .5rem;font-size:.74rem}
@@ -436,3 +414,60 @@ html[data-esc] .screen .cats .cat{border:2px solid rgba(246,207,106,.55);box-sha
 .jcr-c{width:min(46vw,11rem);filter:drop-shadow(0 0 22px rgba(255,210,90,.9))}
 .jcr-box b{font:800 2.4rem/1 var(--f-disp);background:linear-gradient(180deg,#fff6d2,#f6c350 60%,#c48a12);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a2400)}
 .jcr-box span{font-weight:700;opacity:.92}
+
+/* =====================================================================
+   6.5.0: vitrina de trofeos y animación de medallas
+   ===================================================================== */
+.jpvit{display:flex;justify-content:center;align-items:center;gap:.5rem;margin:.6rem 0 .2rem}.jpvit small{font-weight:700;opacity:.8}
+.jvit{position:relative;overflow:hidden;border-radius:1.4rem;border:2px solid #f2c94c;color:#fff;box-shadow:var(--sh)}
+.jvit>.jsc{position:absolute;inset:0;width:100%;height:100%}
+.jvh{position:relative;display:flex;flex-direction:column;align-items:center;padding:1.2rem 1rem 1.1rem;text-align:center}
+.jvc{font-size:3.2rem;filter:drop-shadow(0 0 16px rgba(255,210,90,.9));animation:jpzi .7s cubic-bezier(.2,1.6,.4,1) both}
+.jvh h1{margin:.2rem 0 0;font:800 1.6rem var(--f-disp);background:linear-gradient(180deg,#fff6d2,#f6c350 60%,#c48a12);-webkit-background-clip:text;background-clip:text;color:transparent}
+.jvh p{margin:.2rem 0 .5rem}.jvh .jxp{width:80%}
+.jtro{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.jtr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.1rem;padding:.7rem .3rem;border-radius:1rem;background:var(--panel);border:1px solid var(--line);filter:grayscale(.9);opacity:.6}
+.jtr.on{filter:none;opacity:1;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 22%,var(--panel)),var(--panel));border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
+.jtr i{font-style:normal;font-size:1.9rem}.jtr b{font-size:1.25rem;color:var(--goldtxt)}.jtr b small{font-size:.7rem;color:var(--mut)}.jtr span{font-weight:700;font-size:.78rem;line-height:1.2}.jtr>small{font-size:.66rem;color:var(--mut)}
+.jmed{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+.jmd{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.55rem .2rem;border-radius:.9rem;background:var(--panel);border:1px solid var(--line);font-size:.68rem;line-height:1.15;text-align:center;color:var(--mut)}
+.jmd i{font-style:normal;font-size:1.6rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;background:rgba(127,127,160,.18)}
+.jmd.on{color:var(--ink)}.jmd.on i{background:radial-gradient(circle at 35% 30%,#fff3c4,#f2b01e 60%,#8a5a00);box-shadow:0 0 12px rgba(255,200,80,.55)}
+.jpze.off{filter:grayscale(1);opacity:.6}
+@media (max-width:359px){.jmed{grid-template-columns:repeat(3,1fr)}.jtro{grid-template-columns:repeat(2,1fr)}}
+.jmfx-m{position:relative;width:8rem;height:9.5rem;display:grid;place-items:start center}
+.jmfx-r{position:absolute;top:5.6rem;width:3.6rem;height:4rem;background:linear-gradient(90deg,#d93a40 0 33%,#f6f1e4 33% 66%,#2f6fe0 66%);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.jmfx-d{position:relative;width:7rem;height:7rem;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff6d2,#f2b01e 55%,#8a5a00);box-shadow:0 0 0 5px #7a4a00,0 0 30px rgba(255,210,90,.9);animation:jmfs 1.2s ease-out both}
+.jmfx-d i{font-style:normal;font-size:3.4rem}
+@keyframes jmfs{0%{transform:rotateY(540deg) scale(.3)}100%{transform:none}}
+.jmfx-k{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;color:#ffe7a3}
+.jmfx .jcr-box b{font-size:1.9rem}
+/* ranking semanal */
+.jrk{position:relative;overflow:hidden;border-radius:1.4rem;border:2px solid #f2c94c;color:#fff;box-shadow:var(--sh);margin-bottom:.8rem}
+.jrk>.jsc{position:absolute;inset:0;width:100%;height:100%}
+.jrkh{position:relative;text-align:center;padding:1rem}.jrkh span{font-size:2.6rem}.jrkh h1{margin:.1rem 0 0;font:800 1.5rem var(--f-disp)}.jrkh p{margin:.2rem 0 0;font-size:.85rem;opacity:.9}
+.jrkl>div{display:grid;grid-template-columns:2rem auto 1fr auto;align-items:center;gap:.55rem;padding:.5rem 0;border-bottom:1px solid var(--line)}.jrkl>div:last-child{border-bottom:0}
+.jrkl>div.me{font-weight:800}.jrkl .av{width:2.2rem;height:2.2rem;font-size:.9rem}
+.jrkp{font-size:1.2rem;text-align:center}.jrkn{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}.jrkn small{font-weight:500;color:var(--mut);font-size:.72rem}.jrkl b{color:var(--goldtxt)}
+/* modo historia: Camino de la Biblia */
+.jhome{margin-top:.8rem;background:radial-gradient(80% 120% at 0% 50%,rgba(180,140,255,.35),transparent 60%),linear-gradient(135deg,#3b1f6b,#0b0a2e)}
+.jhm2{display:grid!important;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;font-size:2.2rem;background:radial-gradient(circle,#5b3fb3,#1d0d45);box-shadow:0 0 0 3px #f2c94c inset}
+.jhs{position:relative;overflow:hidden;border-radius:1.4rem;border:2px solid #f2c94c;color:#fff;box-shadow:var(--sh);margin-bottom:.9rem}
+.jhs>.jsc{position:absolute;inset:0;width:100%;height:100%}
+.jhsh{position:relative;text-align:center;padding:1rem}.jhsh>span{font-size:2.6rem}.jhsh h1{margin:.1rem 0 0;font:800 1.5rem var(--f-disp);background:linear-gradient(180deg,#fff6d2,#f6c350 60%,#c48a12);-webkit-background-clip:text;background-clip:text;color:transparent}
+.jhsh p{margin:.15rem 0 .4rem;opacity:.9;font-size:.88rem}.jhsc{display:inline-block;padding:.3rem .8rem;border-radius:2rem;background:rgba(0,0,0,.3);font-size:.85rem}
+.jhpath{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;position:relative}
+.jhpath::before{content:"";position:absolute;left:2.05rem;top:1rem;bottom:1rem;border-left:3px dotted rgba(242,201,76,.55)}
+.jhc{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.7rem;width:100%;text-align:left;padding:.6rem .8rem .6rem .5rem;border-radius:1.1rem;color:#fff;
+  background:linear-gradient(120deg,var(--hb),var(--ha));border:2px solid rgba(242,201,76,.5);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.jhc.fin{border-color:#f2c94c;box-shadow:0 5px 0 rgba(0,0,0,.3),0 0 16px rgba(242,201,76,.45)}
+.jhc.lock{filter:grayscale(.85) brightness(.75)}
+.jhn{display:grid;place-items:center;width:3.1rem;height:3.1rem;border-radius:50%;font-size:1.6rem;background:radial-gradient(circle at 35% 30%,var(--hc),var(--hb));box-shadow:0 0 0 3px #f2c94c}
+.jht{display:flex;flex-direction:column;min-width:0}.jht small{font-size:.7rem;opacity:.85}.jht b{font:700 1.02rem var(--f-disp)}
+.jhst{display:flex;gap:.35rem;margin-top:.15rem}.jhst i{font-style:normal;font-size:.78rem;color:rgba(255,255,255,.45)}.jhst i.on{color:#ffd75e}
+.jhm{text-align:center;margin:-.2rem -.2rem .6rem;padding:.9rem;border-radius:1rem;color:#fff;background:linear-gradient(135deg,var(--hb),var(--ha))}
+.jhme{font-size:2.6rem}.jhm small{display:block;opacity:.85;font-size:.75rem}.jhm h3{margin:.2rem 0;color:#fff}.jhm p{margin:0;font-size:.9rem}
+.jhsg{display:grid;gap:.5rem}
+.jhs1{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.6rem;padding:.65rem .8rem;border-radius:1rem;background:var(--panel);border:2px solid var(--line);text-align:left}
+.jhs1 i{font-style:normal;font-size:1.5rem}.jhs1 span{display:flex;flex-direction:column}.jhs1 small{color:var(--mut);font-size:.75rem}.jhs1 em{font-style:normal;color:var(--goldtxt);font-weight:800}
+.jhs1.lock{opacity:.5}

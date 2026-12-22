@@ -72,7 +72,7 @@ public class MainActivity extends Activity {
             });
             js("window.__vozLista&&__vozLista()");
         });
-        // el 3D (WebGL) necesita la GPU
+        // aceleración por hardware: las animaciones de los escenarios van más suaves
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);
         crearWeb();
         web.loadUrl(BASE + parte(getIntent()));
@@ -141,8 +141,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        // primero se cierra la ruleta 3D si está abierta; si no, el «atrás» de siempre
-        web.evaluateJavascript("!!((window.triviaOnBack&&window.triviaOnBack())||(window.__atras&&window.__atras()))", r -> {
+        web.evaluateJavascript("!!(window.__atras&&window.__atras())", r -> {
             if (!"true".equals(r)) moveTaskToBack(true);
         });
     }
@@ -197,7 +196,7 @@ public class MainActivity extends Activity {
 
         @Override
         public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
-            // Android cerro la pagina (por ejemplo, por falta de memoria con el 3D): se suelta el WebView viejo y se vuelve a abrir
+            // Android cerro la pagina (por ejemplo, por falta de memoria): se suelta el WebView viejo y se vuelve a abrir
             if (web == v) web = null;
             if (v.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) v.getParent()).removeView(v);
             v.destroy();

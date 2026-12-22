@@ -1,3 +1,43 @@
+# Sin 3D y seis mejoras nuevas · versión 6.5.0
+
+Pedido: «Quiero todo menos lo de la firma (eso lo haremos después) y sacá la función 3D: dejá el juego en 2D».
+
+## Se sacó el 3D
+- Borrados `juegos-3d.js`, `vendor/three.module.js` y su licencia, `jsrc/h-3d.js`, los contenedores de `index.html`,
+  los estilos 3D, el botón «Vista 3D», la copia en `preparar.py`, el control de la compilación y las pruebas 3D.
+- Ruletas, coronas, Memoria, Ordena, Tesoro, Torre y la pregunta extra vuelven a su versión 2D de siempre.
+- Se dejaron la aceleración por hardware y la compilación optimizada (también ayudan al 2D).
+
+## Nuevo
+| Mejora | Detalle |
+|---|---|
+| Retomar partidas | Ahora también Ordena, Batalla, Detective y Memoria. Si se cierra la app después de responder (con la explicación a la vista), al volver solo se avanza: ya no cuenta como fallada |
+| Vitrina de trofeos | Pantalla con 6 trofeos (torneos, tribus, coronas, Torre, Camino de la Biblia, mejor racha) y todas las medallas, con fecha al tocarlas. Desde el perfil |
+| Animación de medallas | Cada medalla nueva aparece con medalla dorada que gira, cinta, rayos y sonido (hasta 3 seguidas) |
+| Música de fondo | Generada en la app, distinta en cada escenario (escala, acordes y ritmo propios). Interruptor «Música de fondo» en Configuración; respeta «Sonidos» y se calla en segundo plano |
+| Giro diario protegido | La fecha la da Firebase: cambiar la fecha del celular no regala giros. Sin internet avisa y no gasta. El desafío gratis del día también; sin internet se puede usar un giro de desafíos guardado |
+| Ranking semanal | XP ganada desde el lunes, publicada junto al estado «en línea» en el lugar propio de cada jugador (pr-<código>). Tabla con los amigos, semanas viejas cuentan 0. Desde el perfil y desde Amigos |
+| Modo historia | «Camino de la Biblia»: 12 capítulos del Génesis al Apocalipsis, 3 etapas cada uno (Descubre, Profundiza, Jefe con reloj de 20 s), preguntas solo de los libros del capítulo, estrellas, monedas, giro de tesoros y 3 medallas nuevas |
+
+**Reglas de Firebase: sin cambios.** El giro diario escribe un instante en `rooms/trivia-hora/<tu id>-hora`
+(lugar que cada jugador ya puede usar) y lo borra enseguida. El ranking va en `pr-<tu código>`.
+
+## Pruebas
+| Qué | Resultado |
+|---|---|
+| No queda nada del 3D | Bien |
+| Retomar Memoria (las parejas siguen funcionando), Detective (no cuenta doble), Batalla y Ordena | Bien |
+| Vitrina, detalle de medalla y animación | Bien |
+| Música: suena en Galilea, se apaga al salir, no suena con el interruptor apagado | Bien |
+| Giro diario: sin internet avisa y no gasta; con fecha del servidor da el premio; el mismo día no da otro | Bien |
+| Ranking: orden correcto, semanas viejas en 0, sin amigos ofrece agregarlos | Bien |
+| Modo historia: solo preguntas del capítulo, las 3 etapas, se abre el capítulo 2 y se cobra el premio | Bien |
+| 320 px y pruebas anteriores | Siguen pasando |
+| Ranking entre dos jugadores y hora real de Firebase (simulado) | Ver la compilación |
+| APK en Android: sin internet el giro avisa; con internet da el premio | Ver la compilación |
+
+---
+
 # Rediseño de las partidas: fantasía cristiana · versión 6.4.0
 
 Pedido: «REDISEÑO PREMIUM DE TRIVIA BÍBLICA – Fantasía Cristiana», con auditoría primero.

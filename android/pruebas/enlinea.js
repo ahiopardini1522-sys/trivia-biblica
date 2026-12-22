@@ -46,6 +46,16 @@ const PIC="data:image/jpeg;base64,"+"/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP/////////
   await b.evaluate("reqAccept(Object.values(__tb.REQS)[0])");await zz(1500);ok("aceptar lo borra del buzón",!(await dueno(`rooms/fr-${cb}`)));
   ok("mandar invitación",await a.evaluate(c=>frSend(c,"i",{s:"iglesia1",p:"clave1",m:"q"}),cb));ok("la invitación llega",await espera(b,"Object.keys(__tb.INVS).length===1"));
   await b.evaluate("frAdd('"+ca+"','Ana')");await b.evaluate("frStatusAll()");ok("ve al amigo en línea",await b.evaluate(c=>frOn({i:c}),ca));
+  /* ranking semanal: Ana suma puntos y Beto la ve en su tabla */
+  await a.evaluate("(()=>{__tb.jWkPts();__tb.D.pts+=480;__tb.D.wk={id:__tb.jWkId(),b:__tb.D.pts-480}})()");await a.evaluate("frBeat()");await zz(800);
+  await b.evaluate("__tb.jRanking()");ok("ranking: Beto ve los puntos de Ana de esta semana",await espera(b,"[...document.querySelectorAll('.jrkl>div')].some(d=>/Ana/.test(d.textContent)&&/480/.test(d.textContent))"),await b.evaluate("(document.querySelector('.jrkl')||{}).textContent"));
+  /* giro diario con la fecha del servidor (Firebase), no la del celular */
+  {const t=await a.evaluate("__tb.jServerNow()");ok("giro diario: Firebase da la hora",typeof t==="number"&&Math.abs(t-Date.now())<120000,t);
+   await zz(1500);ok("giro diario: no queda nada guardado de la consulta",!(await dueno("rooms/trivia-hora")));
+   await a.evaluate("(()=>{__tb.D.pts=60000;__tb.D.rd='';__tb.jWheels('d')})()");const h=await a.evaluate("__tb.D.phist.length");
+   await a.evaluate("document.querySelector('#jspin').click()");ok("giro diario: con internet da el premio",await espera(a,"__tb.D.phist.length==="+(h+1)));
+   await zz(800);await a.evaluate("document.querySelector('#modal')&&document.querySelector('#modal').remove()");
+   await a.evaluate("__tb.jDoSpin(__tb.J_WH[0])");await zz(1500);ok("giro diario: el mismo día del servidor no da otro",(await a.evaluate("__tb.D.phist.length"))===h+1)}
 
   /* el intruso conoce TODO (sala, códigos, ids) y aun así no puede tocar lo ajeno */
   const room=await a.evaluate("__tb.RM.name"),ida=await a.evaluate("__tb.RM.id");

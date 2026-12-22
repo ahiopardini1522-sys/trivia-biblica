@@ -225,6 +225,8 @@ function jProg(){ /* campos nuevos: se arman si faltan (también al venir de una
   if(!Array.isArray(D.sv))D.sv=[];
   if(!D.tw||typeof D.tw!=="object"||Array.isArray(D.tw))D.tw={};
   D.tower=Number.isFinite(+D.tower)?Math.max(0,Math.min(10,Math.floor(+D.tower))):0;
+  jWk(); /* ranking semanal: empieza a contar desde el lunes */
+  if(D.set&&D.set.mus===undefined)D.set.mus=1; /* música de fondo: activada para quien venía de antes */
   jInv();jMisToday();return D}
 const jSt=g=>D.jst[g]||(D.jst[g]={n:0,best:0,ok:0,perf:0,win:0});
 
@@ -281,6 +283,7 @@ function jAward(o){
   const lv1=jLevel().n;for(let k=lv0+1;k<=lv1;k++)if(k%5===0&&!D.rlg["l"+k]){D.rlg["l"+k]=1;I.sp.l++;spins.push("🌟 +1 giro legendario (nivel "+k+")")}
   if(spins.length){D.phist.unshift({ts:Date.now(),w:"g",t:spins.join(", ").replace(/[🎟️🌟] ?/gu,"")});D.phist=D.phist.slice(0,40)}
   const meds=checkMedals();sv();
+  if(D.fr&&D.fr.length&&typeof frBeat==="function")setTimeout(()=>frBeat().catch(()=>{}),1500); /* los amigos ven el puntaje nuevo */
   return{xp:o.noPts?0:sc,coins,mul,lvUp:lv1>lv0?lv1:0,meds,done,recNew,spins,chal}}
 function jClaim(m){if(m.cl||m.p<m.n)return 0;m.cl=1;D.coins+=m.c;D.pts+=50;
   const M=D.mis;let extra=0;if(!M.all&&M.l.every(x=>x.cl)){M.all=1;extra=50;D.coins+=extra;jInv().sp.c++}sv();return m.c+extra}
@@ -299,6 +302,9 @@ function J_MEDALS(){const bk=i=>(D.bk&&D.bk[i])||[0,0];return[
   {id:"jtw5",e:"🏰",t:"Vencedor del primer jefe",d:"Conquista el piso 5 de la Torre",ok:()=>(D.tower||0)>=5},
   {id:"jtw10",e:"🗼",t:"En la cima de la Torre",d:"Conquista los 10 pisos de la Torre",ok:()=>(D.tower||0)>=10},
   {id:"jall",e:"🎮",t:"Jugador completo",d:"Juega los 10 juegos",ok:()=>D.jst&&J_G.slice(0,J_N10).every(g=>D.jst[g.id]&&D.jst[g.id].n>0)},
+  {id:"jh1",e:"📖",t:"Primer capítulo",d:"Completa un capítulo del Camino de la Biblia",ok:()=>typeof jHisDone==="function"&&jHisDone()>=1},
+  {id:"jh6",e:"🗺️",t:"Mitad del camino",d:"Completa 6 capítulos del Camino de la Biblia",ok:()=>typeof jHisDone==="function"&&jHisDone()>=6},
+  {id:"jh12",e:"🌟",t:"Camino completo",d:"Completa los 12 capítulos, del Génesis al Apocalipsis",ok:()=>typeof jHisDone==="function"&&jHisDone()>=12},
   {id:"jexp",e:"🌈",t:"Explorador",d:"Juega los 8 juegos nuevos",ok:()=>D.jst&&J_G.slice(J_N10).every(g=>D.jst[g.id]&&D.jst[g.id].n>0)},
   {id:"jtes",e:"🧰",t:"Buscador de tesoros",d:"Encuentra 3 tesoros escondidos",ok:()=>jSt("tesoro").win>=3},
   {id:"jvia",e:"🧭",t:"Peregrino",d:"Termina el Viaje por la Biblia",ok:()=>jSt("viaje").win>=1},
@@ -310,7 +316,7 @@ function J_MEDALS(){const bk=i=>(D.bk&&D.bk[i])||[0,0];return[
   ...J_BDG.map(b=>({id:"jb_"+b.id,e:b.e,t:b.t,d:"Insignia de la ruleta legendaria",ok:()=>!!(D.inv&&Array.isArray(D.inv.bdg)&&D.inv.bdg.includes(b.id))}))]}
 
 /* copia de seguridad: campos nuevos (se validan al recuperar) */
-const J_BK=["coins","hist","rec","fav","jst","msp","sv","tw","tower","memD","inv","phist","rd","rcd","chal","gpr","rsp","chO","chW","rlg","qxq"];
+const J_BK=["coins","hist","rec","fav","jst","msp","sv","tw","tower","memD","inv","phist","rd","rcd","chal","gpr","rsp","chO","chW","rlg","qxq","wk","his"];
 function jBkClean(o,R){
   const n=(v,max=1e8)=>Number.isFinite(+v)?Math.max(0,Math.min(max,Math.floor(+v))):0,gid=new Set(J_G.map(g=>g.id));
   R.coins=n(o.coins);R.tower=Math.min(10,n(o.tower));R.memD=n(o.memD,1e4);
@@ -330,7 +336,9 @@ function jBkClean(o,R){
   R.rsp={};if(o.rsp&&typeof o.rsp==="object")J_WH.forEach(w=>{if(o.rsp[w.id])R.rsp[w.id]=n(o.rsp[w.id],1e6)});
   R.rlg={};if(o.rlg&&typeof o.rlg==="object")Object.keys(o.rlg).filter(k=>/^(t5|t10|l\d{1,2})$/.test(k)).forEach(k=>R.rlg[k]=1);
   const C=o.chal,cg=C&&J_CHAL.find(x=>x.g===C.g&&x.k===C.k&&x.n===C.n);R.chal=cg?{g:cg.g,k:cg.k,n:cg.n,t:cg.t,rc:Math.min(250,n(C.rc)),rx:Math.min(300,n(C.rx)),ts:n(C.ts,4e12)}:null;
-  R.qxq=typeof o.qxq==="string"&&/^[a-z0-9]{1,12}$/.test(o.qxq)?o.qxq:""}
+  R.qxq=typeof o.qxq==="string"&&/^[a-z0-9]{1,12}$/.test(o.qxq)?o.qxq:"";
+  R.wk=o.wk&&typeof o.wk==="object"&&dd(o.wk.id)?{id:o.wk.id,b:n(o.wk.b,1e9)}:null;
+  R.his={};if(o.his&&typeof o.his==="object")Object.keys(o.his).filter(k=>/^([0-9]|1[01])-[012]$/.test(k)).forEach(k=>{const v=n(o.his[k],3);if(v)R.his[k]=v})}
 
 /* ---------- ilustraciones (SVG dibujado acá: no hay imágenes que descargar) ---------- */
 let J_ID=0;
@@ -393,6 +401,7 @@ function jHome(){
   <section class="jhero">${jScene("#1b2c76","#070d2e",200)}<div class="jhi">${jArt("book","jhb")}<h1 class="jtt"><span>Trivia</span> <span>Bíblica</span></h1><p class="jrib">Aprende · Juega · Crece en la fe</p></div></section>
   <button type="button" class="jmis" id="jmis"><span class="jmi" aria-hidden="true">📅</span><span><b>Misiones diarias</b><small>${toClaim?`¡${toClaim} recompensa${toClaim>1?"s":""} para reclamar!`:md+" de 3 completadas"}</small></span><span class="jpr" aria-hidden="true"><i style="width:${Math.round(md/3*100)}%"></i></span><span class="jchev" aria-hidden="true">›</span></button>
   <section class="jrec" style="--gc:${rec.c};--gc2:${rec.c2}">${jScene(rec.c,rec.c2,150)}${jArt(rec.art,"jra")}<div class="jrt"><small>Desafío recomendado</small><b>${rec.t}</b><button type="button" class="btn gold sm" id="jrp">Jugar ahora ${ico("play")}</button></div></section>
+  <button type="button" class="jwhc jhome" id="jhis"><span class="jwm jhm2" aria-hidden="true">📖</span><span class="jwx"><small>Modo historia</small><b>Camino de la Biblia</b><small>${jHisDone()}/12 capítulos · del Génesis al Apocalipsis</small></span><span class="jchev" aria-hidden="true">›</span></button>
   <button type="button" class="jwhc" id="jwhc"><span class="jwm">${jWheelSVG(J_WH[0].segs,{id:"jwmi",ptr:"jpmi",label:"Ruletas"})}</span><span class="jwx"><small>Ruletas de premios</small><b>${jSpinsOf("d")?"¡Tu giro diario te espera!":"Ruletas y premios"}</b><small>${(n=>n===1?"1 giro guardado":n+" giros guardados")(["t","c","l"].map(k=>jSpinsOf(k)).reduce((a,b)=>a+b,0))} · 🎒 inventario</small></span><span class="jchev" aria-hidden="true">›</span></button>
   ${jRunCard()}
   ${cont?`<button type="button" class="jcont" id="jcont" style="--gc:${jG(cont.g).c};--gc2:${jG(cont.g).c2}">${jArt(jG(cont.g).art,"jca")}<span><small>Continuar</small><b>${cont.t}</b><small>${cont.s}</small></span><span class="jchev" aria-hidden="true">›</span></button>`:""}
@@ -408,7 +417,7 @@ function jHome(){
   <section class="vod jvod"><small>Versículo del día</small><p>«${esc(vt)}»</p><div class="vr"><span class="vref">${esc(vr.r)} · RV 1909</span><span class="vact">${Tts.ok?'<button id="vsp" type="button" aria-label="Escuchar el versículo">🔊</button>':""}<button id="vsh" type="button" aria-label="Compartir versículo como imagen">Compartir</button></span></div></section>
   <p class="hlp"><button type="button" id="hlp" class="lnk">❓ Cómo jugar</button></p>`,"home");
   $("#mnu").onclick=drawer;$("#pers").onclick=()=>{Snd.play("click");settings("ap")};$("#jme").onclick=()=>{Snd.play("click");stats()};
-  $("#jmis").onclick=()=>{Snd.play("click");jMissions()};$("#jwhc").onclick=()=>{Snd.play("click");jWheels(jSpinsOf("d")?"d":J_WSEL)};$("#jrp").onclick=()=>{Snd.play("click");jCover(rec.id)};
+  $("#jmis").onclick=()=>{Snd.play("click");jMissions()};$("#jhis").onclick=()=>{Snd.play("click");jHistoria()};$("#jwhc").onclick=()=>{Snd.play("click");jWheels(jSpinsOf("d")?"d":J_WSEL)};$("#jrp").onclick=()=>{Snd.play("click");jCover(rec.id)};
   jRunBind();
   if($("#jcont"))$("#jcont").onclick=()=>{Snd.play("click");cont.g==="torre"?jTower():jCover(cont.g)};
   $("#allg").onclick=()=>{Snd.play("click");modos()};if($("#allmed"))$("#allmed").onclick=()=>{Snd.play("click");stats()};
@@ -486,18 +495,21 @@ function jResult(o){
   $("#hm").onclick=goHome}
 
 /* el motor de siempre terminó una partida: se suman nivel, monedas y misiones, y se muestran en su pantalla */
-const J_MODEG={"0":"saber","1":"saber","2":"saber",who:"quien",cloze:"completa",tf:"vf",tower:"torre",surv:"superv"};
+const J_MODEG={"0":"saber","1":"saber","2":"saber",who:"quien",cloze:"completa",tf:"vf",tower:"torre",surv:"superv",hist:"historia"};
 function tb2End(g,x){
   try{
     jProg();const n=g.mode==="rush"||g.mode==="surv"?g.res.length:g.n,id=g.czr?"completa":J_MODEG[g.mode]||g.mode,secs=g.t0?(Date.now()-g.t0)/1000:0;
     let extra="",tw=null;
     if(g.mode==="tower")tw=jTowerEnd(g);
+    let hs=null;if(g.mode==="hist")hs=jHisEnd(g);
     if(g.mode==="surv")extra+=jSurvEnd(g);
     const a=jAward({g:id,score:g.pts,ok:g.ok,bad:n-g.ok,secs,best:g.best,stars:x.stars,noPts:1,noGames:1,bestRun:g.mode==="surv"?g.ok:0});
     const box=$(".res");if(!box)return;
-    box.insertAdjacentHTML("beforeend",`${tw?tw.html:""}${extra}<div class="card jsum jsm"><div><span>⏱️ Tiempo</span><b>${jFmt(secs)}</b></div><div><span>❌ Incorrectas</span><b>${n-g.ok}</b></div></div>${jRewards(a)}`);
+    box.insertAdjacentHTML("beforeend",`${tw?tw.html:""}${hs?hs.html:""}${extra}<div class="card jsum jsm"><div><span>⏱️ Tiempo</span><b>${jFmt(secs)}</b></div><div><span>❌ Incorrectas</span><b>${n-g.ok}</b></div></div>${jRewards(a)}`);
     if(tw){const ag=$("#again");if(ag){ag.textContent=tw.next?"Subir al piso "+tw.next:"Reintentar el piso";ag.onclick=()=>jFloor(tw.next||g.tw)}
       const b=document.createElement("button");b.className="btn ghost";b.textContent="🏰 Ver la torre";b.onclick=()=>jTower();$("#hm").before(b)}
+    if(hs){const ag=$("#again"),n=hs.next;if(ag){ag.textContent=!n?"📖 Ver el camino":n.c===g.hs.c&&n.s===g.hs.s?"Reintentar la etapa":n.c!==g.hs.c?"Siguiente capítulo":"Siguiente etapa";ag.onclick=()=>n?jHisPlay(n.c,n.s):jHistoria()}
+      const b=document.createElement("button");b.className="btn ghost";b.textContent="📖 Ver el camino";b.onclick=()=>jHistoria();$("#hm").before(b)}
   }catch(e){console.error(e)}}
 /* «jugar de nuevo» de los modos nuevos que usan el motor de siempre */
 function tb2Again(m,g){
@@ -528,6 +540,8 @@ function jProfileHTML(){
   return`<section class="card jpf"><button type="button" class="${avCls(D.pic)} jpa" id="jpav" style="--avc:${avc(me)}" aria-label="Cambiar mi foto">${avIn(me,D.pic)}</button>
     <div class="jpn"><b>${esc(me)}</b><small>${rk.e} ${rk.n}</small><small>Nivel <b>${L.n}</b> · ${L.cur.toLocaleString("es")} / ${L.need.toLocaleString("es")} XP</small><span class="jxp"><i style="width:${L.pct}%"></i></span></div></section>
   <div class="stats3"><div class="st3"><b>${jArt("coin")} ${D.coins.toLocaleString("es")}</b><span>Monedas</span></div><div class="st3"><b>🏅 ${got}</b><span>Insignias</span></div><div class="st3"><b>${acc}%</b><span>Precisión</span></div></div>
+  <button type="button" class="btn gold jpvit" id="jpvit">🏆 Vitrina de trofeos <small>${got} medallas</small></button>
+  <button type="button" class="btn ghost jpvit" id="jprk">📊 Ranking semanal con amigos <small>${jWkPts().toLocaleString("es")} XP esta semana</small></button>
   <div class="two jpbt"><button type="button" class="btn ghost sm" id="jpinv">🎒 Inventario</button><button type="button" class="btn ghost sm" id="jpwh">🎡 Ruletas</button></div>
   <h2 class="h2">Récords</h2><div class="card jrecs">${J_G.map(g=>`<div><span class="jri" style="--gc:${g.c}">${jArt(g.art)}</span><span>${g.t}</span><b>${D.rec[g.id]?D.rec[g.id].toLocaleString("es"):"—"}</b></div>`).join("")}</div>
   ${fav.length?`<h2 class="h2">Juegos favoritos</h2><div class="jmore">${fav.map(g=>`<button type="button" class="jch" data-fg="${g.id}" style="--tc:${g.c}"><span class="qi jqa">${jArt(g.art)}</span><span>${g.t}</span></button>`).join("")}</div>`:""}
@@ -565,12 +579,11 @@ function jTower(){
   view(`${jBack(g.t)}
   <section class="jtw" style="--gc:${g.c};--gc2:${g.c2}">${jScene("#3a6fb0","#0b1a45",520)}
     <div class="jtws"><div><b>⭐ ${stars}/30</b><small>Estrellas</small></div><div><b>${jArt("coin")} ${D.coins}</b><small>Monedas</small></div><div><b>🏅 ${["jtw5","jtw10"].filter(k=>D.medals[k]).length}</b><small>Insignias</small></div></div>
-    <div class="jtw3d" id="jtw3d" hidden></div><ol class="jtwl" reversed>${fl.join("")}</ol></section>
+    <ol class="jtwl" reversed>${fl.join("")}</ol></section>
   <section class="card jhow"><h2>Cómo se sube</h2><ul>${g.how.map(h=>`<li>${h}</li>`).join("")}</ul></section>
   ${top<10?`<button type="button" class="btn gold jgo" id="jgo">${top?"Subir al piso "+(top+1):"Empezar en el piso 1"} ${ico("play")}</button>`:'<p class="msg">🗼 ¡Conquistaste la torre! Puedes volver a jugar cualquier piso para mejorar tus estrellas.</p>'}`,"tower");
   jBindBack(()=>{if(history.state&&history.state.tb)history.back();else goHome()});
   $$(".jfl button").forEach(b=>b.onclick=()=>{Snd.play("click");jFloor(+b.dataset.f)});
-  {const h=$("#jtw3d");h.hidden=false;if(j3dTower(h,top,f=>{Snd.play("click");jFloor(f)}))$(".jtwl").classList.add("j3d-oculto");else h.hidden=true}
   if($("#jgo"))$("#jgo").onclick=()=>{Snd.play("click");jFloor(top+1)}}
 function jFloor(f){
   f=Math.max(1,Math.min(10,f|0));if(f>D.tower+1)f=D.tower+1;const F=J_FL(f);
@@ -606,19 +619,17 @@ function jOrd(lv){
   const rounds=picks.map(s=>{let ix=[...s.ev.keys()];ix=shuffle(ix).slice(0,k).sort((a,b)=>a-b);const ev=ix.map(i=>s.ev[i]);let sh;do sh=shuffle(ev.map((_,i)=>i));while(sh.every((v,i)=>v===i));return{s,ev,sh}});
   J_O={lv,k,rounds,i:0,pts:0,ok:0,bad:0,best:0,run:0,perf:0,t0:Date.now(),pause:0};pushView();jOrdRound()}
 function jOrdRound(){
-  const O=J_O,R=O.rounds[O.i];R.pl=[];R.t0=Date.now();
+  const O=J_O,R=O.rounds[O.i];R.pl=[];R.t0=Date.now();jRunSave("ordena");
   const paint=()=>{
     const done=R.pl.length===O.k;
     $("#oslots").innerHTML=R.ev.map((_,j)=>{const e=R.pl[j];return`<li class="oslot${e!==undefined?" fill":""}"><span class="onum">${j+1}</span>${e!==undefined?`<button type="button" class="ocard" data-back="${j}"><span>${esc(R.ev[e].t)}</span></button>`:'<span class="oempty">Toca una tarjeta</span>'}</li>`}).join("");
     $("#opool").innerHTML=R.sh.map(e=>R.pl.includes(e)?"":`<button type="button" class="ocard" data-e="${e}"><span>${esc(R.ev[e].t)}</span></button>`).join("");
     $("#ochk").disabled=!done;
     $$("#opool [data-e]").forEach(b=>b.onclick=()=>{R.pl.push(+b.dataset.e);Snd.play("click");paint()});
-    $$("#oslots [data-back]").forEach(b=>b.onclick=()=>{R.pl.splice(+b.dataset.back,1);Snd.play("click");paint()});
-    /* en 3D la línea del tiempo se ve como fichas; tocar una ficha llena la saca */
-    const h=$("#jo3d");if(h){h.hidden=false;if(j3dOrd(h,R,O.k,j=>{R.pl.splice(j,1);Snd.play("click");paint()}))$("#oslots").classList.add("j3d-oculto");else h.hidden=true}};
+    $$("#oslots [data-back]").forEach(b=>b.onclick=()=>{R.pl.splice(+b.dataset.back,1);Snd.play("click");paint()});};
   view(`<div class="gtop"><button class="ibtn" id="ex" aria-label="Pausa">${ico("close")}</button><div class="dots" role="img" aria-label="Historia ${O.i+1} de 3">${O.rounds.map((_,j)=>`<i class="${j<O.i?"ok":j===O.i?"cur":""}"></i>`).join("")}</div><div class="sc" id="sc">⭐ ${O.pts}</div></div>
   <section class="jord" style="--gc:#e0732f;--gc2:#6b2a08"><small>Historia ${O.i+1} de 3 · ${esc(R.s.r)}</small><h2>${esc(R.s.t)}</h2><p>Pon los acontecimientos en orden: del primero al último.</p></section>
-  <div class="jo3d" id="jo3d" hidden></div><ol class="oslots" id="oslots" aria-label="Orden"></ol><div class="opool" id="opool" role="group" aria-label="Tarjetas para ubicar"></div>
+  <ol class="oslots" id="oslots" aria-label="Orden"></ol><div class="opool" id="opool" role="group" aria-label="Tarjetas para ubicar"></div>
   <div class="two"><button class="btn ghost" id="oclr">Empezar de nuevo</button><button class="btn gold" id="ochk" disabled>Comprobar</button></div>`,"play");
   $("#ex").onclick=()=>jPause(()=>jOrdRound(),"ordena");
   $("#oclr").onclick=()=>{R.pl=[];paint()};
@@ -630,7 +641,7 @@ function jOrdCheck(){
   O.pts+=gain;O.ok+=good;O.bad+=O.k-good;if(perf)O.perf++;
   $$("#oslots .oslot").forEach((li,j)=>{li.classList.add(R.pl[j]===j?"ok":"bad");const b=$("button",li);if(b)b.disabled=true});
   $$("#opool button,#oclr,#ochk").forEach(b=>b.disabled=true);
-  Snd.play(perf?"win":good?"ok":"bad");vib(perf?40:[60,40,60]);if(perf)burstAt($("#oslots"));j3dOrdMark(R);
+  Snd.play(perf?"win":good?"ok":"bad");vib(perf?40:[60,40,60]);if(perf)burstAt($("#oslots"));
   const last=O.i+1>=O.rounds.length;
   showSheet({good:perf,title:perf?`¡Orden perfecto! <b>+${gain}</b>`:`${good} de ${O.k} en su lugar <b>+${gain}</b>`,
     note:`<b>El orden correcto:</b><ol class="olist">${R.ev.map(e=>`<li>${esc(e.t)} <small>${esc(e.r)}</small></li>`).join("")}</ol>`,auto:false,
@@ -649,14 +660,14 @@ function jBat(lv){
   D.bsn=[...seen.filter(x=>!picks.some(p=>p.id===x)),...picks.map(p=>p.id)].slice(-8);sv();
   J_B={lv,tl:[15,10,6][lv],bs:picks.map(b=>({b,qs:shuffle(b.qs).slice(0,4),w:0})),i:0,j:0,pts:0,ok:0,bad:0,best:0,run:0,win:0,t0:Date.now()};pushView();jBatIntro()}
 function jBatIntro(){
-  const B=J_B,R=B.bs[B.i],b=R.b;
+  jRunSave("batalla");const B=J_B,R=B.bs[B.i],b=R.b;
   view(`<div class="jvs" style="--ca:${b.ca};--cb:${b.cb}">${jScene("#3b1a4a","#12061c",300)}<p class="jvsr">Batalla ${B.i+1} de 3</p>
   <div class="jvsp"><div class="jvc a"><span class="jsh">${esc(b.a[0])}</span><b>${esc(b.a)}</b></div><span class="jvx">VS</span><div class="jvc b"><span class="jsh">${esc(b.b[0])}</span><b>${esc(b.b)}</b></div></div>
   <p class="jvsn">No es una pelea: es saber a cuál de los dos se refiere cada dato.</p></div>
   <button class="btn gold" id="jbgo">¡Que empiece! ${ico("play")}</button><button class="btn ghost" id="ex">Pausa</button>`,"play");
   Snd.play("click");$("#jbgo").onclick=()=>{B.j=0;jBatQ()};$("#ex").onclick=()=>jPause(jBatIntro,"batalla")}
 function jBatQ(){
-  const B=J_B,R=B.bs[B.i],b=R.b,q=R.qs[B.j];
+  jRunSave("batalla",1);const B=J_B,R=B.bs[B.i],b=R.b,q=R.qs[B.j];
   view(`<div class="gtop"><button class="ibtn" id="ex" aria-label="Pausa">${ico("close")}</button><div class="dots" role="img" aria-label="Pregunta ${B.j+1} de 4">${R.qs.map((_,k)=>`<i class="${k<B.j?(R.r&&R.r[k]?"ok":"bad"):k===B.j?"cur":""}"></i>`).join("")}</div><div class="sc" id="sc">⭐ ${B.pts}</div></div>
   <div class="jbh" style="--ca:${b.ca};--cb:${b.cb}"><span class="jsh sm a">${esc(b.a[0])}</span><b>${esc(b.a)}</b><span class="jvx sm">VS</span><b>${esc(b.b)}</b><span class="jsh sm b">${esc(b.b[0])}</span></div>
   <div class="qcard jbq"><div class="qhead"><div><span class="qn">Batalla ${B.i+1} · pregunta ${B.j+1} de 4</span>¿De quién se habla?</div><div class="ring" id="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="tr" cx="20" cy="20" r="16"/><circle class="pg" id="pg" cx="20" cy="20" r="16"/></svg><b id="rn">${B.tl}</b></div></div><p class="q">${esc(q.q)}</p></div>
@@ -669,6 +680,7 @@ function jBatPick(w){
   const good=w===q.w,tb=Math.round(Math.min(1,Tm.left/B.tl)*50);R.r=R.r||[];R.r[B.j]=good;
   $$(".jbo .opt").forEach(o=>{o.disabled=true;if(o.dataset.w===q.w)o.classList.add("ok");else if(o.dataset.w===w)o.classList.add("bad")});
   let gain=0;if(good){B.run++;B.best=Math.max(B.best,B.run);gain=100+tb+Math.min(5,B.run-1)*10;B.pts+=gain;B.ok++;R.w++;Snd.play("ok");vib(30);burstAt($(".opt.ok"))}else{B.run=0;B.bad++;Snd.play("bad");vib([60,40,60])}
+  jRunSave("batalla",1); /* ya respondida: si se cierra ahora, al volver solo se avanza */
   const name=q.w==="A"?b.a:b.b,vi=verseInfo({r:q.r}),lastQ=B.j+1>=R.qs.length,last=lastQ&&B.i+1>=B.bs.length;
   showSheet({good,title:good?`¡Correcto! <b>+${gain}</b>`:w?"Era "+esc(name):"¡Se acabó el tiempo!",
     note:`<b>${esc(name)}</b> · ${esc(q.r)}${vi.text?`<i class="jvt">«${esc(vi.text)}» <small>(RV 1909)</small></i>`:""}`,auto:false,
@@ -690,7 +702,7 @@ function jDet(lv){
   D.dsn=[...seen.filter(x=>!cs.some(c=>c.id===x)),...cs.map(c=>c.id)].slice(-12);sv();
   J_D={lv,cs:cs.map(c=>({c,o:shuffle([c.a,...c.d])})),i:0,n:lv===0?2:1,pts:0,ok:0,bad:0,best:0,run:0,t0:Date.now()};pushView();jDetCase()}
 function jDetCase(){
-  const Dd=J_D,C=Dd.cs[Dd.i],c=C.c,n=Dd.n,timed=Dd.lv===2;
+  jRunSave("detective",1);const Dd=J_D,C=Dd.cs[Dd.i],c=C.c,n=Dd.n,timed=Dd.lv===2;
   view(`<div class="gtop"><button class="ibtn" id="ex" aria-label="Pausa">${ico("close")}</button><div class="dots" role="img" aria-label="Caso ${Dd.i+1} de 5">${Dd.cs.map((_,k)=>`<i class="${k<Dd.i?(Dd.cs[k].r?"ok":"bad"):k===Dd.i?"cur":""}"></i>`).join("")}</div>${timed?`<div class="ring" id="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="tr" cx="20" cy="20" r="16"/><circle class="pg" id="pg" cx="20" cy="20" r="16"/></svg><b id="rn">60</b></div>`:`<div class="sc" id="sc">⭐ ${Dd.pts}</div>`}</div>
   <section class="jdet"><div class="jdh"><span class="jdk">${c.k==="Lugar"?"📍":c.k==="Acontecimiento"?"⚡":"👤"} ${c.k}</span><span>Caso ${Dd.i+1} de 5 · vale ${J_DP[n-1]} pts</span></div>
   <p class="jdi">${esc(c.intro)}</p><ol class="jdc">${c.cl.slice(0,n).map((x,k)=>`<li class="${k===n-1?"new":""}"><span>Pista ${k+1}</span>${esc(x.t)}</li>`).join("")}</ol>
@@ -705,6 +717,7 @@ function jDetPick(i){
   const good=i>=0&&C.o[i]===c.a,gain=good?J_DP[Dd.n-1]*(Dd.lv===2?1.5:1):0;C.r=good;
   $$(".opts .opt").forEach((o,x)=>{o.disabled=true;if(C.o[x]===c.a)o.classList.add("ok");else if(x===i)o.classList.add("bad");else o.classList.add("dim")});
   if(good){Dd.pts+=gain;Dd.ok++;Dd.run++;Dd.best=Math.max(Dd.best,Dd.run);Snd.play("ok");vib(30);burstAt($(".opt.ok"))}else{Dd.bad++;Dd.run=0;Snd.play("bad");vib([60,40,60])}
+  jRunSave("detective",1);
   const last=Dd.i+1>=Dd.cs.length;
   showSheet({good,title:good?`¡Caso resuelto! <b>+${gain}</b>`:i<0?"Se acabó el tiempo":"Caso sin resolver",
     note:`Era <b>${esc(c.a)}</b>. Todas las pistas:<ol class="olist">${c.cl.map(x=>`<li>${esc(x.t)} <small>${esc(x.r)}</small></li>`).join("")}</ol>`,auto:false,
@@ -722,26 +735,24 @@ function jMem(lv,cat){
   const cards=shuffle(pairs.flatMap(p=>[{p,s:"a"},{p,s:"b"}])).map((c,i)=>({...c,i,up:0,ok:0}));
   J_M={lv,cat,np:pairs.length,cards,open:[],mv:0,found:0,run:0,best:0,bad:0,t0:Date.now(),lock:0,peek:0};pushView();jMemPaint()}
 function jMemPaint(){
-  const M=J_M,cols=M.cards.length<=12?3:4,catN={p:"Personajes y hechos",l:"Libros y autores",g:"Lugares y hechos",v:"Versículos y citas",mix:"Mezcla"}[M.cat];
+  jRunSave("memoria");const M=J_M,cols=M.cards.length<=12?3:4,catN={p:"Personajes y hechos",l:"Libros y autores",g:"Lugares y hechos",v:"Versículos y citas",mix:"Mezcla"}[M.cat];
   view(`<div class="gtop"><button class="ibtn" id="ex" aria-label="Pausa">${ico("close")}</button><div class="ttl">Memoria · ${catN}</div><div class="sc" id="sc">🔁 <span id="jmv">${M.mv}</span></div></div>
   <p class="sub jmh">Une cada tarjeta <b class="ta">dorada</b> con su pareja <b class="tb">azul</b>. Parejas: <b id="jmf">${M.found}</b> de ${M.np}</p>
-  <div class="jm3d" id="jm3d" hidden></div><div class="jmg" style="--cols:${cols}" role="grid" aria-label="Tarjetas">${M.cards.map(c=>`<button type="button" class="jmc s${c.s}${c.up||c.ok?" up":""}${c.ok?" ok":""}" data-c="${c.i}" aria-label="${c.up||c.ok?esc(c.s==="a"?c.p.a:c.p.b):"Tarjeta boca abajo"}"><span class="jmb" aria-hidden="true">✝</span><span class="jmf2">${esc(c.s==="a"?c.p.a:c.p.b)}${c.s==="b"&&c.p.t?'<small>según la tradición</small>':""}</span></button>`).join("")}</div>
+  <div class="jmg" style="--cols:${cols}" role="grid" aria-label="Tarjetas">${M.cards.map(c=>`<button type="button" class="jmc s${c.s}${c.up||c.ok?" up":""}${c.ok?" ok":""}" data-c="${c.i}" aria-label="${c.up||c.ok?esc(c.s==="a"?c.p.a:c.p.b):"Tarjeta boca abajo"}"><span class="jmb" aria-hidden="true">✝</span><span class="jmf2">${esc(c.s==="a"?c.p.a:c.p.b)}${c.s==="b"&&c.p.t?'<small>según la tradición</small>':""}</span></button>`).join("")}</div>
   <button type="button" class="btn ghost sm" id="jpk" ${M.peek||D.coins<20?"disabled":""}>👀 Mirar todas 2 segundos (20 monedas)</button>`,"play");
   $("#ex").onclick=()=>jPause(jMemPaint,"memoria");
   $$(".jmc").forEach(b=>b.onclick=()=>jMemFlip(+b.dataset.c));
-  {const h=$("#jm3d");h.hidden=false; /* visible antes de medir el lienzo */
-   if(j3dMem(h))$(".jmg").classList.add("j3d-oculto");else h.hidden=true}
-  $("#jpk").onclick=()=>{if(M.peek||D.coins<20)return;M.peek=1;D.coins-=20;sv();M.lock=1;$$(".jmc").forEach(b=>b.classList.add("up"));j3dMemSync(true);setTimeout(()=>{M.lock=0;M.cards.forEach(c=>c.up=0);jMemPaint()},2000)}}
+  $("#jpk").onclick=()=>{if(M.peek||D.coins<20)return;M.peek=1;D.coins-=20;sv();M.lock=1;$$(".jmc").forEach(b=>b.classList.add("up"));setTimeout(()=>{M.lock=0;M.cards.forEach(c=>c.up=0);jMemPaint()},2000)}}
 function jMemFlip(i){
   const M=J_M,c=M.cards[i];if(M.lock||c.up||c.ok)return;c.up=1;M.open.push(c);Snd.play("click");
-  const el=$(`.jmc[data-c="${i}"]`);if(el){el.classList.add("up");el.setAttribute("aria-label",c.s==="a"?c.p.a:c.p.b)}j3dMemSync();
+  const el=$(`.jmc[data-c="${i}"]`);if(el){el.classList.add("up");el.setAttribute("aria-label",c.s==="a"?c.p.a:c.p.b)}
   if(M.open.length<2)return;M.mv++;$("#jmv").textContent=M.mv;
   const[x,y]=M.open;M.open=[];
   if(x.p===y.p){x.ok=y.ok=1;M.found++;M.run++;M.best=Math.max(M.best,M.run);$("#jmf").textContent=M.found;
     [x,y].forEach(k=>{const e=$(`.jmc[data-c="${k.i}"]`);if(e)e.classList.add("ok")});Snd.play("ok");vib(30);burstAt($(`.jmc[data-c="${y.i}"]`),10);
-    toast(`${x.p.a} → ${x.p.b} · ${x.p.r}`,{ms:2200});j3dMemSync();
+    toast(`${x.p.a} → ${x.p.b} · ${x.p.r}`,{ms:2200});jRunSave("memoria");
     if(M.found===M.np)setTimeout(jMemEnd,700)}
-  else{M.run=0;M.bad++;M.lock=1;Snd.play("bad");setTimeout(()=>{x.up=y.up=0;[x,y].forEach(k=>{const e=$(`.jmc[data-c="${k.i}"]`);if(e){e.classList.remove("up");e.setAttribute("aria-label","Tarjeta boca abajo")}});M.lock=0;j3dMemSync()},900)}}
+  else{M.run=0;M.bad++;M.lock=1;Snd.play("bad");setTimeout(()=>{x.up=y.up=0;[x,y].forEach(k=>{const e=$(`.jmc[data-c="${k.i}"]`);if(e){e.classList.remove("up");e.setAttribute("aria-label","Tarjeta boca abajo")}});M.lock=0},900)}}
 function jMemEnd(){
   const M=J_M,secs=(Date.now()-M.t0)/1000,st=M.mv<=M.np*1.5?3:M.mv<=M.np*2.2?2:1,score=Math.max(100,M.np*120-Math.max(0,M.mv-M.np)*15-Math.round(secs)+M.lv*150);
   if(M.lv===2)D.memD=(D.memD||0)+1;
@@ -880,9 +891,7 @@ function jWheels(id){
   ${ch}${btn}
   <section class="card jwr"><p>${w.rule}</p><button type="button" class="lnk" id="jodd">📊 Ver probabilidades</button></section>
   <div class="jwi"><span>🎟️ ${I.sp.t} tesoros</span><span>⚔️ ${I.sp.c} desafíos</span><span>🌟 ${I.sp.l} legendarios</span>${jCoins()}</div>
-  <p class="sub" style="text-align:center">Partidas para el próximo giro de tesoros: <b>${D.gpr%3} / 3</b></p>
-  ${window.Trivia3D&&j3dWebGL()?`<button type="button" class="j3dt" id="j3dt" aria-pressed="${j3dOk()}">🧊 Vista 3D: <b>${j3dOk()?"activada":"desactivada"}</b></button>`:""}`,"wheels");
-  if($("#j3dt"))$("#j3dt").onclick=()=>{j3dSetPref(!j3dOk());Snd.play("click");jWheels()};
+  <p class="sub" style="text-align:center">Partidas para el próximo giro de tesoros: <b>${D.gpr%3} / 3</b></p>`,"wheels");
   jBindBack(()=>{if(J_SPINNING)return;if(history.state&&history.state.tb)history.back();else goHome()});
   $$("[data-w]").forEach(b=>b.onclick=()=>{if(J_SPINNING)return;Snd.play("click");jWheels(b.dataset.w)});
   $("#jinv").onclick=()=>{if(!J_SPINNING)jInventory()};$("#jodd").onclick=()=>jOdds(w);
@@ -895,23 +904,37 @@ function jOdds(w){
   modal(`<h3>📊 Probabilidades · ${w.t}</h3><table class="jodds">${w.segs.map(s=>`<tr><td>${s.e} ${esc(s.k==="chal"?s.v.t:s.k==="myst"?"Premio misterioso":s.k==="bdg"?"Insignia legendaria (si ya tienes las 4: 300 monedas)":jPrizeTxt(s))}</td><td>${(100*s.w/tot).toFixed(1).replace(".0","")} %</td></tr>`).join("")}</table>
     ${w.segs.some(s=>s.k==="myst")?'<p class="note">El premio misterioso es: cofre de oro 30 %, 150 monedas 25 %, comodines 20 %, monedas ×2 15 % o giro legendario 10 %.</p>':""}<p class="note">El resultado se decide al tocar GIRAR, con un sorteo aleatorio del celular, y queda guardado antes de que la rueda se mueva.</p>`,[{t:"Entendido",cls:"gold"}])}
 /* descuenta el giro, sortea y guarda el premio. Devuelve {idx,got,meds} o null. No anima nada. */
-function jSpinCore(w){
-  if(J_SPINNING||jWhLocked(w))return null;const I=jInv(),t=todayS();
+/* sd: fecha del servidor (giro diario y desafío gratis); noFree: sin internet, solo se puede usar un giro guardado */
+function jSpinCore(w,sd,noFree){
+  if(J_SPINNING||jWhLocked(w))return null;const I=jInv(),t=sd||todayS();
   /* 1) se descuenta el giro */
-  if(w.id==="d"){if(D.rd===t)return null;D.rd=t}
-  else if(w.id==="c"){if(D.chal)return null;if(D.rcd!==t)D.rcd=t;else if(I.sp.c>0)I.sp.c--;else return null}
+  if(w.id==="d"){if(!sd||D.rd===t)return null;D.rd=t}
+  else if(w.id==="c"){if(D.chal)return null;if(!noFree&&sd&&D.rcd!==t)D.rcd=t;else if(I.sp.c>0)I.sp.c--;else return null}
   else{if(I.sp[w.id]<1)return null;I.sp[w.id]--}
   /* 2) se sortea y se guarda el premio */
   let idx=jPickW(w.segs),seg=Object.assign({},w.segs[idx]);
   if(seg.k==="chal")seg.v=Object.assign({},seg.v,{rc:150+jRi(0,3)*25,rx:200+jRi(0,4)*25});
   const got=jGive(seg,w.id);D.rsp[w.id]=(D.rsp[w.id]||0)+1;const meds=checkMedals();sv();
   return{idx,got,meds}}
-function jDoSpin(w){
-  /* en 3D: se abre la rueda 3D y el sorteo ocurre al tocar «Girar» dentro de ella */
-  if(j3dOk()&&!J_SPINNING&&!jWhLocked(w)&&jSpinsOf(w.id)>0){let r=null;
-    if(abrirRuleta3D(w.segs,{titulo:w.t,cat:w.t,onGirar:()=>{r=jSpinCore(w);if(!r)return null;J_SPINNING=1;return r.idx},
-      alTerminar:()=>setTimeout(()=>{J_SPINNING=0;cerrarRuleta3D();jWheels();jSpinShow(w,r)},REDUCED?150:900),alCerrar:()=>{}}))return}
-  const r=jSpinCore(w);if(!r)return;
+/* La fecha del giro diario la da Firebase, no el reloj del teléfono: cambiar la fecha del celular no regala giros. */
+let J_SVWAIT=0;
+async function jServerNow(){
+  if(navigator.onLine===false)return null;
+  try{await FBA.ready();const id=(FBA.uid||("x"+(D.fid||Math.floor(Math.random()*1e9))))+"-hora",u=fbq(FBURL+"/rooms/trivia-hora/"+id+".json");
+    const r=await Promise.race([fetch(u,{method:"PUT",body:JSON.stringify({t:{".sv":"timestamp"}})}),new Promise((_,no)=>setTimeout(()=>no(new Error("lento")),8000))]);
+    if(!r.ok)return null;const j=await r.json().catch(()=>null);fetch(u,{method:"DELETE"}).catch(()=>{}); /* no queda nada guardado */
+    return j&&typeof j.t==="number"?j.t:null}catch(e){return null}}
+async function jDoSpin(w){
+  if(J_SPINNING||J_SVWAIT||jWhLocked(w))return;
+  let sd=null,noFree=0;
+  if(w.id==="d"||(w.id==="c"&&D.rcd!==todayS()&&!D.chal)){
+    J_SVWAIT=1;const b=$("#jspin");if(b){b.disabled=true;b.innerHTML="Comprobando la fecha…"}
+    const t=await jServerNow();J_SVWAIT=0;
+    if(t)sd=day(new Date(t));
+    else if(w.id==="c"&&jInv().sp.c>0)noFree=1;
+    else{modal(`<h3>📶 Necesitas internet</h3><p>El giro gratis del día se comprueba con la fecha de internet, así nadie consigue giros extra cambiando la fecha del celular. Conéctate y vuelve a intentarlo.</p>`,[{t:"Entendido",cls:"gold",fn:()=>jWheels()}]);return}
+    if(w.id==="d"&&D.rd===sd){toast("Ya usaste el giro gratis de hoy. ¡Vuelve mañana!");jWheels();return}}
+  const r=jSpinCore(w,sd,noFree);if(!r){jWheels();return}
   /* 3) recién ahora gira */
   J_SPINNING=1;$$(".jspin,.jwt,#jbk,#jinv").forEach(b=>b.disabled=true);Snd.play("click");vib(20);
   jSpinTo(w.segs.length,r.idx,()=>{J_SPINNING=0;Snd.play("win");vib([40,30,80]);jParticles();jSpinShow(w,r)})}
@@ -956,14 +979,13 @@ function jExtraQ(){
   const I=jInv();if(I.qx<1)return;
   let q=QS.find(x=>x.id===D.qxq);if(!q){q=shuffle(QS.filter(x=>x.l===2))[0];D.qxq=q.id;sv()}
   const o=shuffle([q.a,...q.d]);
-  view(`${jBack("Pregunta extra")}<div class="jq3d" id="jq3d" hidden></div><section class="jxq"><span class="jdk">❓ Pregunta extra · difícil</span><p class="qtx">${esc(q.q)}</p></section>
+  view(`${jBack("Pregunta extra")}<section class="jxq"><span class="jdk">❓ Pregunta extra · difícil</span><p class="qtx">${esc(q.q)}</p></section>
   <div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}"><span class="ltr">${"ABCD"[i]}</span><span>${esc(x)}</span></button>`).join("")}</div>`,"play");
   jBindBack(()=>jInventory());
-  {const h=$("#jq3d");h.hidden=false;if(!mostrarPregunta3D("Pregunta extra · difícil",0xf2b01e,h))h.hidden=true}
   $$(".opt").forEach(b=>b.onclick=()=>{
     const I=jInv();if(I.qx<1||D.qxq!==q.id)return;const good=o[+b.dataset.i]===q.a;I.qx--;D.qxq="";logAnswer(q,good);
     const xp=good?150:20,c=good?40:0;D.pts+=xp;D.coins+=c;D.phist.unshift({ts:Date.now(),w:"qx",t:good?"Pregunta extra acertada: 150 XP y 40 monedas":"Pregunta extra: 20 XP"});sv();
-    $$(".opt").forEach((e,k)=>{e.disabled=true;e.classList.add(o[k]===q.a?"ok":k===+b.dataset.i?"bad":"dim")});Snd.play(good?"ok":"bad");resolverPregunta3D(good);
+    $$(".opt").forEach((e,k)=>{e.disabled=true;e.classList.add(o[k]===q.a?"ok":k===+b.dataset.i?"bad":"dim")});Snd.play(good?"ok":"bad");
     showSheet({good,q,title:good?"¡Correcto! +150 XP y 40 monedas":"Esta vez no · +20 XP",btn:"Volver al inventario",btnCls:good?"green":"blue",next:jInventory})})}
 
 /* el desafío activo: se revisa al terminar cada partida */
@@ -1008,10 +1030,9 @@ function jTesMap(){
   view(`${jTop(`<b>🗺️ El tesoro escondido</b>`,`<span class="jpill">⛏️ ${T.sh}</span>`)}
   <section class="jtes"><p class="jtx">${T.last||"Toca un lugar del mapa para cavar. Antes de cavar respondes una pregunta: si aciertas, la pala entra."}</p>
   <div class="jtmap" style="--n:${N}">${Array.from({length:N*N},(_,i)=>{const d=T.dug[i];return`<button type="button" class="jtc${d?" dug "+d:""}" data-c="${i}" ${d?"disabled":""} aria-label="${d?"Ya cavaste aquí":"Cavar en la fila "+(Math.floor(i/N)+1)+", columna "+(i%N+1)}">${d==="gem"?"💎":d==="hot"?"🔥":d==="warm"?"🌡️":d==="cold"?"❄️":d==="tr"?"🧰":""}</button>`}).join("")}</div>
-  <div class="jt3d" id="jt3d" hidden></div><p class="jleg">🔥 al lado del tesoro · 🌡️ a 2 pasos · ❄️ lejos · 💎 gema (+60)</p></section>`,"play");
+  <p class="jleg">🔥 al lado del tesoro · 🌡️ a 2 pasos · ❄️ lejos · 💎 gema (+60)</p></section>`,"play");
   $("#ex").onclick=()=>jPause(jTesMap,"tesoro");
-  $$(".jtc:not(.dug)").forEach(b=>b.onclick=()=>{Snd.play("click");jTesAsk(+b.dataset.c)});
-  {const h=$("#jt3d");h.hidden=false;if(j3dTes(h,T,c=>{Snd.play("click");jTesAsk(c)}))$(".jtmap").classList.add("j3d-oculto");else h.hidden=true}}
+  $$(".jtc:not(.dug)").forEach(b=>b.onclick=()=>{Snd.play("click");jTesAsk(+b.dataset.c)});}
 function jTesAsk(c){
   const T=J_T,q=Object.assign({},jTake(T.qs,T.used)),N=T.N;jRunSave("tesoro",1);
   view(`${jTop(`<b>Cavando en ${String.fromCharCode(65+c%N)}${Math.floor(c/N)+1}</b>`,T.lv===2?jRing():`<span class="jpill">⛏️ ${T.sh}</span>`)}${jQHTML(q,"⛏️ Responde para cavar")}`,"play");
@@ -1022,7 +1043,7 @@ function jTesAsk(c){
       else if(T.gems.has(c)){T.dug[c]="gem";T.gem++;T.pts+=60;msg="💎 ¡Una gema! Y el tesoro está "+(dd===1?"justo al lado 🔥":dd===2?"a 2 pasos 🌡️":"lejos ❄️")}
       else{T.dug[c]=dd===1?"hot":dd===2?"warm":"cold";msg=dd===1?"🔥 ¡Caliente! El tesoro está al lado.":dd===2?"🌡️ Tibio: el tesoro está a 2 pasos.":"❄️ Frío: el tesoro está lejos."}}
     else{T.bad++;T.run=0;msg="La tierra está dura: perdiste una pala sin cavar."}
-    T.last=msg;const over=T.found||T.sh<=0;
+    T.last=msg;jRunSave("tesoro");const over=T.found||T.sh<=0; /* ya respondida: se guarda el resultado */
     showSheet({good,q,title:good?(T.found?"🧰 ¡Tesoro!":"¡La pala entró!"):"Respuesta incorrecta",note:esc(msg),btn:over?"Ver resultado":"Volver al mapa",btnCls:good?"green":"blue",next:()=>over?jTesEnd():jTesMap()})});
   if(T.lv===2)Tm.start(14,ringTick,()=>fin(-1))}
 function jTesEnd(){
@@ -1089,6 +1110,7 @@ function jViaAsk(st){
   const fin=jQBind(q,good=>{let m;
     if(good){V.ok++;V.run++;V.best=Math.max(V.best,V.run);const a=Math.min(st,J_VN-V.pos);V.pos+=a;V.pts+=a*100;m=`Avanzaste ${a} etapa${a>1?"s":""}.`}
     else{V.bad++;V.run=0;V.prov--;m="Perdiste una provisión 🍞 y te quedaste en el mismo lugar."}
+    jRunSave("viaje");
     const over=V.pos>=J_VN||V.prov<=0;
     showSheet({good,q,title:good?"¡Adelante!":"Camino cerrado",note:m,btn:over?"Ver resultado":"Seguir el viaje",btnCls:good?"green":"blue",next:()=>over?jViaEnd():jViaMap()})});
   if(V.lv===2)Tm.start(18,ringTick,()=>fin(-1))}
@@ -1103,7 +1125,7 @@ function jErr(lv){
   const qs=czPool(8).filter(q=>q.tk);if(qs.length<6){toast("No se pudo armar la partida, intenta de nuevo");return}
   J_ER={lv,qs:qs.slice(0,8),i:0,tries:lv===0?2:1,pts:0,ok:0,bad:0,run:0,best:0,t0:Date.now()};pushView();jErrQ()}
 function jErrQ(){
-  jRunSave("error",1);const R=J_ER,q=R.qs[R.i];R.ph=1;R.left=R.tries;R.ts=Date.now();
+  J_ER.ans=0;jRunSave("error",1);const R=J_ER,q=R.qs[R.i];R.ph=1;R.left=R.tries;R.ts=Date.now();
   const words=q.tk.map((t,k)=>k===q.wi?{w:t.pre+q.d[0]+t.post,bad:1}:{w:t.raw});
   view(`${jTop(`<b>🔍 Versículo ${R.i+1} de ${R.qs.length}</b>`,jRing())}
   <section class="jerr"><span class="jdk">📖 ${esc(q.r)}</span><p class="jtx">Toca la palabra que <b>no</b> dice el versículo.</p>
@@ -1125,7 +1147,7 @@ function jErrFix(i){
   jErrNext(true,`${good?"¡Perfecto!":"Encontraste el error, pero la palabra era otra."} <b>+${gain}</b>`,q)}
 function jErrFail(time){const R=J_ER,q=R.qs[R.i];if(R.ph===3)return;R.ph=3;Tm.stop();R.bad++;R.run=0;logAnswer(q,false);Snd.play("bad");
   $$(".jw").forEach(x=>{x.disabled=true;if(+x.dataset.k===q.wi)x.classList.add("found")});jErrNext(false,time?"Se acabó el tiempo":"No era esa",q)}
-function jErrNext(good,title,q){const R=J_ER,last=R.i+1>=R.qs.length;
+function jErrNext(good,title,q){const R=J_ER,last=R.i+1>=R.qs.length;R.ans=1;jRunSave("error");
   showSheet({good,title,note:`La palabra cambiada era «${esc(q.d[0])}»; el versículo dice «<b>${esc(q.a)}</b>».`,q,btn:last?"Ver resultado":"Siguiente versículo",btnCls:good?"green":"blue",next:()=>{R.i++;last?jErrEnd():jErrQ()}})}
 function jErrEnd(){const R=J_ER;
   jResult({g:"error",score:R.pts,ok:R.ok,bad:R.bad,secs:(Date.now()-R.t0)/1000,best:R.best,stars:jStarsOf(R.ok,8,6,4),msg:`Encontraste ${R.ok} de ${R.qs.length} errores.`,
@@ -1211,7 +1233,7 @@ function jPueAsk(i){
   const fin=jQBind(q,good=>{let m;
     if(good){P.run++;P.ok++;P.best=Math.max(P.best,P.run);const g=Math.round(d.v*(1+.25*(P.run-1)));P.bag+=g;m=`+${g} a la bolsa${P.run>1?" (racha ×"+(1+.25*(P.run-1))+")":""}.`}
     else{P.bad++;P.keys--;m=P.bag?`Perdiste la bolsa (${P.bag}) y una llave.`:"Perdiste una llave.";P.bag=0;P.run=0}
-    P.room++;const over=P.room>=P.rooms||P.keys<=0;
+    P.room++;jRunSave("puertas");const over=P.room>=P.rooms||P.keys<=0;
     showSheet({good,q,title:good?"¡Puerta superada!":"La puerta se cerró",note:m,btn:over?"Ver resultado":"Siguiente sala",btnCls:good?"green":"blue",next:()=>over?jPueEnd():jPueRoom()})});
   if(P.lv===2)Tm.start(16,ringTick,()=>fin(-1))}
 function jPueEnd(){const P=J_P;P.box+=P.bag;P.bag=0;
@@ -1240,7 +1262,7 @@ function jTorQ(){
   view(`${jTop(`<b>${M.sd?"⚡ Muerte súbita":"Pregunta "+(M.i+1)+" de 5"}</b>`,jRing())}<div class="jscb"><span>${J_TRI[R.me]} <b>${M.me}</b></span><span><b>${M.op}</b> ${J_TRI[M.opp]}</span></div>${jQHTML(q)}`,"play");
   $("#ex").onclick=jPauseQ;
   const fin=jQBind(q,good=>{if(good){M.me++;R.ok++;R.run++;R.best=Math.max(R.best,R.run);R.pts+=100}else{R.bad++;R.run=0}if(opGood)M.op++;M.i++;
-    const done=M.sd?M.me!==M.op:M.i>=5,tie=!M.sd&&M.i>=5&&M.me===M.op;if(tie)M.sd=1;
+    const done=M.sd?M.me!==M.op:M.i>=5,tie=!M.sd&&M.i>=5&&M.me===M.op;if(tie)M.sd=1;jRunSave("torneo");
     showSheet({good,q,title:(good?"¡Correcto!":"Incorrecto")+` · ${J_TRI[M.opp]} ${opGood?"acertó":"falló"}`,note:`Marcador: <b>${M.me} – ${M.op}</b>${tie?" · ¡muerte súbita!":""}`,auto:false,
       btn:done&&!tie?"Ver el resultado del partido":"Siguiente pregunta",btnCls:good?"green":"blue",next:()=>done&&!tie?jTorMatch():jTorQ()})});
   Tm.start([20,15,10][R.lv],ringTick,()=>fin(-1))}
@@ -1254,88 +1276,6 @@ function jTorEnd(champ){const R=J_R,reach=champ?3:R.rd-1;
   jResult({g:"torneo",score:R.pts,ok:R.ok,bad:R.bad,secs:(Date.now()-R.t0)/1000,best:R.best,win:champ?1:0,stars:champ?3:reach>=2?2:reach>=1?1:0,
     msg:champ?`¡${J_TRI[R.me]} es campeona del torneo!`:`${J_TRI[R.me]} quedó en ${J_RN[R.rd-1].toLowerCase()}.`,
     rows:`<div><span>🏆 Llegaste a</span><b>${champ?"Campeón":J_RN[R.rd-1]}</b></div>`,again:()=>jTor(R.lv)})}
-
-/* =====================================================================
-   VISTA 3D (juegos-3d.js + Three.js local). Una sola escena para toda la app.
-   Vuelve a 2D si: localStorage trivia_3d_lite === "1", no hay WebGL, el módulo no cargó,
-   o el modo liviano está activo y la persona no eligió 3D a mano (trivia_3d_lite === "0").
-   Solo dibuja: el sorteo, las respuestas y los puntajes siguen en el motor de siempre.
-   ===================================================================== */
-let J3S=null,J3GL=null,J3R=null,J3MEM=null;
-function j3dPref(){try{return localStorage.getItem("trivia_3d_lite")}catch(e){return null}}
-function j3dSetPref(on){try{localStorage.setItem("trivia_3d_lite",on?"0":"1")}catch(e){}}
-function j3dWebGL(){if(J3GL===null){try{const c=document.createElement("canvas");J3GL=!!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){J3GL=false}}return J3GL}
-function j3dOk(){const p=j3dPref();if(p==="1")return false;if(!window.Trivia3D||!j3dWebGL()||(J3S&&J3S.lost))return false;if(p!=="0"&&typeof LITE!=="undefined"&&LITE)return false;return true}
-function j3dScene(el){
-  if(!J3S){try{J3S=new window.Trivia3D.TriviaScene3D(el);J3S.onTick=()=>{if(!REDUCED)Snd.play("tick")};
-    J3S.onContextLost=()=>{cerrarRuleta3D();j3dRescue();toast("El 3D se apagó por falta de memoria; seguimos en 2D")}}catch(e){J3GL=false;J3S=null;return null}}
-  else J3S.attach(el);return J3S}
-/* los lienzos con id fijo viven en #j3d-banco; antes de cambiar de pantalla vuelven ahí */
-function j3dRescue(){
-  const b=document.getElementById("j3d-banco");if(!b)return;
-  ["pregunta-3d-canvas","tablero-3d-canvas"].forEach(id=>{const e=document.getElementById(id);if(e&&e.parentNode!==b)b.appendChild(e)});
-  if(J3S&&!J3R){J3S.pause();J3S.clearCard3D();J3S.clearBoard3D()}J3MEM=null}
-function j3dPlace(id,host){const e=document.getElementById(id);if(!e||!host)return null;host.appendChild(e);return e}
-
-/* ---------- ruleta 3D ---------- */
-function abrirRuleta3D(segs,o={}){
-  const m=document.getElementById("ruleta-3d-modal"),cv=document.getElementById("ruleta-3d-canvas");if(!m||!cv)return false;
-  m.hidden=false;document.documentElement.classList.add("j3d-on");
-  const S=j3dScene(cv);if(!S){m.hidden=true;document.documentElement.classList.remove("j3d-on");return false}
-  S.clearCard3D();S.clearBoard3D();S.createWheel3D(segs);
-  const cat=document.getElementById("ruleta-3d-categoria"),gi=document.getElementById("ruleta-3d-girar"),ce=document.getElementById("ruleta-3d-cerrar");
-  cat.textContent=o.cat||o.titulo||"Ruleta";gi.hidden=o.auto!=null;gi.disabled=false;ce.hidden=o.auto!=null;
-  J3R={o,busy:false};
-  const spin=idx=>{J3R.busy=true;gi.disabled=true;ce.disabled=true;
-    S.spinWheel(idx,segs.length,()=>{if(o.catDe)cat.textContent=o.catDe(idx);Snd.play("win");vib([40,30,80]);if(J3R)J3R.busy=false;ce.disabled=false;if(o.alTerminar)o.alTerminar(idx)})};
-  gi.onclick=()=>{if(J3R.busy)return;const idx=o.onGirar?o.onGirar():null;if(idx==null){gi.disabled=true;return}spin(idx)};
-  ce.onclick=()=>{if(!J3R||J3R.busy)return;cerrarRuleta3D();if(o.alCerrar)o.alCerrar()};
-  if(o.auto!=null)setTimeout(()=>spin(o.auto),250);
-  return true}
-function cerrarRuleta3D(){
-  const m=document.getElementById("ruleta-3d-modal");if(m)m.hidden=true;document.documentElement.classList.remove("j3d-on");
-  if(J3S){J3S.clearWheel3D();J3S.pause()}J3R=null}
-/* atrás de Android: cierra la ruleta 3D si está abierta (true) o deja que siga el «atrás» de siempre (false) */
-window.triviaOnBack=()=>{if(J3R){if(!J3R.busy&&!J3R.o.auto){cerrarRuleta3D();if(J3R&&J3R.o.alCerrar)J3R.o.alCerrar()}return true}return false};
-
-/* ---------- tarjeta de pregunta 3D ---------- */
-function mostrarPregunta3D(titulo,acento,host){
-  if(!j3dOk())return false;const e=j3dPlace("pregunta-3d-canvas",host);if(!e)return false;
-  const S=j3dScene(e);if(!S)return false;S.clearBoard3D();S.createQuestionCard3D(titulo,acento||0xf2b01e);S.flipCard3D(true);return true}
-function resolverPregunta3D(ok){if(J3S&&J3S.cardGroup)J3S.pulseFeedback(!!ok)}
-
-/* ---------- tablero 3D ---------- items: [{id,label,color}] · alElegir(índice) */
-function abrirTablero3D(items,modo,alElegir,host,opt){
-  if(!j3dOk())return false;const e=j3dPlace("tablero-3d-canvas",host);if(!e)return false;
-  const S=j3dScene(e);if(!S)return false;S.clearCard3D();S.createBoard3D(items,modo||"memory",opt||{});
-  e.onpointerup=ev=>{const t=S.pickBoardTile(ev.clientX,ev.clientY);if(t&&alElegir)alElegir(t.userData.index)};return true}
-
-/* Memoria bíblica en 3D: el motor de la memoria no cambia; esto refleja su estado en las fichas */
-function j3dMem(host){
-  const M=J_M;if(!M||!abrirTablero3D(M.cards.map(c=>({id:c.i,label:c.s==="a"?c.p.a:c.p.b,color:c.s==="a"?"#fff8e6":"#e8f0ff"})),"memory",i=>jMemFlip(M.cards[i].i),host))return false;
-  J3MEM=M;j3dMemSync();return true}
-function j3dMemSync(peek){
-  if(!J3S||!J3MEM||J3MEM!==J_M)return;
-  J3MEM.cards.forEach((c,k)=>J3S.setTileState3D(J3S.tileAt(k),{revealed:!!(peek||c.up),matched:!!c.ok}))}
-
-/* ---------- Ordena la historia en 3D: la línea del tiempo que vas armando ---------- */
-function j3dOrd(host,R,k,onBack){
-  const items=R.ev.map((_,j)=>{const e=R.pl[j];return e!==undefined?{label:R.ev[e].t,num:String(j+1),color:"#fff8e6"}:{label:"?",num:String(j+1),color:"#2a3a7a",ink:"#9fb2e8",edge:"#4b63b8"}});
-  const cols=host.clientWidth<480?(k<=4?2:3):k;
-  if(!abrirTablero3D(items,"grid",j=>{if(R.pl[j]!==undefined&&!R.done3)onBack(j)},host,{cols}))return false;return true}
-function j3dOrdMark(R){if(!J3S||!J3S.boardGroup)return;R.done3=1;R.ev.forEach((_,j)=>J3S.markTile3D(J3S.tileAt(j),R.pl[j]===j))}
-/* ---------- El tesoro escondido en 3D: el mapa de arena ---------- */
-function j3dTes(host,T,onDig){
-  const ic={gem:"💎",hot:"🔥",warm:"🌡️",cold:"❄️",tr:"🧰"};
-  const items=Array.from({length:T.N*T.N},(_,i)=>{const d=T.dug[i];return d?{label:ic[d]||"",color:d==="tr"?"#ffe08a":"#6b4a22",ped:0x3a2408,y:d==="tr"?0.3:-0.18,edge:"#3a2408"}:{label:"",color:"#e8cf8f",ped:0xb48a45,edge:"#9a7232"}});
-  return abrirTablero3D(items,"grid",i=>{if(!T.dug[i])onDig(i)},host,{cols:T.N,flat:1})}
-/* ---------- Torre del Conocimiento en 3D ---------- */
-function j3dTower(host,top,onFloor){
-  if(!j3dOk())return false;const e=j3dPlace("tablero-3d-canvas",host);if(!e)return false;const S=j3dScene(e);if(!S)return false;
-  S.clearCard3D();
-  S.createTower3D(Array.from({length:10},(_,i)=>{const f=i+1,F=J_FL(f),done=f<=top,open=f===top+1;
-    return{label:(F.boss?"👑 ":"")+"Piso "+f+(done?" "+"★".repeat(D.tw[f]||0):""),color:done?"#b8860b":open?"#2f6fe0":"#1b2650",ink:done?"#fff6d2":open?"#fff":"#8090c0",lock:f>top+1,glow:open,side:done?0x8a6200:open?0x2f6fe0:0x1a2448}}));
-  e.onpointerup=ev=>{const t=S.pickBoardTile(ev.clientX,ev.clientY);if(t&&t.userData.index+1<=top+1)onFloor(t.userData.index+1)};return true}
 
 /* =====================================================================
    RETOMAR PARTIDAS de los juegos nuevos (menos la Carrera, que es contra reloj)
@@ -1352,7 +1292,7 @@ const J_RUN={
   enigma:{get:()=>J_E,set:x=>J_E=x,go:()=>jEniDraw(),lbl:E=>`Enigma ${E.i+1} de ${E.ws.length}`},
   viaje:{get:()=>J_V,set:x=>J_V=x,go:()=>jViaMap(),pen:V=>{V.prov--;V.bad++;V.run=0},over:V=>V.prov<=0,end:()=>jViaEnd(),
     lbl:V=>`Etapa ${V.pos} de ${J_VN} · ${V.prov} provisiones`},
-  error:{get:()=>J_ER,set:x=>J_ER=x,go:()=>jErrQ(),pen:R=>{R.bad++;R.run=0;R.i++},over:R=>R.i>=R.qs.length,end:()=>jErrEnd(),
+  error:{get:()=>J_ER,set:x=>J_ER=x,fix:R=>{if(R.ans){R.i++;R.ans=0;R.pend=0}},go:()=>jErrQ(),pen:R=>{R.bad++;R.run=0;R.i++},over:R=>R.i>=R.qs.length,end:()=>jErrEnd(),
     lbl:R=>`Versículo ${R.i+1} de ${R.qs.length}`},
   libros:{get:()=>J_L,set:x=>J_L=x,fix:L=>{const B=n=>j66().find(b=>b.n===n.n)||n;["r1","r3"].forEach(k=>{if(L[k])L[k]=L[k].map(B)});if(L.sets)L.sets=L.sets.map(s=>s.map(B))},
     go:()=>{const L=J_L;L.r===3?jLibR3Q():L.r===2?jLibR2Q():jLibR1Q()},pen:L=>{L.bad++;L.run=0;L.k++},
@@ -1362,7 +1302,16 @@ const J_RUN={
   torneo:{get:()=>J_R,set:x=>J_R=x,skip:["qs"],fix:R=>{R.qs=jPool(R.lv)},go:()=>J_R.m?jTorQ():jTorBr(),
     pen:R=>{if(R.m){R.bad++;R.run=0;R.m.i++;if(jRnd()*100<jTorAcc(R))R.m.op++;if(!R.m.sd&&R.m.i>=5&&R.m.me===R.m.op)R.m.sd=1}},
     over:R=>!!R.m&&(R.m.sd?R.m.me!==R.m.op:R.m.i>=5&&R.m.me!==R.m.op),end:()=>jTorMatch(),
-    lbl:R=>`${J_RN[R.rd]}${R.m?" · pregunta "+Math.min(5,R.m.i+1):""}`}};
+    lbl:R=>`${J_RN[R.rd]}${R.m?" · pregunta "+Math.min(5,R.m.i+1):""}`},
+  ordena:{get:()=>J_O,set:x=>J_O=x,go:()=>jOrdRound(),lbl:O=>`Historia ${O.i+1} de ${O.rounds.length}`},
+  batalla:{get:()=>J_B,set:x=>J_B=x,go:()=>J_B.j===0&&!(J_B.bs[J_B.i].r||[]).length?jBatIntro():jBatQ(),
+    pen:B=>{const R=B.bs[B.i];R.r=R.r||[];if(R.r[B.j]===undefined){R.r[B.j]=false;B.bad++;B.run=0}B.j++;R.lock=-1;if(B.j>=R.qs.length){if(R.w>=3)B.win++;B.i++;B.j=0}},
+    over:B=>B.i>=B.bs.length,end:()=>jBatEnd(),lbl:B=>`Batalla ${Math.min(B.i+1,B.bs.length)} de ${B.bs.length}`},
+  detective:{get:()=>J_D,set:x=>J_D=x,go:()=>jDetCase(),
+    pen:Dd=>{const C=Dd.cs[Dd.i];if(C&&!C.done){C.done=1;C.r=false;Dd.bad++;Dd.run=0}Dd.i++;Dd.n=Dd.lv===0?2:1},
+    over:Dd=>Dd.i>=Dd.cs.length,end:()=>jDetEnd(),lbl:Dd=>`Caso ${Math.min(Dd.i+1,Dd.cs.length)} de ${Dd.cs.length}`},
+  memoria:{get:()=>J_M,set:x=>J_M=x,fix:M=>{const m={};M.cards.forEach(c=>{c.p=m[c.p.id]||(m[c.p.id]=c.p);if(!c.ok)c.up=0});M.open=[];M.lock=0},
+    go:()=>jMemPaint(),lbl:M=>`${M.found} de ${M.np} parejas`}};
 function jRunSave(g,pend){
   const X=J_RUN[g],S=X&&X.get();if(!S)return;S.pend=pend?1:0;
   try{const skip=new Set(X.skip||[]);
@@ -1477,9 +1426,10 @@ function jEsc(b){
       <div class="es-parts">${Array.from({length:n},(_,i)=>`<i style="left:${(i*37+11)%100}%;--d:${6+(i%5)*2}s;--w:-${(i*1.7).toFixed(1)}s;--s:${.5+(i%3)*.35}"></i>`).join("")}</div>`;
     L.style.setProperty("--esg",s.g);L.style.setProperty("--esp",s.p);L.classList.remove("es-in");void L.offsetWidth;L.classList.add("es-in")}
   if(r.dataset.esc!==s.id||r.dataset.theme!=="dark")quietly(()=>{r.dataset.esc=s.id;r.dataset.theme="dark"}); /* la partida se ve con los colores del tema oscuro: se lee bien sobre el escenario */
+  jMusPlay(s.id); /* música de fondo del escenario (si está activada) */
   const h=document.querySelector(".qcard .qhead>div");if(h&&!h.querySelector(".jesn"))h.insertAdjacentHTML("beforeend",`<span class="jesn">${s.e} ${s.n}</span>`)}
 /* al salir de la partida se vuelve al tema elegido en Configuración */
-function jEscOff(){const r=document.documentElement;if(!r.dataset.esc)return;delete r.dataset.esc;quietly(applyTheme)}
+function jEscOff(){const r=document.documentElement;if(!r.dataset.esc)return;delete r.dataset.esc;jMusStop();quietly(applyTheme)}
 
 /* ---------- corona: animación especial ---------- */
 function jCrownFx(name,b){
@@ -1493,3 +1443,181 @@ function jCrownFx(name,b){
   const bye=()=>{o.classList.add("out");setTimeout(()=>o.remove(),380)};o.onclick=bye;setTimeout(bye,2300)}
 let J_ESCK=0;
 function jEscMark(){J_ESCK=0;requestAnimationFrame(()=>{if(!J_ESCK)jEscOff()})}
+
+/* =====================================================================
+   VITRINA DE TROFEOS y animación al ganar una medalla
+   Usa los datos de siempre (D.medals, D.crowns, D.torw, la Torre, los juegos): no guarda nada nuevo.
+   ===================================================================== */
+const J_TROF=()=>[
+  {e:"🏆",t:"Campeón en línea",d:"Torneos en línea ganados",v:D.torw||0},
+  {e:"🛡️",t:"Campeón de las tribus",d:"Torneos bíblicos ganados",v:jSt("torneo").win||0},
+  {e:"👑",t:"Coronas",d:"Coronas ganadas en la ruleta",v:D.crowns||0},
+  {e:"🗼",t:"Cima de la Torre",d:"Pisos conquistados",v:D.tower||0,of:10},
+  {e:"📖",t:"Camino de la Biblia",d:"Capítulos completados",v:typeof jHisDone==="function"?jHisDone():0,of:typeof J_HIS!=="undefined"?J_HIS.length:0},
+  {e:"🔥",t:"Mejor racha",d:"Respuestas seguidas",v:D.best||0}];
+function jVitrina(){
+  if(VIEW!=="vitrina")pushView();jProg();
+  const got=MEDALS.filter(m=>D.medals[m.id]),tro=J_TROF();
+  const fd=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("es",{day:"numeric",month:"short",year:"numeric"})}catch(e){return d}};
+  view(`${jBack("Vitrina de trofeos")}
+  <section class="jvit">${jScene("#3b1f6b","#0b0a2e",260)}<div class="jvh"><span class="jvc">🏆</span><h1>Tu vitrina</h1><p><b>${got.length}</b> de ${MEDALS.length} medallas</p>
+    <span class="jxp"><i style="width:${Math.round(100*got.length/MEDALS.length)}%"></i></span></div></section>
+  <h2 class="h2">Trofeos</h2><div class="jtro">${tro.map(t=>`<div class="jtr${t.v?" on":""}"><i aria-hidden="true">${t.e}</i><b>${t.v}${t.of?"<small>/"+t.of+"</small>":""}</b><span>${t.t}</span><small>${t.d}</small></div>`).join("")}</div>
+  <h2 class="h2">Medallas</h2><div class="jmed">${MEDALS.map(m=>{const on=D.medals[m.id];return`<button type="button" class="jmd${on?" on":""}" data-m="${m.id}" aria-label="${esc(m.t)}${on?", ganada":", bloqueada"}"><i aria-hidden="true">${on?m.e:"🔒"}</i><b>${esc(m.t)}</b></button>`}).join("")}</div>`,"vitrina");
+  jBindBack();
+  $$(".jmd").forEach(b=>b.onclick=()=>{const m=MEDALS.find(x=>x.id===b.dataset.m);if(!m)return;const on=D.medals[m.id];Snd.play("click");
+    modal(`<div class="jprz"><div class="jpze${on?"":" off"}" aria-hidden="true">${on?m.e:"🔒"}</div><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><p class="note">${on?"Ganada el "+fd(on):"Todavía no la ganaste."}</p></div>`,[{t:"Cerrar",cls:"gold"}])})}
+/* animación al ganar medallas: una por vez (máximo 3; si hay más, se dice cuántas) */
+let J_MQ=[],J_MBUSY=0;
+function jMedalFx(list){
+  if(!list||!list.length||D.set.an===0||REDUCED)return;
+  J_MQ.push(...list);if(!J_MBUSY)jMedalNext()}
+function jMedalNext(){
+  if(!J_MQ.length){J_MBUSY=0;return}J_MBUSY=1;
+  const m=J_MQ.shift(),more=J_MQ.length>2?J_MQ.length-2:0;if(more)J_MQ=J_MQ.slice(0,2);
+  const o=document.createElement("div");o.className="jcrown jmfx";o.setAttribute("role","status");
+  o.innerHTML=`<div class="jcr-rays" aria-hidden="true"></div><div class="jcr-box"><div class="jmfx-m" aria-hidden="true"><span class="jmfx-r"></span><span class="jmfx-d"><i>${m.e}</i></span></div>
+    <small class="jmfx-k">¡Nueva medalla!</small><b>${esc(m.t)}</b><span>${esc(m.d)}</span>${more?`<small class="jmfx-k">y ${more} más en tu vitrina</small>`:""}</div>`;
+  document.body.appendChild(o);Snd.play("win");vib([30,30,80]);
+  let gone=0;const bye=()=>{if(gone)return;gone=1;o.classList.add("out");setTimeout(()=>{o.remove();jMedalNext()},380)};o.onclick=bye;setTimeout(bye,2600)}
+
+/* =====================================================================
+   MÚSICA DE FONDO por escenario (se genera en el momento, sin archivos de audio)
+   - Suena solo durante las partidas con escenario, con «Sonidos» y «Música de fondo» activados.
+   - Cada escenario tiene su escala, sus acordes y su ritmo. Volumen bajo, con fundido al entrar y salir.
+   - Se calla sola cuando la app pasa a segundo plano.
+   ===================================================================== */
+const J_MUS={
+  sinai:    {bpm:56,root:50,sc:[0,2,3,5,7,9,10],ch:[[0,7,12],[-2,5,10],[3,10,15],[0,7,12]],pad:"triangle",lead:"sine",dens:.35,oct:12},
+  jerusalen:{bpm:72,root:50,sc:[0,2,4,5,7,9,11],ch:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],pad:"sine",lead:"triangle",dens:.6,oct:12,harp:1},
+  eden:     {bpm:66,root:53,sc:[0,2,4,6,7,9,11],ch:[[0,4,7,11],[2,6,9],[4,7,11],[0,4,7,11]],pad:"sine",lead:"sine",dens:.45,oct:24},
+  profetas: {bpm:52,root:45,sc:[0,1,4,5,7,8,10],ch:[[0,7,12],[1,8,13],[0,7,12],[-2,5,10]],pad:"triangle",lead:"triangle",dens:.3,oct:12},
+  galilea:  {bpm:76,root:55,sc:[0,2,4,7,9],ch:[[0,4,7],[-3,0,4],[5,9,12],[7,11,14]],pad:"sine",lead:"sine",dens:.7,oct:12,harp:1},
+  celestial:{bpm:60,root:48,sc:[0,2,4,7,9,11],ch:[[0,4,7,14],[5,9,12,16],[-3,4,9,12],[7,11,14,19]],pad:"sine",lead:"sine",dens:.4,oct:24,bell:1}};
+const JM={x:null,out:null,id:"",on:0,t:null,next:0,beat:0,rnd:1};
+const jMf=n=>440*Math.pow(2,(n-69)/12);
+function jMusOk(){return !!(D.set&&D.set.snd&&D.set.mus!==0&&!document.hidden)}
+function jMusCtx(){
+  if(JM.x)return JM.x;let x=null;try{x=Snd.unlock()}catch(e){}if(!x)return null;
+  const lp=x.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2600;
+  const g=x.createGain();g.gain.value=.0001;lp.connect(g);g.connect(x.destination);
+  JM.x=x;JM.out=lp;JM.g=g;return x}
+function jMusNote(f,t,d,type,v){const x=JM.x,o=x.createOscillator(),g=x.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.6,d*.3));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(JM.out);o.start(t);o.stop(t+d+.05)}
+function jMusPluck(f,t,v){const x=JM.x,o=x.createOscillator(),g=x.createGain();o.type="triangle";o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g);g.connect(JM.out);o.start(t);o.stop(t+1.7)}
+function jMusTick(){
+  if(!JM.on||!JM.x)return;const M=J_MUS[JM.id];if(!M)return;const x=JM.x,spb=60/M.bpm;
+  while(JM.next<x.currentTime+.6){
+    const t=Math.max(JM.next,x.currentTime+.02),b=JM.beat;
+    if(b%4===0){const c=M.ch[(b/4)%M.ch.length];c.forEach(s=>jMusNote(jMf(M.root+s),t,spb*4.2,M.pad,.05))} /* acorde que dura un compás */
+    JM.rnd=(JM.rnd*9301+49297)%233280;const r=JM.rnd/233280;
+    if(r<M.dens){const deg=M.sc[Math.floor(r/M.dens*M.sc.length*2)%M.sc.length],n=M.root+M.oct+deg;
+      if(M.harp)jMusPluck(jMf(n),t,.05);else jMusNote(jMf(n),t,spb*1.8,M.lead,.04);
+      if(M.bell&&r<M.dens*.3)jMusNote(jMf(n+12),t+spb/2,spb*2.5,"sine",.025)}
+    JM.next=t+spb;JM.beat++}}
+function jMusPlay(id){
+  if(!jMusOk()){jMusStop();return}
+  const x=jMusCtx();if(!x)return;if(x.state==="suspended")x.resume().catch(()=>{});
+  if(JM.on&&JM.id===id)return;
+  const now=x.currentTime;JM.g.gain.cancelScheduledValues(now);JM.g.gain.setValueAtTime(Math.max(.0001,JM.g.gain.value),now);
+  if(JM.on&&JM.id!==id){JM.g.gain.exponentialRampToValueAtTime(.0001,now+.5);setTimeout(()=>{JM.id=id;JM.next=JM.x.currentTime+.05;JM.beat=0;JM.g.gain.exponentialRampToValueAtTime(.9,JM.x.currentTime+1.2)},520)}
+  else{JM.id=id;JM.next=now+.05;JM.beat=0;JM.g.gain.exponentialRampToValueAtTime(.9,now+1.5)}
+  JM.on=1;if(!JM.t)JM.t=setInterval(jMusTick,200)}
+function jMusStop(){
+  if(!JM.on)return;JM.on=0;clearInterval(JM.t);JM.t=null;
+  if(JM.x){const now=JM.x.currentTime;JM.g.gain.cancelScheduledValues(now);JM.g.gain.setValueAtTime(Math.max(.0001,JM.g.gain.value),now);JM.g.gain.exponentialRampToValueAtTime(.0001,now+.8)}}
+/* se aplica al cambiar el interruptor o el sonido */
+function jMusApply(){if(jMusOk()&&document.documentElement.dataset.esc)jMusPlay(document.documentElement.dataset.esc);else jMusStop()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)jMusStop();else jMusApply()});
+
+/* =====================================================================
+   RANKING SEMANAL CON AMIGOS
+   - XP de la semana = puntos ganados desde el lunes (hora del celular).
+   - Se publica junto con el estado «en línea» en tu propio lugar de Firebase (pr-<tu código>),
+     que es el único lugar donde puedes escribir: no se cambiaron las reglas.
+   - Si ocultas tu estado «en línea» en Configuración, tu puntaje semanal tampoco se publica.
+   ===================================================================== */
+function jWkId(){const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return day(d)}
+function jWk(){const id=jWkId();if(!D.wk||typeof D.wk!=="object"||D.wk.id!==id)D.wk={id,b:D.pts};return D.wk}
+const jWkPts=()=>Math.max(0,Math.min(1e7,Math.round(D.pts-jWk().b)));
+async function jRanking(){
+  if(!D.name&&!D.skipName){askName(jRanking);return}
+  if(VIEW!=="rank")pushView();frEnsure();jWk();
+  const paint=(load)=>{
+    const me={n:D.name||"Tú",p:jWkPts(),me:1,pic:D.pic},wk=jWkId();
+    const fr=D.fr.map(f=>{const s=FST[f.i];return{n:f.n||"Amigo",p:s&&s.wk===wk?Math.max(0,Math.min(1e7,+s.ws||0)):0,none:!s||s.wk!==wk}});
+    const all=[me,...fr].sort((a,b)=>b.p-a.p||(a.me?-1:b.me?1:0));let last=-1,pos=0;
+    const mon=new Date(wk+"T00:00:00"),end=new Date(mon);end.setDate(end.getDate()+7);const left=Math.max(0,Math.ceil((end-Date.now())/864e5));
+    view(`${jBack("Ranking de la semana")}
+    <section class="jrk">${jScene("#2f6fe0","#0b1a45",200)}<div class="jrkh"><span>🏆</span><h1>Ranking semanal</h1><p>Semana del ${mon.toLocaleDateString("es",{day:"numeric",month:"long"})} · termina en ${left} día${left===1?"":"s"}</p></div></section>
+    ${D.fr.length?`<div class="card jrkl">${all.map((p,i)=>{if(p.p!==last){pos=i+1;last=p.p}return`<div class="${p.me?"me":""}"><span class="jrkp">${["🥇","🥈","🥉"][pos-1]||pos+"."}</span><span class="${avCls(p.me?D.pic:"")}" style="--avc:${avc(p.n)}">${avIn(p.n,p.me?D.pic:"")}</span><span class="jrkn">${esc(p.n)}${p.me?" (tú)":""}${p.none&&!p.me?"<small>sin puntos esta semana</small>":""}</span><b>${p.p.toLocaleString("es")}</b></div>`}).join("")}</div>`
+      :`<div class="card"><p>Todavía no tienes amigos agregados. Agrégalos con tu código y compiten cada semana.</p><button type="button" class="btn gold" id="jrka">👥 Agregar amigos</button></div>`}
+    ${load?'<p class="sub" style="text-align:center">Buscando los puntos de tus amigos…</p>':""}
+    ${D.set.fon===0?'<p class="note">Tienes oculto tu estado «en línea», así que tus amigos no ven tu puntaje semanal. Lo cambias en Configuración.</p>':""}
+    <p class="sub" style="text-align:center">Cuentan los puntos que ganas jugando desde el lunes. Se reinicia cada semana.</p>
+    <button type="button" class="btn ghost" id="jrkr">🔄 Actualizar</button>`,"rank");
+    jBindBack();if($("#jrka"))$("#jrka").onclick=amigos;$("#jrkr").onclick=()=>jRanking()};
+  paint(D.fr.length>0);
+  if(D.fr.length){await frBeat();await frStatusAll();if(VIEW==="rank")paint(false)}}
+
+/* =====================================================================
+   MODO HISTORIA · «Camino de la Biblia»
+   12 capítulos en el orden de la Biblia, cada uno con 3 etapas (Descubre, Profundiza y el Jefe).
+   Usa el motor de preguntas de siempre (modo «hist») con preguntas SOLO de los libros de ese capítulo.
+   Progreso en D.his = {"capítulo-etapa": estrellas}.
+   ===================================================================== */
+const J_HIS=[
+  {t:"La creación y los comienzos",e:"🌍",b:0,bk:["Génesis"],cap:[1,11],d:"De la creación al diluvio y la torre de Babel."},
+  {t:"Los patriarcas",e:"⛺",b:0,bk:["Génesis"],cap:[12,50],d:"Abraham, Isaac, Jacob y José: las promesas de Dios a una familia."},
+  {t:"Éxodo y el desierto",e:"🔥",b:0,bk:["Éxodo","Levítico","Números","Deuteronomio"],d:"La salida de Egipto, la ley en el Sinaí y cuarenta años en el desierto."},
+  {t:"La tierra prometida",e:"🏹",b:1,bk:["Josué","Jueces","Rut"],d:"La entrada a Canaán, los jueces y la fidelidad de Rut."},
+  {t:"Los reyes de Israel",e:"👑",b:1,bk:["1 Samuel","2 Samuel","1 Reyes","1 Crónicas"],d:"Samuel, Saúl, David y Salomón."},
+  {t:"Sabiduría y cantos",e:"🎵",b:2,bk:["Job","Salmos","Proverbios","Eclesiastés","Cantares"],d:"Los libros poéticos: oración, alabanza y sabiduría."},
+  {t:"Los grandes profetas",e:"📜",b:3,bk:["Isaías","Jeremías","Lamentaciones","Ezequiel","Daniel"],d:"Las voces que llamaron al pueblo a volver a Dios."},
+  {t:"Exilio y regreso",e:"🧱",b:3,bk:["2 Reyes","2 Crónicas","Esdras","Nehemías","Ester","Oseas","Joel","Amós","Abdías","Jonás","Miqueas","Nahúm","Habacuc","Sofonías","Hageo","Zacarías","Malaquías"],d:"La caída de los reinos, el exilio, el regreso y los profetas menores."},
+  {t:"La vida de Jesús",e:"✝️",b:4,bk:["Mateo","Marcos","Lucas","Juan"],d:"Los cuatro evangelios: nacimiento, enseñanzas, muerte y resurrección."},
+  {t:"La iglesia primitiva",e:"🕊️",b:4,bk:["Hechos"],d:"Pentecostés, los apóstoles y los viajes de Pablo."},
+  {t:"Las cartas",e:"✉️",b:5,bk:["Romanos","1 Corintios","2 Corintios","Gálatas","Efesios","Filipenses","Colosenses","1 Tesalonicenses","2 Tesalonicenses","1 Timoteo","2 Timoteo","Tito","Filemón","Hebreos","Santiago","1 Pedro","2 Pedro","1 Juan","2 Juan","3 Juan","Judas"],d:"Lo que los apóstoles escribieron a las iglesias."},
+  {t:"La revelación",e:"🌟",b:5,bk:["Apocalipsis"],d:"La visión de Juan y la esperanza final."}];
+const J_HST=[{t:"Descubre",e:"🌱",n:6,need:4,lv:[0,1]},{t:"Profundiza",e:"📖",n:6,need:4,lv:[1,2]},{t:"Jefe del capítulo",e:"👑",n:8,need:6,lv:[2,1],tl:20}];
+function jHis(){if(!D.his||typeof D.his!=="object"||Array.isArray(D.his))D.his={};return D.his}
+const jHisSt=(c,s)=>+jHis()[c+"-"+s]||0;
+const jHisOpen=c=>c===0||jHisSt(c-1,2)>0;
+const jHisDone=()=>J_HIS.filter((_,c)=>jHisSt(c,2)>0).length;
+function jHisQs(c,s){
+  const C=J_HIS[c],S=J_HST[s],cap=r=>{const m=String(r).match(/\s(\d+)(?::|$)/);return m?+m[1]:0};
+  const all=QS.filter(q=>!q.who&&!q.cz&&!q.tf&&C.bk.includes(bookOf(q.r))&&(!C.cap||(cap(q.r)>=C.cap[0]&&cap(q.r)<=C.cap[1])));
+  return[...shuffle(all.filter(q=>q.l===S.lv[0])),...shuffle(all.filter(q=>q.l===S.lv[1])),...shuffle(all.filter(q=>!S.lv.includes(q.l)))]}
+function jHistoria(){
+  if(VIEW!=="hist")pushView();const done=jHisDone(),stars=Object.values(jHis()).reduce((a,b)=>a+(+b||0),0);
+  view(`${jBack("Camino de la Biblia")}
+  <section class="jhs">${jScene("#5b3fb3","#0b0a2e",220)}<div class="jhsh"><span>📖</span><h1>Camino de la Biblia</h1><p>Del Génesis al Apocalipsis en 12 capítulos</p>
+    <div class="jhsc"><b>${done}/12</b> capítulos · <b>⭐ ${stars}/108</b></div></div></section>
+  <ol class="jhpath">${J_HIS.map((C,c)=>{const open=jHisOpen(c),fin=jHisSt(c,2)>0,es=J_ESC[J_ESCB[C.b]];
+    return`<li><button type="button" class="jhc${open?"":" lock"}${fin?" fin":""}" data-c="${c}" style="--ha:${es.a};--hb:${es.b};--hc:${es.c}" ${open?"":"disabled"} aria-label="Capítulo ${c+1}: ${C.t}${open?"":", bloqueado"}">
+      <span class="jhn">${open?C.e:"🔒"}</span><span class="jht"><small>Capítulo ${c+1} · ${es.e} ${es.n}</small><b>${C.t}</b><span class="jhst">${J_HST.map((_,s)=>`<i class="${jHisSt(c,s)?"on":""}">${"★".repeat(jHisSt(c,s))||"☆"}</i>`).join("")}</span></span></button></li>`}).join("")}</ol>`,"hist");
+  jBindBack();$$(".jhc:not(.lock)").forEach(b=>b.onclick=()=>{Snd.play("click");jHisCap(+b.dataset.c)})}
+function jHisCap(c){
+  const C=J_HIS[c],es=J_ESC[J_ESCB[C.b]];if(!jHisOpen(c))return;
+  modal(`<div class="jhm" style="--ha:${es.a};--hb:${es.b};--hc:${es.c}"><span class="jhme">${C.e}</span><small>Capítulo ${c+1} · ${C.bk.length>3?C.bk[0]+" a "+C.bk[C.bk.length-1]:C.bk.join(", ")}${C.cap?" "+C.cap[0]+"-"+C.cap[1]:""}</small><h3>${C.t}</h3><p>${C.d}</p></div>
+    <div class="jhsg">${J_HST.map((S,s)=>{const open=s===0||jHisSt(c,s-1)>0,st=jHisSt(c,s);return`<button type="button" class="jhs1${open?"":" lock"}" data-s="${s}" ${open?"":"disabled"}><i>${open?S.e:"🔒"}</i><span><b>${S.t}</b><small>${S.n} preguntas · ${S.need} para pasar${S.tl?" · "+S.tl+" s":""}</small></span><em>${st?"★".repeat(st):""}</em></button>`}).join("")}</div>`,
+    [{t:"Cerrar",cls:"ghost"}]);
+  $$(".jhs1:not(.lock)").forEach(b=>b.onclick=()=>{const m=$("#modal");if(m)m.remove();jHisPlay(c,+b.dataset.s)})}
+function jHisPlay(c,s){
+  if(!jHisOpen(c)||(s>0&&!jHisSt(c,s-1)))return;const S=J_HST[s],qs=jHisQs(c,s);
+  if(qs.length<S.n){toast("No hay suficientes preguntas para esta etapa");return}
+  Snd.play("click");startGame(qs,"hist",Object.assign({max:S.n,hs:{c,s},t0:Date.now()},S.tl?{tl:S.tl}:{}))}
+/* se llama al terminar una etapa (desde tb2End) */
+function jHisEnd(g){
+  const{c,s}=g.hs,S=J_HST[s],ok=g.ok,pass=ok>=S.need,st=ok===S.n?3:ok>=S.need+1?2:pass?1:0,k=c+"-"+s,first=pass&&!jHisSt(c,s);
+  let msg;
+  if(pass){jHis()[k]=Math.max(jHisSt(c,s),st);
+    if(first){const coins=20+s*20;D.coins+=coins;msg=`📖 ¡Etapa superada! +${coins} monedas`;
+      if(s===2){D.coins+=100;jInv().sp.t++;msg=`👑 ¡Completaste «${J_HIS[c].t}»! +${coins+100} monedas y 1 giro de tesoros${c<11?" · se abrió el capítulo "+(c+2):""}`;if(c===11)setTimeout(confetti,600)}}
+    else msg=`📖 Etapa superada otra vez (${"★".repeat(st)})`}
+  else msg=`Te faltaron ${S.need-ok} para pasar la etapa`;
+  sv();checkMedals();
+  const next=pass?(s<2?{c,s:s+1}:c<11?{c:c+1,s:0}:null):{c,s};
+  return{html:`<p class="msg jtwm">${msg}</p>`,next}}
