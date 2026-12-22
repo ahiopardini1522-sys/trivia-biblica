@@ -369,3 +369,70 @@ html.j3d-on body{overflow:hidden}
 .jksb span{padding:.2rem .5rem;border-radius:1rem;background:var(--panel);border:1px solid var(--line)}.jksb span.me{border-color:#ff8c1a;font-weight:800}
 .jonl{margin-top:.6rem}
 .rkc{margin-top:.8rem}.rkc>div{display:flex;justify-content:space-between;align-items:center;padding:.35rem 0;border-bottom:1px solid var(--line)}.rkc>div.me{font-weight:800}
+
+/* =====================================================================
+   6.4.0 · Fantasía cristiana en las partidas (solo cuando hay escenario: html[data-esc])
+   ===================================================================== */
+#jesc{display:none}
+html[data-esc] #jesc{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#0a0620}
+html[data-esc] body{background:transparent!important}
+html[data-esc] body::before,html[data-esc] body::after{opacity:0!important}
+#jesc .es-art{position:absolute;inset:0;width:100%;height:100%}
+#jesc.es-in .es-art{animation:esin .7s ease-out both}
+@keyframes esin{from{opacity:0;transform:scale(1.04)}}
+#jesc .es-light{position:absolute;left:-30%;right:-30%;top:-20%;height:70%;background:radial-gradient(50% 50% at 50% 50%,var(--esg),transparent 70%);opacity:.18;animation:eslt 9s ease-in-out infinite alternate}
+@keyframes eslt{from{transform:translateX(-12%);opacity:.12}to{transform:translateX(12%);opacity:.26}}
+#jesc .es-glow{animation:esgl 5s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+@keyframes esgl{from{opacity:.65}to{opacity:1}}
+#jesc .es-cloud{animation:escl 18s ease-in-out infinite alternate}
+@keyframes escl{to{transform:translateX(26px)}}
+#jesc .es-sway{animation:essw 5s ease-in-out infinite alternate}
+@keyframes essw{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+#jesc .es-wave{animation:eswv 6s linear infinite}
+@keyframes eswv{to{transform:translateX(40px)}}
+#jesc .es-boat{animation:esbt 4s ease-in-out infinite alternate}
+@keyframes esbt{to{transform:translateY(4px) rotate(1deg)}}
+#jesc .es-parts i{position:absolute;bottom:-12px;width:calc(7px*var(--s));height:calc(7px*var(--s));border-radius:50%;background:radial-gradient(circle,var(--esp),transparent 70%);box-shadow:0 0 8px var(--esg);animation:espt var(--d) linear infinite;animation-delay:var(--w)}
+@keyframes espt{0%{transform:translateY(0);opacity:0}10%{opacity:.9}90%{opacity:.7}100%{transform:translateY(-105vh);opacity:0}}
+html[data-an="0"] #jesc *,html.lite #jesc .es-sway,html.lite #jesc .es-wave,html.lite #jesc .es-light{animation:none!important}
+@media (prefers-reduced-motion:reduce){#jesc *{animation:none!important}}
+
+/* panel de la pregunta */
+html[data-esc] .screen .qcard{position:relative;background:linear-gradient(160deg,rgba(64,34,132,.93),rgba(16,28,88,.95));color:#fff;border:2px solid rgba(246,207,106,.85);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.45),0 0 32px rgba(246,207,106,.2);animation:jqin .5s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes jqin{from{opacity:0;transform:translateY(18px) scale(.96)}}
+html[data-esc] .screen .qcard::before,html[data-esc] .screen .qcard::after{content:"";position:absolute;width:26px;height:26px;border:3px solid #f6cf6a;pointer-events:none;opacity:.9}
+html[data-esc] .screen .qcard::before{left:7px;bottom:7px;border-right:0;border-top:0;border-radius:0 0 0 10px}
+html[data-esc] .screen .qcard::after{right:7px;bottom:7px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+html[data-esc] .screen .qcard .q{color:#fff;font-size:clamp(1.12rem,4.6vw,1.38rem);line-height:1.42;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+html[data-esc] .screen .qcard .qhead{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 75%,#1b0f3d),rgba(27,15,61,.4));border-bottom:1px solid rgba(246,207,106,.35);color:#fff}
+.jesn{display:block;font-size:.72rem;font-weight:700;opacity:.85;letter-spacing:.02em;margin-top:.1rem}
+html[data-esc] .screen .ring .pg{stroke:#f6cf6a}html[data-esc] .screen .ring b{color:#fff}
+/* respuestas */
+html[data-esc] .screen .opt{background:linear-gradient(180deg,rgba(44,58,140,.92),rgba(20,28,84,.94));border:2px solid rgba(246,207,106,.45);color:#fff;box-shadow:0 5px 0 rgba(5,6,30,.6),0 0 0 1px rgba(255,255,255,.05) inset;min-height:3.7rem;font-size:1.06rem}
+html[data-esc] .screen .opts .opt:nth-child(2){animation-delay:.06s}html[data-esc] .screen .opts .opt:nth-child(3){animation-delay:.12s}html[data-esc] .screen .opts .opt:nth-child(4){animation-delay:.18s}
+html[data-esc] .screen .opt .ltr{background:radial-gradient(circle at 35% 30%,#fff3c4,#f2b01e 55%,#8a5a00);color:#2b1a02;border:0;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+html[data-esc] .screen .opt:not(:disabled):active{transform:translateY(3px) scale(.985);box-shadow:0 2px 0 rgba(5,6,30,.6)}
+html[data-esc] .screen .opt.ok{background:linear-gradient(180deg,#3fd18f,#16865a);border-color:#b8ffd9;box-shadow:0 0 0 3px rgba(120,255,190,.35),0 0 26px rgba(80,230,160,.55);position:relative;overflow:hidden}
+html[data-esc] .screen .opt.ok::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:jshine .9s .1s ease-out}
+@keyframes jshine{to{left:120%}}
+html[data-esc] .screen .opt.bad{background:linear-gradient(180deg,#e0505a,#a51f2a);border-color:#ffc2c7}
+html[data-esc] .screen .opt.dim{opacity:.45}
+html[data-esc] .screen .life .lf,html[data-esc] .screen .gtop .pill,html[data-esc] .screen .gtop .ibtn{background:rgba(20,16,60,.72);border-color:rgba(246,207,106,.4);color:#fff;backdrop-filter:none}
+html[data-esc] .screen .combo span{background:linear-gradient(90deg,#ff8a3d,#f2b01e);color:#2b1a02}
+html[data-esc] .screen .turn,html[data-esc] .screen .sub,html[data-esc] .screen .h1{color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+/* ruleta: el bloque que salió se destaca */
+html[data-esc] #slot .catpill{animation:jpill 1.1s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 0 0 3px rgba(246,207,106,.6),0 0 30px var(--cc,#f2b01e)}
+@keyframes jpill{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+html[data-esc] .screen .cats .cat{border:2px solid rgba(246,207,106,.55);box-shadow:0 6px 0 rgba(5,6,30,.55),0 0 18px color-mix(in srgb,var(--cc) 50%,transparent)}
+/* corona */
+.jcrown{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:radial-gradient(circle,rgba(40,20,90,.55),rgba(5,6,30,.82));animation:jcrin .3s ease-out both}
+.jcrown.out{animation:jcrout .35s ease-in both}
+@keyframes jcrin{from{opacity:0}}@keyframes jcrout{to{opacity:0}}
+.jcr-rays{position:absolute;width:150vmax;height:150vmax;background:repeating-conic-gradient(from 0deg,rgba(255,215,110,.22) 0 8deg,transparent 8deg 20deg);animation:jcrr 9s linear infinite;-webkit-mask:radial-gradient(circle,#000 10%,transparent 55%);mask:radial-gradient(circle,#000 10%,transparent 55%)}
+@keyframes jcrr{to{transform:rotate(360deg)}}
+.jcr-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:.2rem;color:#fff;text-align:center;animation:jcrb .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes jcrb{from{transform:scale(.2) rotate(-12deg);opacity:0}}
+.jcr-c{width:min(46vw,11rem);filter:drop-shadow(0 0 22px rgba(255,210,90,.9))}
+.jcr-box b{font:800 2.4rem/1 var(--f-disp);background:linear-gradient(180deg,#fff6d2,#f6c350 60%,#c48a12);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a2400)}
+.jcr-box span{font-weight:700;opacity:.92}

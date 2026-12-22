@@ -1,4 +1,4 @@
-/* Trivia Bíblica 6.3.0 */
+/* Trivia Bíblica 6.4.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -169,7 +169,7 @@ function burstAt(el,n=16){if(D.set.an===0)return;
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="6.3.0";
+const APPV="6.4.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -3752,7 +3752,7 @@ function liteProbe(){
 /* Cambio de tema: al cambiar los colores de toda la pantalla, decenas de elementos empezaban a animar su transición a la vez y los cuadros siguientes al toque salían lentos.
    Mientras se aplica no se animan las transiciones: el cambio se ve al instante y se vuelve a lo normal en dos cuadros. */
 function quietly(fn){const r=document.documentElement,off=()=>r.classList.remove("nt");r.classList.add("nt");try{fn()}finally{requestAnimationFrame(()=>requestAnimationFrame(off));setTimeout(off,400)}}
-function applyTheme(){applyLite();const t=D.set.theme,r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.dataset.theme=t;r.classList.toggle("big",fsz()===1);r.classList.toggle("xbig",fsz()===2);
+function applyTheme(){applyLite();const t=D.set.theme,r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.dataset.theme=t;if(r.dataset.esc)r.dataset.theme="dark"; /* durante una partida con escenario, siempre oscuro */r.classList.toggle("big",fsz()===1);r.classList.toggle("xbig",fsz()===2);
   r.dataset.st=D.set.st;r.dataset.ac=D.set.ac;r.dataset.an=D.set.an;
   const m=$('meta[name="theme-color"]');if(m){let c="";try{c=getComputedStyle(r).getPropertyValue("--bar").trim()}catch(e){}if(!/^#[0-9a-f]{6}$/i.test(c)){const dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);c=dark?"#0b1536":"#f6efd9"}m.content=c}
   try{navPaint()}catch(e){}}
@@ -3893,6 +3893,7 @@ const APPURL=location.origin+location.pathname.replace(/index\.html$/,"");
 /* ---------- pantallas y botón «atrás» ---------- */
 function view(html,name,cls=""){
   if(typeof j3dRescue==="function")j3dRescue(); /* los lienzos 3D vuelven a su lugar antes de borrar la pantalla */
+  if(typeof jEscMark==="function")jEscMark(); /* el escenario de fantasía sigue solo si la pantalla nueva lo vuelve a pedir */
   Tts.stop();VIEW=name;A.className=cls;$$(".sheet").forEach(s=>s.remove());document.body.classList.remove("sheeted");
   A.innerHTML=`<div class="screen">${html}</div>`;window.scrollTo(0,0);try{A.focus({preventScroll:true})}catch(e){}
   if(TOPV.includes(name)&&name!=="home"){A.firstChild.insertAdjacentHTML("afterbegin",`<div class="tbar"><button type="button" class="ibtn mnu" aria-label="Abrir el menú">${ico("menu")}</button></div>`);$(".tbar .mnu").onclick=drawer}
@@ -5284,6 +5285,7 @@ function ask(){
   <div class="qcard" style="${catStyle(b)}"><div class="qhead"><div><span class="qn">${G.tor?torLbl():modeLabel(G)+" · "+(rush||G.lives!=null?"#"+(G.i+1):(G.i+1)+"/"+G.n)}</span>${q.who?(q.b>=4?"✝️ Nuevo Testamento":"📜 Antiguo Testamento"):b.e+" "+b.n}</div><div class="qrt">${Tts.ok?'<button type="button" class="spk" id="spk" aria-label="Escuchar la pregunta">🔊</button>':""}${ring}</div></div>${q.who?whoHTML(q,1):`<p class="q${q.cz?" cz":q.tf?" tf":""}">${q.q}</p>`}</div>
   <div class="combo" id="cb" aria-live="polite">${G.combo>=3&&!rush?`<span>🔥 Racha de ${G.combo}</span>`:""}</div>
   <div class="opts${q.tf?" tf":""}" role="group" aria-label="Respuestas">${G.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="ltr">${q.tf?(i?"✕":"✓"):"ABCD"[i]}</span><span>${o}</span></button>`).join("")}</div>${q.who?`<button type="button" class="btn ghost sm" id="clue">${whoBtn(1)}</button>`:""}${lf}${lad&&G.i>=1?`<button type="button" class="btn ghost sm" id="ret">💰 Retirarme con ${G.pts} pts</button>`:""}`,"play",kids?"kids":lad?"lad":"");
+  if(!kids)jEsc(q.b); /* escenario según el bloque de la pregunta (solo el fondo: la lógica no cambia) */
   $("#ex").onclick=confirmExit;
   $$(".opt").forEach(x=>x.onclick=()=>pick(+x.dataset.i));
   $$(".lf").forEach(x=>x.onclick=()=>useLife(x.dataset.k));
@@ -5574,7 +5576,8 @@ function rApply(e){
 function rTurn(msg){
   R.phase="turn";R.q=null;clearTimeout(R.bt);Tm.stop();const p=R.ps[R.t],mine=humanTurn();
   view(`${rBar()}${board()}<p class="turn">${msg}<br><b>Turno de ${esc(p.n)}${R.on&&R.t===R.mi?" (tú)":""}</b>${R.TM?` · ${TMN[p.tm]}`:""}</p>${pips()}<div class="wheelbox">${wheelSVG()}</div>
-  <div id="slot">${mine?'<button class="btn gold" id="sp">¡Girar!</button>':`<p class="sub" style="margin:.2rem 0">${p.bot?esc(p.n)+" está girando…":"Esperando a que "+esc(p.n)+" gire…"}</p>`}</div>${legend()}`,"play");
+  <div id="slot" aria-live="polite">${mine?'<button class="btn gold" id="sp">¡Girar!</button>':`<p class="sub" style="margin:.2rem 0">${p.bot?esc(p.n)+" está girando…":"Esperando a que "+esc(p.n)+" gire…"}</p>`}</div>${legend()}`,"play");
+  jEsc(5);
   $("#ex").onclick=confirmExit;
   if(mine)$("#sp").onclick=()=>{Snd.play("click");emit(["s",Math.floor(Math.random()*6)])};
   else if(p.bot)R.bt=setTimeout(()=>{if(R&&R.phase==="turn")emit(["s",Math.floor(Math.random()*6)])},1000)}
@@ -5582,6 +5585,7 @@ function rCrown(){
   R.phase="crown";clearTimeout(R.bt);const p=R.ps[R.t],mine=humanTurn();
   view(`${rBar()}${board()}<h2 class="h1" style="margin-top:.9rem"><span class="em">👑</span> ¡Desafío de corona!</h2><p class="sub">${esc(p.n)}, elige el bloque${mine?":":"…"}</p>
   <div class="cats">${BLK.map((b,i)=>`<button class="cat" data-i="${i}" style="${catStyle(b)}" ${mine?"":"disabled"}><i>${b.e}</i>${b.n}</button>`).join("")}</div>`,"play");
+  jEsc(5);
   $("#ex").onclick=confirmExit;
   if(mine)$$(".cat").forEach(b=>b.onclick=()=>{Snd.play("click");emit(["c",+b.dataset.i])});
   else if(p.bot)R.bt=setTimeout(()=>{if(R&&R.phase==="crown")emit(["c",Math.floor(Math.random()*6)])},1400)}
@@ -5591,6 +5595,7 @@ function rQView(){
   view(`${rBar()}<div class="qcard" style="${catStyle(b)}"><div class="qhead"><div><span class="qn">${esc(p.n)}${R.TM?" · "+TMN[p.tm]:""}${cr?" · 👑 Desafío de corona":""}</span>${b.e} ${b.n}</div><div class="qrt">${Tts.ok?'<button type="button" class="spk" id="spk" aria-label="Escuchar la pregunta">🔊</button>':""}${ring}</div></div><p class="q">${q.q}</p></div>
   <div class="opts" style="margin-top:1rem" role="group" aria-label="Respuestas">${o.map((x,j)=>`<button class="opt" data-i="${j}" ${mine?"":"disabled"}><span class="ltr">${"ABCD"[j]}</span><span>${x}</span></button>`).join("")}</div>
   ${mine?"":`<p class="sub" style="margin-top:.9rem">${p.bot?esc(p.n)+" está pensando…":esc(p.n)+" está respondiendo…"}</p>`}`,"play");
+  jEsc(i);
   $("#ex").onclick=confirmExit;
   const sp=$("#spk");if(sp)sp.onclick=()=>Tts.toggle(ttsQuestion(q,o),sp)}
 function rShowQ(){
@@ -5603,7 +5608,7 @@ function rFin(j){
   R.phase="fin";Tm.stop();Tts.stop();clearTimeout(R.bt);
   const{q,o,cr}=R.q,p=R.ps[R.t],ok=j>=0&&o[j]===q.a,nm=esc(p.n),isMe=R.t===R.me,other=p.bot||(R.on&&!isMe);
   R.ok=ok;let msg;
-  if(ok){if(cr){p.cr++;if(R.TM)R.TM[p.tm].cr++;R.row=0;msg=R.TM?`👑 ¡Corona para el ${TMN[p.tm]}!`:`👑 ¡Corona para ${nm}!`;if(isMe)D.crowns++}else{R.row++;msg=other?nm+" acertó":"¡Correcto!"}}
+  if(ok){if(cr){p.cr++;if(R.TM)R.TM[p.tm].cr++;R.row=0;msg=R.TM?`👑 ¡Corona para el ${TMN[p.tm]}!`:`👑 ¡Corona para ${nm}!`;if(isMe)D.crowns++;const cb=R.q.i,cn=R.TM?TMN[p.tm]:p.n;setTimeout(()=>jCrownFx(cn,cb),350)}else{R.row++;msg=other?nm+" acertó":"¡Correcto!"}}
   else{R.row=0;msg=j<0?"¡Se acabó el tiempo!":other?nm+" falló":"Incorrecto"}
   if(isMe){logAnswer(q,ok);sv()}
   $$(".opt").forEach((x,k)=>{x.disabled=true;if(o[k]===q.a)x.classList.add("ok");else if(k===j)x.classList.add("bad");else x.classList.add("dim")});
@@ -6244,7 +6249,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     let had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch(()=>{});
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("Hay una versión nueva de la app",{act:"Actualizar",fn:()=>location.reload(),ms:15000});had=true})})}
-window.__tb={j3dOk,abrirRuleta3D,cerrarRuleta3D,mostrarPregunta3D,resolverPregunta3D,abrirTablero3D,get J3S(){return J3S},jWheels,jDoSpin,jInventory,jOpenChest,jExtraQ,jInv,jGive,jSpinsOf,J_WH,jTes,jEni,jVia,jErr,jCar,jLib,jPue,jTor,get J_T(){return J_T},get J_E(){return J_E},get J_V(){return J_V},get J_ER(){return J_ER},get J_K(){return J_K},get J_L(){return J_L},get J_P(){return J_P},get J_R(){return J_R},jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
+window.__tb={jEsc,jEscOff,jCrownFx,get J_ESCNOW(){return J_ESCNOW},j3dOk,abrirRuleta3D,cerrarRuleta3D,mostrarPregunta3D,resolverPregunta3D,abrirTablero3D,get J3S(){return J3S},jWheels,jDoSpin,jInventory,jOpenChest,jExtraQ,jInv,jGive,jSpinsOf,J_WH,jTes,jEni,jVia,jErr,jCar,jLib,jPue,jTor,get J_T(){return J_T},get J_E(){return J_E},get J_V(){return J_V},get J_ER(){return J_ER},get J_K(){return J_K},get J_L(){return J_L},get J_P(){return J_P},get J_R(){return J_R},jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
 try{history.replaceState({tb:0},"")}catch(e){}
 home();
 const routed=route();

@@ -987,7 +987,7 @@ const jTake=(arr,used)=>{const q=arr.find(x=>!used.has(x.id));if(q)used.add(q.id
 /* una pregunta de 4 opciones dentro de la pantalla de cada juego */
 function jQHTML(q,tag){q._o=q._o||shuffle([q.a,...q.d]);
   return`<section class="jq">${tag?`<span class="jdk">${tag}</span>`:""}<p class="qtx">${esc(q.q)}</p></section><div class="opts" role="group" aria-label="Respuestas">${q._o.map((x,i)=>`<button class="opt" data-i="${i}"><span class="ltr">${"ABCD"[i]}</span><span>${esc(x)}</span></button>`).join("")}</div>`}
-function jQBind(q,cb){let done=0;
+function jQBind(q,cb){let done=0;if(q.b!==undefined)jEsc(q.b);
   const fin=i=>{if(done)return;done=1;Tm.stop();const good=i>=0&&q._o[i]===q.a;logAnswer(q,good);
     $$(".opts .opt").forEach((o,x)=>{o.disabled=true;o.classList.add(q._o[x]===q.a?"ok":x===i?"bad":"dim")});
     if(good){Snd.play("ok");vib(25);burstAt($(".opt.ok"))}else{Snd.play("bad");vib([60,40,60])}cb(good)};
@@ -1407,3 +1407,89 @@ function jCarRivals(){
   const t=$("#jtrack");if(!t)return;t.querySelectorAll(".jriv").forEach(e=>e.remove());t.insertAdjacentHTML("beforeend",jCarRivalsHTML());
   const sb=$("#jksb");if(sb&&RM)sb.innerHTML=byScore().filter(p=>J_K.pl.includes(p.presence.name)).slice(0,4).map((p,i)=>`<span class="${p.isMe?"me":""}">${["🥇","🥈","🥉"][i]||i+1+"."} ${esc((p.presence.name||"").slice(0,10))} <b>${+p.presence.i||0}</b></span>`).join("")}
 function jCarSend(done){if(RM&&J_K&&J_K.on)RM.presence({score:J_K.pts,i:J_K.dist,done:done?1:0})}
+
+/* =====================================================================
+   FANTASÍA CRISTIANA: escenarios de las partidas (solo presentación)
+   - El escenario sigue al bloque de la pregunta (pedido del dueño del proyecto):
+     Pentateuco → Monte Sinaí · Históricos → Reino de Jerusalén · Poéticos → Jardines del Edén ·
+     Profetas → Reino de los profetas · Evangelios y Hechos → Mar de Galilea · Cartas y Apocalipsis → Ciudad celestial.
+   - No cambia preguntas, respuestas, puntos ni nada del juego en línea: solo el fondo y los adornos.
+   - Respeta «Efectos» (apagados = fondo quieto, sin partículas) y el modo liviano.
+   ===================================================================== */
+const J_ESC=[
+  {id:"sinai",n:"Monte Sinaí",e:"⛰️",a:"#1b0f3d",b:"#7a3b6e",c:"#f39a4a",g:"#ffb86b",p:"#ffd9a8"},
+  {id:"jerusalen",n:"Reino de Jerusalén",e:"🏰",a:"#120b33",b:"#5a2a6e",c:"#e9a43a",g:"#ffd27a",p:"#fff0c2"},
+  {id:"eden",n:"Jardines del Edén",e:"🌿",a:"#06231f",b:"#1d5c4a",c:"#9fe3a8",g:"#d7ffb0",p:"#f3ffd6"},
+  {id:"profetas",n:"Reino de los profetas",e:"📜",a:"#0d0a2e",b:"#3b1f6b",c:"#c0475a",g:"#ff9a7a",p:"#ffd3c2"},
+  {id:"galilea",n:"Mar de Galilea",e:"🌊",a:"#071a3d",b:"#1f4f8a",c:"#5fc6e8",g:"#bdf0ff",p:"#e6fbff"},
+  {id:"celestial",n:"Ciudad celestial",e:"✨",a:"#1a1252",b:"#5b3fb3",c:"#f6d77a",g:"#fff3c4",p:"#ffffff"}];
+const J_ESCB=[0,1,2,3,4,5]; /* bloque → escenario (mismo orden) */
+let J_ESCNOW="";
+/* siluetas de cada escenario (viewBox 0 0 400 800, anclado abajo) */
+function jEscArt(s){
+  const sky=`<defs><linearGradient id="es-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.a}"/><stop offset=".62" stop-color="${s.b}"/><stop offset="1" stop-color="${s.c}"/></linearGradient>
+    <radialGradient id="es-g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${s.g}" stop-opacity=".9"/><stop offset="1" stop-color="${s.g}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="es-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient></defs>
+    <rect width="400" height="800" fill="url(#es-s)"/>`;
+  const stars=Array.from({length:26},(_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*53)%330}" r="${i%5?.9:1.6}" fill="#fff" opacity="${.35+(i%4)*.15}"/>`).join("");
+  const D2="#0a0620";
+  switch(s.id){
+  case"sinai":return sky+stars+`<circle class="es-glow" cx="200" cy="470" r="190" fill="url(#es-g)"/>
+    <path d="M0 640L70 520 110 560 175 400 215 450 250 420 300 520 340 490 400 560V800H0z" fill="#2a1240" opacity=".85"/>
+    <path d="M0 700L90 600 140 640 200 520 260 610 320 580 400 650V800H0z" fill="${D2}"/>
+    <path d="M175 400l22 28 18-8 8 14" stroke="${s.g}" stroke-width="2" fill="none" opacity=".6"/>
+    <g class="es-cloud" opacity=".55"><ellipse cx="190" cy="392" rx="70" ry="16" fill="#e7d3ff"/><ellipse cx="230" cy="382" rx="40" ry="13" fill="#fff"/></g>`;
+  case"jerusalen":return sky+stars+`<circle class="es-glow" cx="200" cy="560" r="170" fill="url(#es-g)"/>
+    <path d="M0 660h400V800H0z" fill="${D2}"/>
+    <path d="M20 660v-70h30v-20h20v20h40v-50h16l12-16 12 16h16v50h40v-30h20v30h60v-60h20l10-20 10 20h20v60h40v-40h24v110z" fill="#1d0e36"/>
+    <path d="M168 560a32 32 0 0 1 64 0z" fill="${s.c}" opacity=".85"/><rect x="164" y="560" width="72" height="40" fill="#1d0e36"/>
+    ${[40,90,150,250,310,360].map(x=>`<rect x="${x}" y="612" width="6" height="10" fill="${s.g}" opacity=".7"/>`).join("")}`;
+  case"eden":return sky+`<circle class="es-glow" cx="200" cy="420" r="200" fill="url(#es-g)"/>
+    <path d="M0 640Q100 590 200 630T400 610V800H0z" fill="#0c3a2e"/><path d="M0 700Q120 660 220 700T400 690V800H0z" fill="#06231f"/>
+    ${[[50,600],[330,590],[120,640],[270,650]].map(([x,y],i)=>`<g class="es-sway" style="transform-origin:${x}px ${y+60}px;animation-delay:-${i}s"><rect x="${x-4}" y="${y}" width="8" height="60" fill="#0a2a20"/><circle cx="${x}" cy="${y}" r="${30-i*3}" fill="#13574a"/><circle cx="${x-14}" cy="${y+10}" r="18" fill="#0f4a3e"/><circle cx="${x+15}" cy="${y+8}" r="17" fill="#18664f"/></g>`).join("")}
+    <path d="M150 800Q190 720 200 690T250 640" stroke="#5fc6e8" stroke-width="14" fill="none" opacity=".5"/>`;
+  case"profetas":return sky+stars+`<circle class="es-glow" cx="300" cy="480" r="170" fill="url(#es-g)"/>
+    <path d="M0 680h400V800H0z" fill="${D2}"/>
+    ${[40,110,290,360].map((x,i)=>`<rect x="${x}" y="${520+i%2*30}" width="22" height="${160-i%2*30}" fill="#1a0e30"/><rect x="${x-6}" y="${514+i%2*30}" width="34" height="10" fill="#241240"/>`).join("")}
+    <path d="M130 680l70-120 70 120z" fill="#1a0e30"/><path d="M185 600h30v80h-30z" fill="${s.c}" opacity=".4"/>
+    <g class="es-cloud" opacity=".45"><path d="M150 560c10-30 90-30 100 0" stroke="${s.g}" stroke-width="3" fill="none"/></g>`;
+  case"galilea":return sky+stars+`<circle class="es-glow" cx="280" cy="300" r="120" fill="url(#es-g)"/><circle cx="280" cy="300" r="34" fill="${s.p}" opacity=".9"/>
+    <path d="M0 560Q80 520 160 550T300 530 400 550V600H0z" fill="#0d2a55"/>
+    <rect y="590" width="400" height="210" fill="#0a2550"/>
+    <g class="es-wave">${[620,660,700,740].map((y,i)=>`<path d="M-40 ${y}q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="${s.c}" stroke-width="2" fill="none" opacity="${.5-i*.08}"/>`).join("")}</g>
+    <path d="M272 610h16v-190" stroke="${s.p}" stroke-width="3" opacity=".25"/>
+    <g class="es-boat"><path d="M120 640h90l-14 18h-62z" fill="#050d22"/><path d="M165 640v-56l30 50z" fill="#0b1836"/></g>`;
+  default:return sky+stars+`<circle class="es-glow" cx="200" cy="430" r="230" fill="url(#es-g)"/>
+    ${Array.from({length:9},(_,i)=>`<path d="M200 430L${200+Math.cos((i/9)*Math.PI+Math.PI)*600} ${430+Math.sin((i/9)*Math.PI+Math.PI)*600}" stroke="${s.p}" stroke-width="${10-i%3*3}" opacity=".07"/>`).join("")}
+    <g class="es-cloud" opacity=".8"><ellipse cx="80" cy="690" rx="140" ry="50" fill="#e9defc"/><ellipse cx="330" cy="700" rx="150" ry="55" fill="#efe6ff"/><ellipse cx="200" cy="740" rx="230" ry="60" fill="#fff"/></g>
+    <path d="M150 650V540a50 50 0 0 1 100 0v110" fill="none" stroke="${s.c}" stroke-width="10"/><path d="M168 650v-95a32 32 0 0 1 64 0v95" fill="${s.g}" opacity=".35"/>
+    ${[120,280].map(x=>`<rect x="${x-10}" y="540" width="20" height="120" fill="${s.c}" opacity=".85"/><path d="M${x-14} 540l14-22 14 22z" fill="${s.c}"/>`).join("")}`}}
+function jEscLayer(){
+  let L=document.getElementById("jesc");
+  if(!L){L=document.createElement("div");L.id="jesc";L.setAttribute("aria-hidden","true");document.body.insertBefore(L,document.body.firstChild)}return L}
+/* activa el escenario del bloque b (o el celestial si no hay bloque) */
+function jEsc(b){
+  J_ESCK=1;if(D.set&&D.set.esc===0)return; /* por si en algún momento se agrega el interruptor */
+  const s=J_ESC[J_ESCB[b]]||J_ESC[5],r=document.documentElement,L=jEscLayer();
+  if(J_ESCNOW!==s.id){J_ESCNOW=s.id;
+    const n=D.set.an===0?0:(typeof LITE!=="undefined"&&LITE?7:D.set.an===1?10:18);
+    L.innerHTML=`<svg class="es-art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">${jEscArt(s)}</svg><div class="es-light"></div>
+      <div class="es-parts">${Array.from({length:n},(_,i)=>`<i style="left:${(i*37+11)%100}%;--d:${6+(i%5)*2}s;--w:-${(i*1.7).toFixed(1)}s;--s:${.5+(i%3)*.35}"></i>`).join("")}</div>`;
+    L.style.setProperty("--esg",s.g);L.style.setProperty("--esp",s.p);L.classList.remove("es-in");void L.offsetWidth;L.classList.add("es-in")}
+  if(r.dataset.esc!==s.id||r.dataset.theme!=="dark")quietly(()=>{r.dataset.esc=s.id;r.dataset.theme="dark"}); /* la partida se ve con los colores del tema oscuro: se lee bien sobre el escenario */
+  const h=document.querySelector(".qcard .qhead>div");if(h&&!h.querySelector(".jesn"))h.insertAdjacentHTML("beforeend",`<span class="jesn">${s.e} ${s.n}</span>`)}
+/* al salir de la partida se vuelve al tema elegido en Configuración */
+function jEscOff(){const r=document.documentElement;if(!r.dataset.esc)return;delete r.dataset.esc;quietly(applyTheme)}
+
+/* ---------- corona: animación especial ---------- */
+function jCrownFx(name,b){
+  if(D.set.an===0||REDUCED)return;const B=BLK[b]||BLK[0];
+  const o=document.createElement("div");o.className="jcrown";o.setAttribute("role","status");
+  o.innerHTML=`<div class="jcr-rays" aria-hidden="true"></div><div class="jcr-box"><svg viewBox="0 0 120 90" class="jcr-c" aria-hidden="true"><defs><linearGradient id="jcrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f2b01e"/><stop offset="1" stop-color="#8a5a00"/></linearGradient></defs>
+    <path d="M10 70L4 22l30 22 26-38 26 38 30-22-6 48z" fill="url(#jcrg)" stroke="#5a3a00" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="70" width="100" height="14" rx="4" fill="url(#jcrg)" stroke="#5a3a00" stroke-width="3"/>
+    <circle cx="60" cy="52" r="7" fill="${B.c}" stroke="#fff" stroke-width="2"/><circle cx="32" cy="58" r="5" fill="#d93a40"/><circle cx="88" cy="58" r="5" fill="#2f6fe0"/></svg>
+    <b>¡Corona!</b><span>${esc(name)} · ${B.e} ${B.n}</span></div>`;
+  document.body.appendChild(o);Snd.play("win");vib([40,40,120]);confetti(90);
+  const bye=()=>{o.classList.add("out");setTimeout(()=>o.remove(),380)};o.onclick=bye;setTimeout(bye,2300)}
+let J_ESCK=0;
+function jEscMark(){J_ESCK=0;requestAnimationFrame(()=>{if(!J_ESCK)jEscOff()})}

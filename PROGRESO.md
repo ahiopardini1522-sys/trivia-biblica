@@ -1,3 +1,48 @@
+# Rediseño de las partidas: fantasía cristiana · versión 6.4.0
+
+Pedido: «REDISEÑO PREMIUM DE TRIVIA BÍBLICA – Fantasía Cristiana», con auditoría primero.
+
+## Auditoría (resumen)
+- La app es HTML/CSS/JavaScript dentro de una app Android, no Flutter. El repositorio `-gran-trivia-biblica.`
+  (el de Flutter) está vacío, así que el rediseño se hizo sobre este.
+- Las partidas de preguntas usan un solo motor (`ask` → `pick` → `showSheet` en `app.js`).
+- Las preguntas se agrupan en **6 bloques de la Biblia**. Las categorías del texto («Música, Arte y Cultura
+  Cristiana», etc.) no existen en la app: por decisión del dueño se usan los 6 bloques reales.
+- Ruleta de coronas, explicación con versículo RV 1909, sonidos y efectos configurables, Firebase y multijugador ya
+  funcionaban: se conservaron sin cambios de lógica.
+
+## Qué cambió (solo presentación)
+| Parte | Detalle |
+|---|---|
+| Escenarios | 6 escenarios según el bloque de la pregunta: Pentateuco → Monte Sinaí · Históricos → Reino de Jerusalén · Poéticos → Jardines del Edén · Profetas → Reino de los profetas · Evangelios y Hechos → Mar de Galilea · Cartas y Apocalipsis → Ciudad celestial. Fondo vectorial, luz ambiental que se mueve, partículas y animaciones propias (nubes, árboles, olas, barca) |
+| Pantalla de partida | Panel de pregunta morado y azul con borde dorado y adornos, letra más grande, nombre del bloque y del escenario, respuestas grandes con medallas doradas, entrada escalonada, brillo al acertar, sacudida al fallar, reloj dorado |
+| Ruleta de coronas | Escenario celestial; el bloque que sale aparece con un destello |
+| Corona | Animación especial a pantalla completa (rayos, corona dorada, confeti, sonido y vibración) |
+| Tema | Durante la partida se usan los colores del tema oscuro para que todo se lea sobre el escenario; al salir vuelve el tema elegido |
+| Rendimiento | Solo dibujos vectoriales y animaciones de transformación/opacidad. Con efectos apagados el fondo queda quieto y sin partículas; en modo liviano hay menos partículas y animaciones |
+
+No se tocaron: preguntas, validación, puntos, comodines, el doble toque (ya estaba bloqueado y se probó),
+la explicación bíblica, Firebase ni el juego en línea.
+
+## Archivos
+- `jsrc/k-fantasia.js` (nuevo) → `juegos.js`: escenarios y corona.
+- `juegos.css`: estilos de la fantasía.
+- `app.js`: 7 llamadas para pedir el escenario y la corona, y el tema oscuro durante la partida.
+- `jsrc/g-juegos2.js`: las preguntas de los juegos nuevos también usan el escenario del bloque.
+
+## Pruebas
+| Qué | Resultado |
+|---|---|
+| Una pregunta de cada bloque: escenario correcto, etiqueta, tema oscuro | Bien |
+| Doble toque en una respuesta: cuenta una sola | Bien |
+| Al volver al inicio, vuelve el tema elegido (claro) | Bien |
+| Ruleta de coronas y animación de corona (se va sola) | Bien |
+| 320 px Épico oscuro, 390 px Combinado claro y Elegante claro: sin desbordes | Bien |
+| Pruebas anteriores (juegos nuevos, ruletas, 3D, retomar partidas, motor de siempre) | Siguen pasando |
+| APK en Android emulado y juego en línea | Ver la compilación |
+
+---
+
 # Más 3D, partidas a medias, más contenido y Carrera en línea · versión 6.3.0
 
 Pedido: «Sigamos mejorando el juego» → elegido: más juegos en 3D, retomar partidas, más contenido bíblico y
