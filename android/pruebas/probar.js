@@ -15,7 +15,7 @@ async function conectar(){
     await cdp("Runtime.enable");if(await js("!!window.__tbOk"))return}catch(e){}await zz(1000)}
   throw new Error("la app no abrió")}
 const cdp=(m,p={})=>new Promise((r,x)=>{const n=++id;esp[n]=r;ws.send(JSON.stringify({id:n,method:m,params:p}));setTimeout(()=>x(new Error("sin respuesta: "+m)),20000).unref()});
-const js=async e=>{const r=await cdp("Runtime.evaluate",{expression:e,awaitPromise:true,returnByValue:true,userGesture:true});if(r.result.exceptionDetails)throw new Error(e.slice(0,80)+" → "+JSON.stringify(r.result.exceptionDetails).slice(0,300));return r.result.result.value};
+let DBG=1;const js=async e=>{if(DBG)console.log("   js> "+e.slice(0,90).replace(/\s+/g," "));const r=await cdp("Runtime.evaluate",{expression:e,awaitPromise:true,returnByValue:true,userGesture:true});if(r.result.exceptionDetails)throw new Error(e.slice(0,80)+" → "+JSON.stringify(r.result.exceptionDetails).slice(0,300));return r.result.result.value};
 const abrir=async()=>{sh(`am start -W -n ${P}/.MainActivity`);await conectar();await zz(1200)};
 const toca=s=>js(`(()=>{const b=document.querySelector(${JSON.stringify(s)});if(!b)return false;b.click();return true})()`);
 const est=()=>js("({v:__tb.VIEW,m:(document.querySelector('#modal h3')||{}).textContent||''})");
@@ -33,7 +33,7 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   ok("2008 preguntas, 1927 compartidas en línea",(await js("__tb.QS.length"))===2008&&(await js("__tb.QSN.length"))===1927&&(await js("__tb.QSN.every((q,i)=>q===__tb.QS[i])")),await js("__tb.QS.length+'/'+__tb.QSN.length"));
   ok("no ofrece instalarse",!(await js("/Instalar la app/.test(document.body.innerText)")));
   await js("(()=>{const i=document.querySelector('#modal input');if(i)i.value='Prueba'})()");await toca("#modal .btn.gold");await zz(600);foto("02-inicio");
-  const JG=["saber","quien","completa","vf","ordena","batalla","detective","memoria","superv","torre","tesoro","enigma","viaje","error","carrera","libros","puertas","torneo"];
+  DBG=1;  const JG=["saber","quien","completa","vf","ordena","batalla","detective","memoria","superv","torre","tesoro","enigma","viaje","error","carrera","libros","puertas","torneo"];
   for(const m of[...JG,"kd","daily","mix","duel","rush","az","esc","rt","rl","lib"]){
     if(JG.includes(m)){await js(m==="torre"?"__tb.jTower()":`__tb.jCover("${m}")`);await zz(600);if(m==="ordena")foto("portada-ordena");await toca("#jgo");await zz(900)}
     else{await js("__tb.modos()");await zz(500);await toca("#"+m);await zz(700)}let s=await est();
@@ -84,4 +84,7 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   ok("abre un enlace de sala",(await est()).v==="menu"&&(await js("(document.querySelector('#cd')||{}).value"))==="abc");
   ok("sin errores en la app",!errs.length,errs.join("\n"));
   console.log(mal?`\n${mal} pruebas fallaron`:"\nTodo pasó");process.exit(mal?1:0)
-})().catch(e=>{console.error("FALLA",e);try{foto("error")}catch(x){}process.exit(1)});
+})().catch(e=>{console.error("FALLA",e);try{foto("error")}catch(x){}
+  try{const l=adb("logcat","-d","-t","600").split("\n").filter(x=>/chromium|cr_|FATAL|crash|Crash|lowmemory|lmkd|Abort|signal|ANR|WebView|SIGSEGV|OOM|renderer|Renderer/i.test(x));console.log("---- logcat ----\n"+l.slice(-120).join("\n"))}catch(x){console.log("sin logcat",x.message)}
+  try{console.log("pid:",sh("pidof io.github.ahiopardini.triviabiblica"),"\nmem:",sh("cat /proc/meminfo | head -3"))}catch(x){}
+  process.exit(1)});
