@@ -1,3 +1,19 @@
+# Respuestas en barras oscuras con borde dorado · versión 6.7.1
+
+Pedido (con captura de la Ruleta de coronas): «No me gustan las tarjetas». Se le mostraron seis estilos en fotos
+(como estaban antes, cartas oscuras, barras oscuras nuevas, colores, pergamino en barras y vidrio) y eligió
+**barras oscuras nuevas: barras redondeadas con borde dorado que brilla**.
+
+- Las respuestas de todos los juegos son barras redondeadas, una debajo de la otra, azul noche y violeta con
+  borde dorado, un brillo dorado alrededor, una línea de luz arriba y la moneda dorada con la letra.
+- Verdadero o Falso, Batalla, Carrera y Los 66 libros siguen con dos botones lado a lado, con los mismos
+  colores (Batalla con la moneda del color de cada personaje; Carrera y Los 66 libros con una franja azul o
+  naranja arriba).
+- Acierto en verde, error en rojo, como antes. Memoria y Ordena la historia siguen con sus cartas.
+- Se quitó `jsrc/p-cartas.js` (decidía dos columnas para las cartas; con barras ya no hace falta).
+
+---
+
 # Cartas en todos los juegos, más contenido y premios · versión 6.7.0
 
 Pedido: «Quiero más» → eligió **cartas lindas en todos**, **más contenido bíblico** y **más premios**.
