@@ -25,7 +25,16 @@ El apóstol Pablo|Hechos 8-28|Saulo persigue a la iglesia@Hechos 8:3|Una luz del
 El niño Moisés|Éxodo 1-2|Faraón manda echar al río a los niños varones@Éxodo 1:22|Su madre lo pone en una arquilla de juncos@Éxodo 2:3|La hija de Faraón lo halla en el río@Éxodo 2:6|Moisés huye a la tierra de Madián@Éxodo 2:15|Moisés se casa con Séfora@Éxodo 2:21
 Gedeón|Jueces 6-7|El ángel de Jehová llama a Gedeón@Jueces 6:12|Gedeón pide la señal del vellón@Jueces 6:37|Dios deja solo trescientos hombres@Jueces 7:7|Tocan las trompetas y quiebran los cántaros@Jueces 7:20|Los madianitas huyen@Jueces 7:21
 Rut|Rut 1-4|Noemí queda viuda y sin sus hijos@Rut 1:5|Rut decide quedarse con Noemí@Rut 1:16|Rut espiga en el campo de Booz@Rut 2:3|Booz redime la heredad y toma por mujer a Rut@Rut 4:10|Nace Obed, abuelo de David@Rut 4:17
-Abraham|Génesis 12-22|Dios llama a Abram a salir de su tierra@Génesis 12:1|Abram y Lot se separan@Génesis 13:11|Dios le cambia el nombre a Abraham@Génesis 17:5|Nace Isaac@Génesis 21:2|Dios prueba a Abraham en el monte Moriah@Génesis 22:2`;
+Abraham|Génesis 12-22|Dios llama a Abram a salir de su tierra@Génesis 12:1|Abram y Lot se separan@Génesis 13:11|Dios le cambia el nombre a Abraham@Génesis 17:5|Nace Isaac@Génesis 21:2|Dios prueba a Abraham en el monte Moriah@Génesis 22:2
+El pueblo en el desierto|Éxodo 15-32|Las aguas amargas de Mara se vuelven dulces@Éxodo 15:25|Dios hace llover maná del cielo@Éxodo 16:4|Moisés golpea la peña en Horeb y sale agua@Éxodo 17:6|El pueblo llega al desierto de Sinaí@Éxodo 19:1|Dios habla todas las palabras de la ley@Éxodo 20:1|Aarón hace un becerro de oro@Éxodo 32:4
+El cruce del Jordán|Josué 3-4|Los sacerdotes llevan el arca delante del pueblo@Josué 3:6|Los pies de los sacerdotes se mojan en la orilla del agua@Josué 3:15|Las aguas se detienen y el pueblo pasa frente a Jericó@Josué 3:16|Sacan doce piedras del medio del Jordán@Josué 4:8|Josué levanta las doce piedras en Gilgal@Josué 4:20
+El niño Samuel|1 Samuel 1-3|Ana ora llorando en Silo y pide un hijo@1 Samuel 1:10|Nace Samuel@1 Samuel 1:20|Ana lleva al niño a la casa de Jehová en Silo@1 Samuel 1:24|Jehová llama a Samuel de noche@1 Samuel 3:4|Samuel responde: «Habla, que tu siervo oye»@1 Samuel 3:10
+Ester salva a su pueblo|Ester 2-9|Ester es hecha reina@Ester 2:17|Mardoqueo descubre una conspiración contra el rey@Ester 2:22|Amán consigue un decreto contra los judíos@Ester 3:13|Ester se presenta ante el rey sin ser llamada@Ester 5:1|Amán es colgado en la horca que había preparado@Ester 7:10|Los judíos celebran los días de Purim@Ester 9:26
+Los muros de Jerusalén|Nehemías 1-6|Nehemías llora al saber que el muro está derribado@Nehemías 1:4|El rey le da permiso para ir a Jerusalén@Nehemías 2:6|Nehemías recorre el muro de noche@Nehemías 2:15|Edifican con una mano y en la otra tienen la espada@Nehemías 4:17|El muro se termina en cincuenta y dos días@Nehemías 6:15
+El buen samaritano|Lucas 10:30-35|Un hombre cae en manos de ladrones@Lucas 10:30|Un sacerdote lo ve y pasa de largo@Lucas 10:31|Un levita también pasa de largo@Lucas 10:32|Un samaritano se mueve a misericordia@Lucas 10:33|Le venda las heridas echándole aceite y vino@Lucas 10:34|Deja dos denarios al mesonero@Lucas 10:35
+El hijo pródigo|Lucas 15:11-24|El hijo menor pide su parte de la hacienda@Lucas 15:12|Desperdicia sus bienes viviendo perdidamente@Lucas 15:13|Desea llenarse con las algarrobas de los cerdos@Lucas 15:16|Vuelve en sí y decide ir a su padre@Lucas 15:18|El padre corre, lo abraza y lo besa@Lucas 15:20|Hacen fiesta: estaba perdido y es hallado@Lucas 15:24
+Pedro sale de la cárcel|Hechos 12|Herodes pone a Pedro en la cárcel@Hechos 12:4|La iglesia ora sin cesar por él@Hechos 12:5|Un ángel lo despierta y caen las cadenas@Hechos 12:7|La puerta de hierro se abre por sí misma@Hechos 12:10|Rode reconoce la voz de Pedro en la puerta@Hechos 12:14
+`;
 
 /* BATALLA DE PERSONAJES: no es una pelea: es saber a cuál de los dos se refiere cada dato.
    persona A | persona B | colores | preguntas: texto @ respuesta (A o B) @ cita */
@@ -40,7 +49,14 @@ Rut|Ester|#b7791f|#8b47d9|¿Quién era moabita?@A@Rut 1:4|¿Quién fue criada po
 Daniel|José|#d93a40|#e49b12|¿A quién echaron en el foso de los leones?@A@Daniel 6:16|¿A quién vendieron sus hermanos?@B@Génesis 37:28|¿Quién interpretó los sueños de Faraón?@B@Génesis 41:25|¿Quién oraba tres veces al día con las ventanas abiertas hacia Jerusalén?@A@Daniel 6:10|¿A quién pusieron sobre toda la tierra de Egipto?@B@Génesis 41:41|¿Quién no quiso contaminarse con la comida del rey?@A@Daniel 1:8
 Saúl|David|#5a6890|#2f6fe0|¿Quién era más alto que todo el pueblo de los hombros arriba?@A@1 Samuel 9:2|¿Quién era de la tribu de Benjamín?@A@1 Samuel 9:21|¿Quién era el menor de los hijos de su padre?@B@1 Samuel 16:11|¿Quién cortó la orilla del manto del otro en una cueva?@B@1 Samuel 24:4|¿A quién ungió Samuel primero como rey de Israel?@A@1 Samuel 10:1|¿Quién tocaba el arpa para calmar al otro?@B@1 Samuel 16:23
 María|Marta|#2f6fe0|#bf521a|¿Quién se sentó a los pies de Jesús a oír su palabra?@A@Lucas 10:39|¿Quién se preocupaba con muchos quehaceres?@B@Lucas 10:40|¿Quién salió a encontrar a Jesús cuando llegó a Betania?@B@Juan 11:20|¿Quién ungió los pies de Jesús con nardo?@A@Juan 12:3|¿Quién servía en la cena que le hicieron a Jesús?@B@Juan 12:2
-Juan el Bautista|Jesús|#127850|#b7791f|¿Quién comía langostas y miel silvestre?@A@Mateo 3:4|¿Quién fue bautizado en el Jordán por el otro?@B@Mateo 3:13|¿Quién dijo: «Arrepentíos, que el reino de los cielos se ha acercado»?@A@Mateo 3:2|¿Quién convirtió el agua en vino en Caná?@B@Juan 2:9|¿Quién vestía de pelos de camellos?@A@Mateo 3:4`;
+Juan el Bautista|Jesús|#127850|#b7791f|¿Quién comía langostas y miel silvestre?@A@Mateo 3:4|¿Quién fue bautizado en el Jordán por el otro?@B@Mateo 3:13|¿Quién dijo: «Arrepentíos, que el reino de los cielos se ha acercado»?@A@Mateo 3:2|¿Quién convirtió el agua en vino en Caná?@B@Juan 2:9|¿Quién vestía de pelos de camellos?@A@Mateo 3:4
+Ana|Elisabet|#c2308f|#2f8fd0|¿Quién oró en Silo pidiendo un hijo varón?@A@1 Samuel 1:11|¿Quién era mujer del sacerdote Zacarías?@B@Lucas 1:5|¿Quién cantó: «Mi corazón se regocija en Jehová»?@A@1 Samuel 2:1|¿A quién fue a visitar María?@B@Lucas 1:40|¿Quién prometió dar su hijo a Jehová todos los días de su vida?@A@1 Samuel 1:11|¿Quién fue llena del Espíritu Santo al oír la salutación de María?@B@Lucas 1:41
+Josué|Caleb|#2f6fe0|#c06a1f|¿Quién era hijo de Nun?@A@Josué 1:1|¿Quién era hijo de Jefone?@B@Josué 14:6|¿Quién guió al pueblo después de la muerte de Moisés?@A@Josué 1:2|¿Quién tenía ochenta y cinco años y pidió un monte?@B@Josué 14:10|¿Quién dijo: «Sol, detente en Gabaón»?@A@Josué 10:12|¿Quién dio a su hija Acsa por mujer a Otoniel?@B@Josué 15:17
+Salomón|Roboam|#d4a017|#6a3fb5|¿Quién pidió a Dios un corazón entendido para juzgar?@A@1 Reyes 3:9|¿Quién siguió el consejo de los jóvenes?@B@1 Reyes 12:14|¿Quién edificó la casa de Jehová?@A@1 Reyes 6:14|¿Quién respondió al pueblo duramente?@B@1 Reyes 12:13|¿A quién visitó la reina de Sabá?@A@1 Reyes 10:1|¿De quién era madre Naama, amonita?@B@1 Reyes 14:21
+Pablo|Bernabé|#127850|#b0782a|¿Quién era de Tarso?@A@Hechos 9:11|¿Quién era levita, natural de Chipre?@B@Hechos 4:36|¿Quién estuvo tres días sin ver en Damasco?@A@Hechos 9:9|¿Quién vendió una heredad y trajo el precio a los apóstoles?@B@Hechos 4:37|¿Quién escribió a los santos de Filipos?@A@Filipenses 1:1|¿Quién llevó a Saulo ante los apóstoles?@B@Hechos 9:27
+Isaac|Ismael|#2a9d8f|#a0522d|¿Quién era hijo de Agar?@B@Génesis 16:15|¿Quién nació cuando Abraham tenía cien años?@A@Génesis 21:5|¿De quién se dijo que sería hombre fiero?@B@Génesis 16:12|¿A quién llevó Abraham a tierra de Moriah?@A@Génesis 22:2|¿Quién habitó en el desierto de Parán?@B@Génesis 21:21|¿Quién tomó por mujer a Rebeca?@A@Génesis 24:67
+Rebeca|Raquel|#c2308f|#3a7bd5|¿Quién dio de beber a los camellos del siervo de Abraham?@A@Génesis 24:19|¿Quién venía con las ovejas de su padre al pozo?@B@Génesis 29:9|¿Quién era hermana de Labán y se fue a Canaán?@A@Génesis 24:29|¿Por quién sirvió Jacob siete años más?@B@Génesis 29:30|¿Quién concibió mellizos después de que Isaac oró?@A@Génesis 25:21|¿Quién fue madre de José?@B@Génesis 30:24
+`;
 
 /* DETECTIVE BÍBLICO: tipo | respuesta | 3 opciones falsas | caso (presentación) | 5 pistas, de la más difícil a la más fácil (texto @ cita) */
 const J_DET=`Lugar|Belén|Nazaret;Jerusalén;Hebrón|Una pequeña ciudad de Judá aparece en historias muy distintas, separadas por siglos. ¿Cuál es?|Raquel fue sepultada en el camino hacia aquí@Génesis 35:19|Booz tenía sus campos cerca de esta ciudad@Rut 2:4|Un profeta anunció que de aquí saldría el que señorearía en Israel@Miqueas 5:2|Es la ciudad de David@Lucas 2:4|Aquí nació Jesús@Mateo 2:1
@@ -60,7 +76,16 @@ Personaje|Zaqueo|Mateo;Nicodemo;Bartimeo|Un hombre rico de Jericó tenía muchas
 Personaje|Nicodemo|José de Arimatea;Gamaliel;Zaqueo|Un maestro de Israel fue a ver a Jesús de noche. ¿Quién era?|Era fariseo y principal entre los judíos@Juan 3:1|Fue a Jesús de noche@Juan 3:2|Jesús le dijo que era necesario nacer otra vez@Juan 3:7|Defendió a Jesús ante los fariseos@Juan 7:50|Llevó un compuesto de mirra y de áloes para sepultar a Jesús@Juan 19:39
 Personaje|Débora|Jael;Ana;María, la hermana de Moisés|Israel estaba oprimido y una mujer juzgaba al pueblo. ¿Quién era?|Era profetisa@Jueces 4:4|Juzgaba a Israel debajo de una palmera@Jueces 4:5|Llamó a Barac para pelear contra Sísara@Jueces 4:6|Fue con Barac a la batalla@Jueces 4:9|Cantó un cántico después de la victoria@Jueces 5:1
 Personaje|Lidia|Priscila;Dorcas;Febe|En Filipos, junto a un río, una mujer escuchó a Pablo. ¿Quién era?|Vendía púrpura@Hechos 16:14|Era de la ciudad de Tiatira@Hechos 16:14|Se reunía con otras mujeres junto al río@Hechos 16:13|El Señor abrió su corazón para estar atenta a lo que Pablo decía@Hechos 16:14|Fue bautizada con su familia y hospedó a Pablo@Hechos 16:15
-Personaje|Esteban|Felipe;Santiago;Bernabé|Uno de los siete elegidos para servir en la iglesia de Jerusalén. ¿Quién era?|Fue elegido entre siete varones para servir@Hechos 6:5|Era lleno de fe y de Espíritu Santo@Hechos 6:5|Su rostro parecía el de un ángel@Hechos 6:15|Vio los cielos abiertos@Hechos 7:56|Lo apedrearon, y Saulo guardaba las ropas@Hechos 7:58`;
+Personaje|Esteban|Felipe;Santiago;Bernabé|Uno de los siete elegidos para servir en la iglesia de Jerusalén. ¿Quién era?|Fue elegido entre siete varones para servir@Hechos 6:5|Era lleno de fe y de Espíritu Santo@Hechos 6:5|Su rostro parecía el de un ángel@Hechos 6:15|Vio los cielos abiertos@Hechos 7:56|Lo apedrearon, y Saulo guardaba las ropas@Hechos 7:58
+Personaje|Samuel|Elí;Natán;Gad|Un niño que oyó una voz en la noche y, ya grande, ungió a dos reyes. ¿Quién es?|Su madre Ana lo pidió a Jehová@1 Samuel 1:20|Ministraba a Jehová delante de Elí@1 Samuel 3:1|Respondió: «Habla, que tu siervo oye»@1 Samuel 3:10|Ungió a Saúl por capitán sobre Israel@1 Samuel 10:1|Ungió a David en medio de sus hermanos@1 Samuel 16:13
+Personaje|Bernabé|Silas;Timoteo;Apolos|Un hombre generoso que acompañó a Pablo en sus viajes. ¿Quién es?|Era levita, natural de Chipre@Hechos 4:36|Vendió una heredad y trajo el precio a los apóstoles@Hechos 4:37|Llevó a Saulo ante los apóstoles@Hechos 9:27|Fue enviado a Antioquía y exhortaba a todos@Hechos 11:22|Los apóstoles le pusieron un nombre que significa «hijo de consolación»@Hechos 4:36
+Personaje|Josías|Ezequías;Jehú;Asa|Un rey muy joven que, al escuchar la ley, cambió todo el reino. ¿Quién es?|Comenzó a reinar a los ocho años@2 Reyes 22:1|Mandó reparar la casa de Jehová@2 Reyes 22:5|El sacerdote Hilcías halló el libro de la ley@2 Reyes 22:8|Al oír las palabras de la ley, rasgó sus vestidos@2 Reyes 22:11|Celebró una pascua como no se había hecho desde los jueces@2 Reyes 23:22
+Personaje|Felipe|Esteban;Matías;Cornelio|Uno de los siete escogidos para servir, que después predicó en Samaria. ¿Quién es?|Fue uno de los siete varones escogidos@Hechos 6:5|Predicó a Cristo en la ciudad de Samaria@Hechos 8:5|Un ángel lo envió al camino de Jerusalén a Gaza@Hechos 8:26|Explicó el libro de Isaías a un eunuco etíope@Hechos 8:35|Bautizó al eunuco en el agua@Hechos 8:38
+Lugar|Betania|Betel;Betsaida;Belén|Una aldea cerca de Jerusalén donde vivían amigos de Jesús. ¿Cuál es?|Estaba como a quince estadios de Jerusalén@Juan 11:18|Era la aldea de María y de Marta@Juan 11:1|Allí Jesús llamó a Lázaro fuera del sepulcro@Juan 11:43|Allí María ungió los pies de Jesús@Juan 12:3|Jesús sacó a sus discípulos hasta allí antes de subir al cielo@Lucas 24:50
+Lugar|Monte Carmelo|Monte Sinaí;Monte de los Olivos;Monte Moriah|Un monte donde se reunió todo Israel para ver quién era el Dios verdadero. ¿Cuál es?|Acab juntó allí a los profetas@1 Reyes 18:20|Los profetas de Baal clamaron desde la mañana hasta el mediodía@1 Reyes 18:26|Elías reparó el altar de Jehová que estaba arruinado@1 Reyes 18:30|Cayó fuego de Jehová y consumió el holocausto@1 Reyes 18:38|Elías subió a su cumbre y se postró en tierra@1 Reyes 18:42
+Acontecimiento|La escalera de Jacob|La lucha de Jacob con el ángel;La bendición de Isaac;El encuentro en el pozo|Un hombre que dormía al aire libre con una piedra por cabecera. ¿Qué pasó?|Jacob salió de Beerseba hacia Harán@Génesis 28:10|Puso una piedra de cabecera y se acostó@Génesis 28:11|Soñó con una escala que llegaba al cielo@Génesis 28:12|Los ángeles de Dios subían y descendían por ella@Génesis 28:12|Llamó a aquel lugar Betel@Génesis 28:19
+Acontecimiento|La resurrección de Lázaro|La hija de Jairo;El hijo de la viuda de Naín;Dorcas|Un amigo de Jesús que hacía cuatro días estaba en el sepulcro. ¿Qué pasó?|Su hermana dijo: «Señor, si hubieses estado aquí, mi hermano no fuera muerto»@Juan 11:21|Jesús lloró@Juan 11:35|Jesús mandó quitar la piedra@Juan 11:39|Jesús clamó a gran voz: «Lázaro, ven fuera»@Juan 11:43|Salió atadas las manos y los pies con vendas@Juan 11:44
+`;
 
 /* MEMORIA BÍBLICA: categoría | lado A | lado B | cita | nota (t = atribución tradicional, no se presenta como certeza) */
 const J_MEM=`p|Noé|El arca|Génesis 6:14
@@ -112,7 +137,27 @@ v|Mateo 5:14|«Vosotros sois la luz del mundo…»|Mateo 5:14
 v|Juan 14:6|«Yo soy el camino, y la verdad, y la vida…»|Juan 14:6
 v|1 Juan 4:8|«Dios es amor»|1 Juan 4:8
 v|Hebreos 11:1|«Es pues la fe la sustancia de las cosas que se esperan…»|Hebreos 11:1
-v|Romanos 6:23|«La paga del pecado es muerte…»|Romanos 6:23`;
+v|Romanos 6:23|«La paga del pecado es muerte…»|Romanos 6:23
+p|Samuel|«Habla, que tu siervo oye»|1 Samuel 3:10
+p|Abraham|Padre de muchedumbre de gentes|Génesis 17:5
+p|Eliseo|Una doble porción del espíritu|2 Reyes 2:9
+p|Esteban|Vio los cielos abiertos|Hechos 7:56
+p|Bartimeo|El ciego junto al camino|Marcos 10:46
+p|Felipe|El eunuco etíope|Hechos 8:38
+l|Filemón|Pablo|Filemón 1:1
+l|Judas|Judas, hermano de Jacobo|Judas 1:1
+l|Eclesiastés|El Predicador, hijo de David|Eclesiastés 1:1
+g|Silo|Ana pide un hijo|1 Samuel 1:9
+g|Gilgal|Las doce piedras del Jordán|Josué 4:20
+g|Betel|La escala de Jacob|Génesis 28:19
+g|Emaús|Dos discípulos van a la aldea|Lucas 24:13
+v|Mateo 6:33|«Buscad primeramente el reino de Dios y su justicia»|Mateo 6:33
+v|Salmos 46:1|«Dios es nuestro amparo y fortaleza»|Salmos 46:1
+v|Isaías 40:31|«Los que esperan a Jehová tendrán nuevas fuerzas»|Isaías 40:31
+v|Romanos 8:28|«A los que a Dios aman, todas las cosas les ayudan a bien»|Romanos 8:28
+v|Juan 1:1|«En el principio era el Verbo»|Juan 1:1
+v|Mateo 28:20|«Yo estoy con vosotros todos los días»|Mateo 28:20
+`;
 
 /* ---------- los diez juegos ---------- */
 const J_G=[
@@ -349,6 +394,7 @@ function jHome(){
   <button type="button" class="jmis" id="jmis"><span class="jmi" aria-hidden="true">📅</span><span><b>Misiones diarias</b><small>${toClaim?`¡${toClaim} recompensa${toClaim>1?"s":""} para reclamar!`:md+" de 3 completadas"}</small></span><span class="jpr" aria-hidden="true"><i style="width:${Math.round(md/3*100)}%"></i></span><span class="jchev" aria-hidden="true">›</span></button>
   <section class="jrec" style="--gc:${rec.c};--gc2:${rec.c2}">${jScene(rec.c,rec.c2,150)}${jArt(rec.art,"jra")}<div class="jrt"><small>Desafío recomendado</small><b>${rec.t}</b><button type="button" class="btn gold sm" id="jrp">Jugar ahora ${ico("play")}</button></div></section>
   <button type="button" class="jwhc" id="jwhc"><span class="jwm">${jWheelSVG(J_WH[0].segs,{id:"jwmi",ptr:"jpmi",label:"Ruletas"})}</span><span class="jwx"><small>Ruletas de premios</small><b>${jSpinsOf("d")?"¡Tu giro diario te espera!":"Ruletas y premios"}</b><small>${(n=>n===1?"1 giro guardado":n+" giros guardados")(["t","c","l"].map(k=>jSpinsOf(k)).reduce((a,b)=>a+b,0))} · 🎒 inventario</small></span><span class="jchev" aria-hidden="true">›</span></button>
+  ${jRunCard()}
   ${cont?`<button type="button" class="jcont" id="jcont" style="--gc:${jG(cont.g).c};--gc2:${jG(cont.g).c2}">${jArt(jG(cont.g).art,"jca")}<span><small>Continuar</small><b>${cont.t}</b><small>${cont.s}</small></span><span class="jchev" aria-hidden="true">›</span></button>`:""}
   <h2 class="h2">Nuestros juegos <button type="button" class="lnk" id="allg">Ver todos</button></h2>
   <div class="jgrid">${J_G.slice(0,J_N10).map(g=>`<button type="button" class="jcard" data-g="${g.id}" style="--gc:${g.c};--gc2:${g.c2}">${jArt(g.art)}<b>${g.t}</b></button>`).join("")}
@@ -363,6 +409,7 @@ function jHome(){
   <p class="hlp"><button type="button" id="hlp" class="lnk">❓ Cómo jugar</button></p>`,"home");
   $("#mnu").onclick=drawer;$("#pers").onclick=()=>{Snd.play("click");settings("ap")};$("#jme").onclick=()=>{Snd.play("click");stats()};
   $("#jmis").onclick=()=>{Snd.play("click");jMissions()};$("#jwhc").onclick=()=>{Snd.play("click");jWheels(jSpinsOf("d")?"d":J_WSEL)};$("#jrp").onclick=()=>{Snd.play("click");jCover(rec.id)};
+  jRunBind();
   if($("#jcont"))$("#jcont").onclick=()=>{Snd.play("click");cont.g==="torre"?jTower():jCover(cont.g)};
   $("#allg").onclick=()=>{Snd.play("click");modos()};if($("#allmed"))$("#allmed").onclick=()=>{Snd.play("click");stats()};
   $$(".jcard[data-g]").forEach(b=>b.onclick=()=>{Snd.play("click");jCover(b.dataset.g)});
@@ -395,16 +442,18 @@ function jCover(id){
   <section class="card jhow"><h2>Cómo se juega</h2><ul>${g.how.map(h=>`<li>${h}</li>`).join("")}</ul>${r?`<p class="jbest">🏆 Tu récord: <b>${r.toLocaleString("es")}</b> puntos</p>`:""}</section>
   ${D.chal&&D.chal.g===id?`<section class="card jchal"><b>⚔️ Desafío activo</b><p>${esc(D.chal.t)}</p><small>Premio: ${D.chal.rc} monedas y ${D.chal.rx} XP</small></section>`:""}
   ${md}${lv}${cat}${tema}${extra}
-  <button type="button" class="btn gold jgo" id="jgo">Comenzar juego ${ico("play")}</button>`,"cover");
+  <button type="button" class="btn gold jgo" id="jgo">Comenzar juego ${ico("play")}</button>
+  ${id==="carrera"||id==="torneo"?`<button type="button" class="btn jonl" id="jonl">🌐 Jugar en línea con amigos</button><p class="sub" style="text-align:center">${id==="carrera"?"Todos corren al mismo tiempo con las mismas preguntas y ven a los demás en la pista.":"Torneo de 3 rondas con las mismas preguntas para todos y podio al final."}</p>`:""}`,"cover");
   jBindBack(()=>{if(history.state&&history.state.tb)history.back();else goHome()});
   $("#jfav").onclick=()=>{const i=D.fav.indexOf(id);if(i<0)D.fav.push(id);else D.fav.splice(i,1);sv();Snd.play("click");toast(i<0?"Agregado a favoritos ♥":"Quitado de favoritos");jCover(id)};
   $$("[data-lv]").forEach(b=>b.onclick=()=>{sel.lv=+b.dataset.lv;Snd.play("click");jCover(id)});
   $$("[data-md]").forEach(b=>b.onclick=()=>{sel.md=+b.dataset.md;Snd.play("click");jCover(id)});
   $$("[data-cat]").forEach(b=>b.onclick=()=>{sel.cat=b.dataset.cat;Snd.play("click");jCover(id)});
   $$(".pill[data-f]").forEach(b=>b.onclick=()=>{F=+b.dataset.f;Snd.play("click");jCover(id)});
-  $("#jgo").onclick=()=>{Snd.play("click");jStart(id)}}
+  $("#jgo").onclick=()=>{Snd.play("click");jStart(id)};
+  if($("#jonl"))$("#jonl").onclick=()=>{Snd.play("click");MODE=id==="carrera"?"k":"w";lobby()}}
 function jStart(id){
-  const s=J_SEL,lv=s.lv;
+  const s=J_SEL,lv=s.lv;jRunClear();
   if(id==="saber")startGame(pool(lv),String(lv),{jg:"saber",t0:Date.now()});
   else if(id==="quien")jWho(lv);
   else if(id==="completa")jCompleta(s.md,lv);
@@ -421,15 +470,16 @@ function jStart(id){
 function jRewards(a){
   return`<div class="jrw">${a.xp?`<span class="chip new">✨ +${a.xp.toLocaleString("es")} XP</span>`:""}<span class="chip new">${jArt("coin")} +${a.coins} monedas</span>${a.mul>1?`<span class="chip new">✖️ Monedas ×${a.mul}</span>`:""}${(a.spins||[]).map(x=>`<span class="chip new">${x}</span>`).join("")}${a.chal?`<span class="chip new">⚔️ ¡Desafío cumplido! +${a.chal.rc} monedas y +${a.chal.rx} XP</span>`:""}${a.lvUp?`<span class="chip new">⬆️ ¡Subiste al nivel ${a.lvUp}!</span>`:""}${a.recNew?'<span class="chip new">🏆 ¡Nuevo récord!</span>':""}${a.meds.map(m=>`<span class="chip new">${m.e} ${m.t}</span>`).join("")}${a.done.map(m=>`<span class="chip new">📅 Misión cumplida: ${m.t}</span>`).join("")}</div>`}
 function jResult(o){
+  jRunClear(); /* la partida terminó: ya no hay nada que retomar */
   const a=jAward(o),g=jG(o.g),st=o.stars||0,ttl=st>=3?"¡Excelente!":st===2?"¡Muy bien!":st===1?"¡Buen intento!":"¡Sigue practicando!";
   view(`<div class="jres" style="--gc:${g.c};--gc2:${g.c2}">${jScene(g.c,g.c2,240)}
   <div class="jrb2"><h1 class="jban">${ttl}</h1><div class="stars" aria-label="${st} de 3 estrellas">${[0,1,2].map(i=>`<span class="${i<st?"on":""}" style="animation-delay:${.3+i*.2}s">${starArt()}</span>`).join("")}</div>
   <p class="jsl">Tu puntaje</p><div class="score" id="scn">0</div>${o.msg?`<p class="msg">${o.msg}</p>`:""}</div></div>
   <section class="card jsum"><div><span>✅ Correctas</span><b>${o.ok||0}</b></div><div><span>❌ Incorrectas</span><b>${o.bad||0}</b></div><div><span>⏱️ Tiempo</span><b>${jFmt(o.secs)}</b></div><div><span>🔥 Mejor racha</span><b>${o.best||0}</b></div>${o.rows||""}</section>
-  ${jRewards(a)}${o.extra||""}
-  <div class="two jrbt"><button class="btn gold" id="again">${ico("refresh")}Volver a jugar</button><button class="btn green" id="shr">📣 Compartir</button></div>
+  ${o.online?'<div class="card rkc" id="rk" aria-live="polite"></div>':""}${jRewards(a)}${o.extra||""}
+  <div class="two jrbt"><button class="btn gold" id="again">${ico("refresh")}${o.online?"Volver a la sala":"Volver a jugar"}</button><button class="btn green" id="shr">📣 Compartir</button></div>
   <button class="btn ghost" id="hm">Inicio</button>`,"result");
-  countUp($("#scn"),Math.round(o.score||0));
+  countUp($("#scn"),Math.round(o.score||0));if(o.online&&typeof updRank==="function")updRank();
   if(st>=2){confetti();Snd.play("win")}else Snd.play(st?"ok":"lose");
   $("#again").onclick=()=>{Snd.play("click");o.again()};
   $("#shr").onclick=()=>shareTxt(`✝️ Trivia Bíblica · ${g.t}\n${"⭐".repeat(st)}${"☆".repeat(3-st)} ${Math.round(o.score||0)} puntos · ${o.ok||0} correctas\n${APPURL}`);
@@ -515,11 +565,12 @@ function jTower(){
   view(`${jBack(g.t)}
   <section class="jtw" style="--gc:${g.c};--gc2:${g.c2}">${jScene("#3a6fb0","#0b1a45",520)}
     <div class="jtws"><div><b>⭐ ${stars}/30</b><small>Estrellas</small></div><div><b>${jArt("coin")} ${D.coins}</b><small>Monedas</small></div><div><b>🏅 ${["jtw5","jtw10"].filter(k=>D.medals[k]).length}</b><small>Insignias</small></div></div>
-    <ol class="jtwl" reversed>${fl.join("")}</ol></section>
+    <div class="jtw3d" id="jtw3d" hidden></div><ol class="jtwl" reversed>${fl.join("")}</ol></section>
   <section class="card jhow"><h2>Cómo se sube</h2><ul>${g.how.map(h=>`<li>${h}</li>`).join("")}</ul></section>
   ${top<10?`<button type="button" class="btn gold jgo" id="jgo">${top?"Subir al piso "+(top+1):"Empezar en el piso 1"} ${ico("play")}</button>`:'<p class="msg">🗼 ¡Conquistaste la torre! Puedes volver a jugar cualquier piso para mejorar tus estrellas.</p>'}`,"tower");
   jBindBack(()=>{if(history.state&&history.state.tb)history.back();else goHome()});
   $$(".jfl button").forEach(b=>b.onclick=()=>{Snd.play("click");jFloor(+b.dataset.f)});
+  {const h=$("#jtw3d");h.hidden=false;if(j3dTower(h,top,f=>{Snd.play("click");jFloor(f)}))$(".jtwl").classList.add("j3d-oculto");else h.hidden=true}
   if($("#jgo"))$("#jgo").onclick=()=>{Snd.play("click");jFloor(top+1)}}
 function jFloor(f){
   f=Math.max(1,Math.min(10,f|0));if(f>D.tower+1)f=D.tower+1;const F=J_FL(f);
@@ -562,10 +613,12 @@ function jOrdRound(){
     $("#opool").innerHTML=R.sh.map(e=>R.pl.includes(e)?"":`<button type="button" class="ocard" data-e="${e}"><span>${esc(R.ev[e].t)}</span></button>`).join("");
     $("#ochk").disabled=!done;
     $$("#opool [data-e]").forEach(b=>b.onclick=()=>{R.pl.push(+b.dataset.e);Snd.play("click");paint()});
-    $$("#oslots [data-back]").forEach(b=>b.onclick=()=>{R.pl.splice(+b.dataset.back,1);Snd.play("click");paint()})};
+    $$("#oslots [data-back]").forEach(b=>b.onclick=()=>{R.pl.splice(+b.dataset.back,1);Snd.play("click");paint()});
+    /* en 3D la línea del tiempo se ve como fichas; tocar una ficha llena la saca */
+    const h=$("#jo3d");if(h){h.hidden=false;if(j3dOrd(h,R,O.k,j=>{R.pl.splice(j,1);Snd.play("click");paint()}))$("#oslots").classList.add("j3d-oculto");else h.hidden=true}};
   view(`<div class="gtop"><button class="ibtn" id="ex" aria-label="Pausa">${ico("close")}</button><div class="dots" role="img" aria-label="Historia ${O.i+1} de 3">${O.rounds.map((_,j)=>`<i class="${j<O.i?"ok":j===O.i?"cur":""}"></i>`).join("")}</div><div class="sc" id="sc">⭐ ${O.pts}</div></div>
   <section class="jord" style="--gc:#e0732f;--gc2:#6b2a08"><small>Historia ${O.i+1} de 3 · ${esc(R.s.r)}</small><h2>${esc(R.s.t)}</h2><p>Pon los acontecimientos en orden: del primero al último.</p></section>
-  <ol class="oslots" id="oslots" aria-label="Orden"></ol><div class="opool" id="opool" role="group" aria-label="Tarjetas para ubicar"></div>
+  <div class="jo3d" id="jo3d" hidden></div><ol class="oslots" id="oslots" aria-label="Orden"></ol><div class="opool" id="opool" role="group" aria-label="Tarjetas para ubicar"></div>
   <div class="two"><button class="btn ghost" id="oclr">Empezar de nuevo</button><button class="btn gold" id="ochk" disabled>Comprobar</button></div>`,"play");
   $("#ex").onclick=()=>jPause(()=>jOrdRound(),"ordena");
   $("#oclr").onclick=()=>{R.pl=[];paint()};
@@ -577,7 +630,7 @@ function jOrdCheck(){
   O.pts+=gain;O.ok+=good;O.bad+=O.k-good;if(perf)O.perf++;
   $$("#oslots .oslot").forEach((li,j)=>{li.classList.add(R.pl[j]===j?"ok":"bad");const b=$("button",li);if(b)b.disabled=true});
   $$("#opool button,#oclr,#ochk").forEach(b=>b.disabled=true);
-  Snd.play(perf?"win":good?"ok":"bad");vib(perf?40:[60,40,60]);if(perf)burstAt($("#oslots"));
+  Snd.play(perf?"win":good?"ok":"bad");vib(perf?40:[60,40,60]);if(perf)burstAt($("#oslots"));j3dOrdMark(R);
   const last=O.i+1>=O.rounds.length;
   showSheet({good:perf,title:perf?`¡Orden perfecto! <b>+${gain}</b>`:`${good} de ${O.k} en su lugar <b>+${gain}</b>`,
     note:`<b>El orden correcto:</b><ol class="olist">${R.ev.map(e=>`<li>${esc(e.t)} <small>${esc(e.r)}</small></li>`).join("")}</ol>`,auto:false,
@@ -951,15 +1004,16 @@ function jTes(lv){
   const N=lv?5:4,cells=N*N,tr=jRi(0,cells-1),gems=new Set();while(gems.size<3){const g=jRi(0,cells-1);if(g!==tr)gems.add(g)}
   J_T={lv,N,tr,gems,dug:{},sh:[8,9,8][lv],qs:jPool(lv),used:new Set(),pts:0,ok:0,bad:0,run:0,best:0,gem:0,found:0,t0:Date.now(),last:""};pushView();jTesMap()}
 function jTesMap(){
-  const T=J_T,N=T.N;
+  const T=J_T,N=T.N;jRunSave("tesoro");
   view(`${jTop(`<b>🗺️ El tesoro escondido</b>`,`<span class="jpill">⛏️ ${T.sh}</span>`)}
   <section class="jtes"><p class="jtx">${T.last||"Toca un lugar del mapa para cavar. Antes de cavar respondes una pregunta: si aciertas, la pala entra."}</p>
   <div class="jtmap" style="--n:${N}">${Array.from({length:N*N},(_,i)=>{const d=T.dug[i];return`<button type="button" class="jtc${d?" dug "+d:""}" data-c="${i}" ${d?"disabled":""} aria-label="${d?"Ya cavaste aquí":"Cavar en la fila "+(Math.floor(i/N)+1)+", columna "+(i%N+1)}">${d==="gem"?"💎":d==="hot"?"🔥":d==="warm"?"🌡️":d==="cold"?"❄️":d==="tr"?"🧰":""}</button>`}).join("")}</div>
-  <p class="jleg">🔥 al lado del tesoro · 🌡️ a 2 pasos · ❄️ lejos · 💎 gema (+60)</p></section>`,"play");
+  <div class="jt3d" id="jt3d" hidden></div><p class="jleg">🔥 al lado del tesoro · 🌡️ a 2 pasos · ❄️ lejos · 💎 gema (+60)</p></section>`,"play");
   $("#ex").onclick=()=>jPause(jTesMap,"tesoro");
-  $$(".jtc:not(.dug)").forEach(b=>b.onclick=()=>{Snd.play("click");jTesAsk(+b.dataset.c)})}
+  $$(".jtc:not(.dug)").forEach(b=>b.onclick=()=>{Snd.play("click");jTesAsk(+b.dataset.c)});
+  {const h=$("#jt3d");h.hidden=false;if(j3dTes(h,T,c=>{Snd.play("click");jTesAsk(c)}))$(".jtmap").classList.add("j3d-oculto");else h.hidden=true}}
 function jTesAsk(c){
-  const T=J_T,q=Object.assign({},jTake(T.qs,T.used)),N=T.N;
+  const T=J_T,q=Object.assign({},jTake(T.qs,T.used)),N=T.N;jRunSave("tesoro",1);
   view(`${jTop(`<b>Cavando en ${String.fromCharCode(65+c%N)}${Math.floor(c/N)+1}</b>`,T.lv===2?jRing():`<span class="jpill">⛏️ ${T.sh}</span>`)}${jQHTML(q,"⛏️ Responde para cavar")}`,"play");
   $("#ex").onclick=jPauseQ;
   const fin=jQBind(q,good=>{T.sh--;const dd=Math.abs(c%N-T.tr%N)+Math.abs(Math.floor(c/N)-Math.floor(T.tr/N));let msg;
@@ -987,7 +1041,7 @@ function jEni(lv){
   J_E={lv,ws,i:0,lamps:[7,6,5][lv],pts:0,ok:0,bad:0,run:0,best:0,t0:Date.now()};pushView();jEniNew()}
 function jEniNew(){const E=J_E;E.g=new Set();E.miss=0;E.cl=1;jEniDraw()}
 function jEniDraw(){
-  const E=J_E,w=E.ws[E.i],A=jNz(w.a),left=E.lamps-E.miss,solved=[...A].every(ch=>!/[A-ZÑ]/.test(ch)||E.g.has(ch));
+  jRunSave("enigma");const E=J_E,w=E.ws[E.i],A=jNz(w.a),left=E.lamps-E.miss,solved=[...A].every(ch=>!/[A-ZÑ]/.test(ch)||E.g.has(ch));
   view(`${jTop(`<b>📜 Enigma ${E.i+1} de ${E.ws.length}</b>`,`<span class="jpill">🪔 ${left}</span>`)}
   <section class="jeni"><div class="jlamps" aria-label="${left} lámparas encendidas">${Array.from({length:E.lamps},(_,k)=>`<i class="${k<left?"on":""}">🪔</i>`).join("")}</div>
   <ol class="jdc">${w.cl.slice(0,E.cl).map((c,k)=>`<li class="${k===E.cl-1?"new":""}"><span>Pista ${k+1}</span>${esc(c)}</li>`).join("")}</ol>
@@ -1015,7 +1069,7 @@ function jEniEnd(){const E=J_E;
 let J_V=null;const J_VN=12;
 function jVia(lv){J_V={lv,pos:0,prov:[4,3,2][lv],turns:0,pts:0,ok:0,bad:0,run:0,best:0,used:new Set(),t0:Date.now()};pushView();jViaMap()}
 function jViaMap(msg){
-  const V=J_V,b=BLK[Math.min(5,Math.floor(V.pos/2))];
+  jRunSave("viaje");const V=J_V,b=BLK[Math.min(5,Math.floor(V.pos/2))];
   const pts=Array.from({length:J_VN+1},(_,i)=>{const r=Math.floor(i/4),c=r%2?3-i%4:i%4;return[30+c*100,40+r*80]});
   const path=pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(""),me=pts[V.pos];
   view(`${jTop(`<b>🧭 Viaje por la Biblia</b>`,`<span class="jpill">🍞 ${V.prov}</span>`)}
@@ -1029,7 +1083,7 @@ function jViaMap(msg){
   $("#jvh").onclick=()=>jViaAsk(2);$("#jvl").onclick=()=>jViaAsk(1)}
 function jViaAsk(st){
   const V=J_V,bi=Math.min(5,Math.floor(V.pos/2)),lvq=st===2?Math.min(2,V.lv+1):Math.max(0,V.lv-1);
-  const q=Object.assign({},jTake(jPool(lvq,x=>x.b===bi&&x.l===lvq).concat(jPool(lvq,x=>x.b===bi)),V.used));V.turns++;
+  const q=Object.assign({},jTake(jPool(lvq,x=>x.b===bi&&x.l===lvq).concat(jPool(lvq,x=>x.b===bi)),V.used));V.turns++;jRunSave("viaje",1);
   view(`${jTop(`<b>${st===2?"🏔️ Monte":"🌾 Valle"} · ${BLK[bi].e} ${BLK[bi].s}</b>`,V.lv===2?jRing():`<span class="jpill">🍞 ${V.prov}</span>`)}${jQHTML(q,st===2?"Si aciertas avanzas 2 etapas":"Si aciertas avanzas 1 etapa")}`,"play");
   $("#ex").onclick=jPauseQ;
   const fin=jQBind(q,good=>{let m;
@@ -1049,7 +1103,7 @@ function jErr(lv){
   const qs=czPool(8).filter(q=>q.tk);if(qs.length<6){toast("No se pudo armar la partida, intenta de nuevo");return}
   J_ER={lv,qs:qs.slice(0,8),i:0,tries:lv===0?2:1,pts:0,ok:0,bad:0,run:0,best:0,t0:Date.now()};pushView();jErrQ()}
 function jErrQ(){
-  const R=J_ER,q=R.qs[R.i];R.ph=1;R.left=R.tries;R.ts=Date.now();
+  jRunSave("error",1);const R=J_ER,q=R.qs[R.i];R.ph=1;R.left=R.tries;R.ts=Date.now();
   const words=q.tk.map((t,k)=>k===q.wi?{w:t.pre+q.d[0]+t.post,bad:1}:{w:t.raw});
   view(`${jTop(`<b>🔍 Versículo ${R.i+1} de ${R.qs.length}</b>`,jRing())}
   <section class="jerr"><span class="jdk">📖 ${esc(q.r)}</span><p class="jtx">Toca la palabra que <b>no</b> dice el versículo.</p>
@@ -1082,18 +1136,20 @@ let J_K=null;
 function jCar(lv){J_K={lv,qs:jPool(lv),used:new Set(),dist:0,run:0,best:0,pts:0,ok:0,bad:0,t0:Date.now(),cp:[10,8,6][lv]};pushView();jCarQ();Tm.start(75,jCarTick,jCarEnd)}
 function jCarTick(l,t){const e=$("#jkt");if(e)e.textContent=Math.ceil(l);const b=$(".jkt");if(b)b.classList.toggle("warn",l<=10);if(l<=5&&l>0&&Math.ceil(l)!==lastSec){lastSec=Math.ceil(l);Snd.play("time")}}
 function jCarQ(){
-  const K=J_K,q=Object.assign({},jTake(K.qs,K.used)),wr=q.d[jRi(0,q.d.length-1)],sw=jRnd()<.5,o=sw?[wr,q.a]:[q.a,wr],mul=K.run>=6?3:K.run>=3?2:1,next=Math.ceil((K.dist+1)/5)*5;
+  const K=J_K,q=Object.assign({},jTake(K.qs,K.used)),rr=K.on?rng(K.s+K.used.size*7919):null, /* en línea: las mismas opciones para todos */
+    wr=q.d[K.on?Math.floor(rr()*q.d.length):jRi(0,q.d.length-1)],sw=K.on?rr()<.5:jRnd()<.5,o=sw?[wr,q.a]:[q.a,wr],mul=K.run>=6?3:K.run>=3?2:1,next=Math.ceil((K.dist+1)/5)*5;
   view(`<div class="gtop"><button class="ibtn" id="ex" aria-label="Salir">${ico("close")}</button><div class="jgm"><span class="jkt">⏱️ <b id="jkt">${Math.ceil(Tm.left||75)}</b> s</span></div><span class="jpill">×${mul}</span></div>
-  <section class="jcar"><div class="jtrack"><i class="jflag" style="left:${(next%25||25)/25*92}%">🏁</i><i class="jrun" style="left:${(K.dist%25)/25*92}%">🏃</i></div><p class="jtx">Distancia <b>${K.dist}</b> · próxima meta en ${next-K.dist} (+${K.cp} s)</p></section>
+  ${K.on?'<div class="jksb" id="jksb" aria-live="off"></div>':""}<section class="jcar"><div class="jtrack" id="jtrack"><i class="jflag" style="left:${(next%25||25)/25*92}%">🏁</i><i class="jrun" style="left:${(K.dist%25)/25*92}%">🏃</i>${jCarRivalsHTML()}</div><p class="jtx">Distancia <b>${K.dist}</b> · próxima meta en ${next-K.dist} (+${K.cp} s)</p></section>
   <section class="jq"><p class="qtx">${esc(q.q)}</p></section><div class="jbin">${o.map((x,i)=>`<button type="button" class="jbo2 ${i?"r":"l"}" data-i="${i}">${esc(x)}</button>`).join("")}</div>`,"play");
   $("#ex").onclick=()=>modal(`<h3>Salir de la carrera</h3><p>El reloj sigue corriendo. ¿Terminar ahora?</p>`,[{t:"Seguir",cls:"gold"},{t:"Terminar",cls:"ghost",fn:()=>{Tm.stop();jCarEnd()}}]);
   $$(".jbo2").forEach(b=>b.onclick=()=>{if(K.lock)return;K.lock=1;const good=o[+b.dataset.i]===q.a;logAnswer(q,good);b.classList.add(good?"ok":"bad");
     if(good){K.ok++;K.run++;K.best=Math.max(K.best,K.run);K.dist++;K.pts+=50*mul;Snd.play("ok");vib(15);if(K.dist%5===0){Tm.add(K.cp);toast(`🏁 ¡Meta! +${K.cp} segundos`)}}
     else{K.bad++;K.run=0;Tm.left=Math.max(.5,Tm.left-3);Snd.play("bad");vib(50);toast(`Era «${esc(q.a)}» · −3 s`)}
-    setTimeout(()=>{K.lock=0;if(!K.end)jCarQ()},good?250:900)})}
-function jCarEnd(){const K=J_K;if(K.end)return;K.end=1;Tm.stop();
-  jResult({g:"carrera",score:K.pts,ok:K.ok,bad:K.bad,secs:(Date.now()-K.t0)/1000,best:K.best,stars:jStarsOf(K.dist,25,15,8),msg:`Recorriste una distancia de ${K.dist}.`,
-    rows:`<div><span>🏃 Distancia</span><b>${K.dist}</b></div><div><span>🏁 Metas</span><b>${Math.floor(K.dist/5)}</b></div>`,again:()=>jCar(K.lv)})}
+    jCarSend();setTimeout(()=>{K.lock=0;if(!K.end)jCarQ()},good?250:900)})
+  if(K.on)jCarRivals()}
+function jCarEnd(){const K=J_K;if(K.end)return;K.end=1;Tm.stop();jCarSend(1);
+  jResult({g:"carrera",online:K.on?1:0,score:K.pts,ok:K.ok,bad:K.bad,secs:(Date.now()-K.t0)/1000,best:K.best,stars:jStarsOf(K.dist,25,15,8),msg:`Recorriste una distancia de ${K.dist}.`,
+    rows:`<div><span>🏃 Distancia</span><b>${K.dist}</b></div><div><span>🏁 Metas</span><b>${Math.floor(K.dist/5)}</b></div>`,again:()=>K.on&&RM?lobby():jCar(K.lv)})}
 
 /* ---------- 6 · Los 66 libros: testamento, orden y qué libro sigue ---------- */
 let J_L=null;
@@ -1103,7 +1159,7 @@ const jLibHit=(g)=>{const L=J_L;if(g){L.ok++;L.run++;L.best=Math.max(L.best,L.ru
 function jLibR1(){
   const L=J_L;L.r1=shuffle(J_66).slice(0,[8,10,12][L.lv]);L.k=0;jLibR1Q()}
 function jLibR1Q(){
-  const L=J_L,b=L.r1[L.k];
+  const L=J_L,b=L.r1[L.k];L.r=1;jRunSave("libros");
   view(`${jTop(`<b>📚 Ronda 1 de 3 · ${L.k+1}/${L.r1.length}</b>`)}<section class="jlib"><p class="jtx">¿En qué testamento está?</p><div class="jbook" style="--bc:${BLK[b.b].c}"><span>${esc(b.n)}</span></div></section>
   <div class="jbin"><button type="button" class="jbo2 l" data-a="1">📜 Antiguo Testamento</button><button type="button" class="jbo2 r" data-a="0">✝️ Nuevo Testamento</button></div>`,"play");
   $("#ex").onclick=()=>jPause(jLibR1Q,"libros");
@@ -1111,7 +1167,7 @@ function jLibR1Q(){
     setTimeout(()=>{L.lock=0;L.k++;L.k<L.r1.length?jLibR1Q():jLibR2()},g?350:1200)})}
 function jLibR2(){const L=J_L;L.k=0;L.sets=[0,1].map(()=>{const n=[4,5,6][L.lv],st=jRi(0,66-n*(L.lv?2:1));return shuffle(L.lv?J_66.filter((_,i)=>i>=st&&i<st+n*2&&(i-st)%2===0):J_66.slice(st,st+n))});jLibR2Q()}
 function jLibR2Q(){
-  const L=J_L,set=L.sets[L.k];L.pl=[];
+  const L=J_L,set=L.sets[L.k];L.pl=[];L.r=2;jRunSave("libros");
   const draw=()=>{view(`${jTop(`<b>📚 Ronda 2 de 3 · ${L.k+1}/2</b>`)}<section class="jlib"><p class="jtx">Toca los libros en el orden en que aparecen en la Biblia.</p>
     <div class="jshelf">${L.pl.map(b=>`<span class="jbk2" style="--bc:${BLK[b.b].c}">${esc(b.n)}</span>`).join("")}${set.slice(L.pl.length).map(()=>'<span class="jbk2 e"></span>').join("")}</div>
     <div class="jlb">${set.map((b,i)=>`<button type="button" class="ocard" data-i="${i}" ${L.pl.includes(b)?"disabled":""}>${esc(b.n)}</button>`).join("")}</div>
@@ -1124,7 +1180,7 @@ function jLibR2Q(){
 function jLibR3(){const L=J_L;L.k=0;L.r3=shuffle(J_66.slice(0,65)).slice(0,5);jLibR3Q()}
 function jLibR3Q(){
   const L=J_L,b=L.r3[L.k],i=J_66.indexOf(b),a=J_66[i+1],d=shuffle(J_66.filter(x=>x!==a&&x!==b&&Math.abs(J_66.indexOf(x)-i)<=(L.lv===2?3:8))).slice(0,3);
-  const q={q:`¿Qué libro viene justo después de ${b.n}?`,a:a.n,d:d.map(x=>x.n)};
+  const q={q:`¿Qué libro viene justo después de ${b.n}?`,a:a.n,d:d.map(x=>x.n)};L.r=3;jRunSave("libros",1);
   view(`${jTop(`<b>📚 Ronda 3 de 3 · ${L.k+1}/5</b>`,L.lv?jRing():"")}${jQHTML(q,"📖 ¿Qué libro sigue?")}`,"play");
   $("#ex").onclick=jPauseQ;
   const fin=jQBindRaw(q,g=>{jLibHit(g);setTimeout(()=>{L.k++;L.k<5?jLibR3Q():jLibEnd()},g?600:1400);if(!g)toast(`Después de ${esc(b.n)} viene ${esc(a.n)}`)});
@@ -1139,7 +1195,7 @@ function jLibEnd(){const L=J_L,tot=L.ok+L.bad;
 let J_P=null;const J_PD=[{n:"Bronce",l:0,v:100,c:"#c27a3a"},{n:"Plata",l:1,v:200,c:"#a9b8cc"},{n:"Oro",l:2,v:400,c:"#f2b01e"}];
 function jPue(lv){J_P={lv,rooms:[6,8,10][lv],room:0,keys:3,bag:0,run:0,box:0,ok:0,bad:0,best:0,used:new Set(),t0:Date.now()};pushView();jPueRoom()}
 function jPueRoom(){
-  const P=J_P,bl=shuffle([0,1,2,3,4,5]).slice(0,3),mul=(1+.25*P.run).toFixed(2).replace(/\.?0+$/,"");P.bl=bl;
+  jRunSave("puertas");const P=J_P,bl=shuffle([0,1,2,3,4,5]).slice(0,3),mul=(1+.25*P.run).toFixed(2).replace(/\.?0+$/,"");P.bl=bl;
   view(`${jTop(`<b>🚪 Sala ${P.room+1} de ${P.rooms}</b>`,`<span class="jpill">🗝️ ${P.keys}</span>`)}
   <section class="jpue"><div class="jbag"><span>💰 Bolsa <b>${P.bag}</b>${P.run?` <small>×${mul} por racha</small>`:""}</span><span>🏛️ Guardado <b>${P.box}</b></span></div>
   <p class="jtx">Elige una puerta. Si fallas, pierdes una llave y lo que tengas en la bolsa.</p>
@@ -1149,7 +1205,7 @@ function jPueRoom(){
   if($("#jpg"))$("#jpg").onclick=()=>{P.box+=P.bag;P.bag=0;P.run=0;Snd.play("win");toast("Bolsa guardada");jPueRoom()};
   $$(".jdoor").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;b.classList.add("open");Snd.play("click");setTimeout(()=>jPueAsk(i),D.set.an===0?0:450)})}
 function jPueAsk(i){
-  const P=J_P,d=J_PD[i],bi=P.bl[i],q=Object.assign({},jTake(jPool(d.l,x=>x.b===bi&&x.l===d.l).concat(jPool(d.l,x=>x.b===bi)),P.used));
+  const P=J_P,d=J_PD[i],bi=P.bl[i],q=Object.assign({},jTake(jPool(d.l,x=>x.b===bi&&x.l===d.l).concat(jPool(d.l,x=>x.b===bi)),P.used));jRunSave("puertas",1);
   view(`${jTop(`<b>🚪 Puerta de ${d.n}</b>`,P.lv===2?jRing():`<span class="jpill">🗝️ ${P.keys}</span>`)}${jQHTML(q,BLK[bi].e+" "+BLK[bi].s+" · vale "+d.v)}`,"play");
   $("#ex").onclick=jPauseQ;
   const fin=jQBind(q,good=>{let m;
@@ -1173,14 +1229,14 @@ function jTor(lv){pushView();
     J_R={lv,me,br:[ord],rd:0,pts:0,ok:0,bad:0,run:0,best:0,used:new Set(),qs:jPool(lv),t0:Date.now()};Snd.play("click");jTorBr()})}
 const J_RN=["Cuartos de final","Semifinal","Final"],jTorAcc=R=>[55,65,75][R.rd]+R.lv*8;
 function jTorBr(){
-  const R=J_R,cols=R.br.map((r,k)=>`<div class="jbc"><small>${J_RN[k]||"Campeón"}</small>${r.map(t=>`<span class="${t===R.me?"me":""}">${J_TRI[t]}</span>`).join("")}</div>`).join("");
+  J_R.m=null;jRunSave("torneo");const R=J_R,cols=R.br.map((r,k)=>`<div class="jbc"><small>${J_RN[k]||"Campeón"}</small>${r.map(t=>`<span class="${t===R.me?"me":""}">${J_TRI[t]}</span>`).join("")}</div>`).join("");
   const r=R.br[R.rd],i=r.indexOf(R.me),opp=r[i^1];
   view(`${jTop(`<b>🏆 ${J_RN[R.rd]}</b>`)}<section class="jtor"><div class="jbrk">${cols}</div>
   <div class="jvs2"><b>${J_TRI[R.me]}</b><i>VS</i><b>${J_TRI[opp]}</b></div><p class="jtx">5 preguntas. La app acierta cerca del <b>${jTorAcc(R)} %</b> en esta ronda. Si empatan, hay muerte súbita.</p>
   <button type="button" class="btn gold" id="jtg">¡A jugar! ${ico("play")}</button></section>`,"play");
   $("#ex").onclick=()=>jPause(jTorBr,"torneo");$("#jtg").onclick=()=>{R.m={opp,i:0,me:0,op:0,sd:0};jTorQ()}}
 function jTorQ(){
-  const R=J_R,M=R.m,q=Object.assign({},jTake(R.qs,R.used)),opGood=jRnd()*100<jTorAcc(R); /* el resultado del rival se decide antes de mostrar la pregunta */
+  const R=J_R,M=R.m,q=Object.assign({},jTake(R.qs,R.used)),opGood=jRnd()*100<jTorAcc(R);jRunSave("torneo",1); /* el resultado del rival se decide antes de mostrar la pregunta */
   view(`${jTop(`<b>${M.sd?"⚡ Muerte súbita":"Pregunta "+(M.i+1)+" de 5"}</b>`,jRing())}<div class="jscb"><span>${J_TRI[R.me]} <b>${M.me}</b></span><span><b>${M.op}</b> ${J_TRI[M.opp]}</span></div>${jQHTML(q)}`,"play");
   $("#ex").onclick=jPauseQ;
   const fin=jQBind(q,good=>{if(good){M.me++;R.ok++;R.run++;R.best=Math.max(R.best,R.run);R.pts+=100}else{R.bad++;R.run=0}if(opGood)M.op++;M.i++;
@@ -1249,9 +1305,9 @@ function mostrarPregunta3D(titulo,acento,host){
 function resolverPregunta3D(ok){if(J3S&&J3S.cardGroup)J3S.pulseFeedback(!!ok)}
 
 /* ---------- tablero 3D ---------- items: [{id,label,color}] · alElegir(índice) */
-function abrirTablero3D(items,modo,alElegir,host){
+function abrirTablero3D(items,modo,alElegir,host,opt){
   if(!j3dOk())return false;const e=j3dPlace("tablero-3d-canvas",host);if(!e)return false;
-  const S=j3dScene(e);if(!S)return false;S.clearCard3D();S.createBoard3D(items,modo||"memory");
+  const S=j3dScene(e);if(!S)return false;S.clearCard3D();S.createBoard3D(items,modo||"memory",opt||{});
   e.onpointerup=ev=>{const t=S.pickBoardTile(ev.clientX,ev.clientY);if(t&&alElegir)alElegir(t.userData.index)};return true}
 
 /* Memoria bíblica en 3D: el motor de la memoria no cambia; esto refleja su estado en las fichas */
@@ -1261,3 +1317,93 @@ function j3dMem(host){
 function j3dMemSync(peek){
   if(!J3S||!J3MEM||J3MEM!==J_M)return;
   J3MEM.cards.forEach((c,k)=>J3S.setTileState3D(J3S.tileAt(k),{revealed:!!(peek||c.up),matched:!!c.ok}))}
+
+/* ---------- Ordena la historia en 3D: la línea del tiempo que vas armando ---------- */
+function j3dOrd(host,R,k,onBack){
+  const items=R.ev.map((_,j)=>{const e=R.pl[j];return e!==undefined?{label:R.ev[e].t,num:String(j+1),color:"#fff8e6"}:{label:"?",num:String(j+1),color:"#2a3a7a",ink:"#9fb2e8",edge:"#4b63b8"}});
+  const cols=host.clientWidth<480?(k<=4?2:3):k;
+  if(!abrirTablero3D(items,"grid",j=>{if(R.pl[j]!==undefined&&!R.done3)onBack(j)},host,{cols}))return false;return true}
+function j3dOrdMark(R){if(!J3S||!J3S.boardGroup)return;R.done3=1;R.ev.forEach((_,j)=>J3S.markTile3D(J3S.tileAt(j),R.pl[j]===j))}
+/* ---------- El tesoro escondido en 3D: el mapa de arena ---------- */
+function j3dTes(host,T,onDig){
+  const ic={gem:"💎",hot:"🔥",warm:"🌡️",cold:"❄️",tr:"🧰"};
+  const items=Array.from({length:T.N*T.N},(_,i)=>{const d=T.dug[i];return d?{label:ic[d]||"",color:d==="tr"?"#ffe08a":"#6b4a22",ped:0x3a2408,y:d==="tr"?0.3:-0.18,edge:"#3a2408"}:{label:"",color:"#e8cf8f",ped:0xb48a45,edge:"#9a7232"}});
+  return abrirTablero3D(items,"grid",i=>{if(!T.dug[i])onDig(i)},host,{cols:T.N,flat:1})}
+/* ---------- Torre del Conocimiento en 3D ---------- */
+function j3dTower(host,top,onFloor){
+  if(!j3dOk())return false;const e=j3dPlace("tablero-3d-canvas",host);if(!e)return false;const S=j3dScene(e);if(!S)return false;
+  S.clearCard3D();
+  S.createTower3D(Array.from({length:10},(_,i)=>{const f=i+1,F=J_FL(f),done=f<=top,open=f===top+1;
+    return{label:(F.boss?"👑 ":"")+"Piso "+f+(done?" "+"★".repeat(D.tw[f]||0):""),color:done?"#b8860b":open?"#2f6fe0":"#1b2650",ink:done?"#fff6d2":open?"#fff":"#8090c0",lock:f>top+1,glow:open,side:done?0x8a6200:open?0x2f6fe0:0x1a2448}}));
+  e.onpointerup=ev=>{const t=S.pickBoardTile(ev.clientX,ev.clientY);if(t&&t.userData.index+1<=top+1)onFloor(t.userData.index+1)};return true}
+
+/* =====================================================================
+   RETOMAR PARTIDAS de los juegos nuevos (menos la Carrera, que es contra reloj)
+   - Se guarda el estado en puntos seguros (mapa, sala, etapa, versículo, llave del torneo).
+   - Si se cierra la app en medio de una pregunta, al volver esa pregunta cuenta como fallada:
+     así no se puede «cambiar» una pregunta difícil cerrando la app.
+   - Se borra al terminar la partida o al empezar otra.
+   ===================================================================== */
+const J_RUNV=1,J_RUNTTL=14*864e5;
+const J_RUN={
+  tesoro:{get:()=>J_T,set:x=>J_T=x,skip:["qs"],fix:T=>{T.qs=jPool(T.lv)},go:()=>jTesMap(),
+    pen:T=>{T.sh--;T.bad++;T.run=0;T.last="Cerraste la app en medio de una pregunta: esa pala se perdió."},over:T=>T.sh<=0,end:()=>jTesEnd(),
+    lbl:T=>`${T.sh} pala${T.sh===1?"":"s"} · ${Object.keys(T.dug).length} pozos`},
+  enigma:{get:()=>J_E,set:x=>J_E=x,go:()=>jEniDraw(),lbl:E=>`Enigma ${E.i+1} de ${E.ws.length}`},
+  viaje:{get:()=>J_V,set:x=>J_V=x,go:()=>jViaMap(),pen:V=>{V.prov--;V.bad++;V.run=0},over:V=>V.prov<=0,end:()=>jViaEnd(),
+    lbl:V=>`Etapa ${V.pos} de ${J_VN} · ${V.prov} provisiones`},
+  error:{get:()=>J_ER,set:x=>J_ER=x,go:()=>jErrQ(),pen:R=>{R.bad++;R.run=0;R.i++},over:R=>R.i>=R.qs.length,end:()=>jErrEnd(),
+    lbl:R=>`Versículo ${R.i+1} de ${R.qs.length}`},
+  libros:{get:()=>J_L,set:x=>J_L=x,fix:L=>{const B=n=>j66().find(b=>b.n===n.n)||n;["r1","r3"].forEach(k=>{if(L[k])L[k]=L[k].map(B)});if(L.sets)L.sets=L.sets.map(s=>s.map(B))},
+    go:()=>{const L=J_L;L.r===3?jLibR3Q():L.r===2?jLibR2Q():jLibR1Q()},pen:L=>{L.bad++;L.run=0;L.k++},
+    over:L=>L.r===3&&L.k>=5,end:()=>jLibEnd(),lbl:L=>`Ronda ${L.r} de 3`},
+  puertas:{get:()=>J_P,set:x=>J_P=x,go:()=>jPueRoom(),pen:P=>{P.bad++;P.keys--;P.bag=0;P.run=0;P.room++},over:P=>P.room>=P.rooms||P.keys<=0,end:()=>jPueEnd(),
+    lbl:P=>`Sala ${P.room+1} de ${P.rooms} · ${P.keys} llaves`},
+  torneo:{get:()=>J_R,set:x=>J_R=x,skip:["qs"],fix:R=>{R.qs=jPool(R.lv)},go:()=>J_R.m?jTorQ():jTorBr(),
+    pen:R=>{if(R.m){R.bad++;R.run=0;R.m.i++;if(jRnd()*100<jTorAcc(R))R.m.op++;if(!R.m.sd&&R.m.i>=5&&R.m.me===R.m.op)R.m.sd=1}},
+    over:R=>!!R.m&&(R.m.sd?R.m.me!==R.m.op:R.m.i>=5&&R.m.me!==R.m.op),end:()=>jTorMatch(),
+    lbl:R=>`${J_RN[R.rd]}${R.m?" · pregunta "+Math.min(5,R.m.i+1):""}`}};
+function jRunSave(g,pend){
+  const X=J_RUN[g],S=X&&X.get();if(!S)return;S.pend=pend?1:0;
+  try{const skip=new Set(X.skip||[]);
+    const s=JSON.stringify(S,function(k,v){if(this===S&&skip.has(k))return undefined;if(v instanceof Set)return{$s:[...v]};return v});
+    if(s.length>60000)return;D.run={g,v:J_RUNV,ts:Date.now(),s};sv()}catch(e){}}
+function jRunClear(){if(D.run){D.run=null;sv()}}
+function jRunInfo(){
+  const r=D.run;if(!r||typeof r!=="object"||!J_RUN[r.g]||r.v!==J_RUNV||!(Date.now()-r.ts<J_RUNTTL))return null;
+  try{const S=JSON.parse(r.s,(k,v)=>v&&typeof v==="object"&&Array.isArray(v.$s)?new Set(v.$s):v);return{g:r.g,S}}catch(e){return null}}
+function jResume(){
+  const R=jRunInfo();if(!R){jRunClear();return}
+  const X=J_RUN[R.g],S=R.S;if(X.fix)X.fix(S);X.set(S);
+  if(S.pend){S.pend=0;if(X.pen)X.pen(S)} /* se había cerrado en medio de una pregunta */
+  pushView();Snd.play("click");
+  if(X.over&&X.over(S)){jRunClear();X.end();return}
+  X.go()}
+function jRunCard(){
+  const R=jRunInfo();if(!R)return"";const g=jG(R.g),X=J_RUN[R.g];
+  return`<div class="jcont jmed" style="--gc:${g.c};--gc2:${g.c2}"><button type="button" class="jrgo" id="jrgo">${jArt(g.art,"jca")}<span><small>⏸ Partida a medias</small><b>${g.t}</b><small>${esc(X.lbl(R.S))}${R.S.pend?" · se cerró en una pregunta":""}</small></span><span class="jchev" aria-hidden="true">›</span></button><button type="button" class="jrx" id="jrx" aria-label="Descartar la partida a medias">✕</button></div>`}
+function jRunBind(){
+  if($("#jrgo"))$("#jrgo").onclick=jResume;
+  if($("#jrx"))$("#jrx").onclick=()=>modal(`<h3>Descartar la partida</h3><p>Se pierde lo que llevabas en esta partida. ¿Seguro?</p>`,[{t:"No",cls:"ghost"},{t:"Descartar",cls:"red",fn:()=>{jRunClear();jHome()}}])}
+
+/* =====================================================================
+   CARRERA CONTRA EL TIEMPO EN LÍNEA (modo «k» de las salas)
+   Usa las mismas salas y reglas de Firebase que los demás modos en línea: cada jugador solo escribe
+   su propia presencia (puntos y distancia). Todos reciben las mismas preguntas y las mismas dos
+   opciones en el mismo orden, porque salen de la semilla de la partida.
+   ===================================================================== */
+function jCarOnline(g){
+  if(!RM||g.pl.indexOf(ME)<0)return;
+  G=null; /* que la clasificación no confunda esta carrera con un torneo anterior */
+  RM.presence({score:0,i:0,done:0,rd:0,rs:""});
+  J_K={lv:1,on:1,s:g.s,pl:g.pl.slice(),qs:shuffle(QS,rng(g.s)),used:new Set(),dist:0,run:0,best:0,pts:0,ok:0,bad:0,t0:Date.now(),cp:8};
+  pushView();jCarQ();Tm.start(75,jCarTick,jCarEnd)}
+/* los corredores de los demás, sobre la misma pista */
+function jCarRivalsHTML(){
+  if(!RM||!J_K||!J_K.on)return"";
+  return RM.peers().filter(p=>!p.isMe&&!p.gone&&J_K.pl.includes(p.presence.name)).map(p=>{const d=+p.presence.i||0;
+    return`<i class="jriv" style="left:${(d%25)/25*92}%;--avc:${avc(p.presence.name||"A")}" title="${esc(p.presence.name||"")}">${esc((p.presence.name||"?").slice(0,1).toUpperCase())}${d>=25?"<small>+"+Math.floor(d/25)+"</small>":""}</i>`}).join("")}
+function jCarRivals(){
+  const t=$("#jtrack");if(!t)return;t.querySelectorAll(".jriv").forEach(e=>e.remove());t.insertAdjacentHTML("beforeend",jCarRivalsHTML());
+  const sb=$("#jksb");if(sb&&RM)sb.innerHTML=byScore().filter(p=>J_K.pl.includes(p.presence.name)).slice(0,4).map((p,i)=>`<span class="${p.isMe?"me":""}">${["🥇","🥈","🥉"][i]||i+1+"."} ${esc((p.presence.name||"").slice(0,10))} <b>${+p.presence.i||0}</b></span>`).join("")}
+function jCarSend(done){if(RM&&J_K&&J_K.on)RM.presence({score:J_K.pts,i:J_K.dist,done:done?1:0})}

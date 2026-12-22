@@ -1,4 +1,4 @@
-/* Trivia Bíblica 6.2.0 */
+/* Trivia Bíblica 6.3.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -169,7 +169,7 @@ function burstAt(el,n=16){if(D.set.an===0)return;
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="6.2.0";
+const APPV="6.3.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -177,7 +177,7 @@ const APPV="6.2.0";
    modos y funciones —«Arma el versículo», los retos por enlace, el Mapa de la Biblia, la lectura en voz alta y el enlace a BibliaTodo— y por eso siguen en 3.7.0;
    la 4.4 agregó más preguntas (los retos y la sala usan las mismas 10 para todos, así que el banco tiene que ser igual) y el Torneo, y por eso sube a 3.8.0;
    la 4.10 sumó unas 500 preguntas nuevas y por eso sube a 3.9.0: el enlace de un reto lleva esta versión.) */
-const NETV="3.9.0";
+const NETV="3.9.0"; /* igual que antes: la 6.3.0 sigue jugando con las versiones anteriores en los modos de siempre */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const A=$("#app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -5713,7 +5713,7 @@ async function roomEnter(o){
   if(VIEW!==(o.view||"menu")){try{room.leave()}catch(e){}return false}
   RM=room;{const g0=RM.all().map(p=>p.presence.go).find(x=>x&&x.s);if(g0)seen=g0.s}
   chReset();
-  RM.presence({name:nm,v:NETV,av:APPV,fc:frEnsure(),score:0,i:0,done:0,rd:0,rs:"",go:null,ev:[],host:host?{m:MODE}:null});
+  RM.presence({name:nm,v:NETV,k:1,av:APPV, /* k:1 = esta app tiene la Carrera en línea */fc:frEnsure(),score:0,i:0,done:0,rd:0,rs:"",go:null,ev:[],host:host?{m:MODE}:null});
   if(okPic(D.picS,12000))RM.setAvatar(D.picS);
   EV=[];lobbyHTML="";wake(true);RM.onPeers(upd);VIEW="lobby";renderLobby();frBeat();
   if(!host)setTimeout(()=>{if(VIEW==="lobby"&&RM===room&&!RM.peers().some(p=>p.presence.host)){try{RM.leave()}catch(e){}RM=null;chReset();lobby();setTimeout(()=>{const m=$("#msg");if(m)m.textContent=o.nf||"Sala no encontrada o contraseña incorrecta."},60)}},3500);
@@ -5727,9 +5727,9 @@ function lobby(inv){
   <div class="card"><label class="lbl" for="nm" style="margin-top:0">Tu nombre</label><input id="nm" maxlength="14" placeholder="Tu nombre" value="${esc(D.name||"")}" autocomplete="nickname">
   <label class="lbl" for="cd">Nombre de la sala</label><input id="cd" maxlength="20" placeholder="ej. iglesia1" value="${esc((inv&&inv.sala)||"")}" autocapitalize="none" autocomplete="off">
   <label class="lbl" for="pw">Contraseña</label><input id="pw" maxlength="20" placeholder="Contraseña de la sala" value="${esc((inv&&inv.clave)||"")}" autocomplete="off">
-  <label class="lbl">Modo de juego (al crear la sala)</label><div class="seg s4" id="md"><button data-m="q">❓ Preguntas</button><button data-m="r">🎡 Ruleta</button><button data-m="t">🧩 Equipos</button><button data-m="w">🏆 Torneo</button></div><p class="sub mdd" id="mdd" aria-live="polite"></p></div>
+  <label class="lbl">Modo de juego (al crear la sala)</label><div class="seg s4" id="md"><button data-m="q">❓ Preguntas</button><button data-m="r">🎡 Ruleta</button><button data-m="t">🧩 Equipos</button><button data-m="w">🏆 Torneo</button><button data-m="k">🏃 Carrera</button></div><p class="sub mdd" id="mdd" aria-live="polite"></p></div>
   <div style="margin-top:1rem"><button class="btn gold" id="cr">Crear sala</button><button class="btn" id="jn">Unirme a una sala</button><button class="btn ghost" id="bk">Volver</button></div><p class="sub" id="msg" role="status" style="margin-top:.8rem"></p>`,"menu");
-  const MDD={q:"Todos responden las mismas 10 preguntas y gana quien suma más puntos.",r:"Gira la ruleta por turnos: gana quien junta 3 coronas primero.",t:"Dos equipos juegan la ruleta por turnos.",w:"3 rondas con las mismas preguntas para todos: Fácil, Intermedia y Final (¡la final vale doble!). Al terminar, el podio."};
+  const MDD={q:"Todos responden las mismas 10 preguntas y gana quien suma más puntos.",r:"Gira la ruleta por turnos: gana quien junta 3 coronas primero.",t:"Dos equipos juegan la ruleta por turnos.",w:"3 rondas con las mismas preguntas para todos: Fácil, Intermedia y Final (¡la final vale doble!). Al terminar, el podio.",k:"Carrera contra el tiempo: 75 segundos, dos opciones por pregunta y todos ven a los demás en la pista. Gana quien suma más puntos."};
   const pm=()=>{$$("#md button").forEach(b=>b.classList.toggle("on",b.dataset.m===MODE));const d=$("#mdd");if(d)d.textContent=MDD[MODE]||""};pm();
   $$("#md button").forEach(b=>b.onclick=()=>{MODE=b.dataset.m;Snd.play("click");pm()});
   $("#bk").onclick=goHome;$("#fri").onclick=()=>{Snd.play("click");amigos()};
@@ -5754,10 +5754,10 @@ function renderLobby(){
     return frs.has(c)?`<span class="isf" role="img" aria-label="${esc(nm)} es tu amigo" title="Es tu amigo">⭐</span>`:`<button type="button" class="addf" data-c="${c}" data-n="${esc(nm)}" aria-label="Agregar a ${esc(nm)} como amigo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>`};
   const prow=p=>`<div class="prow"><span class="${avCls(pic4(p))}" style="--avc:${avc(p.presence.name||"Amigo")}">${avIn(p.presence.name||"A",pic4(p))}</span><b class="pn"><span>${esc(p.presence.name||"Amigo")}</span>${p.isMe?"<i> (tú)</i>":""}</b>${p.presence.host?"<small>👑 anfitrión</small>":""}${fbtn(p)}</div>`;
   const teamsHTML=`<div class="teamsel">${[0,1].map(t=>`<div class="tcol" style="--pc:${PCOL[t]}"><b>${TMN[t]}</b>${ps.filter(p=>tmv(p)===t).map(prow).join("")||'<small class="mut">Sin jugadores</small>'}</div>`).join("")}</div>`;
-  const iHost=!!(me&&me.presence.host),bad=ps.filter(p=>p.presence.v!==NETV),code=RM.name.slice(7).replace(/-[^-]*$/,"");
-  const html=`<h1 class="h1">Sala</h1><div class="card room" style="position:relative"><span class="rxpos">${rxBtn()}</span><div class="code">${esc(code)}</div><p class="sub" style="margin:.2rem 0 0">Modo: <b>${mo==="r"?"🎡 Ruleta de coronas":T?"🧩 Ruleta por equipos":mo==="w"?"🏆 Torneo de 3 rondas":"❓ Solo preguntas"}</b> · ${ps.length} conectado${ps.length>1?"s":""}</p>
+  const iHost=!!(me&&me.presence.host),bad=ps.filter(p=>p.presence.v!==NETV||(mo==="k"&&!p.presence.k)),code=RM.name.slice(7).replace(/-[^-]*$/,"");
+  const html=`<h1 class="h1">Sala</h1><div class="card room" style="position:relative"><span class="rxpos">${rxBtn()}</span><div class="code">${esc(code)}</div><p class="sub" style="margin:.2rem 0 0">Modo: <b>${mo==="r"?"🎡 Ruleta de coronas":T?"🧩 Ruleta por equipos":mo==="w"?"🏆 Torneo de 3 rondas":mo==="k"?"🏃 Carrera contra el tiempo":"❓ Solo preguntas"}</b> · ${ps.length} conectado${ps.length>1?"s":""}</p>
   ${T?teamsHTML:`<div class="plist">${ps.map(prow).join("")}</div>`}</div>
-  ${bad.length?`<div class="warn">⚠️ ${bad.map(p=>esc(p.presence.name||"Alguien")).join(", ")} tiene otra versión de la app. Pídele que cierre y vuelva a abrir la app para poder jugar juntos.</div>`:""}
+  ${bad.length?`<div class="warn">⚠️ ${bad.map(p=>esc(p.presence.name||"Alguien")).join(", ")} tiene otra versión de la app${mo==="k"?" (sin la Carrera en línea)":""}. Pídele que actualice o que cierre y vuelva a abrir la app para poder jugar juntos.</div>`:""}
   <div style="margin-top:1rem">${iHost?(ps.length<2?'<p class="sub" style="margin:0 0 .8rem">Esperando a que entre al menos un jugador más…</p><button class="btn gold" disabled>'+(mo==="w"?"Empezar el torneo":"Empezar partida")+'</button>':`${teamsOk?"":'<p class="sub" style="margin:0 0 .8rem">Cada equipo necesita al menos un jugador.</p>'}<button class="btn gold" id="st" ${bad.length||!teamsOk?"disabled":""}>${mo==="w"?"Empezar el torneo":"Empezar partida"}</button>`):'<p class="sub" style="margin:0 0 .8rem">Esperando a que el anfitrión empiece la partida…</p>'}
   ${T?'<button class="btn" id="swt">🔁 Cambiar de equipo</button>':""}<button class="btn" id="invf">👥 Invitar a mis amigos</button><button class="btn" id="inv">📣 Compartir enlace de la sala</button><button class="btn ghost" id="bk">Salir de la sala</button></div>`;
   if(html===lobbyHTML&&$("#lobbyroot"))return;lobbyHTML=html;
@@ -5771,11 +5771,13 @@ function renderLobby(){
 function startFromGo(g){
   seen=g.s;lobbyHTML="";
   if(g.m==="w"){startTor(g);return}
+  if(g.m==="k"){jCarOnline(g);return}
   if(g.m==="r"||g.m==="t"){const mi=g.pl.indexOf(ME);if(mi<0)return;ruleta(g.pl.map((n,i)=>({n,tm:g.tm?g.tm[i]:0})),3,true,g.s,mi,g.m==="t")}
   else startGame(shuffle(QS,rng(g.s)),"online")}
 function upd(){
   if(!RM)return;wantPics();rxPeers();chSync();
   if(R&&R.on&&VIEW==="play"){rSync();return}
+  if(J_K&&J_K.on&&!J_K.end&&VIEW==="play"){jCarRivals();return}
   if(VIEW==="lobby"){const g=RM.peers().map(p=>p.presence.go).find(x=>x&&x.s);if(g&&g.s!==seen&&(g.m==="q"||g.pl.includes(ME))&&g.v===NETV){startFromGo(g);return}renderLobby();return}
   if(G&&G.mode==="online"&&VIEW==="play"){updSB();if(G.tor)torUpd()}
   if(VIEW==="result"&&$("#rk"))updRank()}

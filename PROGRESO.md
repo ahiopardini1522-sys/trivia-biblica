@@ -1,3 +1,59 @@
+# Más 3D, partidas a medias, más contenido y Carrera en línea · versión 6.3.0
+
+Pedido: «Sigamos mejorando el juego» → elegido: más juegos en 3D, retomar partidas, más contenido bíblico y
+jugar en línea los juegos nuevos.
+
+## Retomar partidas (`jsrc/i-retomar.js`)
+
+- Tesoro, Enigma, Viaje, Encuentra el error, Los 66 libros, Puertas y Torneo guardan su estado en puntos seguros
+  (mapa, sala, etapa, versículo, llave del torneo). En el inicio aparece «⏸ Partida a medias» con continuar o descartar.
+- Si se cierra la app **en medio de una pregunta**, al volver esa pregunta cuenta como fallada: así no se puede
+  esquivar una pregunta difícil cerrando la app.
+- Se borra al terminar la partida, al empezar otra o a los 14 días.
+- La Carrera no se retoma porque es contra reloj.
+
+## Más contenido (`jsrc/a-datos.js`), todo con cita de la Reina-Valera 1909
+
+| | Antes | Ahora |
+|---|---|---|
+| Historias para ordenar | 16 | 24 (desierto, Jordán, Samuel, Ester, Nehemías, buen samaritano, hijo pródigo, Pedro en la cárcel) |
+| Batallas | 12 | 18 (Ana/Elisabet, Josué/Caleb, Salomón/Roboam, Pablo/Bernabé, Isaac/Ismael, Rebeca/Raquel) |
+| Casos de detective | 18 | 26 (Samuel, Bernabé, Josías, Felipe, Betania, Carmelo, la escalera de Jacob, Lázaro) |
+| Parejas de memoria | 50 | 69 |
+
+## Más 3D
+
+- **Ordena la historia**: la línea del tiempo se arma con fichas 3D; tocar una ficha la saca; al comprobar se
+  pintan de verde o rojo.
+- **El tesoro escondido**: mapa de arena en 3D; los pozos se hunden y muestran 🔥 🌡️ ❄️ 💎.
+- **Torre del Conocimiento**: torre de 10 pisos en 3D; los conquistados son dorados, el que toca brilla.
+- Tocar en 3D hace lo mismo que en 2D. Si el 3D está apagado o no hay WebGL, todo sigue en 2D.
+
+## Carrera contra el tiempo en línea (`jsrc/j-enlinea.js`)
+
+- Nuevo modo de sala «🏃 Carrera» (y botón «Jugar en línea con amigos» en las portadas de Carrera y Torneo;
+  el Torneo usa el torneo en línea de 3 rondas que ya existía).
+- Todos reciben las mismas preguntas y las mismas dos opciones (salen de la semilla de la partida), ven a los
+  demás corriendo en la pista y, al final, la clasificación.
+- **No se tocaron las reglas de Firebase**: cada jugador sigue escribiendo solo su propia presencia.
+- Se mantiene la compatibilidad con versiones anteriores en los modos de siempre; si alguien con la app vieja
+  entra a una sala de Carrera, la sala lo avisa y no deja empezar.
+
+## Pruebas
+
+| Qué | Resultado |
+|---|---|
+| Retomar los 7 juegos recargando la app; tesoro en el mismo lugar; tribu conservada | Bien |
+| Cerrar en medio de una pregunta cuenta como fallada (pala, provisión, llave, versículo, pregunta del torneo) | Bien |
+| Descartar y terminar borran la partida a medias | Bien |
+| Ordena, Tesoro y Torre en 3D: tocar una ficha, un pozo o un piso funciona | Bien |
+| Al salir del 3D no quedan texturas en la memoria de video | Bien |
+| Contenido nuevo: formato y citas completas | Bien |
+| Carrera en línea con dos jugadores y Firebase simulado | Ver la compilación |
+| APK en Android emulado | Ver la compilación |
+
+---
+
 # Vista 3D y blindaje de la APK · versión 6.2.0
 
 Pedido: «actualización 3D, offline y de blindaje release» (núcleo 3D con Three.js local, ruleta, tarjeta y

@@ -352,3 +352,20 @@ html.j3d-on body{overflow:hidden}
 .j3d-oculto{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
 .j3dt{display:block;margin:.4rem auto 0;padding:.45rem .9rem;border-radius:2rem;background:var(--panel);border:1px solid var(--line);font-size:.85rem}
 .modo-2d-fallback .juego-3d-canvas{display:none}
+
+/* =====================================================================
+   6.3.0: partidas a medias, carrera en línea y más 3D
+   ===================================================================== */
+.jmed{display:grid;grid-template-columns:1fr auto;align-items:stretch;padding:0;gap:0;overflow:hidden}
+.jmed .jrgo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.6rem .4rem .6rem .7rem;text-align:left;color:inherit;background:none;border:0;min-width:0}
+.jmed .jrgo span:not(.jchev){display:flex;flex-direction:column;min-width:0}
+.jrx{width:2.9rem;border:0;border-left:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.18);color:inherit;font-size:1rem}
+.jo3d{width:100%;height:min(46vh,19rem);border-radius:1.1rem;overflow:hidden;margin:.3rem 0 .7rem;border:2px solid #e0732f;background:radial-gradient(80% 70% at 50% 30%,#4a2410,#1a0a03)}
+.jt3d{width:100%;height:min(52vh,22rem);border-radius:1rem;overflow:hidden;margin:0 auto .3rem;background:radial-gradient(80% 70% at 50% 40%,#f6deaa,#b48a45)}
+.jtw3d{position:relative;width:100%;height:min(64vh,30rem);z-index:1}
+.jtrack .jriv{position:absolute;top:8%;z-index:2;display:grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;font-style:normal;font-size:.72rem;font-weight:800;color:#fff;background:var(--avc,#2f6fe0);border:2px solid #fff;transition:left .4s ease-out}
+.jtrack .jriv small{position:absolute;right:-.7rem;top:-.5rem;font-size:.55rem;background:#5a2600;border-radius:.5rem;padding:0 .2rem}
+.jksb{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;margin:-.2rem 0 .5rem;font-size:.74rem}
+.jksb span{padding:.2rem .5rem;border-radius:1rem;background:var(--panel);border:1px solid var(--line)}.jksb span.me{border-color:#ff8c1a;font-weight:800}
+.jonl{margin-top:.6rem}
+.rkc{margin-top:.8rem}.rkc>div{display:flex;justify-content:space-between;align-items:center;padding:.35rem 0;border-bottom:1px solid var(--line)}.rkc>div.me{font-weight:800}

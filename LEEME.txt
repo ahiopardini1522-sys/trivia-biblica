@@ -1,4 +1,4 @@
-TRIVIA BÍBLICA · versión 6.2.0 (Trivia Bíblica 2.0 + expansión + vista 3D)
+TRIVIA BÍBLICA · versión 6.3.0 (Trivia Bíblica 2.0 + expansión + 3D + partidas a medias + Carrera en línea)
 ===================================================
 
 NOVEDADES DE LA 6.0.0 · TRIVIA BÍBLICA 2.0

@@ -71,6 +71,18 @@ const PIC="data:image/jpeg;base64,"+"/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP/////////
   await a.reload();await zz(3500);ok("al volver a abrir conserva su identidad",(await a.evaluate("FBA.uid"))===uid&&(await a.evaluate("__tb.D.fid"))===ca);
   /* otros modos en línea con las reglas seguras */
   await b.evaluate("goHome();stopAll()");await zz(800);
+  /* Carrera contra el tiempo en línea: mismas preguntas y opciones, el rival se ve en la pista, clasificación al final */
+  {await a.evaluate("MODE='k'");ok("carrera: sala",await sala(a,"carrera1",true)&&await sala(b,"carrera1",false)&&await espera(a,"__tb.RM.peers().length===2"));
+   ok("carrera: el modo se ve en la sala",await espera(b,"document.body.textContent.includes('Carrera contra el tiempo')"));
+   ok("carrera: empieza para los dos",await espera(a,"(()=>{const s=document.querySelector('#st');if(s&&!s.disabled){s.click();return true}return false})()")&&await espera(a,"__tb.VIEW==='play'&&!!__tb.J_K&&__tb.J_K.on")&&await espera(b,"__tb.VIEW==='play'&&!!__tb.J_K&&__tb.J_K.on"));
+   const opc=p=>p.evaluate("document.querySelector('.qtx').textContent+'|'+[...document.querySelectorAll('.jbo2')].map(x=>x.textContent).join('|')");
+   ok("carrera: misma pregunta y mismas opciones",(await opc(a))===(await opc(b)),await opc(a));
+   for(let k=0;k<4;k++){await a.evaluate("(()=>{const K=__tb.J_K,q=[...K.used].pop();const bs=[...document.querySelectorAll('.jbo2')];const g=bs.find(x=>QS.find(z=>z.id===q).a===x.textContent)||bs[0];g.click()})()");await zz(500)}
+   ok("carrera: el rival aparece en la pista del otro",await espera(b,"(()=>{const r=document.querySelector('#jtrack .jriv');return !!r})()")&&await espera(b,"__tb.RM.peers().some(p=>!p.isMe&&p.presence.i>0)"));
+   for(const p of[a,b])await p.evaluate("Tm.stop();jCarEnd()");
+   ok("carrera: los dos ven la clasificación",await espera(a,"__tb.VIEW==='result'&&document.querySelectorAll('#rk div').length>=2")&&await espera(b,"__tb.VIEW==='result'&&document.querySelectorAll('#rk div').length>=2"));
+   ok("carrera: la clasificación pone primero a quien sumó más",await espera(b,"(()=>{const d=document.querySelector('#rk div');return !!d&&d.textContent.includes('Ana')})()"),await b.evaluate("(document.querySelector('#rk')||{}).textContent"));
+   for(const p of[a,b])await p.evaluate("goHome();stopAll()");await zz(1200)}
   for(const[m,n]of[["r","ruleta"],["t","equipos"],["w","torneo"]]){
     await a.evaluate(m=>{MODE=m},m);ok(n+": sala",await sala(a,"modo"+m,true)&&await sala(b,"modo"+m,false)&&await espera(a,"__tb.RM.peers().length===2"));
     ok(n+": empieza para los dos",await espera(a,"(()=>{const s=document.querySelector('#st');if(s&&!s.disabled){s.click();return true}return false})()")&&await espera(a,"__tb.VIEW==='play'")&&await espera(b,"__tb.VIEW==='play'"));

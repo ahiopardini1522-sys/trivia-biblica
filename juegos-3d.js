@@ -76,7 +76,7 @@ export class TriviaScene3D {
       if (t >= 1) { this.anims.delete(a); if (a.done) a.done(); }
     }
     if (this.wheelGroup && !this.spinning) this.wheelGroup.rotation.y += dt * 0.12;
-    if (this.boardGroup) this.boardGroup.children.forEach((c, i) => { if (!c.userData.matched) c.children[1].position.y = 0.24 + Math.sin(now / 600 + i) * 0.015; });
+    if (this.boardGroup && this.boardMode !== 'tower') this.boardGroup.children.forEach((c, i) => { if (!c.userData.matched) c.children[1].position.y = 0.24 + Math.sin(now / 600 + i) * 0.015; });
     this.renderer.render(this.scene, this.camera);
   }
 
@@ -185,30 +185,35 @@ export class TriviaScene3D {
   clearCard3D() { if (!this.cardGroup) return; this.scene.remove(this.cardGroup); disposeTree(this.cardGroup); this.cardGroup = null; }
 
   /* ---------- tablero: 'memory' (cuadrícula) o 'timeline' (fila) ---------- items: [{id, label, color}] */
-  createBoard3D(items = [], mode = 'memory') {
+  /* mode: 'memory' (boca abajo hasta revelar), 'timeline' (fila con la cara a la vista) o 'grid' (cuadrícula con la cara a la vista).
+     opt.cols fija las columnas; item.y baja o sube una ficha (por ejemplo, un pozo cavado). */
+  createBoard3D(items = [], mode = 'memory', opt = {}) {
     this.clearBoard3D();
-    const group = new THREE.Group(), count = items.length;
-    const cols = mode === 'timeline' ? count : this.camera.aspect < 0.85 ? (count <= 12 ? 3 : 4) : Math.min(5, Math.max(2, Math.ceil(Math.sqrt(count)))), rows = mode === 'timeline' ? 1 : Math.ceil(count / cols);
-    const sx = mode === 'timeline' ? 2.4 : 2.15, sz = 2.45;
+    const group = new THREE.Group(), count = items.length, faceUp = mode !== 'memory';
+    const cols = opt.cols ? opt.cols : mode === 'timeline' ? count : this.camera.aspect < 0.85 ? (count <= 12 ? 3 : 4) : Math.min(5, Math.max(2, Math.ceil(Math.sqrt(count)))), rows = mode === 'timeline' ? 1 : Math.ceil(count / cols);
+    const sx = mode === 'timeline' ? 2.4 : 2.15, sz = mode === 'grid' && opt.flat ? 2.15 : 2.45;
     const pedGeo = new THREE.BoxGeometry(1.75, 0.35, 2.05), faceGeo = new THREE.BoxGeometry(1.55, 0.14, 1.85);
     const backTex = textCanvas(256, 300, (g, w, h) => { g.fillStyle = '#14246a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#f2c94c'; g.lineWidth = 10; g.strokeRect(10, 10, w - 20, h - 20); g.fillStyle = '#f2c94c'; g.fillRect(w / 2 - 9, 80, 18, 140); g.fillRect(w / 2 - 45, 120, 90, 18); });
     this._backMat = new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.4, metalness: 0.2 });
     const pedMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.3 });
     const sideMat = new THREE.MeshStandardMaterial({ color: GOLD, roughness: 0.32, metalness: 0.45, emissive: 0x5a3a00, emissiveIntensity: 0.5 });
     items.forEach((item, i) => {
-      const col = mode === 'timeline' ? i : i % cols, row = mode === 'timeline' ? 0 : Math.floor(i / cols);
+      const col = i % cols, row = Math.floor(i / cols);
       const tile = new THREE.Group();
-      tile.position.set(col * sx - (cols - 1) * sx * 0.5, 0, row * sz - (rows - 1) * sz * 0.5);
+      tile.position.set(col * sx - (cols - 1) * sx * 0.5, item.y || 0, row * sz - (rows - 1) * sz * 0.5);
       const frontTex = textCanvas(256, 300, (g, w, h) => {
-        g.fillStyle = item.color || '#fff8e6'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a86d07'; g.lineWidth = 10; g.strokeRect(8, 8, w - 16, h - 16);
-        g.fillStyle = '#1a1206'; const fs = String(item.label || '').length > 28 ? 34 : 44; g.font = `bold ${fs}px Poppins, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillStyle = item.color || '#fff8e6'; g.fillRect(0, 0, w, h); g.strokeStyle = item.edge || '#a86d07'; g.lineWidth = 10; g.strokeRect(8, 8, w - 16, h - 16);
+        if (item.num) { g.fillStyle = '#a86d07'; g.font = 'bold 40px Poppins, sans-serif'; g.textAlign = 'left'; g.fillText(item.num, 22, 52); }
+        g.fillStyle = item.ink || '#1a1206'; const L = String(item.label || ''); let fs = /^\p{Extended_Pictographic}/u.test(L) && L.length <= 3 ? 120 : L.length > 28 ? 34 : 44; g.font = `bold ${fs}px Poppins, sans-serif`;
+        const longest = Math.max(0, ...L.split(/\s+/).map((wd) => g.measureText(wd).width)); /* que ninguna palabra larga se salga de la ficha */
+        if (longest > 224) { fs = Math.max(20, Math.floor(fs * 224 / longest)); g.font = `bold ${fs}px Poppins, sans-serif`; } g.textAlign = 'center'; g.textBaseline = 'middle';
         const ls = wrapLines(g, item.label || '', 224, 6), y0 = h / 2 - ((ls.length - 1) * fs * 1.15) / 2; ls.forEach((l, k) => g.fillText(l, w / 2, y0 + k * fs * 1.15));
       });
       const frontMat = new THREE.MeshStandardMaterial({ map: frontTex, roughness: 0.45 });
-      const ped = new THREE.Mesh(pedGeo, pedMat);
-      const top = new THREE.Mesh(faceGeo, [sideMat, sideMat, mode === 'timeline' ? frontMat : this._backMat, sideMat, sideMat, sideMat]);
+      const ped = new THREE.Mesh(pedGeo, item.ped ? new THREE.MeshStandardMaterial({ color: item.ped, roughness: 0.8 }) : pedMat);
+      const top = new THREE.Mesh(faceGeo, [sideMat, sideMat, faceUp ? frontMat : this._backMat, sideMat, sideMat, sideMat]);
       top.position.y = 0.24; tile.add(ped, top);
-      tile.userData = { index: i, id: item.id ?? i, matched: false, revealed: mode === 'timeline', frontMat };
+      tile.userData = { index: i, id: item.id ?? i, matched: false, revealed: faceUp, frontMat };
       group.add(tile);
     });
     this.boardGroup = group; this.boardMode = mode; this.scene.add(group);
@@ -230,6 +235,38 @@ export class TriviaScene3D {
     }
     return null;
   }
+  /* pinta una ficha de verde (bien) o rojo (mal) */
+  markTile3D(tile, ok) { if (!tile) return; tile.userData.frontMat.emissive.setHex(ok ? 0x0b5d2b : 0x6d0f16);
+    tile.children[0].material = new THREE.MeshStandardMaterial({ color: ok ? 0x22a869 : 0xd23f45, roughness: 0.5, emissive: ok ? 0x0b5d2b : 0x5a0a10, emissiveIntensity: 0.6 }); /* el pedestal se pinta de verde o rojo */ const y0 = tile.position.y; this._anim(420, (e, t) => { tile.position.y = y0 + Math.sin(t * Math.PI) * 0.4; }); }
+  /* torre de pisos apilados: items de abajo hacia arriba [{label, color, ink, lock, glow}] */
+  createTower3D(items = []) {
+    this.clearBoard3D();
+    const group = new THREE.Group(), n = items.length, H = 0.78;
+    const goldM = new THREE.MeshStandardMaterial({ color: GOLD, roughness: 0.32, metalness: 0.45, emissive: 0x5a3a00, emissiveIntensity: 0.5 });
+    items.forEach((it, i) => {
+      const tile = new THREE.Group(), w = 3.4 - i * 0.17, d = 2.2 - i * 0.08;
+      const tex = textCanvas(512, 128, (g, W, Hh) => {
+        g.fillStyle = it.color || '#14246a'; g.fillRect(0, 0, W, Hh); g.strokeStyle = '#f2c94c'; g.lineWidth = 8; g.strokeRect(6, 6, W - 12, Hh - 12);
+        for (let k = 0; k < 5; k++) { g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(40 + k * 92, 30, 30, 50); }
+        g.fillStyle = it.ink || '#fff3c4'; g.font = 'bold 54px Poppins, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 8; g.strokeText(it.label || '', W / 2, Hh / 2 + 4); g.fillText(it.label || '', W / 2, Hh / 2 + 4);
+      });
+      const front = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, emissive: it.glow ? 0x5a4200 : 0x000000 });
+      const side = new THREE.MeshStandardMaterial({ color: it.lock ? 0x1a2448 : (it.side || 0x2a4bb0), roughness: 0.6 });
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w, H, d), [side, side, side, side, front, side]);
+      const rim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, 0.08, d + 0.16), goldM);
+      rim.position.y = H / 2; tile.add(body, rim); tile.position.y = i * (H + 0.08);
+      tile.userData = { index: i, id: i, matched: false, revealed: true, frontMat: front };
+      if (it.glow) this._anim(1e9, () => { front.emissiveIntensity = 0.6 + Math.sin(performance.now() / 300) * 0.4; });
+      group.add(tile);
+    });
+    const top = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1.2, 4), goldM); top.position.y = n * (H + 0.08) + 0.2; top.rotation.y = Math.PI / 4; group.add(top);
+    group.position.y = -(n * (H + 0.08)) / 2; group.rotation.y = -0.35;
+    this.boardGroup = group; this.boardMode = 'tower'; this.scene.add(group);
+    this._fit = () => { const t = Math.tan((this.camera.fov * Math.PI) / 360), h = n * (H + 0.08) / 2 + 1, d = Math.max(h / t, 2.4 / (t * this.camera.aspect)) * 1.05;
+      this.camera.position.set(0, 1.2, d); this.camera.lookAt(0, 0, 0); };
+    this._fit(); this.resize();
+  }
   tileAt(index) { return this.boardGroup ? this.boardGroup.children[index] || null : null; }
   setTileState3D(tile, { revealed = false, matched = false } = {}) {
     if (!tile) return;
@@ -245,6 +282,7 @@ export class TriviaScene3D {
   }
   clearBoard3D() {
     if (!this.boardGroup) return;
+    this.anims.forEach((a) => { if (a.dur >= 1e9) this.anims.delete(a); }); /* brillos que duraban «para siempre» */
     this.scene.remove(this.boardGroup);
     this.boardGroup.children.forEach((t) => { if (t.userData.frontMat) { t.userData.frontMat.map.dispose(); t.userData.frontMat.dispose(); } });
     disposeTree(this.boardGroup); this.boardGroup = null;
