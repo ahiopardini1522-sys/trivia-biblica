@@ -45,6 +45,8 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
     ok("modo "+m,s.v!=="home"&&an<=0,`pantalla ${s.v}${resp?" · respondió":""}`);
     ok("  atrás vuelve al inicio",await inicio())}
   /* ruletas de premios: el giro diario se cobra y se guarda */
+  console.log("     modo liviano automático del emulador:",await js("String(LITE)"),"→ se elige «Vista 3D» a mano para probarla");
+  await js("localStorage.setItem('trivia_3d_lite','0')");
   await js("__tb.jWheels('d')");await zz(900);foto("07-ruleta");const h0=await js("__tb.D.phist.length");await toca("#jspin");await zz(1500);
   const r3=await js("!document.getElementById('ruleta-3d-modal').hidden");if(r3){foto("07a-ruleta-3d");await toca("#ruleta-3d-girar");await zz(2500);foto("07a2-ruleta-3d-girando")}
   ok("3D: Three.js y WebGL",await js("!!window.Trivia3D&&__tb.j3dOk()"),await js("(()=>{const c=document.createElement('canvas');return 'WebGL '+!!(c.getContext('webgl2')||c.getContext('webgl'))+' · Three '+(window.Trivia3D&&Trivia3D.REVISION)+' · puente '+(typeof AndroidTB)+' · atrás '+(typeof triviaOnBack)})()"));
