@@ -3,6 +3,8 @@ const {execFileSync}=require("child_process"),fs=require("fs");
 const APK=process.argv[2],P="io.github.ahiopardini.triviabiblica";
 const adb=(...a)=>execFileSync("adb",a,{maxBuffer:1<<26}).toString().trim(),sh=c=>{try{return adb("shell",c)}catch(e){return""}};
 const zz=ms=>new Promise(r=>setTimeout(r,ms));fs.mkdirSync("capturas",{recursive:true});
+/* 6.9.0: mantiene vivo el proceso; sin esto, si el WebView deja de contestar, node terminaba «bien» a mitad de la prueba */
+const VIVO=setInterval(()=>{},1<<30);
 const foto=n=>fs.writeFileSync(`capturas/${n}.png`,execFileSync("adb",["exec-out","screencap","-p"],{maxBuffer:1<<26}));
 let ws,id=0,esp={},errs=[],mal=0;
 const ok=(n,v,x="")=>{console.log((v?"OK   ":"FALLA ")+n,x);if(!v)mal++};
@@ -29,16 +31,16 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
      (con la misma firma o con la firma nueva y su linaje). Después se desinstala y la prueba sigue como siempre. */
   const VIEJA=process.env.APK_VIEJA;
   if(VIEJA&&fs.existsSync(VIEJA)){
-    try{sh(`pm uninstall ${P}`);adb("install",VIEJA);await abrir();
+    try{sh(`pm uninstall ${P}`);adb("install","--no-incremental",VIEJA);await abrir();
       await js("(()=>{const D=__tb.D;D.name='Prueba de firma';D.coins=4321;localStorage.setItem('tb',JSON.stringify(D));return 1})()");
-      ws.close();sh(`am force-stop ${P}`);
-      let inst="";try{inst=adb("install","-r",APK)}catch(e){inst=String(e.stderr||e.message||e)}
+      await zz(7000);ws.close();sh(`am force-stop ${P}`); /* el WebView guarda en el disco unos segundos después */
+      let inst="";try{inst=adb("install","--no-incremental","-r",APK)}catch(e){inst=String(e.stderr||e.message||e)}
       ok("se instala encima de la última APK publicada",/Success/.test(inst),inst.replace(/\s+/g," ").slice(0,200));
       if(/Success/.test(inst)){await abrir();const d=await js("({n:__tb.D.name,c:__tb.D.coins,v:__tb.APPV})");ok("después de actualizar sigue el progreso",d.n==="Prueba de firma"&&d.c===4321,JSON.stringify(d));ws.close();sh(`am force-stop ${P}`)}
     }catch(e){ok("se instala encima de la última APK publicada",false,String(e.message||e).slice(0,200))}
-    sh(`pm uninstall ${P}`);
+    sh(`pm uninstall ${P}`);await zz(2000);
   }else console.log("     (no hay APK anterior para probar la actualización)");
-  adb("install","-r",APK);
+  adb("install","--no-incremental","-r",APK);
   sh("svc wifi disable");sh("svc data disable");await zz(3000);
   await abrir();await zz(4000);foto("01-primera-vez");
   ok("abre sin internet",true,await js("__tb.APPV+' · '+navigator.userAgent.match(/Chrome.[0-9]+/)[0]"));
