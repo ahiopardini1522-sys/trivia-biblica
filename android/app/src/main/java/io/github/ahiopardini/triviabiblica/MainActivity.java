@@ -230,7 +230,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void ntvPedir(final String id, final String ruta) {
             if (BuildConfig.NTV_KEY.isEmpty() || id == null || ruta == null || ruta.length() > 400
-                    || !ruta.matches("^/v1/bibles[A-Za-z0-9_./?=&,:%-]*$")) { ntvFin(id, 0, ""); return; }
+                    || !ruta.matches("^/v1/bibles[A-Za-z0-9_./?=&,:%-]*$")) { ntvFin(id, 0, "ruta no permitida"); return; }
             red.execute(() -> {
                 int st = 0; String cuerpo = "";
                 HttpURLConnection c = null;
@@ -250,7 +250,8 @@ public class MainActivity extends Activity {
                         cuerpo = o.toString("UTF-8");
                     }
                 } catch (Exception e) {
-                    st = 0;
+                    st = 0; // sin respuesta: se avisa el motivo (nunca incluye la clave)
+                    cuerpo = "error " + e.getClass().getSimpleName() + ": " + String.valueOf(e.getMessage());
                 } finally {
                     if (c != null) c.disconnect();
                 }
