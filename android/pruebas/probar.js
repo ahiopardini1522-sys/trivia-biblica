@@ -39,6 +39,7 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
     if(await js("!!(window.AndroidTB&&AndroidTB.ntv&&AndroidTB.ntv())"))console.log("   NTV · API.Bible contesta a la lista de Biblias:",await js(`new Promise(ok=>{const prev=window.__ntvRes;
       window.__ntvRes=(i,st,b)=>{if(i==="diag"){window.__ntvRes=prev;ok(st+" · "+String(b).replace(/\\s+/g," ").slice(0,240))}else if(prev)prev(i,st,b)};
       AndroidTB.ntvPedir("diag","/v1/bibles?language=spa");setTimeout(()=>ok("sin respuesta en 15 s"),15000)})`));
+    globalThis.NTV_DIAG=1;
   }catch(e){console.log("   NTV: no se pudo probar ("+e.message.slice(0,120)+")")}
   await js("(()=>{const i=document.querySelector('#modal input');if(i)i.value='Prueba'})()");await toca("#modal .btn.gold");await zz(600);foto("02-inicio");
   const JG=["saber","quien","completa","vf","ordena","batalla","detective","memoria","superv","torre","tesoro","enigma","viaje","error","carrera","libros","puertas","torneo"];
@@ -84,6 +85,9 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
     await js("__tb.jWheels('d')");await zz(900);const h1=await js("__tb.D.phist.length");await toca("#jspin");await zz(9000);foto("07c-ruleta-premio");
     ok("con internet el giro diario da y guarda un premio",(await js("__tb.D.phist.length"))===h1+1&&!!(await js("__tb.D.rd")),await js("(__tb.D.phist[0]||{}).t"));
     await js("document.querySelector('#modal')&&document.querySelector('#modal').remove()");await inicio();
+    if(globalThis.NTV_DIAG)console.log("   NTV · otra vez, con la red ya lista:",await js(`new Promise(ok=>{const prev=window.__ntvRes;
+      window.__ntvRes=(i,st,b)=>{if(i==="diag2"){window.__ntvRes=prev;let t=String(b);try{const L=JSON.parse(t).data||[];t=L.map(x=>x.abbreviationLocal||x.abbreviation).join(", ")}catch(e){t=t.replace(/\\s+/g," ").slice(0,200)}ok(st+" · "+t)}else if(prev)prev(i,st,b)};
+      AndroidTB.ntvPedir("diag2","/v1/bibles?language=spa");setTimeout(()=>ok("sin respuesta en 15 s"),15000)})`));
     console.log("     reglas del Firebase real:",await js("fetch('https://trivia-biblica-ea536-default-rtdb.firebaseio.com/rooms.json?shallow=true',{cache:'no-store'}).then(r=>r.status===401?'SEGURAS (sin sesión no se lee nada)':r.status===200?'ABIERTAS (cualquiera puede leer y escribir)':'respuesta '+r.status,()=>'no se pudo consultar')"));
     console.log("     sesión anónima en el Firebase real:",await js("FBA.ready().then(()=>FBA.tok?'activada':'NO activada')"));
     await js("fbf(frUrl('pr-'+__tb.D.fid,__tb.D.fid),{method:'DELETE'}).then(()=>1,()=>0)");
