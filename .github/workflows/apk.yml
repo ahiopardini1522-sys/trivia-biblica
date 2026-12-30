@@ -42,8 +42,18 @@ jobs:
         with: { node-version: "22" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.7" }
+      - name: (solo en esta rama de prueba) firma nueva descartable
+        env: { FIRMA_CLAVE: "solo-para-probar-la-rotacion" }
+        run: |
+          keytool -genkeypair -storetype PKCS12 -keystore android/app/firma-nueva.p12 -storepass:env FIRMA_CLAVE \
+            -alias trivia2 -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=Prueba descartable, C=AR"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1);echo "build-tools: $BT"
+          "$BT/apksigner" rotate --out android/app/firma-linaje.bin \
+            --old-signer --ks android/app/trivia.keystore --ks-key-alias trivia --ks-pass pass:trivia-biblica \
+            --new-signer --ks android/app/firma-nueva.p12 --ks-key-alias trivia2 --ks-pass env:FIRMA_CLAVE
+          "$BT/apksigner" lineage --in android/app/firma-linaje.bin --print-certs
       - name: Armar la APK
-        env: { APIBIBLE_KEY: "${{ secrets.APIBIBLE_KEY }}", FIRMA_CLAVE: "${{ secrets.FIRMA_CLAVE }}" }
+        env: { APIBIBLE_KEY: "${{ secrets.APIBIBLE_KEY }}", FIRMA_CLAVE: "solo-para-probar-la-rotacion" }
         run: |
           if [ -n "$APIBIBLE_KEY" ]; then echo "NTV: la clave de API.Bible está (${#APIBIBLE_KEY} caracteres)"; else echo "NTV: no hay clave de API.Bible; la APK usará la Reina-Valera 1909"; fi
           V=$(python3 android/preparar.py)
