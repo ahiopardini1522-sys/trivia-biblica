@@ -291,6 +291,10 @@ function jClaim(m){if(m.cl||m.p<m.n)return 0;m.cl=1;D.coins+=m.c;D.pts+=50;
 /* medallas nuevas (se suman a las de siempre) */
 function J_MEDALS(){const bk=i=>(D.bk&&D.bk[i])||[0,0];return[
   {id:"j1win",e:"🏅",t:"Primera victoria",d:"Termina un juego con 3 estrellas",ok:()=>(D.hist||[]).some(h=>h.st>=3)},
+  {id:"jvd7",e:"📖",t:"Lector fiel",d:"Lee el versículo del día 7 días seguidos",ok:()=>((D.vdl&&D.vdl.b)||0)>=7},
+  {id:"jvd30",e:"🕯️",t:"La Palabra cada día",d:"Lee el versículo del día 30 días seguidos",ok:()=>((D.vdl&&D.vdl.b)||0)>=30},
+  {id:"jreu1",e:"👥",t:"Anfitrión",d:"Dirige una reunión en el modo reunión",ok:()=>(D.reuN||0)>=1},
+  {id:"jreu10",e:"⛪",t:"Guía del grupo",d:"Dirige 10 reuniones en el modo reunión",ok:()=>(D.reuN||0)>=10},
   {id:"jpent",e:"📜",t:"Maestro del Pentateuco",d:"60 aciertos en el Pentateuco",ok:()=>bk(0)[0]>=60},
   {id:"jevan",e:"✝️",t:"Conocedor de los Evangelios",d:"60 aciertos en Evangelios y Hechos",ok:()=>bk(4)[0]>=60},
   {id:"jsurv",e:"❤️",t:"Superviviente bíblico",d:"25 aciertos en una partida de Supervivencia",ok:()=>D.jst&&D.jst.superv&&D.jst.superv.best>=25},
@@ -318,7 +322,7 @@ function J_MEDALS(){const bk=i=>(D.bk&&D.bk[i])||[0,0];return[
   ...J_BDG.map(b=>({id:"jb_"+b.id,e:b.e,t:b.t,d:"Insignia de la ruleta legendaria",ok:()=>!!(D.inv&&Array.isArray(D.inv.bdg)&&D.inv.bdg.includes(b.id))}))]}
 
 /* copia de seguridad: campos nuevos (se validan al recuperar) */
-const J_BK=["coins","hist","rec","fav","jst","msp","sv","tw","tower","memD","inv","phist","rd","rcd","chal","gpr","rsp","chO","chW","rlg","qxq","wk","his","cos","ev"];
+const J_BK=["coins","hist","rec","fav","jst","msp","sv","tw","tower","memD","inv","phist","rd","rcd","chal","gpr","rsp","chO","chW","rlg","qxq","wk","his","cos","ev","vdl","reuN","reuCfg"];
 function jBkClean(o,R){
   const n=(v,max=1e8)=>Number.isFinite(+v)?Math.max(0,Math.min(max,Math.floor(+v))):0,gid=new Set(J_G.map(g=>g.id));
   R.coins=n(o.coins);R.tower=Math.min(10,n(o.tower));R.memD=n(o.memD,1e4);
@@ -344,7 +348,12 @@ function jBkClean(o,R){
   /* 6.7.0 · colección y evento */
   const cs=o.cos&&typeof o.cos==="object"?o.cos:{},idl=(l,L)=>Array.isArray(l)?[...new Set(l.filter(x=>L.some(i=>i.id===x)))]:[];
   R.cos={a:idl(cs.a,J_AVT),f:idl(cs.f,J_FRM),av:"",fr:""};if(R.cos.a.includes(cs.av))R.cos.av=cs.av;if(R.cos.f.includes(cs.fr))R.cos.fr=cs.fr;
-  R.ev=o.ev&&typeof o.ev==="object"&&/^((nav|pas|pen)-\d{4}|mes-\d{4}-\d{1,2})$/.test(o.ev.id)?{id:o.ev.id,p:n(o.ev.p,999),cl:[0,1,2,3].map(k=>Array.isArray(o.ev.cl)&&o.ev.cl[k]?1:0)}:null}
+  R.ev=o.ev&&typeof o.ev==="object"&&/^((nav|pas|pen)-\d{4}|mes-\d{4}-\d{1,2})$/.test(o.ev.id)?{id:o.ev.id,p:n(o.ev.p,999),cl:[0,1,2,3].map(k=>Array.isArray(o.ev.cl)&&o.ev.cl[k]?1:0)}:null
+  /* 6.9.0: racha del versículo del día y modo reunión */
+  const vd=o.vdl&&typeof o.vdl==="object"?o.vdl:{};R.vdl={d:/^\d{4}-\d{2}-\d{2}$/.test(vd.d)?vd.d:"",n:n(vd.n,1e5),b:n(vd.b,1e5),t:n(vd.t,1e6)};R.vdl.b=Math.max(R.vdl.b,R.vdl.n);
+  R.reuN=n(o.reuN,1e6);const rc=o.reuCfg&&typeof o.reuCfg==="object"?o.reuCfg:{};
+  R.reuCfg={nT:Math.min(6,Math.max(2,n(rc.nT)||2)),names:Array.isArray(rc.names)?rc.names.slice(0,6).map(x=>String(x||"").replace(/[\u0000-\u001f<>]/g,"").slice(0,16)):[],rd:n(rc.rd,10)||5,lv:/^(mix|[012])$/.test(rc.lv)?rc.lv:"mix",
+    f:/^(all|at|nt|b[0-5])$/.test(rc.f)?rc.f:"all",tm:[0,20,30,45].includes(+rc.tm)?+rc.tm:0,reb:rc.reb===0?0:1,tv:rc.tv?1:0}}
 
 /* ---------- ilustraciones (SVG dibujado acá: no hay imágenes que descargar) ---------- */
 let J_ID=0;
@@ -391,13 +400,13 @@ const jBack=(t,act="")=>`<header class="jbk"><button type="button" class="ibtn" 
 function jBindBack(fn){const b=$("#jbk");if(b)b.onclick=fn||(()=>history.back())}
 const jStars=n=>`<span class="jstars" role="img" aria-label="${n} de 3 estrellas">${[0,1,2].map(i=>`<i class="${i<n?"on":""}">★</i>`).join("")}</span>`;
 /* juegos extra que se conservan (los de siempre que no tienen reemplazo) */
-const J_MORE=["daily","rl","onl","duel","rt","kd","lib","esc","rush","az","rev","mix"];
+const J_MORE=["daily","rl","onl","reu","duel","rt","kd","lib","esc","rush","az","rev","mix"];
 
 /* ---------- inicio ---------- */
 function jHome(){
   stopAll();jProg();
   const me=D.name||"Jugador",L=jLevel(),M=jMisToday(),md=M.l.filter(m=>m.p>=m.n).length,toClaim=M.l.filter(m=>m.p>=m.n&&!m.cl).length;
-  const rec=J_G[(hstr("rec"+todayS())>>>0)%J_G.length],vr=verseOfDay(),vt=vr.t.replace(/^\(\d+:\d+\)\s*/,"");
+  const rec=J_G[(hstr("rec"+todayS())>>>0)%J_G.length];
   const last=(D.hist||[])[0],lg=last&&jG(last.g);
   const cont=D.tower>0&&D.tower<10?{t:"Torre del Conocimiento",s:"Sigue en el piso "+(D.tower+1)+(D.tower+1===5||D.tower+1===10?" · ¡jefe!":""),g:"torre"}:lg&&lg.id!==rec.id?{t:lg.t,s:"Tu última partida: "+last.s.toLocaleString("es")+" puntos",g:lg.id}:null;
   const meds=MEDALS.filter(m=>D.medals[m.id]).sort((a,b)=>String(D.medals[b.id]).localeCompare(String(D.medals[a.id]))).slice(0,3);
@@ -405,13 +414,16 @@ function jHome(){
     <button type="button" class="jme" id="jme" aria-label="Mi perfil: ${esc(me)}, nivel ${L.n}"><span class="${avCls(jMyPic())}${jMyFr()}" style="--avc:${avc(me)}">${avIn(me,jMyPic())}</span><span class="jmn"><b>${esc(me)}</b><small>Nivel ${L.n}</small><span class="jxp"><i style="width:${L.pct}%"></i></span><small class="jxt">${L.cur.toLocaleString("es")} / ${L.need.toLocaleString("es")}</small></span></button>
     ${jCoins()}<button class="ibtn" id="pers" aria-label="Configuración">${ico("gear")}</button></header>
   <section class="jhero">${jScene("#1b2c76","#070d2e",200)}<div class="jhi">${jArt("book","jhb")}<h1 class="jtt"><span>Trivia</span> <span>Bíblica</span></h1><p class="jrib">Aprende · Juega · Crece en la fe</p></div></section>
+  ${jVodCard()}
   <button type="button" class="jmis" id="jmis"><span class="jmi" aria-hidden="true">📅</span><span><b>Misiones diarias</b><small>${toClaim?`¡${toClaim} recompensa${toClaim>1?"s":""} para reclamar!`:md+" de 3 completadas"}</small></span><span class="jpr" aria-hidden="true"><i style="width:${Math.round(md/3*100)}%"></i></span><span class="jchev" aria-hidden="true">›</span></button>
   <section class="jrec" style="--gc:${rec.c};--gc2:${rec.c2}">${jScene(rec.c,rec.c2,150)}${jArt(rec.art,"jra")}<div class="jrt"><small>Desafío recomendado</small><b>${rec.t}</b><button type="button" class="btn gold sm" id="jrp">Jugar ahora ${ico("play")}</button></div></section>
   <button type="button" class="jwhc jhome" id="jhis"><span class="jwm jhm2" aria-hidden="true">📖</span><span class="jwx"><small>Modo historia</small><b>Camino de la Biblia y Grandes personajes</b><small>${jHisDone(0)}/12 del Génesis al Apocalipsis · ${jHisDone(1)}/12 grandes personajes</small></span><span class="jchev" aria-hidden="true">›</span></button>
   <button type="button" class="jwhc" id="jwhc"><span class="jwm">${jWheelSVG(J_WH[0].segs,{id:"jwmi",ptr:"jpmi",label:"Ruletas"})}</span><span class="jwx"><small>Ruletas de premios</small><b>${jSpinsOf("d")?"¡Tu giro diario te espera!":"Ruletas y premios"}</b><small>${(n=>n===1?"1 giro guardado":n+" giros guardados")(["t","c","l"].map(k=>jSpinsOf(k)).reduce((a,b)=>a+b,0))} · 🎒 inventario</small></span><span class="jchev" aria-hidden="true">›</span></button>
   ${jEvCard()}
   ${jRunCard()}
+  ${jReuCard()}
   ${cont?`<button type="button" class="jcont" id="jcont" style="--gc:${jG(cont.g).c};--gc2:${jG(cont.g).c2}">${jArt(jG(cont.g).art,"jca")}<span><small>Continuar</small><b>${cont.t}</b><small>${cont.s}</small></span><span class="jchev" aria-hidden="true">›</span></button>`:""}
+  <button type="button" class="jwhc jhome jreuc" id="jreuc"><span class="jwm jhm2" aria-hidden="true">👥</span><span class="jwx"><small>Modo reunión ${D.reuN?"":'<span class="jnew">NUEVO</span>'}</small><b>Para jugar en grupo</b><small>De 2 a 6 equipos en un celular o en la tele, con marcador grande</small></span><span class="jchev" aria-hidden="true">›</span></button>
   <h2 class="h2">Nuestros juegos <button type="button" class="lnk" id="allg">Ver todos</button></h2>
   <div class="jgrid">${J_G.slice(0,J_N10).map(g=>`<button type="button" class="jcard" data-g="${g.id}" style="--gc:${g.c};--gc2:${g.c2}">${jArt(g.art)}<b>${g.t}</b></button>`).join("")}
     <button type="button" class="jcard" data-m="rl" style="--gc:#c2308f;--gc2:#4a0d35"><span class="jart jwh">${miniWheel()}</span><b>Ruleta de coronas</b></button>
@@ -419,19 +431,17 @@ function jHome(){
   <h2 class="h2">Juegos nuevos <span class="jnew">NUEVO</span></h2>
   <div class="jgrid">${J_G.slice(J_N10).map(g=>`<button type="button" class="jcard" data-g="${g.id}" style="--gc:${g.c};--gc2:${g.c2}">${jArt(g.art)}<b>${g.t}</b></button>`).join("")}</div>
   <h2 class="h2">Más formas de jugar</h2>
-  <div class="jmore">${J_MORE.filter(id=>!["rl","onl"].includes(id)).map(qItem).filter(Boolean).map(m=>`<button type="button" class="jch" data-m="${m.id}" style="--tc:${m.c}"><span class="qi">${ico(m.i)}</span><span>${m.s}</span></button>`).join("")}</div>
+  <div class="jmore">${J_MORE.filter(id=>!["rl","onl","reu"].includes(id)).map(qItem).filter(Boolean).map(m=>`<button type="button" class="jch" data-m="${m.id}" style="--tc:${m.c}"><span class="qi">${ico(m.i)}</span><span>${m.s}</span></button>`).join("")}</div>
   ${meds.length?`<h2 class="h2">Últimos logros <button type="button" class="lnk" id="allmed">Ver todos</button></h2><div class="jlog">${meds.map(m=>`<div class="jlg"><i aria-hidden="true">${m.e}</i><b>${m.t}</b></div>`).join("")}</div>`:""}
-  <section class="vod jvod"><small>Versículo del día</small><p>«${esc(vt)}»</p><div class="vr"><span class="vref">${esc(vr.r)} · RV 1909</span><span class="vact">${Tts.ok?'<button id="vsp" type="button" aria-label="Escuchar el versículo">🔊</button>':""}<button id="vsh" type="button" aria-label="Compartir versículo como imagen">Compartir</button></span></div></section>
   <p class="hlp"><button type="button" id="hlp" class="lnk">❓ Cómo jugar</button></p>`,"home");
   $("#mnu").onclick=drawer;$("#pers").onclick=()=>{Snd.play("click");settings("ap")};$("#jme").onclick=()=>{Snd.play("click");stats()};
-  $("#jmis").onclick=()=>{Snd.play("click");jMissions()};$("#jhis").onclick=()=>{Snd.play("click");jHistoria()};$("#jwhc").onclick=()=>{Snd.play("click");jWheels(jSpinsOf("d")?"d":J_WSEL)};$("#jevc").onclick=()=>{Snd.play("click");jEvento()};$("#jrp").onclick=()=>{Snd.play("click");jCover(rec.id)};
-  jRunBind();
+  $("#jmis").onclick=()=>{Snd.play("click");jMissions()};$("#jhis").onclick=()=>{Snd.play("click");jHistoria()};$("#jreuc").onclick=()=>{Snd.play("click");jReunion()};$("#jwhc").onclick=()=>{Snd.play("click");jWheels(jSpinsOf("d")?"d":J_WSEL)};$("#jevc").onclick=()=>{Snd.play("click");jEvento()};$("#jrp").onclick=()=>{Snd.play("click");jCover(rec.id)};
+  jRunBind();jReuBind();jVodBind();
   if($("#jcont"))$("#jcont").onclick=()=>{Snd.play("click");cont.g==="torre"?jTower():jCover(cont.g)};
   $("#allg").onclick=()=>{Snd.play("click");modos()};if($("#allmed"))$("#allmed").onclick=()=>{Snd.play("click");stats()};
   $$(".jcard[data-g]").forEach(b=>b.onclick=()=>{Snd.play("click");jCover(b.dataset.g)});
   $$("[data-m]").forEach(b=>b.onclick=()=>{const m=qItem(b.dataset.m);if(m)m.go()});
-  $("#hlp").onclick=help;$("#vsh").onclick=()=>shareVerse(vr.r,vt);
-  if($("#vsp"))$("#vsp").onclick=()=>Tts.toggle(ttsVerse(vr.r,vt),$("#vsp"))}
+  $("#hlp").onclick=help}
 
 /* ---------- pantalla «Jugar»: los diez juegos y las otras formas de jugar ---------- */
 function jGames(){
@@ -1896,3 +1906,204 @@ function ntvFill(root){
     const c=ntvC().v[pid];if(c){ntvShow(box,c);if(Date.now()-c.ts<NTV_TTL)return}
     ntvGet(pid).then(r=>{if(r&&box.isConnected&&!(c&&c.t===r.t&&c.c===r.c))ntvShow(box,r)}).catch(()=>{})})}
 const ntvCount=()=>Object.keys(ntvC().v).length;
+
+/* =====================================================================
+   6.9.0 · MODO REUNIÓN — para jugar en grupo (la reunión de la iglesia, la familia, los amigos)
+   - Un solo celular (o la tele, compartiendo la pantalla del celular): de 2 a 6 equipos que se turnan.
+   - Quien dirige lee la pregunta (o toca «Leer») y toca la respuesta que dice el equipo.
+   - Acierto en su turno: +10. Si falla y el rebote está activado, otro equipo puede responder: +5.
+   - Preguntas del banco de siempre, con su cita y el versículo (en NTV si está). No se repiten entre
+     reuniones hasta que se acaban las del tema elegido.
+   - Se guarda en el celular: si se cierra la app, la reunión sigue donde quedó.
+   - No da monedas ni puntos personales (juegan muchos en un solo celular). Solo cuenta las reuniones
+     dirigidas, para dos medallas.
+   - Pantalla «Tele»: letras grandes y el celular de costado (en la APK); se mantiene encendida.
+   ===================================================================== */
+const J_RCOL=[{n:"Rojo",c:"#e0453c"},{n:"Azul",c:"#2f6fe0"},{n:"Verde",c:"#1f9d55"},{n:"Amarillo",c:"#d99a0b"},{n:"Violeta",c:"#8b47d9"},{n:"Naranja",c:"#e8731c"}];
+const J_RTEM=()=>[{id:"all",t:"Toda la Biblia",f:()=>true},{id:"at",t:"Antiguo Testamento",f:q=>q.b<=3},{id:"nt",t:"Nuevo Testamento",f:q=>q.b>=4},
+  ...BLK.map((k,i)=>({id:"b"+i,t:k.n,f:q=>q.b===i}))]; /* BLK y QS están en app.js: se usan recién al jugar */
+const J_RLV=[["mix","Mezcla"],["0","Fácil"],["1","Intermedio"],["2","Difícil"]];
+const J_RV=1;let J_RE=null,J_RSCR="",J_RDEV=0;
+const jRName=(s,k)=>String(s||"").replace(/[\u0000-\u001f<>]/g,"").replace(/\s+/g," ").trim().slice(0,16)||"Equipo "+J_RCOL[k].n;
+function jReuCfg(){
+  const c=D.reuCfg&&typeof D.reuCfg==="object"?D.reuCfg:{},n=Math.min(6,Math.max(2,+c.nT||2));
+  const names=J_RCOL.map((x,k)=>jRName(Array.isArray(c.names)?c.names[k]:"",k));
+  return D.reuCfg={nT:n,names,rd:[3,5,8,10].includes(+c.rd)?+c.rd:5,lv:J_RLV.some(l=>l[0]===String(c.lv))?String(c.lv):"mix",
+    f:J_RTEM().some(t=>t.id===c.f)?c.f:"all",tm:[0,20,30,45].includes(+c.tm)?+c.tm:0,reb:c.reb===0?0:1,tv:c.tv?1:0}}
+/* ---------- dispositivo: celular de costado y pantalla encendida (solo en la APK) ---------- */
+function jReuDev(on){
+  on=on?1:0;if(J_RDEV===on)return;J_RDEV=on;
+  try{const A=window.AndroidTB;if(A&&A.girar)A.girar(!!on)}catch(e){}}
+function jReuLeave(name){document.body.classList.toggle("jreu-on",name==="reu");if(name!=="reu"){if(J_RDEV)jReuDev(0);J_RSCR=""}} /* lo llama view() al pasar a otra pantalla */
+/* ---------- guardar y retomar ---------- */
+const jQById=()=>{if(!jQById.m){jQById.m={};QS.forEach(q=>jQById.m[q.id]=q)}return jQById.m};
+function jReuSave(){const S=J_RE;if(!S)return;try{D.reu={v:J_RV,ts:Date.now(),s:JSON.stringify(S)};sv()}catch(e){}}
+function jReuClear(){if(D.reu){D.reu=null;sv()}}
+function jReuSaved(){
+  const r=D.reu;if(!r||typeof r!=="object"||r.v!==J_RV||!(Date.now()-r.ts<30*864e5))return null;
+  try{const S=JSON.parse(r.s),M=jQById();if(!S||!Array.isArray(S.t)||!Array.isArray(S.qs)||!S.qs.every(id=>M[id])||!(S.i<S.qs.length))return null;return S}catch(e){return null}}
+function jReuCard(){
+  const S=jReuSaved();if(!S)return"";
+  return`<div class="jcont jmed" style="--gc:#127850;--gc2:#06301f"><button type="button" class="jrgo" id="jrngo">${jArt("trophy","jca")}<span><small>⏸ Reunión a medias</small><b>Modo reunión</b><small>Pregunta ${S.i+1} de ${S.qs.length} · ${S.t.length} equipos</small></span><span class="jchev" aria-hidden="true">›</span></button><button type="button" class="jmedx" id="jrnx" aria-label="Descartar la reunión">✕</button></div>`}
+function jReuBind(){
+  if($("#jrngo"))$("#jrngo").onclick=()=>{Snd.play("click");jReuResume()};
+  if($("#jrnx"))$("#jrnx").onclick=()=>modal(`<h3>Descartar la reunión</h3><p>Se pierde el marcador de esta reunión. ¿Seguro?</p>`,[{t:"No",cls:"ghost"},{t:"Descartar",cls:"red",fn:()=>{jReuClear();jHome()}}])}
+function jReuResume(){const S=jReuSaved();if(!S){jReuClear();jReunion();return}J_RE=S;pushView();wake(true);jReuQ()}
+/* ---------- pantalla de armado ---------- */
+function jReunion(){
+  stopAll();J_RE=null;const C=jReuCfg(),S=jReuSaved();J_RSCR="set";
+  const segH=(id,arr,cur,x="")=>`<div class="seg${x}" id="${id}" role="group">${arr.map(([v,t])=>`<button type="button" data-v="${v}" class="${String(cur)===String(v)?"on":""}">${t}</button>`).join("")}</div>`;
+  view(`<div class="gtop"><button class="ibtn" id="ex" aria-label="Volver al inicio">${ico("back")}</button><div class="ttl">Modo reunión</div><span class="jrn-sp"></span></div>
+  <section class="jrn-hero">${jScene("#0f5d4a","#062a22",160)}<div class="jrn-hi"><span class="jrn-em" aria-hidden="true">👥</span><b>Juega en grupo</b><small>Un solo celular o la tele. Quien dirige toca la respuesta que dice cada equipo.</small></div></section>
+  ${S?`<div class="jrn-cont"><span><b>Tienes una reunión a medias</b><small>Pregunta ${S.i+1} de ${S.qs.length} · ${S.t.map(t=>esc(t.n)).join(", ")}</small></span><button type="button" class="btn gold sm" id="jrncon">Continuar</button></div>`:""}
+  <section class="card jrn-cfg">
+    <div class="srow" style="display:block"><b>Equipos</b>${segH("jrnN",[2,3,4,5,6].map(n=>[n,n]),C.nT)}</div>
+    <div class="jrn-names" id="jrnNames">${J_RCOL.map((x,k)=>`<label class="jrn-nm" style="--tc:${x.c}" ${k<C.nT?"":"hidden"}><span class="jrn-dot" aria-hidden="true"></span><input type="text" maxlength="16" data-k="${k}" value="${esc(C.names[k])}" aria-label="Nombre del equipo ${k+1}"></label>`).join("")}</div>
+    <div class="srow" style="display:block"><b>Preguntas por equipo</b>${segH("jrnR",[[3,"3"],[5,"5"],[8,"8"],[10,"10"]],C.rd)}</div>
+    <div class="srow" style="display:block"><b>Dificultad</b>${segH("jrnL",J_RLV,C.lv," s4")}</div>
+    <div class="srow" style="display:block"><b>Tema</b><select id="jrnF" class="jrn-sel" aria-label="Tema de las preguntas">${J_RTEM().map(t=>`<option value="${t.id}" ${t.id===C.f?"selected":""}>${esc(t.t)}</option>`).join("")}</select></div>
+    <div class="srow" style="display:block"><b>Tiempo para contestar</b>${segH("jrnT",[[0,"Sin reloj"],[20,"20 s"],[30,"30 s"],[45,"45 s"]],C.tm)}</div>
+    <div class="srow" style="display:block"><b>Rebote</b><small class="jrn-hint">Si un equipo falla, otro puede responder y ganar 5 puntos.</small>${segH("jrnB",[[1,"Sí"],[0,"No"]],C.reb)}</div>
+    <div class="srow" style="display:block"><b>Pantalla</b><small class="jrn-hint">«Tele»: letras grandes y el celular de costado, para compartir la pantalla en el televisor.</small>${segH("jrnV",[[0,"Celular"],[1,"Tele"]],C.tv)}</div>
+  </section>
+  <p class="jrn-sum" id="jrnSum"></p>
+  <button class="btn gold" id="jrngo2">¡Empezar la reunión! ${ico("play")}</button>`,"reu","jreu");
+  const paint=()=>{const n=jReuPool(C).length,need=C.nT*C.rd;
+    $$("#jrnNames .jrn-nm").forEach((l,k)=>l.hidden=k>=C.nT);
+    $("#jrnSum").textContent=`${C.nT} equipos · ${need} preguntas en total${n<need?` · este tema tiene ${n}: algunas se van a repetir`:""}`};
+  const bindSeg=(id,fn)=>$$("#"+id+" button").forEach(b=>b.onclick=()=>{Snd.play("click");$$("#"+id+" button").forEach(x=>x.classList.toggle("on",x===b));fn(b.dataset.v);sv();paint()});
+  bindSeg("jrnN",v=>C.nT=+v);bindSeg("jrnR",v=>C.rd=+v);bindSeg("jrnL",v=>C.lv=v);bindSeg("jrnT",v=>C.tm=+v);bindSeg("jrnB",v=>C.reb=+v);bindSeg("jrnV",v=>C.tv=+v);
+  $("#jrnF").onchange=e=>{C.f=e.target.value;sv();paint()};
+  $$("#jrnNames input").forEach(i=>i.oninput=()=>{C.names[+i.dataset.k]=i.value.slice(0,16)});
+  $$("#jrnNames input").forEach(i=>i.onblur=()=>{const k=+i.dataset.k;C.names[k]=jRName(i.value,k);i.value=C.names[k];sv()});
+  $("#ex").onclick=()=>{Snd.play("click");jHome()};
+  if($("#jrncon"))$("#jrncon").onclick=()=>{Snd.play("click");jReuResume()};
+  $("#jrngo2").onclick=()=>{C.names=C.names.map((s,k)=>jRName(s,k));sv();
+    if(S)modal(`<h3>Empezar otra reunión</h3><p>La reunión a medias se va a borrar. ¿Empezamos una nueva?</p>`,[{t:"No",cls:"ghost"},{t:"Empezar",cls:"gold",fn:()=>jReuStart(C)}]);else jReuStart(C)};
+  paint()}
+function jReuPool(C){const T=J_RTEM().find(t=>t.id===C.f)||J_RTEM()[0];return QS.filter(q=>T.f(q)&&(C.lv==="mix"||q.l===+C.lv))}
+function jReuStart(C){
+  const pool=jReuPool(C),need=C.nT*C.rd,seen=new Set(Array.isArray(D.reuSeen)?D.reuSeen:[]);
+  let fresh=shuffle(pool.filter(q=>!seen.has(q.id)));
+  if(fresh.length<need){fresh=[...fresh,...shuffle(pool.filter(q=>seen.has(q.id)))]} /* ya se usaron todas: se vuelve a empezar */
+  const qs=[];while(qs.length<need&&fresh.length){qs.push(...fresh.slice(0,need-qs.length))}
+  if(!qs.length){toast("No hay preguntas para ese tema.");return}
+  const ids=qs.map(q=>q.id);D.reuSeen=[...(D.reuSeen||[]).filter(x=>!ids.includes(x)),...ids].slice(-900);
+  J_RE={t:C.names.slice(0,C.nT).map((n,k)=>({n,c:J_RCOL[k].c,p:0,ok:0,rb:0})),qs:ids,i:0,tm:C.tm,reb:C.reb,tv:C.tv,ph:"q",o:null,wr:[],rt:-1,t0:Date.now()};
+  jReuSave();pushView();wake(true);Snd.play("click");jReuQ()}
+/* ---------- la pregunta ---------- */
+const jReuCur=S=>S.i%S.t.length;
+function jReuSB(S,hi){const n=S.t.length;return`<div class="jrn-sb${n>3?" two":""}" style="--cols:${n<=3?n:n===4?2:3};--all:${n}" role="list" aria-label="Marcador">${S.t.map((t,k)=>`<div role="listitem" class="jrn-tm${k===hi?" on":""}" style="--tc:${t.c}"><b>${esc(t.n)}</b><span>${t.p}</span></div>`).join("")}</div>`}
+function jReuQ(){
+  const S=J_RE;if(!S)return jReunion();if(S.i>=S.qs.length)return jReuEnd();
+  const q=jQById()[S.qs[S.i]],cur=jReuCur(S),tm=S.t[cur];J_RSCR="q";
+  if(!S.o||S.o.length!==4){S.o=shuffle([q.a,...q.d]);S.ph="q";S.wr=[];S.rt=-1}
+  if(S.tv)jReuDev(1);jReuSave();
+  const k=BLK[q.b]||BLK[5],rd=Math.floor(S.i/S.t.length)+1,nr=Math.ceil(S.qs.length/S.t.length);
+  view(`<div class="gtop"><button class="ibtn" id="ex" aria-label="Pausa">${ico("close")}</button><div class="ttl">Ronda ${rd} de ${nr} · pregunta ${S.i+1} de ${S.qs.length}</div>
+    ${S.tm?`<div class="ring" id="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="tr" cx="20" cy="20" r="16"/><circle class="pg" id="pg" cx="20" cy="20" r="16"/></svg><b id="rn">${S.tm}</b></div>`:`<span class="jrn-sp"></span>`}</div>
+  ${jReuSB(S,cur)}
+  <div class="jrn-turn" id="jrnTurn" style="--tc:${tm.c}">Turno de <b>${esc(tm.n)}</b></div>
+  <div class="jrn-play"><div class="qcard jrn-q"><div class="qhead"><div><span class="qn">${k.e} ${esc(k.n)}</span>${["Fácil","Intermedio","Difícil"][q.l]||""}</div>${Tts.ok?`<button type="button" class="ibtn jrn-tts" id="jrnTts" aria-label="Leer la pregunta en voz alta">${ico("sound")}</button>`:""}</div><p class="q">${esc(q.q)}</p></div>
+  <div><div class="opts" role="group" aria-label="Respuestas">${S.o.map((o,j)=>`<button class="opt${S.wr.includes(j)?" bad":""}" data-i="${j}" ${S.wr.includes(j)?"disabled":""}><span class="ltr">${"ABCD"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+  <div class="jrn-reb" id="jrnReb" hidden></div></div></div>`,"reu","jreu"+(S.tv?" tv":""));
+  $("#ex").onclick=jReuPause;
+  if($("#jrnTts"))$("#jrnTts").onclick=()=>Tts.toggle(q.q+". "+S.o.map((o,j)=>"ABCD"[j]+": "+o).join(". "),$("#jrnTts"));
+  $$(".opts .opt").forEach(b=>b.onclick=()=>jReuPick(+b.dataset.i));
+  if(S.ph==="reb"||S.ph==="rebT"){jReuRebUI();return}
+  if(S.tm)Tm.start(S.tm,ringTick,()=>jReuPick(-1))}
+function jReuPick(j){
+  const S=J_RE;if(!S||S.lock)return;const q=jQById()[S.qs[S.i]],cur=jReuCur(S);
+  if(j>=0&&S.wr.includes(j))return;
+  const good=j>=0&&S.o[j]===q.a;Tm.stop();
+  if(S.ph==="q"){
+    if(good){S.t[cur].p+=10;S.t[cur].ok++;return jReuReveal(j,true,cur,10)}
+    if(j>=0){S.wr.push(j);const b=$(`.opt[data-i="${j}"]`);if(b){b.classList.add("bad");b.disabled=true}}
+    Snd.play("bad");vib([60,40,60]);
+    if(S.reb&&S.t.length>1&&S.wr.length<3){S.ph="reb";jReuSave();jReuRebUI(j<0);return}
+    return jReuReveal(j,false,-1,0,j<0)}
+  if(S.ph==="rebT"){
+    if(good){S.t[S.rt].p+=5;S.t[S.rt].rb++;return jReuReveal(j,true,S.rt,5)}
+    if(j>=0)S.wr.push(j);return jReuReveal(j,false,-1,0)}}
+/* rebote: primero se elige el equipo, después su respuesta */
+function jReuRebUI(late){
+  const S=J_RE,cur=jReuCur(S),box=$("#jrnReb");if(!box)return;box.hidden=false;
+  $$(".opts .opt").forEach(b=>b.disabled=S.ph!=="rebT"||S.wr.includes(+b.dataset.i));
+  if(S.ph==="reb"){
+    box.innerHTML=`<p><b>${late?"¡Se acabó el tiempo!":"¡No era esa!"}</b> ¿Otro equipo quiere responder? <small>(+5)</small></p><div class="jrn-rbs">${S.t.map((t,k)=>k===cur?"":`<button type="button" class="jrn-rb" data-k="${k}" style="--tc:${t.c}">${esc(t.n)}</button>`).join("")}</div><button type="button" class="btn ghost sm" id="jrnNo">Nadie · ver la respuesta</button>`;
+    $$(".jrn-rb",box).forEach(b=>b.onclick=()=>{Snd.play("click");S.rt=+b.dataset.k;S.ph="rebT";jReuSave();jReuRebUI()});
+    $("#jrnNo").onclick=()=>{Snd.play("click");jReuReveal(-1,false,-1,0)};
+    $("#jrnTurn").innerHTML=`Rebote`;return}
+  const t=S.t[S.rt];$("#jrnTurn").style.setProperty("--tc",t.c);$("#jrnTurn").innerHTML=`Responde <b>${esc(t.n)}</b> · rebote`;
+  $$(".jrn-tm").forEach((e,k)=>e.classList.toggle("on",k===S.rt));
+  box.innerHTML=`<p>Toca la respuesta de <b>${esc(t.n)}</b>.</p><button type="button" class="btn ghost sm" id="jrnBack">Elegir otro equipo</button>`;
+  $("#jrnBack").onclick=()=>{Snd.play("click");S.ph="reb";S.rt=-1;$$(".jrn-tm").forEach((e,k)=>e.classList.toggle("on",k===cur));jReuSave();jReuRebUI()}}
+function jReuReveal(j,good,who,pts,late){
+  const S=J_RE,q=jQById()[S.qs[S.i]];S.lock=1;
+  $$(".opts .opt").forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(S.o[i]===q.a)b.classList.add("ok");else if(i===j)b.classList.add("bad")});
+  const box=$("#jrnReb");if(box)box.hidden=true;
+  if(good){Snd.play("ok");vib(30);burstAt($(".opt.ok"))}
+  const sc=$$(".jrn-tm span");S.t.forEach((t,k)=>{if(sc[k])sc[k].textContent=t.p});if(who>=0&&sc[who])sc[who].parentNode.classList.add("jrn-up");
+  /* se avanza ya: si se cierra la app ahora, al volver sigue la próxima pregunta */
+  S.i++;S.o=null;S.wr=[];S.ph="q";S.rt=-1;S.lock=0;const last=S.i>=S.qs.length;jReuSave();S.lock=1;
+  showSheet({good,title:good?`¡Correcto! <b>+${pts}</b> para ${esc(S.t[who].n)}`:late?"¡Se acabó el tiempo!":"Nadie acertó",q,
+    btn:last?"Ver los ganadores 🏆":"Siguiente: "+esc(S.t[jReuCur(S)].n),btnCls:good?"green":"blue",next:()=>{S.lock=0;last?jReuEnd():jReuQ()}})}
+function jReuPause(){
+  const S=J_RE;if(!S)return jHome();const run=!!Tm.id;if(run)Tm.pause();
+  modal(`<h3>⏸ Pausa</h3><p>La reunión queda guardada: puedes seguirla después desde el inicio.</p>`,
+    [{t:"Salir",cls:"ghost",fn:()=>{Tm.stop();jReuSave();goHome()}},{t:"Terminar ya",cls:"blue",fn:()=>modal(`<h3>Terminar la reunión</h3><p>Se termina acá y se ven los ganadores con los puntos que hay.</p>`,[{t:"Volver",cls:"ghost",fn:()=>{if(run)Tm.unpause()}},{t:"Terminar",cls:"gold",fn:()=>{Tm.stop();jReuEnd()}}])},
+     {t:"Seguir",cls:"gold",fn:()=>{if(run)Tm.unpause()}}])}
+function jReuBack(){if(J_RSCR==="q")jReuPause();else jHome()} /* botón «atrás» del celular */
+/* ---------- final: el podio ---------- */
+function jReuEnd(){
+  const S=J_RE;if(!S)return jHome();Tm.stop();J_RSCR="end";
+  const done=S.i>0,ord=S.t.map((t,k)=>({...t,k})).sort((a,b)=>b.p-a.p||b.ok-a.ok);
+  let rk=0;ord.forEach((t,i)=>{if(i===0||t.p!==ord[i-1].p)rk=i+1;t.r=rk});
+  const top=ord.filter(t=>t.r===1),win=top.length===1?`¡Ganó <b>${esc(top[0].n)}</b>!`:`¡Empate entre ${top.map(t=>`<b>${esc(t.n)}</b>`).join(" y ")}!`;
+  jReuClear();if(done){D.reuN=(D.reuN||0)+1;checkMedals();sv()}
+  const md=["🥇","🥈","🥉"],pod=ord.slice(0,3);
+  view(`<div class="gtop"><button class="ibtn" id="ex" aria-label="Volver al inicio">${ico("back")}</button><div class="ttl">Modo reunión</div><span class="jrn-sp"></span></div>
+  <section class="jrn-end">${jScene("#0f5d4a","#062a22",200)}<div class="jrn-hi"><span class="jrn-em" aria-hidden="true">🏆</span><b>${win}</b><small>${S.i} pregunta${S.i===1?"":"s"} jugadas · ${Math.max(1,Math.round((Date.now()-S.t0)/60000))} min</small></div></section>
+  <div class="jrn-pod">${pod.map((t,i)=>`<div class="jrn-pd r${Math.min(3,t.r)} p${i}" style="--tc:${t.c}"><span class="jrn-md" aria-hidden="true">${md[t.r-1]||""}</span><b>${esc(t.n)}</b><span class="jrn-pt">${t.p}</span><i></i></div>`).join("")}</div>
+  <section class="card jrn-tab"><h3>Marcador final</h3>${ord.map(t=>`<div class="jrn-row" style="--tc:${t.c}"><span class="jrn-rk">${t.r}º</span><span class="jrn-dot" aria-hidden="true"></span><b>${esc(t.n)}</b><small>${t.ok} acierto${t.ok===1?"":"s"}${t.rb?` · ${t.rb} rebote${t.rb===1?"":"s"}`:""}</small><span class="jrn-pt">${t.p}</span></div>`).join("")}</section>
+  <button class="btn gold" id="jrnAgain">Otra reunión con los mismos equipos</button><button class="btn ghost" id="jrnShr">📣 Compartir el resultado</button><button class="btn ghost" id="jrnSet">Cambiar equipos o preguntas</button><button class="btn ghost" id="hm">Inicio</button>`,"reu","jreu"+(S.tv?" tv":""));
+  if(done){Snd.play("win");confetti()}
+  $("#ex").onclick=$("#hm").onclick=()=>{Snd.play("click");jHome()};
+  $("#jrnSet").onclick=()=>{Snd.play("click");jReunion()};
+  $("#jrnAgain").onclick=()=>{const C=jReuCfg();jReuStart(C)};
+  $("#jrnShr").onclick=()=>shareTxt(`👥 Modo reunión · Trivia Bíblica\n${ord.map(t=>`${md[t.r-1]||t.r+"º"} ${t.n}: ${t.p} puntos`).join("\n")}\n✝️ ¡Jugamos y aprendimos de la Biblia!`,APPURL)}
+
+/* =====================================================================
+   6.9.0 · VERSÍCULO DEL DÍA (arriba en el inicio)
+   - 170 versículos conocidos, en un orden fijo mezclado: el mismo para todos el mismo día.
+   - Texto en NTV si la APK la tiene (con «NTV» y el aviso de Tyndale); si no, la Reina-Valera 1909.
+   - «Escuchar» lee lo que se ve. «Compartir» arma la imagen con la Reina-Valera 1909, que es de uso libre.
+   - «Lo leí»: una vez por día, +5 monedas y la racha de días seguidos (medallas a los 7 y a los 30).
+   ===================================================================== */
+const jVodRead=()=>{const v=D.vdl&&typeof D.vdl==="object"?D.vdl:{};return{d:typeof v.d==="string"?v.d:"",n:+v.n||0,b:+v.b||0,t:+v.t||0}};
+const jVodRun=()=>{const v=jVodRead(),y=day(new Date(Date.now()-864e5));return v.d===todayS()||v.d===y?v.n:0};
+function jVodCard(){
+  const vr=verseOfDay(),vt=vr.t.replace(/^\(\d+:\d+\)\s*/,""),v=jVodRead(),hoy=v.d===todayS(),run=jVodRun();
+  let fe="";try{fe=new Date().toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});fe=fe.charAt(0).toUpperCase()+fe.slice(1)}catch(e){}
+  return`<section class="vod jvd" id="jvd"><div class="jvdh"><small>Versículo del día</small><span>${esc(fe)}</span></div>
+  <div class="jvdb" id="jvdb" data-r="${esc(vr.r)}"><p class="jvdt" id="jvdt">«${esc(vt)}»</p><small class="ntvc" id="jvdc" hidden></small></div>
+  <div class="vr"><span class="vref">${esc(vr.r)} · <span id="jvdv">RV 1909</span></span><span class="vact">${Tts.ok?'<button id="vsp" type="button" aria-label="Escuchar el versículo">🔊</button>':""}<button id="vsh" type="button" aria-label="Compartir el versículo como imagen">Compartir</button></span></div>
+  <button type="button" class="jvdok${hoy?" on":""}" id="jvdok" ${hoy?'aria-disabled="true"':""}>${hoy?`✓ Leído hoy${run>1?` · ${run} días seguidos`:""}`:`✓ Lo leí <small>+5 🪙${run?` · racha de ${run} día${run>1?"s":""}`:""}</small>`}</button></section>`}
+function jVodBind(){
+  const box=$("#jvdb");if(!box)return;const vr=verseOfDay(),vt=vr.t.replace(/^\(\d+:\d+\)\s*/,"");
+  if($("#vsp"))$("#vsp").onclick=()=>Tts.toggle(ttsVerse(vr.r,box.dataset.ntvText||vt),$("#vsp"));
+  $("#vsh").onclick=()=>{const nt=!!box.dataset.ntvText;Promise.resolve(shareVerse(vr.r,vt)).then(()=>{if(nt)toast("La imagen va con la Reina-Valera 1909, que se puede compartir libremente.",{ms:4000})}).catch(()=>{})};
+  $("#jvdok").onclick=()=>{const v=jVodRead();if(v.d===todayS())return;
+    const y=day(new Date(Date.now()-864e5)),n=v.d===y?v.n+1:1;D.vdl={d:todayS(),n,b:Math.max(v.b,n),t:v.t+1};D.coins+=5;
+    checkMedals();sv();Snd.play("ok");vib(25);
+    const b=$("#jvdok");b.classList.add("on");b.setAttribute("aria-disabled","true");b.innerHTML=`✓ Leído hoy${n>1?` · ${n} días seguidos`:""}`;burstAt(b);
+    if($(".jcoins b"))$(".jcoins b").textContent=D.coins.toLocaleString("es");
+    toast(`¡Amén! +5 🪙${n>1?` · ${n} días seguidos leyendo la Palabra`:""}`,{ms:2600});};
+  jVodFill(box)}
+/* la NTV: lo guardado se muestra enseguida; se vuelve a pedir a los 14 días */
+function jVodFill(box){
+  if(typeof ntvOn!=="function"||!ntvOn())return;const pid=ntvPid(box.dataset.r);if(!pid)return;
+  const put=x=>{if(!box.isConnected||!x||!x.t)return;$("#jvdt").textContent="«"+x.t+"»";box.dataset.ntvText=x.t;$("#jvdv").textContent="NTV";
+    const c=$("#jvdc");c.textContent=x.c||ntvC().cp||"Santa Biblia, Nueva Traducción Viviente. Usado con permiso.";c.hidden=false;ntvFums(x.f)};
+  const c=ntvC().v[pid];if(c){put(c);if(Date.now()-c.ts<NTV_TTL)return}
+  ntvGet(pid).then(x=>{if(x&&!(c&&c.t===x.t&&c.c===x.c))put(x)}).catch(()=>{})}

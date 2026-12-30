@@ -555,6 +555,26 @@ En Configuración, ordenado en tarjetas:
 - Probar en el Moto G84 real: fluidez de cada estilo, sobre todo Celestial y Épico.
 - Si algún estilo se siente lento, «Efectos visuales: Livianos» lo aliviana.
 
+## 6.9.0 — Modo reunión, versículo del día y firma segura
+### Modo reunión (`jsrc/s-reunion.js`)
+- De 2 a 6 equipos con nombre y color; 3, 5, 8 o 10 preguntas por equipo; dificultad; tema (toda la Biblia, AT, NT o un bloque); reloj opcional (20/30/45 s); rebote (si falla, otro equipo puede responder por +5); pantalla «Celular» o «Tele».
+- Quien dirige toca la respuesta que dice cada equipo; botón para leer la pregunta en voz alta. Después de cada respuesta, el versículo (NTV si está).
+- Marcador siempre a la vista (en filas si son más de 3 equipos), podio con empates, compartir el resultado.
+- Se guarda en `D.reu`: si se cierra la app sigue en la misma pregunta (también en medio de un rebote). Tarjeta «Reunión a medias» en el inicio.
+- «Tele»: en la APK pone el celular de costado (`AndroidTB.girar`) mientras dure y lo vuelve a poner derecho al salir; de costado todo entra sin bajar y la hoja de la respuesta va a la izquierda.
+- Las preguntas no se repiten entre reuniones hasta que se acaban las del tema (`D.reuSeen`). No da monedas ni puntos personales. Medallas «Anfitrión» (1 reunión) y «Guía del grupo» (10).
+- Botón «atrás»: pausa (Salir guarda, Terminar ya muestra los ganadores, Seguir).
+### Versículo del día (`jsrc/t-versiculo.js`, `app.js`)
+- Ahora está arriba en el inicio. 171 versículos conocidos (todos con su texto de la RV 1909 ya verificado), en un orden mezclado fijo: el mismo para todos el mismo día.
+- En la APK con NTV se ve en NTV con el aviso de Tyndale (una consulta por día, guardada 14 días). «Escuchar» lee lo que se ve; «Compartir» arma la imagen con la RV 1909.
+- «Lo leí»: una vez por día, +5 monedas y racha (`D.vdl`). Medallas «Lector fiel» (7 días) y «La Palabra cada día» (30).
+- La copia de seguridad guarda `vdl`, `reuN` y `reuCfg` (validados).
+### Firma segura (`.github/workflows/firma.yml`, `apk.yml`)
+- La firma de siempre está en el repositorio público. `firma.yml` (se corre UNA vez, a mano) crea `firma-nueva.p12` protegida con el secreto `FIRMA_CLAVE` y `firma-linaje.bin` (la firma vieja autoriza a la nueva).
+- Desde ahí `apk.yml` firma con `apksigner` las dos firmas y el linaje (`--rotation-min-sdk-version 28`): Android 9+ usa la nueva y no acepta actualizaciones firmadas solo con la vieja; Android 7 y 8 siguen con la vieja. Si está la firma nueva y falta el secreto, la compilación falla (no se publica una APK que no se instale encima).
+- La prueba en el emulador instala la última APK publicada, guarda un dato, instala la nueva encima y comprueba que el dato sigue.
+- Importante: si se pierde `FIRMA_CLAVE`, la APK ya no se puede actualizar sin desinstalar. Hay que guardarla en papel.
+
 ## 6.8.1 — NTV: diagnóstico y menos llamadas
 - La clave de API.Bible funciona (contesta 200), pero la app de API.Bible todavía no tiene la NTV agregada: hoy ve BES, PdDpt, RVR09 y VBL. Hay que agregarla en API.Bible (Dashboard → Plan → Edit Plan). La APK no hace falta rehacerla: la lista de Biblias se consulta en el celular.
 - Mientras la NTV no esté, la app vuelve a mirar cada media hora (antes miraba en cada versículo). Se sigue mostrando la Reina-Valera 1909.

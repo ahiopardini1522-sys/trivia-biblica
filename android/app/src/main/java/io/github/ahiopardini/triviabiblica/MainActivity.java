@@ -7,6 +7,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.media.AudioManager;
 import android.net.Uri;
@@ -272,6 +273,12 @@ public class MainActivity extends Activity {
         public void copiar(String t) {
             runOnUiThread(() -> ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE))
                     .setPrimaryClip(ClipData.newPlainText("Trivia Bíblica", t)));
+        }
+
+        // 6.9.0: modo reunión en la tele: el celular de costado mientras dure; al salir vuelve a quedar derecho
+        @JavascriptInterface
+        public void girar(final boolean deCostado) {
+            runOnUiThread(() -> setRequestedOrientation(deCostado ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT));
         }
 
         @JavascriptInterface

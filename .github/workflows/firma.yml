@@ -1,0 +1,37 @@
+name: Crear la firma nueva
+# Se usa UNA sola vez (6.9.0 · firma segura).
+# La firma de siempre (trivia.keystore) está en el repositorio público: cualquiera podría firmar una APK falsa que se
+# instale encima de la verdadera. Acá se crea una firma nueva, protegida con el secreto FIRMA_CLAVE (que solo está en
+# GitHub), y el «linaje»: un certificado en el que la firma vieja autoriza a la nueva. Con eso, Android 9 o más nuevo
+# acepta la APK firmada con la nueva ENCIMA de la anterior (sin desinstalar ni perder el progreso), y desde ese momento
+# ya no acepta actualizaciones firmadas solo con la vieja.
+# Nunca muestra la clave. Si la firma nueva ya existe, no hace nada.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  crear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Crear la firma nueva y el linaje
+        env: { FIRMA_CLAVE: "${{ secrets.FIRMA_CLAVE }}" }
+        run: |
+          set -e
+          if [ -f android/app/firma-nueva.p12 ]; then echo "::error::La firma nueva ya existe: no se crea otra (cambiarla rompería las actualizaciones)."; exit 1; fi
+          if [ ${#FIRMA_CLAVE} -lt 16 ]; then echo "::error::Falta el secreto FIRMA_CLAVE o tiene menos de 16 caracteres."; exit 1; fi
+          keytool -genkeypair -storetype PKCS12 -keystore android/app/firma-nueva.p12 -storepass:env FIRMA_CLAVE \
+            -alias trivia2 -keyalg RSA -keysize 4096 -validity 36500 \
+            -dname "CN=Trivia Biblica, O=Osvaldo Miguel Pardini, L=Quilmes, C=AR"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" rotate --out android/app/firma-linaje.bin \
+            --old-signer --ks android/app/trivia.keystore --ks-key-alias trivia --ks-pass pass:trivia-biblica \
+            --new-signer --ks android/app/firma-nueva.p12 --ks-key-alias trivia2 --ks-pass env:FIRMA_CLAVE
+          "$BT/apksigner" lineage --in android/app/firma-linaje.bin --print-certs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android/app/firma-nueva.p12 android/app/firma-linaje.bin
+          git commit -m "Firma nueva (protegida con el secreto FIRMA_CLAVE) y su linaje"
+          git push

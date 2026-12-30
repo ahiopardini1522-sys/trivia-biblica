@@ -1,5 +1,15 @@
-TRIVIA BÍBLICA · versión 6.8.0 (Trivia Bíblica 2.0 + expansión + partidas a medias + Carrera en línea + fantasía cristiana + Camino de la Biblia)
+TRIVIA BÍBLICA · versión 6.9.0 (Trivia Bíblica 2.0 + expansión + partidas a medias + Carrera en línea + fantasía cristiana + Camino de la Biblia)
 ===================================================
+
+NOVEDADES DE LA 6.9.0 · MODO REUNIÓN, VERSÍCULO DEL DÍA Y FIRMA SEGURA
+  - Modo reunión: de 2 a 6 equipos en un solo celular o en la tele (pantalla «Tele»: letras grandes y el celular
+    de costado). Turnos, rebote (+5), reloj opcional, marcador grande, podio, compartir el resultado y retomar si
+    se cierra la app. No da monedas: juegan muchos en un celular.
+  - Versículo del día arriba en el inicio: 171 versículos conocidos, en NTV si la APK la tiene, «Lo leí» (+5
+    monedas, racha de días seguidos) y dos medallas nuevas. Compartir sigue usando la RV 1909 (de uso libre).
+  - Firma segura: workflow «Crear la firma nueva» (se usa una vez) con el secreto FIRMA_CLAVE. Desde ahí la APK se
+    firma con la firma nueva y el linaje: se sigue instalando encima, y nadie puede actualizarla con la vieja.
+    GitHub prueba en el emulador que la APK nueva se instala encima de la última publicada sin perder el progreso.
 
 NOVEDADES DE LA 6.8.0 · NTV
   - En la APK, el versículo de cada respuesta se ve en la Nueva Traducción Viviente (NTV), por medio de API.Bible,
