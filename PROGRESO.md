@@ -555,6 +555,15 @@ En Configuración, ordenado en tarjetas:
 - Probar en el Moto G84 real: fluidez de cada estilo, sobre todo Celestial y Épico.
 - Si algún estilo se siente lento, «Efectos visuales: Livianos» lo aliviana.
 
+## 6.9.2 — Todas las preguntas con su versículo (RV 1909 y NTV)
+- Revisión de todas las preguntas: 2008 del banco, 484 de Verdadero o Falso, 68 de «¿Quién soy?» y 106 de Batalla. Ahora todas muestran el texto del versículo en la RV 1909 y tienen una cita válida para la NTV.
+- Fuente de la RV 1909: BibleAquifer/ReinaValera1909 (dominio público, CC0), comparada versículo por versículo con los 1389 que ya había: coincidían todos salvo 11 de formato.
+- 566 versículos nuevos (528 del banco, 49 de Batalla, 6 de Verdadero o Falso, sin repetir). Se comprobó en cada uno que hable de la respuesta; 86 se revisaron a mano.
+- 12 preguntas pasan a un rango para que el versículo muestre la respuesta (p. ej. Lucas 1:39-40, Hechos 21:10-11, Salmos 117:1-2, 2 Reyes 9:5-6).
+- Numeración: la RV 1909 numera distinto Jonás 1–2, Números 12–13, 1 Samuel 23–24, 2 Crónicas 33 y Job 39–40. Las citas siguen la numeración de la NTV y el texto de la RV 1909 es el que corresponde (Jonás 2:1, 2:9 y 2:10, Números 13:2 y 13:30, 1 Samuel 24:4 y 24:5, 2 Crónicas 33:12).
+- Correcciones: mayúsculas del comienzo de capítulo (Athalía, Coré, Josué, Jehová, «De ocho años»…), palabras partidas («viéndolo», «hacedlo», «díjole», «veréislo»…), y cuatro citas de capítulo que ahora muestran el versículo con la respuesta (Hechos 2:1, Daniel 2:1, Daniel 3:12, Rut 1:2).
+- Prueba: todas las preguntas tienen texto y cita de NTV (t22); las preguntas compartidas en línea siguen siendo 1927 con los mismos códigos.
+
 ## 6.9.1 — Firma nueva en uso
 - El 30/12/2026 se corrió «Crear la firma nueva» con el secreto FIRMA_CLAVE: `firma-nueva.p12` y `firma-linaje.bin` (SHA-256 del certificado nuevo 16f03a8b…fa31; el de siempre es e7f4c22a…a547).
 - Desde la 6.9.1 la APK va firmada con las dos y el linaje. La prueba en el emulador instala la 6.9.0 (firma vieja), guarda un dato, instala la 6.9.1 encima y comprueba que el dato sigue.

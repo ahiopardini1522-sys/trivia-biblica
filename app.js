@@ -1,4 +1,4 @@
-/* Trivia Bíblica 6.9.1 */
+/* Trivia Bíblica 6.9.2 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -169,7 +169,7 @@ function burstAt(el,n=16){if(D.set.an===0)return;
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="6.9.1";
+const APPV="6.9.2";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -604,7 +604,7 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 1|¿Quién es el autor tradicional del Cantar de los Cantares?|Salomón|David;Isaías;Esdras|Cantares 1:1
 2|¿Quiénes eran los tres amigos de Job que fueron a consolarlo?|Elifaz, Bildad y Zofar|Sadrac, Mesac y Abed-nego;Pedro, Jacobo y Juan;Set, Enós y Cainán|Job 2:11
 2|¿Desde dónde respondió Dios a Job?|Desde un torbellino|Desde una nube de fuego;Desde un monte;Por medio de un ángel|Job 38:1
-2|¿Cuál es el salmo más corto?|Salmo 117|Salmo 23;Salmo 100;Salmo 150|Salmos 117
+2|¿Cuál es el salmo más corto?|Salmo 117|Salmo 23;Salmo 100;Salmo 150|Salmos 117:1-2
 2|¿Qué salmo es una oración de arrepentimiento de David después de su pecado?|Salmo 51|Salmo 1;Salmo 100;Salmo 150|Salmos 51:1
 2|¿Qué salmo comienza «El que habita al abrigo del Altísimo»?|Salmo 91|Salmo 23;Salmo 46;Salmo 121|Salmos 91:1
 2|¿Qué salmo dice «Dios es nuestro amparo y fortaleza»?|Salmo 46|Salmo 23;Salmo 91;Salmo 121|Salmos 46:1
@@ -883,7 +883,7 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 1|¿Qué rey de Israel puso dos becerros de oro en Dan y Betel?|Jeroboam|Roboam;Acab;Jehú|1 Reyes 12:28
 1|¿Qué profeta anunció a Acab que no habría lluvia ni rocío?|Elías|Eliseo;Micaías;Natán|1 Reyes 17:1
 1|¿Cuántas veces se zambulló Naamán en el Jordán?|7|3;5;10|2 Reyes 5:14
-2|¿Quién fue ungido rey de Israel por un joven profeta enviado por Eliseo?|Jehú|Acab;Joram;Omri|2 Reyes 9:6
+2|¿Quién fue ungido rey de Israel por un joven profeta enviado por Eliseo?|Jehú|Acab;Joram;Omri|2 Reyes 9:5-6
 2|¿Qué rey de Judá empezó a reinar a los siete años de edad?|Joás|Uzías;Josías;Acaz|2 Reyes 11:21
 2|¿Qué hizo Ezequías con la carta del rey de Asiria?|La extendió delante de Jehová|La quemó;La rompió;La escondió|2 Reyes 19:14
 1|¿Qué echó Eliseo en las aguas malas de Jericó para sanarlas?|Sal|Harina;Aceite;Ceniza|2 Reyes 2:21
@@ -1697,7 +1697,7 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 2|Según 1 Tesalonicenses 2:7, ¿con quién compara Pablo su trato tierno hacia los tesalonicenses?|Con una nodriza que cuida a sus hijos|Con un pastor que cuida su rebaño;Con un padre que enseña a su hijo;Con un labrador que cuida su viña|1 Tesalonicenses 2:7
 1|Según 1 Tesalonicenses 1:9, ¿de qué se convirtieron los tesalonicenses para servir al Dios vivo y verdadero?|De los ídolos|De la ley de Moisés;De la magia;De los romanos|1 Tesalonicenses 1:9
 1|Según 1 Tesalonicenses 5:23, ¿qué tres partes del ser menciona Pablo: espíritu, alma y...?|Cuerpo|Mente;Corazón;Carne|1 Tesalonicenses 5:23
-2|Según 1 Tesalonicenses 3:1-2, ¿a quién enviaron a Tesalónica, quedándose ellos solos en Atenas?|A Timoteo|A Tito;A Epafras;A Apolos|1 Tesalonicenses 3:1
+2|Según 1 Tesalonicenses 3:1-2, ¿a quién enviaron a Tesalónica, quedándose ellos solos en Atenas?|A Timoteo|A Tito;A Epafras;A Apolos|1 Tesalonicenses 3:1-2
 2|Según 1 Tesalonicenses 5:14, ¿a quiénes debemos amonestar?|A los ociosos|A los pobres;A los ancianos;A los extranjeros|1 Tesalonicenses 5:14
 2|Según 2 Pedro 2:16, ¿qué refrenó la locura del profeta Balaam?|Una muda bestia de carga que habló|Un ángel con espada;Un sueño de noche;Una nube de fuego|2 Pedro 2:16
 1|Según 2 Pedro 1:18, ¿dónde estaban cuando oyeron la voz enviada del cielo?|En el monte santo|En el desierto de Judea;En el aposento alto;En el mar de Galilea|2 Pedro 1:18
@@ -1961,7 +1961,7 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 2|Según Nehemías 8:1, ¿ante qué puerta se juntó el pueblo para oír la ley?|La puerta de las Aguas|La puerta de las Ovejas;La puerta del Pescado;La puerta del Valle|Nehemías 8:1
 2|Según Nehemías 8:17, ¿qué hicieron los que volvieron de la cautividad para celebrar la fiesta?|Enramadas|Altares;Torres;Cisternas|Nehemías 8:17
 2|Según Nehemías 8:4, ¿sobre qué estaba Esdras para leer la ley?|Sobre un púlpito de madera|Sobre un monte;Sobre un trono de oro;Sobre un muro|Nehemías 8:4
-1|¿Qué descubrió Mardoqueo, lo que salvó la vida del rey?|Una conspiración contra el rey|Un tesoro escondido;Un sueño del rey;Una carta falsa|Ester 2:22
+1|¿Qué descubrió Mardoqueo, lo que salvó la vida del rey?|Una conspiración contra el rey|Un tesoro escondido;Un sueño del rey;Una carta falsa|Ester 2:21-22
 2|¿Qué significa «Pur», palabra que dio nombre a la fiesta de Purim?|Suerte|Libertad;Victoria;Banquete|Ester 3:7
 1|¿Qué no quiso hacer Mardoqueo delante de Amán?|Inclinarse ante él|Saludarlo;Servirlo;Seguirlo|Ester 3:2
 1|¿A quién invitó Ester a un banquete, junto con el rey?|A Amán|A Mardoqueo;A los príncipes;A los eunucos|Ester 5:4
@@ -1991,13 +1991,13 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 2|¿Cómo se llamaba la otra mujer de Elcana, que provocaba a Ana?|Penina|Mical;Abigail;Orfa|1 Samuel 1:2
 1|¿Qué pensó el sacerdote Elí al ver orar a Ana?|Que estaba ebria|Que estaba enferma;Que era extranjera;Que era profetisa|1 Samuel 1:13
 1|¿Qué le llevaba Ana cada año a su hijo Samuel?|Una túnica pequeña|Un cordero;Un par de sandalias;Una vasija de aceite|1 Samuel 2:19
-2|¿Qué rey amalecita perdonó Saúl?|Agag|Og;Sehón;Balac|1 Samuel 15:8
+2|¿Qué rey amalecita perdonó Saúl?|Agag|Og;Sehón;Balac|1 Samuel 15:8-9
 2|Según 1 Samuel 17:4, ¿cuánto medía Goliat de altura?|Seis codos y un palmo|Cuatro codos y un palmo;Diez codos;Tres codos|1 Samuel 17:4
 1|¿En nombre de quién dijo David que iba contra Goliat?|De Jehová de los ejércitos|Del rey Saúl;De Israel;De sus hermanos|1 Samuel 17:45
 1|¿Qué pasó cuando David probó las armas de Saúl?|No pudo andar con ellas|Le quedaron perfectamente;Las rechazó por orgullo;Las usó para pelear|1 Samuel 17:39
 2|¿Qué panes le dio el sacerdote Ahimelec a David?|Los panes de la proposición|Pan de cebada;Tortas de higos;Pan sin levadura|1 Samuel 21:6
 1|Según 1 Samuel 20, ¿con qué señal avisó Jonatán a David?|Con flechas|Con una trompeta;Con una carta;Con humo|1 Samuel 20:20
-1|¿En qué ciudad ungieron a David como rey sobre Judá?|Hebrón|Belén;Jerusalén;Gabaón|2 Samuel 2:4
+1|¿En qué ciudad ungieron a David como rey sobre Judá?|Hebrón|Belén;Jerusalén;Gabaón|2 Samuel 2:3-4
 1|Según 2 Samuel 9:7, ¿dónde comería siempre Mefiboset?|A la mesa de David|En la casa de Joab;En el campo de Saúl;En el templo|2 Samuel 9:7
 2|¿Qué nombre puso Jehová a Salomón por medio del profeta Natán?|Jedidías|Josías;Jonatán;Jotam|2 Samuel 12:25
 2|¿Qué consejero de David se unió a Absalón?|Ahitofel|Husai;Joab;Sadoc|2 Samuel 15:12
@@ -2116,7 +2116,7 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 1|Según Lucas 2:19, ¿qué hacía María con todas las cosas que oía sobre su hijo?|Las guardaba en su corazón|Las escribía en un rollo;Las contaba a todos;Las olvidaba|Lucas 2:19
 1|¿Qué le pasó a Zacarías por no creer al ángel?|Quedó mudo|Quedó ciego;Quedó sordo;Quedó paralítico|Lucas 1:20
 1|¿Qué respondió María al ángel Gabriel?|He aquí la sierva del Señor|No puedo creerlo;Dame una señal;Habla con José|Lucas 1:38
-1|¿A quién fue a visitar María después del anuncio del ángel?|A su parienta Elisabet|A Ana la profetisa;A Marta;A Salomé|Lucas 1:39
+1|¿A quién fue a visitar María después del anuncio del ángel?|A su parienta Elisabet|A Ana la profetisa;A Marta;A Salomé|Lucas 1:39-40
 2|¿Cómo se llamaba la profetisa de edad muy avanzada que servía en el templo?|Ana|Elisabet;Débora;Hulda|Lucas 2:36
 1|¿De qué profeta leyó Jesús en la sinagoga de Nazaret?|De Isaías|De Jeremías;De Ezequiel;De Daniel|Lucas 4:17
 1|¿A qué publicano llamó Jesús, que estaba sentado al banco de los tributos?|A Leví|A Zaqueo;A Nicodemo;A Simón|Lucas 5:27
@@ -2138,7 +2138,7 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 1|¿Quién guardaba las ropas de los que apedreaban a Esteban?|Un joven llamado Saulo|Pedro;Felipe;Bernabé|Hechos 7:58
 1|Según Hechos 12:5, ¿qué hacía la iglesia mientras Pedro estaba en la cárcel?|Orar sin cesar por él|Ayunar en silencio;Huir de Jerusalén;Pedir ayuda a Herodes|Hechos 12:5
 2|¿Qué mago resistió a Pablo y a Bernabé en Pafos?|Elimas|Simón;Demetrio;Sceva|Hechos 13:8
-1|¿A quién tomó Pablo en Listra para acompañarlo, hijo de una judía creyente?|A Timoteo|A Tito;A Lucas;A Apolos|Hechos 16:3
+1|¿A quién tomó Pablo en Listra para acompañarlo, hijo de una judía creyente?|A Timoteo|A Tito;A Lucas;A Apolos|Hechos 16:1-3
 1|¿A quién apeló Pablo para ser juzgado?|A César|A Agripa;A Festo;A Félix|Hechos 25:11
 2|¿Cómo se llamaba el viento tempestuoso que azotó la nave de Pablo?|Euroclidón|Boreas;Aquilón;Siroco|Hechos 27:14
 1|¿De qué se tenía asido Jacob cuando nació?|Del calcañar de Esaú|De la mano de su madre;Del cuello de Esaú;De la túnica de Esaú|Génesis 25:26
@@ -2184,14 +2184,14 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 1|¿Qué hicieron los hermanos con la túnica de José?|La tiñeron con la sangre de un cabrito|La quemaron;La vendieron;La enterraron|Génesis 37:31
 0|¿Quién compró a José en Egipto?|Potifar|Faraón;El copero;El panadero|Génesis 39:1
 2|¿Qué cargo tenía Potifar en Egipto?|Capitán de los de la guardia|Copero del rey;Sacerdote de On;Panadero del rey|Génesis 39:1
-1|¿Por qué metieron a José en la cárcel?|La mujer de Potifar lo acusó falsamente|Robó una copa de plata;Desobedeció a Faraón;Interpretó mal un sueño|Génesis 39:20
+1|¿Por qué metieron a José en la cárcel?|La mujer de Potifar lo acusó falsamente|Robó una copa de plata;Desobedeció a Faraón;Interpretó mal un sueño|Génesis 39:19-20
 2|¿Qué soñó el panadero de Faraón?|Tres canastillos y las aves comían de ellos|Una vid con tres sarmientos;Siete espigas llenas;Siete vacas flacas|Génesis 40:17
 2|¿Cuánto tiempo pasó desde que salió el copero hasta el sueño de Faraón?|Dos años|Siete años;Un mes;Diez años|Génesis 41:1
 2|¿Qué nombre le puso Faraón a José?|Zafnat-panea|Potifera;Asenat;Ramesés|Génesis 41:45
 2|¿Cómo llamó José a su primer hijo, porque Dios le hizo olvidar su trabajo?|Manasés|Efraín;Benjamín;Rubén|Génesis 41:51
 2|¿Qué hermano se ofreció a quedarse como siervo de José en lugar de Benjamín?|Judá|Rubén;Simeón;Leví|Génesis 44:33
 2|¿Dónde se escondió Saúl cuando lo iban a proclamar rey?|Entre el bagaje|En una cueva;Detrás del altar;En el campo|1 Samuel 10:22
-2|¿Cómo se llamaba el padre de Saúl?|Cis|Isaí;Elcana;Abner|1 Samuel 9:1
+2|¿Cómo se llamaba el padre de Saúl?|Cis|Isaí;Elcana;Abner|1 Samuel 9:1-2
 1|¿De qué tribu era Saúl?|Benjamín|Judá;Leví;Efraín|1 Samuel 9:21
 2|¿Qué hizo Saúl en Gilgal, sin esperar a Samuel?|Ofreció el holocausto|Ungió a otro rey;Derribó el altar;Huyó del ejército|1 Samuel 13:9
 1|¿Qué hijo de Saúl atacó a los filisteos solo con su paje de armas?|Jonatán|Abner;Isboset;Abinadab|1 Samuel 14:1
@@ -2211,18 +2211,19 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 2|¿Por qué se separaron Pablo y Bernabé?|No se pusieron de acuerdo en llevar a Juan Marcos|Discutieron sobre la ley;Bernabé se enfermó;Pablo fue llevado preso|Hechos 15:39
 0|¿Qué hacían Pablo y Silas a medianoche en la cárcel de Filipos?|Oraban y cantaban himnos a Dios|Dormían;Planeaban escapar;Lloraban|Hechos 16:25
 1|¿Qué preguntó el carcelero de Filipos a Pablo y Silas?|¿Qué es menester que yo haga para ser salvo?|¿Quiénes sois vosotros?;¿Por qué cantáis?;¿Adónde iréis ahora?|Hechos 16:30
-2|¿Por qué metieron presos a Pablo y Silas en Filipos?|Pablo echó fuera un espíritu de adivinación de una muchacha|Predicaron en la sinagoga;No pagaron el tributo;Entraron al templo de Diana|Hechos 16:19
+2|¿Por qué metieron presos a Pablo y Silas en Filipos?|Pablo echó fuera un espíritu de adivinación de una muchacha|Predicaron en la sinagoga;No pagaron el tributo;Entraron al templo de Diana|Hechos 16:18-19
 2|¿En qué lugar de Atenas habló Pablo a los atenienses?|En el Areópago|En la sinagoga de Corinto;En el templo de Diana;En el foro de Roma|Hechos 17:22
 2|¿Qué platero de Éfeso alborotó a la ciudad contra Pablo?|Demetrio|Alejandro;Elimas;Tértulo|Hechos 19:24
 2|¿Qué pasaba cuando llevaban sobre los enfermos los pañuelos de Pablo?|Las enfermedades se iban de ellos|Se dormían profundamente;No pasaba nada;Se iban de la ciudad|Hechos 19:12
-2|¿Qué profeta se ató los pies y las manos con el cinto de Pablo?|Agabo|Silas;Ananías;Felipe|Hechos 21:11
+2|¿Qué profeta se ató los pies y las manos con el cinto de Pablo?|Agabo|Silas;Ananías;Felipe|Hechos 21:10-11
 1|¿Qué ciudadanía tenía Pablo, que hizo que no lo azotaran?|Romana|Griega;Egipcia;Persa|Hechos 22:25
 2|¿Quién avisó del plan de los judíos para matar a Pablo?|El hijo de la hermana de Pablo|Silas;Bernabé;Un centurión|Hechos 23:16
 2|¿Qué gobernador tuvo preso a Pablo en Cesarea durante dos años?|Félix|Festo;Pilato;Galión|Hechos 24:27
 2|¿Qué principal de la isla de Malta tenía al padre enfermo, y Pablo lo sanó?|Publio|Julio;Festo;Aristarco|Hechos 28:8
 2|¿Qué centurión de la compañía Augusta llevó a Pablo preso a Italia?|Julio|Cornelio;Publio;Lisias|Hechos 27:1
 2|¿A qué ancianos hizo llamar Pablo a Mileto para despedirse?|A los de la iglesia de Éfeso|A los de Jerusalén;A los de Roma;A los de Corinto|Hechos 20:17`;
-const VERSES=`Génesis 7:12|Y hubo lluvia sobre la tierra cuarenta días y cuarenta noches.
+const VERSES=`
+Génesis 7:12|Y hubo lluvia sobre la tierra cuarenta días y cuarenta noches.
 Génesis 37|(37:28) Y como pasaban los Midianitas mercaderes, sacaron ellos á José de la cisterna, y trajéronle arriba, y le vendieron á los Ismaelitas por veinte piezas de plata. Y llevaron á José á Egipto.
 Éxodo 14|(14:21) Y extendió Moisés su mano sobre la mar, é hizo Jehová que la mar se retirase por recio viento oriental toda aquella noche; y tornó la mar en seco, y las aguas quedaron divididas.
 Génesis 1:1|En el principio crió Dios los cielos y la tierra.
@@ -2264,17 +2265,17 @@ Hechos 9:3|Y yendo por el camino, aconteció que llegando cerca de Damasco, súb
 Génesis 35:18|Y acaeció que al salírsele el alma, (pues murió) llamó su nombre Benoni; mas su padre lo llamó Benjamín.
 Éxodo 12|(12:29) Y aconteció que á la medianoche Jehová hirió á todo primogénito en la tierra de Egipto, desde el primogénito de Faraón que se sentaba sobre su trono, hasta el primogénito del cautivo que estaba en la cárcel, y todo primogénito de los animales.
 Levítico 16|(16:30) Porque en este día se os reconciliará para limpiaros; y seréis limpios de todos vuestros pecados delante de Jehová.
-Números 13|(13:2) Y Jehová habló á Moisés, diciendo:
+Números 13|(13:2) Envía tú hombres que reconozcan la tierra de Canaán, la cual yo doy á los hijos de Israel: de cada tribu de sus padres enviaréis un varón, cada uno príncipe entre ellos.
 Deuteronomio 34|(34:5) Y murió allí Moisés siervo de Jehová, en la tierra de Moab, conforme al dicho de Jehová.
 Josué 10:12|Entonces Josué habló á Jehová el día que Jehová entregó al Amorrheo delante de los hijos de Israel, y dijo en presencia de los Israelitas: Sol, detente en Gabaón; y tú, Luna, en el valle de Ajalón.
 Jueces 16|(16:19) Y ella hizo que él se durmiese sobre sus rodillas; y llamado un hombre, rapóle siete guedejas de su cabeza, y comenzó á afligirlo, pues su fuerza se apartó de él.
-Rut 1|(1:16) Y Ruth respondió: No me ruegues que te deje, y me aparte de ti: porque donde quiera que tú fueres, iré yo; y donde quiera que vivieres, viviré. Tu pueblo será mi pueblo, y tu Dios mi Dios.
+Rut 1|(1:2) El nombre de aquel varón era Elimelech, y el de su mujer Noemi; y los nombres de sus dos hijos eran, Mahalón y Chelión, Ephrateos de Beth-lehem de Judá. Llegaron pues á los campos de Moab, y asentaron allí.
 1 Samuel 10|(10:1) Tomando entonces Samuel una ampolla de aceite, derramóla sobre su cabeza, y besólo, y díjole: ¿No te ha ungido Jehová por capitán sobre su heredad?
 2 Samuel 11|(11:3) Y envió David á preguntar por aquella mujer, y dijéronle: Aquella es Bath-sheba hija de Eliam, mujer de Uría Hetheo.
 1 Reyes 18|(18:39) Y viéndolo todo el pueblo, cayeron sobre sus rostros, y dijeron: ¡Jehová es el Dios! ¡Jehová es el Dios!
 2 Reyes 2|(2:15) Y viéndole los hijos de los profetas que estaban en Jericó de la otra parte, dijeron: El espíritu de Elías reposó sobre Eliseo. Y viniéronle á recibir, é inclináronse á él hasta la tierra.
 1 Crónicas 22|(22:5) Y dijo David: Salomón mi hijo es muchacho y tierno, y la casa que se ha de edificar á Jehová ha de ser magnífica por excelencia, para nombre y honra en todas las tierras; ahora pues yo le aparejaré lo necesario.…
-2 Crónicas 34:1|De OCHO años era Josías cuando comenzó á reinar, y treinta y un años reinó en Jerusalem.
+2 Crónicas 34:1|De ocho años era Josías cuando comenzó á reinar, y treinta y un años reinó en Jerusalem.
 Esdras 1|(1:1) Y en el primer año de Ciro rey de Persia, para que se cumpliese la palabra de Jehová por boca de Jeremías, excitó Jehová el espíritu de Ciro rey de Persia, el cual hizo pasar pregón por todo su reino, y también por escrito, diciendo:
 Nehemías 2|(2:17) Díjeles pues: Vosotros veis el mal en que estamos, que Jerusalem está desierta, y sus puertas consumidas del fuego: venid, y edifiquemos el muro de Jerusalem, y no seamos más en oprobio.
 Ester 3|(3:6) Mas tuvo en poco meter mano en solo Mardochêo; que ya le habían declarado el pueblo de Mardochêo: y procuró Amán destruir á todos los Judíos que había en el reino de Assuero, al pueblo de Mardochêo.
@@ -2287,7 +2288,7 @@ Isaías 7:14|Por tanto el mismo Señor os dará señal: He aquí que la virgen c
 Jeremías 9:1|¡Oh si mi cabeza se tornase aguas, y mis ojos fuentes de aguas, para que llore día y noche los muertos de la hija de mi pueblo!
 Lamentaciones 1|(1:1) ¡Cómo está sentada sola la ciudad populosa! La grande entre las naciones se ha vuelto como viuda, la señora de provincias es hecha tributaria.
 Ezequiel 37|(37:1) Y la mano de Jehová fué sobre mí, y sacóme en espíritu de Jehová, y púsome en medio de un campo que estaba lleno de huesos.
-Daniel 3|(3:25) Respondió él y dijo: He aquí que yo veo cuatro varones sueltos, que se pasean en medio del fuego, y ningún daño hay en ellos: y el parecer del cuarto es semejante á hijo de los dioses.
+Daniel 3|(3:12) Hay unos varones Judíos, los cuales pusiste tú sobre los negocios de la provincia de Babilonia; Sadrach, Mesach, y Abed-nego: estos varones, oh rey, no han hecho cuenta de ti; no adoran tus dioses, no adoran la estatua de oro que tú levantaste.
 Oseas 1|(1:3) Fué pues, y tomó á Gomer hija de Diblaim, la cual concibió y le parió un hijo.
 Joel 1|(1:4) Lo que quedó de la oruga comió la langosta, y lo que quedó de la langosta comió el pulgón; y el revoltón comió lo que del pulgón había quedado.
 Amós 1:1|Las palabras de Amós, que fué entre los pastores de Tecoa, las cuales vió acerca de Israel en días de Uzzía rey de Judá, y en días de Jeroboam hijo de Joas rey de Israel, dos años antes del terremoto.
@@ -2304,7 +2305,7 @@ Mateo 5:1|Y viendo las gentes, subió al monte; y sentándose, se llegaron á é
 Marcos 1|(1:17) Y les dijo Jesús: Venid en pos de mí, y haré que seáis pescadores de hombres.
 Lucas 19|(19:5) Y como vino á aquel lugar Jesús, mirando, le vió, y díjole: Zaqueo, date priesa, desciende, porque hoy es necesario que pose en tu casa.
 Juan 3:16|Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.
-Hechos 2|(2:4) Y fueron todos llenos del Espíritu Santo, y comenzaron á hablar en otras lenguas, como el Espíritu les daba que hablasen.
+Hechos 2|(2:1) Y como se cumplieron los días de Pentecostés, estaban todos unánimes juntos;
 Romanos 3:23|Por cuanto todos pecaron, y están destituídos de la gloria de Dios;
 1 Corintios 13|(13:4) La caridad es sufrida, es benigna; la caridad no tiene envidia, la caridad no hace sinrazón, no se ensancha;
 2 Corintios 12:7|Y porque la grandeza de las revelaciones no me levante descomedidamente, me es dado un aguijón en mi carne, un mensajero de Satanás que me abofetee, para que no me enaltezca sobremanera.
@@ -2453,7 +2454,7 @@ Jeremías 25:11|Y toda esta tierra será puesta en soledad, en espanto; y servir
 Ezequiel 1|(1:5) Y en medio de ella, figura de cuatro animales. Y este era su parecer; había en ellos semejanza de hombre.
 Ezequiel 3:3|Y díjome: Hijo del hombre, haz á tu vientre que coma, é hinche tus entrañas de este rollo que yo te doy. Y comílo, y fué en mi boca dulce como miel.
 Daniel 6:22|El Dios mío envió su ángel, el cual cerró la boca de los leones, para que no me hiciesen mal: porque delante de él se halló en mí justicia: y aun delante de ti, oh rey, yo no he hecho lo que no debiese.
-Daniel 2|(2:31) Tú, oh rey, veías, y he aquí una grande imagen. Esta imagen, que era muy grande, y cuya gloria era muy sublime, estaba en pie delante de ti, y su aspecto era terrible.
+Daniel 2|(2:1) Y en el segundo año del reinado de Nabucodonosor, soñó Nabucodonosor sueños, y perturbóse su espíritu, y su sueño se huyó de él.
 Daniel 5:25|Y la escritura que esculpió es: MENE, MENE, TEKEL, UPHARSIN.
 Daniel 1:7|A los cuales el príncipe de los eunucos puso nombres: y puso á Daniel, Beltsasar; y á Ananías, Sadrach; y á Misael, Mesach; y á Azarías, Abed-nego.
 Oseas 1:3|Fué pues, y tomó á Gomer hija de Diblaim, la cual concibió y le parió un hijo.
@@ -2490,7 +2491,7 @@ Santiago 4:7|Someteos pues á Dios; resistid al diablo, y de vosotros huirá.
 1 Pedro 5:7|Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros.
 2 Pedro 3:9|El Señor no tarda su promesa, como algunos la tienen por tardanza; sino que es paciente para con nosotros, no queriendo que ninguno perezca, sino que todos procedan al arrepentimiento.
 1 Juan 1:9|Si confesamos nuestros pecados, él es fiel y justo para que nos perdone nuestros pecados, y nos limpie de toda maldad.
-Apocalipsis 1:1|La revelación de Jesucristo, que Dios le dió, para manifestar á sus siervos las cosas que deben suceder presto; y la declaró, enviándo la por su ángel á Juan su siervo,
+Apocalipsis 1:1|La revelación de Jesucristo, que Dios le dió, para manifestar á sus siervos las cosas que deben suceder presto; y la declaró, enviándola por su ángel á Juan su siervo,
 Apocalipsis 21:2|Y yo Juan vi la santa ciudad, Jerusalem nueva, que descendía del cielo, de Dios, dispuesta como una esposa ataviada para su marido.
 Apocalipsis 6:1-8|Y miré cuando el Cordero abrió uno de los sellos, y oí á uno de los cuatro animales diciendo como con una voz de trueno: Ven y ve. Y miré, y he aquí un caballo blanco: y el que estaba sentado encima de él, tenía un arco; y le fué dada una corona…
 Apocalipsis 7:4|Y oí el número de los señalados: ciento cuarenta y cuatro mil señalados de todas las tribus de los hijos de Israel.
@@ -2617,7 +2618,7 @@ Jeremías 1:6|Y yo dije: ¡Ah! ¡ah! ¡Señor Jehová! He aquí, no sé hablar, 
 Daniel 1:12|Prueba, te ruego, tus siervos diez días, y dennos legumbres á comer, y agua á beber.
 Daniel 6:16|Entonces el rey mandó, y trajeron á Daniel, y echáronle en el foso de los leones. Y hablando el rey dijo á Daniel: El Dios tuyo, á quien tú continuamente sirves, él te libre.
 Daniel 4:33|En la misma hora se cumplió la palabra sobre Nabucodonosor, y fué echado de entre los hombres; y comía hierba como los bueyes, y su cuerpo se bañaba con el rocío del cielo, hasta que su pelo creció como de águila, y sus uñas como de aves.
-Jonás 2:1|Mas Jehová había prevenido un gran pez que tragase á Jonás: y estuvo Jonás en el vientre del pez tres días y tres noches.
+Jonás 2:1|Y oró Jonás desde el vientre del pez á Jehová su Dios,
 Isaías 53:5|Mas él herido fué por nuestras rebeliones, molido por nuestros pecados: el castigo de nuestra paz sobre él; y por su llaga fuimos nosotros curados.
 Jeremías 32:9|Y compré la heredad de Hanameel, hijo de mi tío, la cual estaba en Anathoth, y peséle el dinero: diecisiete siclos de plata.
 Jeremías 1:11|Y la palabra de Jehová fué á mí, diciendo: ¿Qué ves tú, Jeremías? Y dije: Yo veo una vara de almendro.
@@ -2719,7 +2720,7 @@ Josué 13:8|Porque la otra media recibió su heredad con los Rubenitas y Gaditas
 2 Samuel 12:24|Y consoló David á Bath-sheba su mujer, y entrando á ella, durmió con ella; y parió un hijo, y llamó su nombre Salomón, al cual amó Jehová:
 2 Samuel 6:16|Y como el arca de Jehová llegó á la ciudad de David, aconteció que Michâl hija de Saúl miró desde una ventana, y vió al rey David que saltaba con toda su fuerza delante de Jehová: y menosprecióle en su corazón.
 2 Samuel 11:3|Y envió David á preguntar por aquella mujer, y dijéronle: Aquella es Bath-sheba hija de Eliam, mujer de Uría Hetheo.
-2 Reyes 11:1-3|Y athalía madre de Ochôzías, viendo que su hijo era muerto, levantóse, y destruyó toda la simiente real. Pero tomando Josaba hija del rey Joram, hermana de Ochôzías, á Joas hijo de Ochôzías, sacólo furtivamente de entre los hijos del rey, que se mataban…
+2 Reyes 11:1-3|Y Athalía madre de Ochôzías, viendo que su hijo era muerto, levantóse, y destruyó toda la simiente real. Pero tomando Josaba hija del rey Joram, hermana de Ochôzías, á Joas hijo de Ochôzías, sacólo furtivamente de entre los hijos del rey, que se mataban…
 2 Reyes 4:8|Y aconteció también que un día pasaba Eliseo por Sunem; y había allí una mujer principal, la cual le constriñó á que comiese del pan: y cuando por allí pasaba, veníase á su casa á comer del pan.
 2 Reyes 19:35|Y aconteció que la misma noche salió el ángel de Jehová, é hirió en el campo de los Asirios ciento ochenta y cinco mil; y como se levantaron por la mañana, he aquí los cuerpos de los muertos.
 1 Crónicas 17:1-12|Y aconteció que morando David en su casa, dijo David al profeta Nathán: He aquí yo habito en casa de cedro, y el arca del pacto de Jehová debajo de cortinas. Y Nathán dijo á David: Haz todo lo que está en tu corazón, porque Dios es contigo.…
@@ -2856,7 +2857,6 @@ Rut 1:14|Mas ellas alzando otra vez su voz, lloraron: y Orpha besó á su suegra
 1 Reyes 16:24|Y compró él de Semer el monte de Samaria por dos talentos de plata, y edificó en el monte: y llamó el nombre de la ciudad que edificó, Samaria, del nombre de Semer, señor que fué de aquel monte.
 1 Reyes 12:28|Y habido consejo, hizo el rey dos becerros de oro, y dijo al pueblo: Harto habéis subido á Jerusalem: he aquí tus dioses, oh Israel, que te hicieron subir de la tierra de Egipto.
 1 Reyes 17:1|Entonces Elías Thisbita, que era de los moradores de Galaad, dijo á Achâb: Vive Jehová Dios de Israel, delante del cual estoy, que no habrá lluvia ni rocío en estos años, sino por mi palabra.
-2 Reyes 9:6|Y como él entró, he aquí los príncipes del ejército que estaban sentados. Y él dijo: Príncipe, una palabra tengo que decirte. Y Jehú dijo: ¿A cuál de todos nosotros? Y él dijo: A ti, príncipe.
 2 Reyes 11:21|Era Joas de siete años cuando comenzó á reinar.
 2 Reyes 19:14|Y tomó Ezechîas las letras de mano de los embajadores; y después que las hubo leído, subió á la casa de Jehová, y extendiólas Ezechîas delante de Jehová.
 2 Reyes 2:21|Y saliendo él á los manaderos de las aguas, echó dentro la sal, y dijo: Así ha dicho Jehová: Yo sané estas aguas, y no habrá más en ellas muerte ni enfermedad.
@@ -2866,7 +2866,7 @@ Rut 1:14|Mas ellas alzando otra vez su voz, lloraron: y Orpha besó á su suegra
 1 Crónicas 21:1|Mas Satanás se levantó contra Israel, é incitó á David á que contase á Israel.
 2 Crónicas 14:9|Y salió contra ellos Zera Etiope con un ejército de mil millares, y trescientos carros; y vino hasta Maresa.
 2 Crónicas 7:14|Si se humillare mi pueblo, sobre los cuales ni nombre es invocado, y oraren, y buscaren mi rostro, y se convirtieren de sus malos caminos; entonces yo oiré desde los cielos, y perdonaré sus pecados, y sanaré su tierra.
-2 Crónicas 33:1|De DOCE años era Manasés cuando comenzó á reinar, y cincuenta y cinco años reinó en Jerusalem.
+2 Crónicas 33:1|De doce años era Manasés cuando comenzó á reinar, y cincuenta y cinco años reinó en Jerusalem.
 Esdras 2:2|Los cuales vinieron con Zorobabel, Jesuá, Nehemías, Seraías, Reelaías, Mardochêo, Bilsán, Mispar, Bigvai, Rehum y Baana. La cuenta de los varones del pueblo de Israel:
 Esdras 8:21|Y publiqué ayuno allí junto al río de Ahava, para afligirnos delante de nuestro Dios, para solicitar de él camino derecho para nosotros, y para nuestros niños, y para toda nuestra hacienda.
 Nehemías 2:10|Y oyéndolo Sanballat Horonita, y Tobías, el siervo Ammonita, disgustóles en extremo que viniese alguno para procurar el bien de los hijos de Israel.
@@ -3077,10 +3077,10 @@ Ester 7:10|Así colgaron á Amán en la horca que él había hecho aparejar para
 Ester 1:1|Y aconteció en los días de Assuero, (el Assuero que reinó desde la India hasta la Etiopía sobre ciento veinte y siete provincias,)
 Job 2:9|Díjole entonces su mujer: ¿Aun retienes tú tu simplicidad? Bendice á Dios, y muérete.
 Job 13:15|He aquí, aunque me matare, en él esperaré; empero defenderé delante de él mis caminos.
-Job 38:4|¿Dónde estabas cuando yo fundaba la tierra? házme lo saber, si tienes inteligencia.
+Job 38:4|¿Dónde estabas cuando yo fundaba la tierra? házmelo saber, si tienes inteligencia.
 Job 42:5|De oídas te había oído; mas ahora mis ojos te ven.
 Salmos 14:1|Dijo el necio en su corazón: No hay Dios. Corrompiéronse, hicieron obras abominables; no hay quien haga bien.
-Salmos 22:1|Dios mío, Dios mío, ¿por qué me has dejado? ¿ por qué estás lejos de mi salud, y de las palabras de mi clamor?
+Salmos 22:1|Dios mío, Dios mío, ¿por qué me has dejado? ¿por qué estás lejos de mi salud, y de las palabras de mi clamor?
 Salmos 24:1|De Jehová es la tierra y su plenitud; el mundo, y los que en él habitan.
 Salmos 42:1|Como el ciervo brama por las corrientes de las aguas, así clama por ti, oh Dios, el alma mía.
 Salmos 55:6|Y dije: ¡Quién me diese alas como de paloma! volaría yo, y descansaría.
@@ -3128,7 +3128,7 @@ Daniel 7:9|Estuve mirando hasta que fueron puestas sillas: y un Anciano de grand
 Daniel 12:3|Y los entendidos resplandecerán como el resplandor del firmamento; y los que enseñan á justicia la multitud, como las estrellas á perpetua eternidad.
 Daniel 9:2|En el año primero de su reinado, yo Daniel miré atentamente en los libros el número de los años, del cual habló Jehová al profeta Jeremías, que había de concluir la asolación de Jerusalem en setenta años.
 Jonás 1:12|El les respondió: Tomadme, y echadme á la mar, y la mar se os quietará: porque yo sé que por mí ha venido esta grande tempestad sobre vosotros.
-Jonás 2:10|Yo empero con voz de alabanza te sacrificaré; pagaré lo que prometí. La salvación pertenece á Jehová. Y mandó Jehová al pez, y vomitó á Jonás en tierra.
+Jonás 2:10|Y mandó Jehová al pez, y vomitó á Jonás en tierra.
 Jonás 3:10|Y vió Dios lo que hicieron, que se convirtieron de su mal camino: y arrepintióse del mal que había dicho les había de hacer, y no lo hizo.
 Jonás 4:11|¿Y no tendré yo piedad de Nínive, aquella grande ciudad donde hay más de ciento y veinte mil personas que no conocen su mano derecha ni su mano izquierda, y muchos animales?
 Mateo 5:14|Vosotros sois la luz del mundo: una ciudad asentada sobre un monte no se puede esconder.
@@ -3274,7 +3274,7 @@ Levítico 19:32|Delante de las canas te levantarás, y honrarás el rostro del a
 Levítico 23:6|Y á los quince días de este mes es la solemnidad de los ázimos á Jehová: siete días comeréis ázimos.
 Levítico 1:9|Y lavará con agua sus intestinos y sus piernas: y el sacerdote hará arder todo sobre el altar: holocausto es, ofrenda encendida de olor suave á Jehová.
 Levítico 2:13|Y sazonarás toda ofrenda de tu presente con sal; y no harás que falte jamás de tu presente la sal de la alianza de tu Dios: en toda ofrenda tuya ofrecerás sal.
-Números 16:1|Y coré, hijo de Ishar, hijo de Coath, hijo de Leví; y Dathán y Abiram, hijos de Eliab; y Hon, hijo de Peleth, de los hijos de Rubén, tomaron gente,
+Números 16:1|Y Coré, hijo de Ishar, hijo de Coath, hijo de Leví; y Dathán y Abiram, hijos de Eliab; y Hon, hijo de Peleth, de los hijos de Rubén, tomaron gente,
 Números 33:39|Y era Aarón de edad de ciento y veinte y tres años, cuando murió en el monte de Hor.
 Números 22:23|Y el asna vió al ángel de Jehová, que estaba en el camino con su espada desnuda en su mano; y apartóse el asna del camino, é iba por el campo. Entonces hirió Balaam al asna para hacerla volver al camino.
 Números 11:5|Nos acordamos del pescado que comíamos en Egipto de balde, de los cohombros, y de los melones, y de los puerros, y de las cebollas, y de los ajos:
@@ -3283,8 +3283,8 @@ Números 35:6|Y de las ciudades que daréis á los Levitas, seis ciudades serán
 Deuteronomio 4:13|Y él os anunció su pacto, el cual os mandó poner por obra, las diez palabras; y escribiólas en dos tablas de piedra.
 Deuteronomio 8:18|Antes acuérdate de Jehová tu Dios: porque él te da el poder para hacer las riquezas, á fin de confirmar su pacto que juró á tus padres, como en este día.
 Deuteronomio 31:8|Y Jehová es el que va delante de ti; él será contigo, no te dejará, ni te desamparará; no temas, ni te intimides.
-Josué 2:1|Y josué, hijo de Nun, envió desde Sittim dos espías secretamente, diciéndoles: Andad, reconoced la tierra, y á Jericó. Los cuales fueron, y entráronse en casa de una mujer ramera que se llamaba Rahab, y posaron allí.
-Josué 8:1|Y jehová dijo á Josué: No temas, ni desmayes; toma contigo toda la gente de guerra, y levántate y sube á Hai. Mira, yo he entregado en tu mano al rey de Hai, y á su pueblo, á su ciudad, y á su tierra.
+Josué 2:1|Y Josué, hijo de Nun, envió desde Sittim dos espías secretamente, diciéndoles: Andad, reconoced la tierra, y á Jericó. Los cuales fueron, y entráronse en casa de una mujer ramera que se llamaba Rahab, y posaron allí.
+Josué 8:1|Y Jehová dijo á Josué: No temas, ni desmayes; toma contigo toda la gente de guerra, y levántate y sube á Hai. Mira, yo he entregado en tu mano al rey de Hai, y á su pueblo, á su ciudad, y á su tierra.
 Josué 7:21|Que vi entre los despojos un manto babilónico muy bueno, y doscientos siclos de plata, y un changote de oro de peso de cincuenta siclos; lo cual codicié, y tomé: y he aquí que está escondido debajo de tierra en el medio de mi tienda…
 Josué 24:32|Y enterraron en Sichêm los huesos de José que los hijos de Israel habían traído de Egipto, en la parte del campo que Jacob compró de los hijos de Hemor padre de Sichêm, por cien corderas; y fué en posesión á los hijos de José.
 Josué 3:5|Y Josué dijo al pueblo: Santificaos, porque Jehová hará mañana entre vosotros maravillas.
@@ -3308,7 +3308,7 @@ Rut 4:7|Había ya de largo tiempo esta costumbre en Israel en la redención ó c
 1 Samuel 1:3|Y subía aquel varón todos los años de su ciudad, á adorar y sacrificar á Jehová de los ejércitos en Silo, donde estaban dos hijos de Eli, Ophni y Phinees, sacerdotes de Jehová.
 1 Samuel 14:50|Y el nombre de la mujer de Saúl era Ahinoam, hija de Aimaas. Y el nombre del general de su ejército era Abner, hijo de Ner tío de Saúl.
 1 Samuel 18:7|Y cantaban las mujeres que danzaba, y decían: Saúl hirió sus miles, y David sus diez miles.
-1 Samuel 24:5|Entonces los de David le dijeron: He aquí el día de que te ha dicho Jehová: He aquí que entrego tu enemigo en tus manos, y harás con él como te pareciere. Y levantóse David, y calladamente cortó la orilla del manto de Saúl.
+1 Samuel 24:5|Después de lo cual el corazón de David le golpeaba, porque había cortado la orilla del manto de Saúl.
 2 Samuel 1:11|Entonces David trabando de sus vestidos, rompiólos; y lo mismo hicieron los hombres que estaban con él.
 2 Samuel 5:6|Entonces el rey y los suyos fueron á Jerusalem al Jebuseo que habitaba en la tierra; el cual habló á David, diciendo: Tú no entrarás acá, si no echares los ciegos y los cojos; diciendo: No entrará acá David.
 2 Samuel 5:5|En Hebrón reinó sobre Judá siete años y seis meses: y en Jerusalem reinó treinta y tres años sobre todo Israel y Judá.
@@ -3361,7 +3361,7 @@ Salmos 147:3|El sana á los quebrantados de corazón, y liga sus heridas.
 Salmos 122:1|Yo me alegré con los que me decían: A la casa de Jehová iremos.
 Salmos 19:7|La ley de Jehová es perfecta, que vuelve el alma: el testimonio de Jehová, fiel, que hace sabio al pequeño.
 Salmos 1:2|Antes en la ley de Jehová está su delicia, y en su ley medita de día y de noche.
-Proverbios 10:1|Las sentencias de Salomón. EL hijo sabio alegra al padre; y el hijo necio es tristeza de su madre.
+Proverbios 10:1|Las sentencias de Salomón. El hijo sabio alegra al padre; y el hijo necio es tristeza de su madre.
 Proverbios 11:1|El peso falso abominación es á Jehová: mas la pesa cabal le agrada.
 Proverbios 16:9|El corazón del hombre piensa su camino: mas Jehová endereza sus pasos.
 Proverbios 16:24|Panal de miel son los dichos suaves: suavidad al alma y medicina á los huesos.
@@ -3456,7 +3456,7 @@ Mateo 24:35|El cielo y la tierra pasarán, mas mis palabras no pasarán.
 Mateo 25:25|Y tuve miedo, y fuí, y escondí tu talento en la tierra: he aquí tienes lo que es tuyo.
 Mateo 25:40|Y respondiendo el Rey, les dirá: De cierto os digo que en cuanto lo hicisteis á uno de estos mis hermanos pequeñitos, á mí lo hicisteis.
 Mateo 26:39|Y yéndose un poco más adelante, se postró sobre su rostro, orando, y diciendo: Padre mío, si es posible, pase de mí este vaso; empero no como yo quiero, sino como tú.
-Mateo 27:24|Y viendo Pilato que nada adelantaba, antes se hacía más alboroto, tomando agua se lavó las manos delante del pueblo, diciendo: Inocente soy yo de la sangre de este justo: veréis lo vosotros.
+Mateo 27:24|Y viendo Pilato que nada adelantaba, antes se hacía más alboroto, tomando agua se lavó las manos delante del pueblo, diciendo: Inocente soy yo de la sangre de este justo: veréislo vosotros.
 Mateo 27:46|Y cerca de la hora de nona, Jesús exclamó con grande voz, diciendo: Eli, Eli, ¿lama sabachtani? Esto es: Dios mío, Dios mío, ¿por qué me has desamparado?
 Mateo 27:51|Y he aquí, el velo del templo se rompió en dos, de alto á bajo: y la tierra tembló, y las piedras se hendieron;
 Mateo 28:2|Y he aquí, fué hecho un gran terremoto: porque el ángel del Señor, descendiendo del cielo y llegando, había revuelto la piedra, y estaba sentado sobre ella.
@@ -3497,7 +3497,7 @@ Juan 14:27|La paz os dejo, mi paz os doy: no como el mundo la da, yo os la doy. 
 Juan 15:13|Nadie tiene mayor amor que este, que ponga alguno su vida por sus amigos.
 Juan 16:33|Estas cosas os he hablado, para que en mí tengáis paz. En el mundo tendréis aflicción: mas confiad, yo he vencido al mundo.
 Juan 21:6|Y él les dice: Echad la red á la mano derecha del barco, y hallaréis. Entonces la echaron, y no la podían en ninguna manera sacar, por la multitud de los peces.
-Hechos 1:9|Y habiendo dicho estas cosas, viéndo lo ellos, fué alzado; y una nube le recibió y le quitó de sus ojos.
+Hechos 1:9|Y habiendo dicho estas cosas, viéndolo ellos, fué alzado; y una nube le recibió y le quitó de sus ojos.
 Hechos 1:11|Los cuales también les dijeron: Varones Galileos, ¿qué estáis mirando al cielo? este mismo Jesús que ha sido tomado desde vosotros arriba en el cielo, así vendrá como le habéis visto ir al cielo.
 Hechos 2:4|Y fueron todos llenos del Espíritu Santo, y comenzaron á hablar en otras lenguas, como el Espíritu les daba que hablasen.
 Hechos 2:38|Y Pedro les dice: Arrepentíos, y bautícese cada uno de vosotros en el nombre de Jesucristo para perdón de los pecados; y recibiréis el don del Espíritu Santo.
@@ -3526,7 +3526,7 @@ Romanos 13:8|No debáis á nadie nada, sino amaros unos á otros; porque el que 
 Romanos 16:1|Encomiéndoos empero á Febe nuestra hermana, la cual es diaconisa de la iglesia que está en Cencreas:
 1 Corintios 6:20|Porque comprados sois por precio: glorificad pues á Dios en vuestro cuerpo y en vuestro espíritu, los cuales son de Dios.
 1 Corintios 9:24|¿No sabéis que los que corren en el estadio, todos á la verdad corren, mas uno lleva el premio? Corred de tal manera que lo obtengáis.
-1 Corintios 10:31|Si pues coméis, ó bebéis, ó hacéis otra cosa, haced lo todo á gloria de Dios.
+1 Corintios 10:31|Si pues coméis, ó bebéis, ó hacéis otra cosa, hacedlo todo á gloria de Dios.
 1 Corintios 11:24|Y habiendo dado gracias, lo partió, y dijo: Tomad, comed: esto es mi cuerpo que por vosotros es partido: haced esto en memoria de mí.
 1 Corintios 13:1|Si yo hablase lenguas humanas y angélicas, y no tengo caridad, vengo á ser como metal que resuena, ó címbalo que retiñe.
 1 Corintios 16:13|Velad, estad firmes en la fe; portaos varonilmente, y esforzaos.
@@ -3598,7 +3598,7 @@ Génesis 22:7|Entonces habló Isaac á Abraham su padre, y dijo: Padre mío. Y �
 Génesis 24:58|Y llamaron á Rebeca, y dijéronle: ¿Irás tú con este varón? Y ella respondió: Sí, iré.
 1 Samuel 3:10|Y vino Jehová, y paróse, y llamó como las otras veces: ¡Samuel, Samuel! Entonces Samuel dijo: Habla, que tu siervo oye.
 1 Samuel 18:4|Y Jonathán se desnudó la ropa que tenía sobre sí, y dióla á David, y otras ropas suyas, hasta su espada, y su arco, y su talabarte.
-1 Reyes 3:5|Y aparecióse Jehová á Salomón en Gabaón una noche en sueños, y díjo le Dios: Pide lo que quisieres que yo te dé.
+1 Reyes 3:5|Y aparecióse Jehová á Salomón en Gabaón una noche en sueños, y díjole Dios: Pide lo que quisieres que yo te dé.
 2 Reyes 5:10|Entonces Eliseo le envió un mensajero, diciendo: Ve, y lávate siete veces en el Jordán, y tu carne se te restaurará, y serás limpio.
 1 Reyes 21:7|Y su mujer Jezabel le dijo: ¿Eres tú ahora rey sobre Israel? Levántate, y come pan, y alégrate: yo te daré la viña de Naboth de Jezreel.
 Lucas 1:38|Entonces María dijo: He aquí la sierva del Señor; hágase á mí conforme á tu palabra. Y el ángel partió de ella.
@@ -3614,7 +3614,574 @@ Hechos 9:4|Y cayendo en tierra, oyó una voz que le decía: Saulo, Saulo, ¿por 
 Hechos 16:1|Después llegó á Derbe, y á Listra: y he aquí, estaba allí un discípulo llamado Timoteo, hijo de una mujer Judía fiel, mas de padre Griego.
 Hechos 18:2|Y hallando á un Judío llamado Aquila, natural del Ponto, que hacía poco que había venido de Italia, y á Priscila su mujer, (porque Claudio había mandado que todos los Judíos saliesen de Roma) se vino á ellos;
 Hechos 9:36|Entonces en Joppe había una discípula llamada Tabita, que si lo declaras, quiere decir Dorcas. Esta era llena de buenas obras y de limosnas que hacía.
-Hechos 18:24|Llegó entonces á Efeso un Judío, llamado Apolos, natural de Alejandría, varón elocuente, poderoso en las Escrituras.`;
+Hechos 18:24|Llegó entonces á Efeso un Judío, llamado Apolos, natural de Alejandría, varón elocuente, poderoso en las Escrituras.
+Salmos 117:1-2|Alabad á Jehová, naciones todas; pueblos todos, alabadle. Porque ha engrandecido sobre nosotros su misericordia; y la verdad de Jehová es para siempre. Aleluya.
+2 Reyes 9:5-6|Y como él entró, he aquí los príncipes del ejército que estaban sentados. Y él dijo: Príncipe, una palabra tengo que decirte. Y Jehú dijo: ¿A cuál de todos nosotros? Y él dijo: A ti, príncipe. Y él se levantó, y entróse en casa; y el otro derramó el aceite sobre su cabeza, y díjole: Así dijo Jehová Dios de Israel: Yo te he ungido por rey sobre el pueblo de Jehová, sobre Israel.
+2 Juan 7|Porque muchos engañadores son entrados en el mundo, los cuales no confiesan que Jesucristo ha venido en carne. Este tal el engañador es, y el anticristo.
+2 Juan 11|Porque el que le dice bienvenido, comunica con sus malas obras.
+2 Juan 13|Los hijos de tu hermana elegida te saludan. Amén.
+2 Juan 5|Y ahora te ruego, señora, no como escribiéndote un nuevo mandamiento, sino aquel que nosotros hemos tenido desde el principio, que nos amemos unos á otros.
+2 Juan 3|Sea con vosotros gracia, misericordia, y paz de Dios Padre, y del Señor Jesucristo, Hijo del Padre, en verdad y en amor.
+2 Juan 4|Mucho me he gozado, porque he hallado de tus hijos, que andan en verdad, como nosotros hemos recibido el mandamiento del Padre.
+2 Juan 9|Cualquiera que se rebela, y no persevera en la doctrina de Cristo, no tiene á Dios: el que persevera en la doctrina de Cristo, el tal tiene al Padre y al Hijo.
+3 Juan 11|Amado, no sigas lo que es malo, sino lo que es bueno. El que hace bien es de Dios: mas el que hace mal, no ha visto á Dios.
+3 Juan 5|Amado, fielmente haces todo lo que haces para con los hermanos, y con los extranjeros,
+3 Juan 7|Porque ellos partieron por amor de su nombre, no tomando nada de los Gentiles.
+3 Juan 8|Nosotros, pues, debemos recibir á los tales, para que seamos cooperadores á la verdad.
+3 Juan 10|Por esta causa, si yo viniere, recordaré las obras que hace parlando con palabras maliciosas contra nosotros; y no contento con estas cosas, no recibe á los hermanos, y prohibe á los que los quieren recibir, y los echa de la iglesia.
+3 Juan 13|Yo tenía muchas cosas que escribirte; empero no quiero escribirte por tinta y pluma:
+Filemón 2|Y á la amada Apphia, y á Archîpo, compañero de nuestra milicia, y á la iglesia que está en tu casa:
+Filemón 19|Yo Pablo lo escribí de mi mano, yo lo pagaré: por no decirte que aun á ti mismo te me debes demás.
+Filemón 22|Y asimismo prepárame también alojamiento; porque espero que por vuestras oraciones os tengo de ser concedido.
+Filemón 24|Marcos, Aristarco, Demas y Lucas, mis cooperadores.
+Filemón 17|Así que, si me tienes por compañero, recíbele como á mí.
+Judas 11|¡Ay de ellos! porque han seguido el camino de Caín, y se lanzaron en el error de Balaam por recompensa, y perecieron en la contradicción de Coré.
+Judas 7|Como Sodoma y Gomorra, y las ciudades comarcanas, las cuales de la misma manera que ellos habían fornicado, y habían seguido la carne extraña, fueron puestas por ejemplo, sufriendo el juicio del fuego eterno.
+Judas 12|Estos son manchas en vuestros convites, que banquetean juntamente, apacentándose á sí mismos sin temor alguno: nubes sin agua, las cuales son llevadas de acá para allá de los vientos: árboles marchitos como en otoño, sin fruto, dos veces muertos y desarraigados;
+Judas 2|Misericordia, y paz, y amor os sean multiplicados.
+Judas 23|Mas haced salvos á los otros por temor, arrebatándolos del fuego; aborreciendo aun la ropa que es contaminada de la carne.
+2 Tesalonicenses 1:1|Pablo, y Silvano, y Timoteo, á la iglesia de los Tesalonicenses que es en Dios nuestro Padre y en el Señor Jesucristo:
+2 Tesalonicenses 2:3|No os engañe nadie en ninguna manera; porque no vendrá sin que venga antes la apostasía, y se manifieste el hombre de pecado, el hijo de perdición,
+2 Tesalonicenses 2:15|Así que, hermanos, estad firmes, y retened la doctrina que habéis aprendido, sea por palabra, ó por carta nuestra.
+2 Tesalonicenses 3:6|Empero os denunciamos, hermanos, en el nombre de nuestro Señor Jesucristo, que os apartéis de todo hermano que anduviere fuera de orden, y no conforme á la doctrina que recibieron de nosotros:
+2 Tesalonicenses 3:11|Porque oímos que andan algunos entre vosotros fuera de orden, no trabajando en nada, sino ocupados en curiosear.
+2 Tesalonicenses 3:17|Salud de mi mano, Pablo, que es mi signo en toda carta mía: así escribo.
+2 Tesalonicenses 2:13|Mas nosotros debemos dar siempre gracias á Dios por vosotros, hermanos amados del Señor, de que Dios os haya escogido desde el principio para salud, por la santificación del Espíritu y fe de la verdad:
+2 Tesalonicenses 2:4|Oponiéndose, y levantándose contra todo lo que se llama Dios, ó que se adora; tanto que se asiente en el templo de Dios como Dios, haciéndose parecer Dios.
+Tito 3:12|Cuando enviare á ti á Artemas, ó á Tichîco, procura venir á mí, á Nicópolis: porque allí he determinado invernar.
+Tito 3:13|A Zenas doctor de la ley, y á Apolos, envía delante, procurando que nada les falte.
+Tito 2:14|Que se dió á sí mismo por nosotros para redimirnos de toda iniquidad, y limpiar para sí un pueblo propio, celoso de buenas obras.
+Tito 3:9|Mas las cuestiones necias, y genealogías, y contenciones, y debates acerca de la ley, evita; porque son sin provecho y vanas.
+Tito 3:10|Rehusa hombre hereje, después de una y otra amonestación;
+Tito 2:1|Empero tú, habla lo que conviene á la sana doctrina:
+Tito 1:1|Pablo, siervo de Dios, y apóstol de Jesucristo, según la fe de los escogidos de Dios, y el conocimiento de la verdad que es según la piedad,
+1 Tesalonicenses 4:17|Luego nosotros, los que vivimos, los que quedamos, juntamente con ellos seremos arrebatados en las nubes á recibir al Señor en el aire, y así estaremos siempre con el Señor.
+1 Tesalonicenses 5:8|Mas nosotros, que somos del día, estemos sobrios, vestidos de cota de fe y de caridad, y la esperanza de salud por yelmo.
+1 Tesalonicenses 2:7|Antes fuimos blandos entre vosotros como la que cría, que regala á sus hijos:
+1 Tesalonicenses 1:9|Porque ellos cuentan de nosotros cuál entrada tuvimos á vosotros; y cómo os convertisteis de los ídolos á Dios, para servir al Dios vivo y verdadero,
+1 Tesalonicenses 5:23|Y el Dios de paz os santifique en todo; para que vuestro espíritu y alma y cuerpo sea guardado entero sin reprensión para la venida de nuestro Señor Jesucristo.
+1 Tesalonicenses 3:1-2|Por lo cual, no pudiendo esperar más, acordamos quedarnos solos en Atenas, Y enviamos á Timoteo, nuestro hermano, y ministro de Dios, y colaborador nuestro en el evangelio de Cristo, á confirmaros y exhortaros en vuestra fe,
+1 Tesalonicenses 5:14|También os rogamos, hermanos, que amonestéis á los que andan desordenadamente, que consoléis á los de poco ánimo, que soportéis á los flacos, que seáis sufridos para con todos.
+2 Pedro 2:16|Y fué reprendido por su iniquidad: una muda bestia de carga, hablando en voz de hombre, refrenó la locura del profeta.
+2 Pedro 1:18|Y nosotros oímos esta voz enviada del cielo, cuando estábamos juntamente con él en el monte santo.
+2 Pedro 1:5|Vosotros también, poniendo toda diligencia por esto mismo, mostrad en vuestra fe virtud, y en la virtud ciencia;
+2 Pedro 2:7|Y libró al justo Lot, acosado por la nefanda conducta de los malvados;
+2 Pedro 2:22|Pero les ha acontecido lo del verdadero proverbio: El perro se volvió á su vómito, y la puerca lavada á revolcarse en el cieno.
+2 Pedro 3:15|Y tened por salud la paciencia de nuestro Señor; como también nuestro amado hermano Pablo, según la sabiduría que le ha sido dada, os ha escrito también;
+2 Pedro 1:16|Porque no os hemos dado á conocer la potencia y la venida de nuestro Señor Jesucristo, siguiendo fábulas por arte compuestas; sino como habiendo con nuestros propios ojos visto su majestad.
+2 Pedro 3:12|Esperando y apresurándoos para la venida del día de Dios, en el cual los cielos siendo encendidos serán deshechos, y los elementos siendo abrasados, se fundirán?
+1 Pedro 3:20|Los cuales en otro tiempo fueron desobedientes, cuando una vez esperaba la paciencia de Dios en los días de Noé, cuando se aparejaba el arca; en la cual pocas, es á saber, ocho personas fueron salvas por agua.
+1 Pedro 5:4|Y cuando apareciere el Príncipe de los pastores, vosotros recibiréis la corona incorruptible de gloria.
+1 Pedro 5:13|La iglesia que está en Babilonia, juntamente elegida con vosotros, os saluda, y Marcos mi hijo.
+1 Pedro 1:19|Sino con la sangre preciosa de Cristo, como de un cordero sin mancha y sin contaminación:
+1 Pedro 2:5|Vosotros también, como piedras vivas, sed edificados una casa espiritual, y un sacerdocio santo, para ofrecer sacrificios espirituales, agradables á Dios por Jesucristo.
+1 Pedro 3:4|Sino el hombre del corazón que está encubierto, en incorruptible ornato de espíritu agradable y pacífico, lo cual es de grande estima delante de Dios.
+1 Pedro 1:1|Pedro, apóstol de Jesucristo, á los extranjeros esparcidos en Ponto, en Galacia, en Capadocia, en Asia, y en Bithinia,
+1 Pedro 5:6|Humillaos pues bajo la poderosa mano de Dios, para que él os ensalce cuando fuere tiempo;
+Colosenses 1:18|Y él es la cabeza del cuerpo que es la iglesia; él que es el principio, el primogénito de los muertos, para que en todo tenga el primado.
+Colosenses 1:27|A los cuales quiso Dios hacer notorias las riquezas de la gloria de este misterio entre los Gentiles; que es Cristo en vosotros la esperanza de gloria:
+Colosenses 2:9|Porque en él habita toda la plenitud de la divinidad corporalmente:
+Colosenses 4:16|Y cuando esta carta fuere leída entre vosotros, haced que también sea leída en la iglesia de los Laodicenses; y la de Laodicea que la leáis también vosotros.
+Colosenses 4:10|Aristarchô, mi compañero en la prisión, os saluda, y Marcos, el sobrino de Bernabé (acerca del cual habéis recibido mandamientos; si fuere á vosotros, recibidle),
+Colosenses 3:21|Padres, no irritéis á vuestros hijos, porque no se hagan de poco ánimo.
+Colosenses 2:8|Mirad que ninguno os engañe por filosofías y vanas sutilezas, según las tradiciones de los hombres, conforme á los elementos del mundo, y no según Cristo:
+1 Timoteo 5:18|Porque la Escritura dice: No embozarás al buey que trilla; y: Digno es el obrero de su jornal.
+1 Timoteo 6:15|La cual á su tiempo mostrará el Bienaventurado y solo Poderoso, Rey de reyes, y Señor de señores;
+1 Timoteo 1:20|De los cuales son Himeneo y Alejandro, los cuales entregué á Satanás, para que aprendan á no blasfemar.
+1 Timoteo 3:15|Y si no fuere tan presto, para que sepas cómo te conviene conversar en la casa de Dios, que es la iglesia del Dios vivo, columna y apoyo de la verdad.
+1 Timoteo 4:13|Entre tanto que voy, ocúpate en leer, en exhortar, en enseñar.
+1 Timoteo 5:8|Y si alguno no tiene cuidado de los suyos, y mayormente de los de su casa, la fe negó, y es peor que un infiel.
+1 Timoteo 2:2|Por los reyes y por todos los que están en eminencia, para que vivamos quieta y reposadamente en toda piedad y honestidad.
+2 Timoteo 1:6|Por lo cual te aconsejo que despiertes el don de Dios, que está en ti por la imposición de mis manos.
+2 Timoteo 1:12|Por lo cual asimismo padezco esto: mas no me avergüenzo; porque yo sé á quien he creído, y estoy cierto que es poderoso para guardar mi depósito para aquel día.
+2 Timoteo 1:16|Dé el Señor misericordia á la casa de Onesíforo; que muchas veces me refrigeró, y no se avergonzó de mi cadena:
+2 Timoteo 3:8|Y de la manera que Jannes y Jambres resistieron á Moisés, así también éstos resisten á la verdad; hombres corruptos de entendimiento, réprobos acerca de la fe.
+2 Timoteo 3:11|Persecuciones, aflicciones, cuales me sobrevinieron en Antioquía, en Iconio, en Listra, cuales persecuciones he sufrido; y de todas me ha librado el Señor.
+2 Timoteo 4:17|Mas el Señor me ayudó, y me esforzó para que por mí fuese cumplida la predicación, y todos los Gentiles oyesen; y fuí librado de la boca del león.
+2 Timoteo 2:17|Y la palabra de ellos carcomerá como gangrena: de los cuales es Himeneo y Fileto;
+2 Timoteo 4:14|Alejandro el calderero me ha causado muchos males: el Señor le pague conforme á sus hechos.
+Gálatas 2:11|Empero viniendo Pedro á Antioquía, le resistí en la cara, porque era de condenar.
+Gálatas 2:1|Después, pasados catorce años, fuí otra vez á Jerusalem juntamente con Bernabé, tomando también conmigo á Tito.
+Gálatas 3:6|Como Abraham creyó á Dios, y le fué imputado á justicia.
+Gálatas 3:24|De manera que la ley nuestro ayo fué para llevarnos á Cristo, para que fuésemos justificados por la fe.
+Gálatas 5:9|Un poco de levadura leuda toda la masa.
+Gálatas 5:14|Porque toda la ley en aquesta sola palabra se cumple: Amarás á tu prójimo como á ti mismo.
+Gálatas 6:11|Mirad en cuán grandes letras os he escrito de mi mano.
+Gálatas 3:1|¡Oh Gálatas insensatos! ¿quién os fascinó, para no obedecer á la verdad, ante cuyos ojos Jesucristo fué ya descrito como crucificado entre vosotros?
+2 Corintios 11:33|Y fuí descolgado del muro en un serón por una ventana, y escapé de sus manos.
+2 Corintios 12:2|Conozco á un hombre en Cristo, que hace catorce años (si en el cuerpo, no lo sé; si fuera del cuerpo, no lo sé: Dios lo sabe) fué arrebatado hasta el tercer cielo.
+2 Corintios 11:14|Y no es maravilla, porque el mismo Satanás se transfigura en ángel de luz.
+2 Corintios 5:20|Así que, somos embajadores en nombre de Cristo, como si Dios rogase por medio nuestro; os rogamos en nombre de Cristo: Reconciliaos con Dios.
+2 Corintios 6:14|No os juntéis en yugo con los infieles: porque ¿qué compañía tiene la justicia con la injusticia? ¿y qué comunión la luz con las tinieblas?
+2 Corintios 4:18|No mirando nosotros á las cosas que se ven, sino á las que no se ven: porque las cosas que se ven son temporales, mas las que no se ven son eternas.
+2 Corintios 3:3|Siendo manifiesto que sois letra de Cristo administrada de nosotros, escrita no con tinta, mas con el Espíritu del Dios vivo; no en tablas de piedra, sino en tablas de carne del corazón.
+2 Corintios 13:1|Esta tercera vez voy á vosotros. En la boca de dos ó de tres testigos consistirá todo negocio.
+2 Corintios 11:25|Tres veces he sido azotado con varas; una vez apedreado; tres veces he padecido naufragio; una noche y un día he estado en lo profundo de la mar;
+Filipenses 3:5|Circuncidado al octavo día, del linaje de Israel, de la tribu de Benjamín, Hebreo de Hebreos; cuanto á la ley, Fariseo;
+Filipenses 4:2|A Euodias ruego, y á Syntychê exhorto, que sientan lo mismo en el Señor.
+Filipenses 2:25|Mas tuve por cosa necesaria enviaros á Epafrodito, mi hermano, y colaborador y compañero de milicia, y vuestro mensajero, y ministrador de mis necesidades;
+Filipenses 4:22|Todos los santos os saludan, y mayormente los que son de casa de César.
+Filipenses 2:8|Y hallado en la condición como hombre, se humilló á sí mismo, hecho obediente hasta la muerte, y muerte de cruz.
+Filipenses 4:15|Y sabéis también vosotros, oh Filipenses, que al principio del evangelio, cuando partí de Macedonia, ninguna iglesia me comunicó en razón de dar y recibir, sino vosotros solos.
+1 Juan 5:21|Hijitos, guardaos de los ídolos. Amén.
+1 Juan 2:16|Porque todo lo que hay en el mundo, la concupiscencia de la carne, y la concupiscencia de los ojos, y la soberbia de la vida, no es del Padre, mas es del mundo.
+1 Juan 4:1|Amados, no creáis á todo espíritu, sino probad los espíritus si son de Dios: porque muchos falsos profetas son salidos en el mundo.
+1 Juan 4:10|En esto consiste el amor: no que nosotros hayamos amado á Dios, sino que él nos amó á nosotros, y ha enviado á su Hijo en propiciación por nuestros pecados.
+1 Juan 5:12|El que tiene al Hijo, tiene la vida: el que no tiene al Hijo de Dios, no tiene la vida.
+1 Juan 4:4|Hijitos, vosotros sois de Dios, y los habéis vencido; porque el que en vosotros está, es mayor que el que está en el mundo.
+1 Juan 3:2|Muy amados, ahora somos hijos de Dios, y aun no se ha manifestado lo que hemos de ser; pero sabemos que cuando él apareciere, seremos semejantes á él, porque le veremos como él es.
+1 Juan 4:12|Ninguno vió jamás á Dios. Si nos amamos unos á otros, Dios está en nosotros, y su amor es perfecto en nosotros:
+Efesios 1:13|En el cual esperasteis también vosotros en oyendo la palabra de verdad, el evangelio de vuestra salud: en el cual también desde que creísteis, fuisteis sellados con el Espíritu Santo de la promesa,
+Efesios 2:14|Porque él es nuestra paz, que de ambos hizo uno, derribando la pared intermedia de separación;
+Efesios 2:20|Edificados sobre el fundamento de los apóstoles y profetas, siendo la principal piedra del ángulo Jesucristo mismo;
+Efesios 4:11|Y él mismo dió unos, ciertamente apóstoles; y otros, profetas; y otros, evangelistas; y otros, pastores y doctores;
+Efesios 6:12|Porque no tenemos lucha contra sangre y carne; sino contra principados, contra potestades, contra señores del mundo, gobernadores de estas tinieblas, contra malicias espirituales en los aires.
+Efesios 6:21|Mas para que también vosotros sepáis mis negocios, y cómo lo paso, todo os lo hará saber Tichîco, hermano amado y fiel ministro en el Señor:
+Santiago 4:8|Allegaos á Dios, y él se allegará á vosotros. Pecadores, limpiad las manos; y vosotros de doblado ánimo, purificad los corazones.
+Santiago 4:6|Mas él da mayor gracia. Por esto dice: Dios resiste á los soberbios, y da gracia á los humildes.
+Santiago 2:23|Y fué cumplida la Escritura que dice: Abraham creyó á Dios, y le fué imputado á justicia, y fué llamado amigo de Dios.
+Santiago 2:19|Tú crees que Dios es uno; bien haces: también los demonios creen, y tiemblan.
+Santiago 3:4|Mirad también las naves: aunque tan grandes, y llevadas de impetuosos vientos, son gobernadas con un muy pequeño timón por donde quisiere el que las gobierna.
+Santiago 5:7|Pues, hermanos, tened paciencia hasta la venida del Señor. Mirad cómo el labrador espera el precioso fruto de la tierra, aguardando con paciencia, hasta que reciba la lluvia temprana y tardía.
+Santiago 1:6|Pero pida en fe, no dudando nada: porque el que duda es semejante á la onda de la mar, que es movida del viento, y echada de una parte á otra.
+Hebreos 11:30|Por fe cayeron los muros de Jericó con rodearlos siete días.
+Hebreos 7:1|Porque este Melchîsedec, rey de Salem, sacerdote del Dios Altísimo, el cual salió á recibir á Abraham que volvía de la derrota de los reyes, y le bendijo,
+Hebreos 11:4|Por la fe Abel ofreció á Dios mayor sacrificio que Caín, por la cual alcanzó testimonio de que era justo, dando Dios testimonio á sus presentes; y difunto, aun habla por ella.
+Hebreos 12:16|Que ninguno sea fornicario, ó profano, como Esaú, que por una vianda vendió su primogenitura.
+Hebreos 9:22|Y casi todo es purificado según la ley con sangre; y sin derramamiento de sangre no se hace remisión.
+Hebreos 1:3|El cual siendo el resplandor de su gloria, y la misma imagen de su sustancia, y sustentando todas las cosas con la palabra de su potencia, habiendo hecho la purgación de nuestros pecados por sí mismo, se sentó á la diestra de la Majestad en las alturas,
+Hebreos 13:23|Sabed que nuestro hermano Timoteo está suelto; con el cual, si viniere más presto, os iré á ver.
+1 Corintios 5:7|Limpiad pues la vieja levadura, para que seáis nueva masa, como sois sin levadura: porque nuestra pascua, que es Cristo, fué sacrificada por nosotros.
+1 Corintios 15:52|En un momento, en un abrir de ojo, á la final trompeta; porque será tocada la trompeta, y los muertos serán levantados sin corrupción, y nosotros seremos transformados.
+1 Corintios 15:22|Porque así como en Adam todos mueren, así también en Cristo todos serán vivificados.
+1 Corintios 3:11|Porque nadie puede poner otro fundamento que el que está puesto, el cual es Jesucristo.
+1 Corintios 16:2|Cada primer día de la semana cada uno de vosotros aparte en su casa, guardando lo que por la bondad de Dios pudiere; para que cuando yo llegare, no se hagan entonces colectas.
+1 Corintios 16:8|Empero estaré en Efeso hasta Pentecostés;
+1 Corintios 1:12|Quiero decir, que cada uno de vosotros dice: Yo cierto soy de Pablo; pues yo de Apolos; y yo de Cefas; y yo de Cristo.
+1 Corintios 2:9|Antes, como está escrito: Cosas que ojo no vió, ni oreja oyó, ni han subido en corazón de hombre, son las que ha Dios preparado para aquellos que le aman.
+1 Corintios 13:12|Ahora vemos por espejo, en obscuridad; mas entonces veremos cara á cara: ahora conozco en parte; mas entonces conoceré como soy conocido.
+Romanos 16:22|Yo Tercio, que escribí la epístola, os saludo en el Señor.
+Romanos 15:24|Cuando partiere para España, iré á vosotros; porque espero que pasando os veré, y que seré llevado de vosotros allá, si empero antes hubiere gozado de vosotros.
+Romanos 14:17|Que el reino de Dios no es comida ni bebida, sino justicia y paz y gozo por el Espíritu Santo.
+Romanos 8:26|Y asimismo también el Espíritu ayuda nuestra flaqueza: porque qué hemos de pedir como conviene, no lo sabemos; sino que el mismo Espíritu pide por nosotros con gemidos indecibles.
+Romanos 12:19|No os venguéis vosotros mismos, amados míos; antes dad lugar á la ira; porque escrito está: Mía es la venganza: yo pagaré, dice el Señor.
+Romanos 16:3|Saludad á Priscila y á Aquila, mis coadjutores en Cristo Jesús;
+Romanos 11:33|¡Oh profundidad de las riquezas de la sabiduría y de la ciencia de Dios! ¡Cuán incomprensibles son sus juicios, é inescrutables sus caminos!
+Apocalipsis 8:1|Y cuando él abrió el séptimo sello, fué hecho silencio en el cielo casi por media hora.
+Apocalipsis 6:8|Y miré, y he aquí un caballo amarillo: y el que estaba sentado sobre él tenía por nombre Muerte; y el infierno le seguía: y le fué dada potestad sobre la cuarta parte de la tierra, para matar con espada, con hambre, con mortandad, y con las bestias de la tierra.
+Apocalipsis 1:20|El misterio de las siete estrellas que has visto en mi diestra, y los siete candeleros de oro. Las siete estrellas son los ángeles de las siete iglesias; y los siete candeleros que has visto, son las siete iglesias.
+Lamentaciones 3:24|Mi parte es Jehová, dijo mi alma; por tanto en él esperaré.
+Lamentaciones 3:40|Escudriñemos nuestros caminos, y busquemos, y volvámonos á Jehová.
+Lamentaciones 3:57|Acercástete el día que te invoqué: dijiste: No temas.
+Lamentaciones 2:19|Levántate, da voces en la noche, en el principio de las velas; derrama como agua tu corazón ante la presencia del Señor; alza tus manos á él por la vida de tus pequeñitos, que desfallecen de hambre en las entradas de todas las calles.
+Oseas 1:4|Y díjole Jehová: Ponle por nombre Jezreel; porque de aquí á poco yo visitaré las sangres de Jezreel sobre la casa de Jehú, y haré cesar el reino de la casa de Israel.
+Oseas 1:9|Y dijo Dios: Ponle por nombre Lo-ammi: porque vosotros no sois mi pueblo, ni yo seré vuestro Dios.
+Oseas 3:2|Compréla entonces para mí por quince dineros de plata, y un homer y medio de cebada;
+Oseas 6:3|Y conoceremos, y proseguiremos en conocer á Jehová: como el alba está aparejada su salida, y vendrá á nosotros como la lluvia, como la lluvia tardía y temprana á la tierra.
+Oseas 10:12|Sembrad para vosotros en justicia, segad para vosotros en misericordia; arad para vosotros barbecho: porque es el tiempo de buscar á Jehová, hasta que venga y os enseñe justicia.
+Oseas 2:14|Empero he aquí, yo la induciré, y la llevaré al desierto, y hablaré á su corazón.
+Oseas 1:1|Palabra de Jehová que fué á Oseas hijo de Beeri, en días de Ozías, Joathán, Achâz, y Ezechîas, reyes de Judá, y en días de Jeroboam hijo de Joas, rey de Israel.
+Joel 1:1|Palabra de Jehová que fué á Joel hijo de Pethuel.
+Joel 2:1|Tocad trompeta en Sión, y pregonad en mi santo monte: tiemblen todos los moradores de la tierra; porque viene el día de Jehová, porque está cercano.
+Joel 2:31|El sol se tornará en tinieblas, y la luna en sangre, antes que venga el día grande y espantoso de Jehová.
+Joel 3:13|Echad la hoz, porque la mies está ya madura. Venid, descended; porque el lagar está lleno, rebosan las lagaretas: porque mucha es la maldad de ellos.
+Joel 1:14|Pregonad ayuno, llamad á congregación; congregad los ancianos y todos los moradores de la tierra en la casa de Jehová vuestro Dios, y clamad á Jehová.
+Amós 5:15|Aborreced el mal, y amad el bien, y poned juicio en la puerta: quizá Jehová, Dios de los ejércitos, tendrá piedad del remanente de José.
+Amós 5:8|Miren al que hace el Arcturo y el Orión, y las tinieblas vuelve en mañana, y hace oscurecer el día en noche; el que llama á las aguas de la mar, y las derrama sobre la haz de la tierra: Jehová es su nombre:
+Amós 3:6|¿Tocaráse la trompeta en la ciudad, y no se alborotará el pueblo? ¿habrá algún mal en la ciudad, el cual Jehová no haya hecho?
+Amós 7:8|Jehová entonces me dijo: ¿Qué ves, Amós? Y dije: Una plomada de albañil. Y el Señor dijo: He aquí, yo pongo plomada de albañil en medio de mi pueblo Israel: no le pasaré más:
+Amós 9:13|He aquí vienen días, dice Jehová, en que el que ara alcanzará al segador, y el pisador de las uvas al que lleva la simiente; y los montes destilarán mosto, y todos los collados se derretirán.
+Abdías 9|Y tus valientes, oh Temán, serán quebrantados; porque todo hombre será talado del monte de Esaú por el estrago.
+Abdías 10|Por la injuria de tu hermano Jacob te cubrirá vergüenza, y serás talado para siempre.
+Abdías 15|Porque cercano está el día de Jehová sobre todas las gentes: como tú hiciste se hará contigo: tu galardón volverá sobre tu cabeza.
+Abdías 18|Y la casa de Jacob será fuego, y la casa de José será llama, y la casa de Esaú estopa, y los quemarán, y los consumirán; ni aun reliquia quedará en la casa de Esaú, porque Jehová lo habló.
+Abdías 8|¿No haré que perezcan en aquel día, dice Jehová, los sabios de Edom, y la prudencia del monte de Esaú?
+Jonás 1:4|Mas Jehová hizo levantar un gran viento en la mar, é hízose una tan gran tempestad en la mar, que pensóse se rompería la nave.
+Jonás 4:2|Y oró á Jehová, y dijo: Ahora, oh Jehová, ¿no es esto lo que yo decía estando aún en mi tierra? Por eso me precaví huyendo á Tarsis: porque sabía yo que tú eres Dios clemente y piadoso, tardo á enojarte, y de grande misericordia, y que te arrepientes del mal.
+Jonás 3:6|Y llegó el negocio hasta el rey de Nínive, y levantóse de su silla, y echó de sí su vestido, y cubrióse de saco, y se sentó sobre ceniza.
+Jonás 3:3|Y levantóse Jonás, y fué á Nínive, conforme á la palabra de Jehová. Y era Nínive ciudad sobremanera grande, de tres días de camino.
+Jonás 2:9|Yo empero con voz de alabanza te sacrificaré; pagaré lo que prometí. La salvación pertenece á Jehová.
+Jonás 1:7|Y dijeron cada uno á su compañero: Venid, y echemos suertes, para saber por quién nos ha venido este mal. Y echaron suertes, y la suerte cayó sobre Jonás.
+Miqueas 6:4|Porque yo te hice subir de la tierra de Egipto, y de la casa de siervos te redimí; y envié delante de ti á Moisés, y á Aarón, y á María.
+Miqueas 7:7|Yo empero á Jehová esperaré, esperaré al Dios de mi salud: el Dios mío me oirá.
+Miqueas 7:8|Tú, enemiga mía, no te huelgues de mí: porque aunque caí, he de levantarme; aunque more en tinieblas, Jehová será mi luz.
+Miqueas 3:12|Por tanto, á causa de vosotros será Sión arada como campo, y Jerusalem será majanos, y el monte de la casa como cumbres de breñal.
+Miqueas 7:20|Otorgarás á Jacob la verdad, y á Abraham la misericordia, que tú juraste á nuestros padres desde tiempos antiguos.
+Miqueas 6:5|Pueblo mío, acuérdate ahora qué aconsejó Balac rey de Moab, y qué le respondió Balaam, hijo de Beor, desde Sittim hasta Gilgal, para que conozcas las justicias de Jehová.
+Nahúm 2:11|¿Qué es de la morada de los leones, y de la majada de los cachorros de los leones, donde se recogía el león, y la leona, y los cachorros del león, y no había quien les pusiese miedo?
+Nahúm 3:8|¿Eres tú mejor que No-amón, que estaba asentada entre ríos, cercada de aguas, cuyo baluarte era la mar, y del mar su muralla?
+Nahúm 3:18|Durmieron tus pastores, oh rey de Asiria, reposaron tus valientes: tu pueblo se derramó por los montes, y no hay quien lo junte.
+Nahúm 3:19|No hay cura para tu quebradura; tu herida se encrudeció: todos los que oyeron tu fama, batirán las manos sobre ti, porque ¿sobre quién no pasó continuamente tu malicia?
+Habacuc 1:6|Porque he aquí, yo levanto los Caldeos, gente amarga y presurosa, que camina por la anchura de la tierra para poseer las habitaciones ajenas.
+Habacuc 3:2|Oh Jehová, oído he tu palabra, y temí: oh Jehová, aviva tu obra en medio de los tiempos, en medio de los tiempos hazla conocer; en la ira acuérdate de la misericordia.
+Habacuc 1:13|Muy limpio eres de ojos para ver el mal, ni puedes ver el agravio: ¿por qué ves los menospreciadores, y callas cuando destruye el impío al más justo que él,
+Habacuc 3:3|Dios vendrá de Temán, y el Santo del monte de Parán. (Selah.) Su gloria cubrió los cielos, y la tierra se llenó de su alabanza.
+Sofonías 1:12|Y será en aquel tiempo, que yo escudriñaré á Jerusalem con candiles, y haré visitación sobre los hombres que están sentados sobre sus heces, los cuales dicen en su corazón: Jehová ni hará bien ni mal.
+Sofonías 2:13|Y extenderá su mano sobre el aquilón, y destruirá al Assur, y pondrá á Nínive en asolamiento, y en secadal como un desierto.
+Sofonías 3:12|Y dejaré en medio de ti un pueblo humilde y pobre, los cuales esperarán en el nombre de Jehová.
+Sofonías 3:20|En aquel tiempo yo os traeré, en aquel tiempo os reuniré yo; pues os daré por renombre y por alabanza entre todos los pueblos de la tierra, cuando tornaré vuestros cautivos delante de vuestros ojos, dice Jehová.
+Sofonías 1:18|Ni su plata ni su oro podrá librarlos en el día de la ira de Jehová; pues toda la tierra será consumida con el fuego de su celo: porque ciertamente consumación apresurada hará con todos los moradores de la tierra.
+Hageo 1:6|Sembráis mucho, y encerráis poco; coméis, y no os hartáis; bebéis, y no os saciáis; os vestís, y no os calentáis; y el que anda á jornal recibe su jornal en trapo horadado.
+Hageo 2:4|Pues ahora, Zorobabel, esfuérzate, dice Jehová; esfuérzate también Josué, hijo de Josadac, gran sacerdote; y cobra ánimo, pueblo todo de la tierra, dice Jehová, y obrad: porque yo soy con vosotros, dice Jehová de los ejércitos.
+Zacarías 1:1|En el mes octavo, en el año segundo de Darío, fué palabra de Jehová á Zacarías profeta, hijo de Berechîas, hijo de Iddo, diciendo:
+Zacarías 3:3|Y Josué estaba vestido de vestimentas viles, y estaba delante del ángel.
+Zacarías 4:2|Y díjome: ¿Qué ves? Y respondí: He mirado, y he aquí un candelero todo de oro, con su vaso sobre su cabeza, y sus siete lámparas encima del candelero; y siete canales para las lámparas que están encima de él;
+Zacarías 8:3|Así dice Jehová: Yo he restituído á Sión, y moraré en medio de Jerusalem: y Jerusalem se llamará Ciudad de Verdad, y el monte de Jehová de los ejércitos, Monte de Santidad.
+Zacarías 13:1|En aquel tiempo habrá manantial abierto para la casa de David y para los moradores de Jerusalem, para el pecado y la inmundicia.
+Zacarías 7:10|No agraviéis á la viuda, ni al huérfano, ni al extranjero, ni al pobre; ni ninguno piense mal en su corazón contra su hermano.
+Zacarías 2:2|Y díjele: ¿A dónde vas? Y él me respondió: A medir á Jerusalem, para ver cuánta es su anchura, y cuánta su longitud.
+Malaquías 1:2|Yo os he amado, dice Jehová: y dijisteis: ¿En qué nos amaste? ¿No era Esaú hermano de Jacob, dice Jehová, y amé á Jacob,
+Malaquías 2:10|¿No tenemos todos un mismo padre? ¿No nos ha criado un mismo Dios? ¿Por qué menospreciaremos cada uno á su hermano, quebrantando el pacto de nuestros padres?
+Malaquías 3:2|¿Y quién podrá sufrir el tiempo de su venida? ó ¿quién podrá estar cuando él se mostrará? Porque él es como fuego purificador, y como jabón de lavadores.
+Malaquías 3:16|Entonces los que temen á Jehová hablaron cada uno á su compañero; y Jehová escuchó y oyó, y fué escrito libro de memoria delante de él para los que temen á Jehová, y para los que piensan en su nombre.
+Malaquías 3:17|Y serán para mí especial tesoro, ha dicho Jehová de los ejércitos, en el día que yo tengo de hacer: y perdonarélos como el hombre que perdona á su hijo que le sirve.
+Malaquías 4:6|El convertirá el corazón de los padres á los hijos, y el corazón de los hijos á los padres: no sea que yo venga, y con destrucción hiera la tierra.
+Malaquías 4:4|Acordaos de la ley de Moisés mi siervo, al cual encargué en Horeb ordenanzas y leyes para todo Israel.
+Isaías 6:5|Entonces dije: ¡Ay de mí! que soy muerto; que siendo hombre inmundo de labios, y habitando en medio de pueblo que tiene labios inmundos, han visto mis ojos al Rey, Jehová de los ejércitos.
+Isaías 12:2|He aquí Dios es salud mía; aseguraréme, y no temeré; porque mi fortaleza y mi canción es JAH Jehová, el cual ha sido salud para mí.
+Isaías 30:21|Entonces tus oídos oirán á tus espaldas palabra que diga: Este es el camino, andad por él; y no echéis á la mano derecha, ni tampoco torzáis á la mano izquierda.
+Isaías 40:3|Voz que clama en el desierto: Barred camino á Jehová: enderezad calzada en la soledad á nuestro Dios.
+Isaías 40:28|¿No has sabido, no has oído que el Dios del siglo es Jehová, el cual crió los términos de la tierra? No se trabaja, ni se fatiga con cansancio, y su entendimiento no hay quien lo alcance.
+Isaías 41:13|Porque yo Jehová soy tu Dios, que te ase de tu mano derecha, y te dice: No temas, yo te ayudé.
+Isaías 43:19|He aquí que yo hago cosa nueva: presto saldrá á luz: ¿no la sabréis? Otra vez pondré camino en el desierto, y ríos en la soledad.
+Isaías 53:12|Por tanto yo le daré parte con los grandes, y con los fuertes repartirá despojos; por cuanto derramó su vida hasta la muerte, y fué contado con los perversos, habiendo él llevado el pecado de muchos, y orado por los transgresores.
+Isaías 55:11|Así será mi palabra que sale de mi boca: no volverá á mí vacía, antes hará lo que yo quiero, y será prosperada en aquello para que la envié.
+Isaías 60:1|Levántate, resplandece; que ha venido tu lumbre, y la gloria de Jehová ha nacido sobre ti.
+Isaías 5:20|¡Ay de los que á lo malo dicen bueno, y á lo bueno malo; que hacen de la luz tinieblas, y de las tinieblas luz; que ponen lo amargo por dulce, y lo dulce por amargo!
+Isaías 14:12|¡Cómo caiste del cielo, oh Lucero, hijo de la mañana! Cortado fuiste por tierra, tú que debilitabas las gentes.
+Jeremías 2:13|Porque dos males ha hecho mi pueblo: dejáronme á mí, fuente de agua viva, por cavar para sí cisternas, cisternas rotas que no detienen aguas.
+Jeremías 18:6|¿No podré yo hacer de vosotros como este alfarero, oh casa de Israel, dice Jehová? He aquí que como el barro en la mano del alfarero, así sois vosotros en mi mano, oh casa de Israel.
+Jeremías 23:29|¿No es mi palabra como el fuego, dice Jehová, y como martillo que quebranta la piedra?
+Jeremías 31:33|Mas éste es el pacto que haré con la casa de Israel después de aquellos días, dice Jehová: Daré mi ley en sus entrañas, y escribiréla en sus corazones; y seré yo á ellos por Dios, y ellos me serán por pueblo.
+Jeremías 9:24|Mas alábese en esto el que se hubiere de alabar: en entenderme y conocerme, que yo soy Jehová, que hago misericordia, juicio, y justicia en la tierra: porque estas cosas quiero, dice Jehová.
+Jeremías 6:16|Así dijo Jehová: Paraos en los caminos, y mirad, y preguntad por las sendas antiguas, cuál sea el buen camino, y andad por él, y hallaréis descanso para vuestra alma. Mas dijeron: No andaremos.
+Jeremías 15:16|Halláronse tus palabras, y yo las comí; y tu palabra me fué por gozo y por alegría de mi corazón: porque tu nombre se invocó sobre mí, oh Jehová Dios de los ejércitos.
+Ezequiel 1:3|Fué palabra de Jehová á Ezequiel sacerdote, hijo de Buzi, en la tierra de los Caldeos, junto al río de Chebar; fué allí sobre él la mano de Jehová.
+Ezequiel 3:15|Y vine á los trasportados en Telabib, que moraban junto al río de Chebar, y asenté donde ellos estaban asentados, y allí permanecí siete días atónito entre ellos.
+Ezequiel 11:19|Y darles he un corazón, y espíritu nuevo daré en sus entrañas; y quitaré el corazón de piedra de su carne, y daréles corazón de carne;
+Ezequiel 33:11|Diles: Vivo yo, dice el Señor Jehová, que no quiero la muerte del impío, sino que se torne el impío de su camino, y que viva. Volveos, volveos de vuestros malos caminos: ¿y por qué moriréis, oh casa de Israel?
+Ezequiel 34:23|Y despertaré sobre ellas un pastor, y él las apacentará; á mi siervo David: él las apacentará, y él les será por pastor.
+Ezequiel 37:10|Y profeticé como me había mandado, y entró espíritu en ellos, y vivieron, y estuvieron sobre sus pies, un ejército grande en extremo.
+Ezequiel 37:16|Tú, hijo del hombre, tómate ahora un palo, y escribe en él: A Judá, y á los hijos de Israel sus compañeros. Toma después otro palo, y escribe en él: A José, palo de Ephraim, y á toda la casa de Israel sus compañeros.
+Ezequiel 47:12|Y junto al arroyo, en su ribera de una parte y de otra, crecerá todo árbol de comer: su hoja nunca caerá, ni faltará su fruto: á sus meses madurará, porque sus aguas salen del santuario: y su fruto será para comer, y su hoja para medicina.
+Ezequiel 36:25|Y esparciré sobre vosotros agua limpia, y seréis limpiados de todas vuestras inmundicias; y de todos vuestros ídolos os limpiaré.
+Ezequiel 2:1|Y díjome: Hijo del hombre, está sobre tus pies, y hablaré contigo.
+Daniel 2:33|Sus piernas de hierro; sus pies, en parte de hierro, y en parte de barro cocido.
+Daniel 5:31|Y Darío de Media tomó el reino, siendo de sesenta y dos años.
+Daniel 7:13|Miraba yo en la visión de la noche, y he aquí en las nubes del cielo como un hijo de hombre que venía, y llegó hasta el Anciano de grande edad, é hiciéronle llegar delante de él.
+1 Crónicas 11:17|David deseó entonces, y dijo: ¡Quién me diera á beber de las aguas del pozo de Beth-lehem, que está á la puerta!
+1 Crónicas 16:34|Celebrad á Jehová, porque es bueno; porque su misericordia es eterna.
+1 Crónicas 16:11|Buscad á Jehová y su fortaleza; buscad su rostro continuamente.
+1 Crónicas 22:9|He aquí, un hijo te nacerá, el cual será varón de reposo, porque yo le daré quietud de todos sus enemigos en derredor; por tanto su nombre será Salomón; y yo daré paz y reposo sobre Israel en sus días:
+1 Crónicas 28:9|Y tú, Salomón, hijo mío, conoce al Dios de tu padre, y sírvele con corazón perfecto, y con ánimo voluntario; porque Jehová escudriña los corazones de todos, y entiende toda imaginación de los pensamientos. Si tú le buscares, lo hallarás; mas si lo dejares, él te desechará para siempre.
+1 Crónicas 29:28|Y murió en buena vejez, lleno de días, de riquezas, y de gloria: y reinó en su lugar Salomón su hijo.
+2 Crónicas 1:10|Dame ahora sabiduría y ciencia, para salir y entrar delante de este pueblo: porque ¿quién podrá juzgar este tu pueblo tan grande?
+2 Crónicas 5:13|Sonaban pues las trompetas, y cantaban con la voz todos á una, para alabar y confesar á Jehová: y cuando alzaban la voz con trompetas y címbalos é instrumentos de música, cuando alababan á Jehová, diciendo: Porque es bueno, porque su misericordia es para siempre: la casa se llenó entonces de una nube, la casa de Jehová.
+2 Crónicas 10:8|Mas él, dejando el consejo que le dieron los viejos, tomó consejo con los mancebos que se habían criado con él, y que delante de él asistían;
+2 Crónicas 18:7|Y el rey de Israel respondió á Josaphat: Aun hay aquí un hombre por el cual podemos preguntar á Jehová: mas yo le aborrezco, porque nunca me profetiza cosa buena, sino siempre mal. Este es Michêas, hijo de Imla. Y respondió Josaphat: No hable así el rey.
+2 Crónicas 23:11|Entonces sacaron al hijo del rey, y pusiéronle la corona y el testimonio, é hiciéronle rey; y Joiada y sus hijos le ungieron, diciendo luego: ¡Viva el rey!
+2 Crónicas 33:12|Mas luego que fué puesto en angustias, oró ante Jehová su Dios, humillado grandemente en la presencia del Dios de sus padres.
+2 Crónicas 15:7|Esforzaos empero vosotros, y no desfallezcan vuestras manos; que salario hay para vuestra obra.
+Esdras 3:10|Y cuando los albañiles del templo de Jehová echaban los cimientos, pusieron á los sacerdotes vestidos de sus ropas, con trompetas, y á Levitas hijos de Asaph con címbalos, para que alabasen á Jehová, según ordenanza de David rey de Israel.
+Esdras 4:24|Cesó entonces la obra de la casa de Dios, la cual estaba en Jerusalem: y cesó hasta el año segundo del reinado de Darío rey de Persia.
+Esdras 6:22|Y celebraron la solemnidad de los panes ázimos siete días con regocijo, por cuanto Jehová los había alegrado, y convertido el corazón del rey de Asiria á ellos, para esforzar sus manos en la obra de la casa de Dios, del Dios de Israel.
+Esdras 7:12|Artajerjes, rey de los reyes, á Esdras sacerdote, escriba perfecto de la ley del Dios del cielo: Salud, etc.
+Esdras 8:15|Y juntélos junto al río que viene á Ahava, y reposamos allí tres días: y habiendo buscado entre el pueblo y entre los sacerdotes, no hallé allí de los hijos de Leví.
+Esdras 8:22|Porque tuve vergüenza de pedir al rey tropa y gente de á caballo que nos defendiesen del enemigo en el camino: porque habíamos hablado al rey, diciendo: La mano de nuestro Dios es para bien sobre todos los que le buscan; mas su fortaleza y su furor sobre todos los que le dejan.
+Esdras 1:2|Así ha dicho Ciro rey de Persia: Jehová Dios de los cielos me ha dado todos los reinos de la tierra, y me ha mandado que le edifique casa en Jerusalem, que está en Judá.
+Nehemías 1:1|Palabras de Nehemías, hijo de Hachâlías. Y acaeció en el mes de Chisleu, en el año veinte, estando yo en Susán, capital del reino,
+Nehemías 2:12|Levantéme de noche, yo y unos pocos varones conmigo, y no declaré á hombre alguno lo que Dios había puesto en mi corazón que hiciese en Jerusalem; ni había bestia conmigo, excepto la cabalgadura en que cabalgaba.
+Nehemías 2:18|Entonces les declaré cómo la mano de mi Dios era buena sobre mí, y asimismo las palabras del rey, que me había dicho. Y dijeron: Levantémonos, y edifiquemos. Así esforzaron sus manos para bien.
+Nehemías 3:3|Y los hijos de Senaa edificaron la puerta del Pescado: ellos la enmaderaron, y levantaron sus puertas, con sus cerraduras y sus cerrojos.
+Nehemías 8:1|Y juntóse todo el pueblo como un solo hombre en la plaza que está delante de la puerta de las Aguas, y dijeron á Esdras el escriba, que trajese el libro de la ley de Moisés, la cual mandó Jehová á Israel.
+Nehemías 8:17|Y toda la congregación que volvió de la cautividad hicieron cabañas, y en cabañas habitaron; porque desde los días de Josué hijo de Nun hasta aquel día, no habían hecho así los hijos de Israel. Y hubo alegría muy grande.
+Nehemías 8:4|Y Esdras el escriba estaba sobre un púlpito de madera, que habían hecho para ello; y junto á él estaban Mathithías, y Sema, y Anías, y Urías, é Hilcías, y Maasías, á su mano derecha; y á su mano izquierda, Pedaía, Misael, y Malchîas, y Hasum, y Hasbedana, Zachârías, y Mesullam.
+Ester 2:21-22|En aquellos días, estando Mardochêo sentado á la puerta del rey, enojáronse Bigthán y Teres, dos eunucos del rey, de la guardia de la puerta, y procuraban poner mano en el rey Assuero. Mas entendido que fué esto por Mardochêo, él lo denunció á la reina Esther, y Esther lo dijo al rey en nombre de Mardochêo.
+Ester 3:7|En el mes primero, que es el mes de Nisán, en el año duodécimo del rey Assuero, fué echada Pur, esto es, la suerte, delante de Amán, de día en día y de mes en mes; y salió el mes duodécimo, que es el mes de Adar.
+Ester 3:2|Y todos los siervos del rey que estaban á la puerta del rey, se arrodillaban é inclinaban á Amán, porque así se lo había mandado el rey; pero Mardochêo, ni se arrodillaba ni se humillaba.
+Ester 5:4|Y Esther dijo: Si al rey place, venga hoy el rey con Amán al banquete que le he hecho.
+Ester 7:3|Entonces la reina Esther respondió y dijo: Oh rey, si he hallado gracia en tus ojos, y si al rey place, séame dada mi vida por mi petición, y mi pueblo por mi demanda.
+Ester 9:22|Como días en que los Judíos tuvieron reposo de sus enemigos, y el mes que se les tornó de tristeza en alegría, y de luto en día bueno; que los hiciesen días de banquete y de gozo, y de enviar porciones cada uno á su vecino, y dádivas á los pobres.
+Ester 10:3|Porque Mardochêo Judío fué segundo después del rey Assuero, y grande entre los Judíos, y acepto á la multitud de sus hermanos, procurando el bien de su pueblo, y hablando paz para toda su simiente.
+Rut 2:12|Jehová galardone tu obra, y tu remuneración sea llena por Jehová Dios de Israel, que has venido para cubrirte debajo de sus alas.
+Rut 2:17|Y espigó en el campo hasta la tarde, y desgranó lo que había cogido, y fué como un epha de cebada.
+Rut 3:11|Ahora pues, no temas, hija mía: yo haré contigo lo que tú dijeres, pues que toda la puerta de mi pueblo sabe que eres mujer virtuosa.
+Rut 4:1|Y Booz subió á la puerta y sentóse allí: y he aquí pasaba aquel pariente del cual había Booz hablado, y díjole: Eh, fulano, ven acá y siéntate. Y él vino, y sentóse.
+Rut 4:11|Y dijeron todos los del pueblo que estaban á la puerta con los ancianos: Testigos somos. Jehová haga á la mujer que entra en tu casa como á Rachêl y á Lea, las cuales dos edificaron la casa de Israel; y tú seas ilustre en Ephrata, y tengas nombradía en Beth-lehem;
+Josué 1:2|Mi siervo Moisés es muerto: levántate pues ahora, y pasa este Jordán, tú y todo este pueblo, á la tierra que yo les doy á los hijos de Israel.
+Josué 1:8|El libro de aquesta ley nunca se apartará de tu boca: antes de día y de noche meditarás en él, para que guardes y hagas conforme á todo lo que en él está escrito: porque entonces harás prosperar tu camino, y todo te saldrá bien.
+Josué 2:6|Mas ella los había hecho subir al terrado, y habíalos escondido entre tascos de lino que en aquel terrado tenía puestos.
+Josué 5:15|Y el Príncipe del ejército de Jehová respondió á Josué: Quita tus zapatos de tus pies; porque el lugar donde estás es santo. Y Josué lo hizo así.
+Josué 9:21|Y los príncipes les dijeron: Vivan; mas sean leñadores y aguadores para toda la congregación, como los príncipes les han dicho.
+Josué 14:7|Yo era de edad de cuarenta años, cuando Moisés siervo de Jehová me envió de Cades-barnea á reconocer la tierra; y yo le referí el negocio como lo tenía en mi corazón:
+Jueces 3:31|Después de éste fué Samgar hijo de Anat, el cual hirió seiscientos hombres de los Filisteos con una aguijada de bueyes; y él también salvó á Israel.
+Jueces 7:5|Entonces llevó el pueblo á las aguas: y Jehová dijo á Gedeón: Cualquiera que lamiere las aguas con su lengua como lame el perro, aquél pondrás aparte; asimismo cualquiera que se doblare sobre sus rodillas para beber.
+Jueces 8:23|Mas Gedeón respondió: No seré señor sobre vosotros, ni mi hijo os señoreará: Jehová será vuestro Señor.
+Jueces 13:5|Porque tú te harás embarazada, y parirás un hijo: y no subirá navaja sobre su cabeza, porque aquel niño será Nazareo á Dios desde el vientre, y él comenzará á salvar á Israel de mano de los Filisteos.
+Jueces 14:8|Y volviendo después de algunos días para tomarla, apartóse para ver el cuerpo muerto del león, y he aquí en el cuerpo del león un enjambre de abejas, y un panal de miel.
+Jueces 15:4|Y fué Samsón y cogió trescientas zorras, y tomando teas, y trabando aquéllas por las colas, puso entre cada dos colas una tea.
+Jueces 2:16|Mas Jehová suscitó jueces que los librasen de mano de los que los despojaban.
+1 Samuel 1:2|Y tenía él dos mujeres; el nombre de la una era Anna, y el nombre de la otra Peninna. Y Peninna tenía hijos, mas Anna no los tenía.
+1 Samuel 1:13|Mas Anna hablaba en su corazón, y solamente se movían sus labios, y su voz no se oía; y túvola Eli por borracha.
+1 Samuel 2:19|Y hacíale su madre una túnica pequeña, y traíasela cada año, cuando subía con su marido á ofrecer el sacrificio acostumbrado.
+1 Samuel 15:8-9|Y tomó vivo á Agag rey de Amalec, mas á todo el pueblo mató á filo de espada. Y Saúl y el pueblo perdonaron á Agag, y á lo mejor de las ovejas, y al ganado mayor, á los gruesos y á los carneros, y á todo lo bueno: que no lo quisieron destruir: mas todo lo que era vil y flaco destruyeron.
+1 Samuel 17:45|Entonces dijo David al Filisteo: Tú vienes á mí con espada y lanza y escudo; mas yo vengo á ti en el nombre de Jehová de los ejércitos, el Dios de los escuadrones de Israel, que tú has provocado.
+1 Samuel 17:39|Y ciñó David su espada sobre sus vestidos, y probó á andar, porque nunca había probado. Y dijo David á Saúl: Yo no puedo andar con esto, porque nunca lo practiqué. Y echando de sí David aquellas cosas,
+1 Samuel 21:6|Así el sacerdote le dió el pan sagrado, porque allí no había otro pan que los panes de la proposición, los cuales habían sido quitados de delante de Jehová, para que se pusiesen panes calientes el día que los otros fueron quitados.
+1 Samuel 20:20|Y yo tiraré tres saetas hacia aquel lado, como ejercitándome al blanco.
+2 Samuel 2:3-4|Y llevó también David consigo los hombres que con él habían estado, cada uno con su familia; los cuales moraron en las ciudades de Hebrón. Y vinieron los varones de Judá, y ungieron allí á David por rey sobre la casa de Judá. Y dieron aviso á David, diciendo: Los de Jabes de Galaad son los que sepultaron á Saúl.
+2 Samuel 9:7|Y díjole David: No tengas temor, porque yo á la verdad haré contigo misericordia por amor de Jonathán tu padre, y te haré volver todas las tierras de Saúl tu padre; y tú comerás siempre pan á mi mesa.
+2 Samuel 12:25|Que envió por mano de Nathán profeta, y llamó su nombre Jedidiah, á causa de Jehová.
+2 Samuel 15:12|También envió Absalom por Achitophel Gilonita, del consejo de David, á Gilo su ciudad, mientras hacía sus sacrificios. Y la conjuración vino á ser grande, pues se iba aumentando el pueblo con Absalom.
+2 Samuel 24:11|Y por la mañana, cuando David se hubo levantado, fué palabra de Jehová á Gad profeta, vidente de David, diciendo:
+2 Samuel 6:14|Y David saltaba con toda su fuerza delante de Jehová; y tenía vestido David un ephod de lino.
+2 Samuel 6:11|Y estuvo el arca de Jehová en casa de Obed-edom Getheo tres meses: y bendijo Jehová á Obed-edom y á toda su casa.
+1 Reyes 3:16|En aquella sazón vinieron dos mujeres rameras al rey, y presentáronse delante de él.
+1 Reyes 3:9|Da pues á tu siervo corazón dócil para juzgar á tu pueblo, para discernir entre lo bueno y lo malo: porque ¿quién podrá gobernar este tu pueblo tan grande?
+1 Reyes 11:30|Y trabando Ahías de la capa nueva que tenía sobre sí, rompióla en doce pedazos,
+1 Reyes 12:11|Ahora pues, mi padre os cargó de pesado yugo, mas yo añadiré á vuestro yugo; mi padre os hirió con azotes, mas yo os heriré con escorpiones.
+1 Reyes 17:3|Apártate de aquí, y vuélvete al oriente, y escóndete en el arroyo de Cherith, que está delante del Jordán;
+1 Reyes 17:22|Y Jehová oyó la voz de Elías, y el alma del niño volvió á sus entrañas, y revivió.
+1 Reyes 18:44|Y á la séptima vez dijo: Yo veo una pequeña nube como la palma de la mano de un hombre, que sube de la mar. Y él dijo: Ve, y di á Achâb: Unce y desciende, porque la lluvia no te ataje.
+1 Reyes 19:6|Entonces él miró, y he aquí á su cabecera una torta cocida sobre las ascuas, y un vaso de agua: y comió y bebió, y volvióse á dormir.
+1 Reyes 7:21|Estas columnas erigió en el pórtico del templo: y cuando hubo alzado la columna de la mano derecha, púsole por nombre Jachîn: y alzando la columna de la mano izquierda, llamó su nombre Boaz.
+2 Reyes 5:2|Y de Siria habían salido cuadrillas, y habían llevado cautiva de la tierra de Israel una muchacha; la cual sirviendo á la mujer de Naamán,
+2 Reyes 7:3|Y había cuatro hombres leprosos á la entrada de la puerta, los cuales dijeron el uno al otro: ¿Para qué nos estamos aquí hasta que muramos?
+2 Reyes 18:4|El quitó los altos, y quebró las imágenes, y taló los bosques, é hizo pedazos la serpiente de bronce que había hecho Moisés, porque hasta entonces le quemaban perfumes los hijos de Israel; y llamóle por nombre Nehustán.
+2 Reyes 20:11|Entonces el profeta Isaías clamó á Jehová; é hizo volver la sombra por los grados que había descendido en el reloj de Achâz, diez grados atrás.
+2 Reyes 2:14|Y tomando el manto de Elías que se le había caído, hirió las aguas, y dijo: ¿Dónde está Jehová, el Dios de Elías? Y así que hubo del mismo modo herido las aguas, apartáronse á uno y á otro lado, y pasó Eliseo.
+2 Reyes 6:16|Y él le dijo: No hayas miedo: porque más son los que están con nosotros que los que están con ellos.
+2 Reyes 4:42|Vino entonces un hombre de Baal-salisa, el cual trajo al varón de Dios panes de primicias, veinte panes de cebada, y trigo nuevo en su espiga. Y él dijo: Da á la gente para que coman.
+Génesis 1:5|Y llamó Dios á la luz Día, y á las tinieblas llamó Noche: y fué la tarde y la mañana un día.
+Génesis 2:15|Tomó, pues, Jehová Dios al hombre, y le puso en el huerto de Edén, para que lo labrara y lo guardase.
+Génesis 4:25|Y conoció de nuevo Adam á su mujer, la cual parió un hijo, y llamó su nombre Seth: Porque Dios (dijo ella) me ha sustituído otra simiente en lugar de Abel, á quien mató Caín.
+Génesis 7:16|Y los que vinieron, macho y hembra de toda carne vinieron, como le había mandado Dios: y Jehová le cerró la puerta.
+Génesis 13:11|Entonces Lot escogió para sí toda la llanura del Jordán: y partióse Lot de Oriente, y apartáronse el uno del otro.
+Génesis 16:1|Y Sarai, mujer de Abram, no le paría: y ella tenía una sierva egipcia, que se llamaba Agar.
+Génesis 17:12|Y de edad de ocho días será circuncidado todo varón entre vosotros por vuestras generaciones: el nacido en casa, y el comprado á dinero de cualquier extranjero, que no fuere de tu simiente.
+Génesis 28:18|Y levantóse Jacob de mañana, y tomó la piedra que había puesto de cabecera, y alzóla por título, y derramó aceite encima de ella.
+Génesis 33:4|Y Esaú corrió á su encuentro, y abrazóle, y echóse sobre su cuello, y le besó; y lloraron.
+Génesis 37:22|Y díjoles Rubén: No derraméis sangre; echadlo en esta cisterna que está en el desierto, y no pongáis mano en él; por librarlo así de sus manos, para hacerlo volver á su padre.
+Génesis 45:2|Entonces se dió á llorar á voz en grito; y oyeron los Egipcios, y oyó también la casa de Faraón.
+Génesis 48:5|Y ahora tus dos hijos Ephraim y Manasés, que te nacieron en la tierra de Egipto, antes que viniese á ti á la tierra de Egipto, míos son; como Rubén y Simeón, serán míos:
+Éxodo 1:15|Y habló el rey de Egipto á las parteras de las Hebreas, una de las cuales se llamaba Siphra, y otra Phúa, y díjoles:
+Éxodo 2:21|Y Moisés acordó en morar con aquel varón; y él dió á Moisés á su hija Séphora:
+Éxodo 3:8|Y he descendido para librarlos de mano de los Egipcios, y sacarlos de aquella tierra á una tierra buena y ancha, á tierra que fluye leche y miel, á los lugares del Cananeo, del Hetheo, del Amorrheo, del Pherezeo, del Heveo, y del Jebuseo.
+Éxodo 8:6|Entonces Aarón extendió su mano sobre las aguas de Egipto, y subieron ranas que cubrieron la tierra de Egipto.
+Éxodo 14:21|Y extendió Moisés su mano sobre la mar, é hizo Jehová que la mar se retirase por recio viento oriental toda aquella noche; y tornó la mar en seco, y las aguas quedaron divididas.
+Éxodo 16:13|Y venida la tarde subieron codornices que cubrieron el real; y á la mañana descendió rocío en derredor del real.
+Éxodo 19:4|Vosotros visteis lo que hice á los Egipcios, y cómo os tomé sobre alas de águilas, y os he traído á mí.
+Éxodo 25:17|Y harás una cubierta de oro fino, cuya longitud será de dos codos y medio, y su anchura de codo y medio.
+Éxodo 33:11|Y hablaba Jehová á Moisés cara á cara, como habla cualquiera á su compañero. Y volvíase al campo; mas el joven Josué, su criado, hijo de Nun, nunca se apartaba de en medio del tabernáculo.
+Levítico 19:34|Como á un natural de vosotros tendréis al extranjero que peregrinare entre vosotros; y ámalo como á ti mismo; porque peregrinos fuisteis en la tierra de Egipto: Yo Jehová vuestro Dios.
+Levítico 19:2|Habla á toda la congregación de los hijos de Israel, y diles: Santos seréis, porque santo soy yo Jehová vuestro Dios.
+Levítico 26:12|Y andaré entre vosotros, y yo seré vuestro Dios, y vosotros seréis mi pueblo.
+Levítico 8:12|Y derramó del aceite de la unción sobre la cabeza de Aarón, y ungiólo para santificarlo.
+Levítico 16:8|Y echará suertes Aarón sobre los dos machos de cabrío; la una suerte por Jehová, y la otra suerte por Azazel.
+Números 10:2|Hazte dos trompetas de plata; de obra de martillo las harás, las cuales te servirán para convocar la congregación, y para hacer mover el campo.
+Números 11:16|Entonces Jehová dijo á Moisés: Júntame setenta varones de los ancianos de Israel, que tú sabes que son ancianos del pueblo y sus principales; y tráelos á la puerta del tabernáculo del testimonio, y esperen allí contigo.
+Números 13:30|Entonces Caleb hizo callar el pueblo delante de Moisés, y dijo: Subamos luego, y poseámosla; que más podremos que ella.
+Números 20:1|Y llegaron los hijos de Israel, toda la congregación, al desierto de Zin, en el mes primero, y asentó el pueblo en Cades; y allí murió María, y fué allí sepultada.
+Números 21:23|Mas Sehón no dejó pasar á Israel por su término: antes juntó Sehón todo su pueblo, y salió contra Israel en el desierto: y vino á Jahaz, y peleó contra Israel.
+Números 22:5|Por tanto envió mensajeros á Balaam hijo de Beor, á Pethor, que está junto al río en la tierra de los hijos de su pueblo, para que lo llamasen, diciendo: Un pueblo ha salido de Egipto, y he aquí cubre la haz de la tierra, y habita delante de mí:
+Números 27:4|¿Por qué será quitado el nombre de nuestro padre de entre su familia, por no haber tenido hijo? Danos heredad entre los hermanos de nuestro padre.
+Deuteronomio 4:2|No añadiréis á la palabra que yo os mando, ni disminuiréis de ella, para que guardéis los mandamientos de Jehová vuestro Dios que yo os ordeno.
+Deuteronomio 7:7|No por ser vosotros más que todos los pueblos os ha querido Jehová, y os ha escogido; porque vosotros erais los más pocos de todos los pueblos:
+Deuteronomio 8:4|Tu vestido nunca se envejeció sobre ti, ni el pie se te ha hinchado por estos cuarenta años.
+Deuteronomio 10:12|Ahora pues, Israel, ¿qué pide Jehová tu Dios de ti, sino que temas á Jehová tu Dios, que andes en todos sus caminos, y que lo ames, y sirvas á Jehová tu Dios con todo tu corazón, y con toda tu alma;
+Deuteronomio 28:3|Bendito serás tú en la ciudad, y bendito tú en el campo.
+Deuteronomio 32:4|El es la Roca, cuya obra es perfecta, porque todos sus caminos son rectitud: Dios de verdad, y ninguna iniquidad en él: es justo y recto.
+Deuteronomio 33:27|El eterno Dios es tu refugio, y acá abajo los brazos eternos; él echará de delante de ti al enemigo, y dirá: Destruye.
+Job 1:7|Y dijo Jehová á Satán: ¿De dónde vienes? Y respondiendo Satán á Jehová, dijo: De rodear la tierra, y de andar por ella.
+Job 1:5|Y acontecía que, habiendo pasado en turno los días del convite, Job enviaba y santificábalos, y levantábase de mañana y ofrecía holocaustos conforme al número de todos ellos. Porque decía Job: Quizá habrán pecado mis hijos, y habrán blasfemado á Dios en sus corazones. De esta manera hacía todos los días.
+Job 2:8|Y tomaba una teja para rascarse con ella, y estaba sentado en medio de ceniza.
+Job 23:10|Mas él conoció mi camino: probaráme, y saldré como oro.
+Job 38:7|Cuando las estrellas todas del alba alababan, y se regocijaban todos los hijos de Dios?
+Job 38:11|Y dije: Hasta aquí vendrás, y no pasarás adelante, y ahí parará la hinchazón de tus ondas?
+Job 41:1|¿Sacarás tú al leviathán con el anzuelo, ó con la cuerda que le echares en su lengua?
+Cantares 2:4|Llevóme á la cámara del vino, y su bandera sobre mí fué amor.
+Cantares 2:8|¡La voz de mi amado! He aquí él viene saltando sobre los montes, brincando sobre los collados.
+Cantares 2:16|Mi amado es mío, y yo suya; él apacienta entre lirios.
+Eclesiastés 3:7|Tiempo de romper, y tiempo de coser; tiempo de callar, y tiempo de hablar;
+Eclesiastés 3:8|Tiempo de amar, y tiempo de aborrecer; tiempo de guerra, y tiempo de paz.
+Eclesiastés 9:4|Aun hay esperanza para todo aquél que está entre los vivos; porque mejor es perro vivo que león muerto.
+Eclesiastés 12:11|Las palabras de los sabios son como aguijones; y como clavos hincados, las de los maestros de las congregaciones, dadas por un Pastor.
+Salmos 2:4|El que mora en los cielos se reirá; el Señor se burlará de ellos.
+Salmos 3:5|Yo me acosté, y dormí, y desperté; porque Jehová me sostuvo.
+Salmos 4:8|En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado.
+Salmos 40:1|Resignadamente esperé á Jehová, é inclinóse á mí, y oyó mi clamor.
+Salmos 63:1|Dios, Dios mío eres tú: levantaréme á ti de mañana: mi alma tiene sed de ti, mi carne te desea, en tierra de sequedad y transida sin aguas;
+Salmos 20:7|Estos confían en carros, y aquéllos en caballos: mas nosotros del nombre de Jehová nuestro Dios tendremos memoria.
+Salmos 95:6|Venid, adoremos y postrémonos; arrodillémonos delante de Jehová nuestro hacedor.
+Salmos 36:9|Porque contigo está el manantial de la vida: en tu luz veremos la luz.
+Proverbios 3:9|Honra á Jehová de tu sustancia, y de las primicias de todos tus frutos;
+Proverbios 10:12|El odio despierta rencillas: mas la caridad cubrirá todas las faltas.
+Proverbios 11:2|Cuando viene la soberbia, viene también la deshonra: mas con los humildes es la sabiduría.
+Proverbios 25:11|Manzana de oro con figuras de plata es la palabra dicha como conviene.
+Proverbios 28:1|Huye el impío sin que nadie lo persiga: mas el justo está confiado como un leoncillo.
+Proverbios 14:1|La mujer sabia edifica su casa: mas la necia con sus manos la derriba.
+Mateo 1:18|Y el nacimiento de Jesucristo fué así: Que siendo María su madre desposada con José, antes que se juntasen, se halló haber concebido del Espíritu Santo.
+Mateo 2:4|Y convocados todos los príncipes de los sacerdotes, y los escribas del pueblo, les preguntó dónde había de nacer el Cristo.
+Mateo 2:9|Y ellos, habiendo oído al rey, se fueron: y he aquí la estrella que habían visto en el oriente, iba delante de ellos, hasta que llegando, se puso sobre donde estaba el niño.
+Mateo 2:12|Y siendo avisados por revelación en sueños que no volviesen á Herodes, se volvieron á su tierra por otro camino.
+Mateo 25:15|Y á éste dió cinco talentos, y al otro dos, y al otro uno: á cada uno conforme á su facultad; y luego se partió lejos.
+Mateo 14:30|Mas viendo el viento fuerte, tuvo miedo; y comenzándose á hundir, dió voces, diciendo: Señor, sálvame.
+Mateo 21:13|Y les dice: Escrito está: Mi casa, casa de oración será llamada; mas vosotros cueva de ladrones la habéis hecho.
+Marcos 1:35|Y levantándose muy de mañana, aun muy de noche, salió y se fué á un lugar desierto, y allí oraba.
+Marcos 3:1|Y otra vez entró en la sinagoga; y había allí un hombre que tenía una mano seca.
+Marcos 4:31|Es como el grano de mostaza, que, cuando se siembra en tierra, es la más pequeña de todas las simientes que hay en la tierra;
+Marcos 9:35|Entonces sentándose, llamó á los doce, y les dice: Si alguno quiere ser el primero, será el postrero de todos, y el servidor de todos.
+Marcos 11:7|Y trajeron el pollino á Jesús, y echaron sobre él sus vestidos, y se sentó sobre él.
+Marcos 14:72|Y el gallo cantó la segunda vez: y Pedro se acordó de las palabras que Jesús le había dicho: Antes que el gallo cante dos veces, me negarás tres veces. Y pensando en esto, lloraba.
+Marcos 12:31|Y el segundo es semejante á él: Amarás á tu prójimo como á ti mismo. No hay otro mandamiento mayor que éstos.
+Marcos 8:24|Y él mirando, dijo: Veo los hombres, pues veo que andan como árboles.
+Lucas 2:1|Y aconteció en aquellos días que salió edicto de parte de Augusto César, que toda la tierra fuese empadronada.
+Lucas 2:10|Mas el ángel les dijo: No temáis; porque he aquí os doy nuevas de gran gozo, que será para todo el pueblo:
+Lucas 2:12|Y esto os será por señal: hallaréis al niño envuelto en pañales, echado en un pesebre.
+Lucas 2:19|Mas María guardaba todas estas cosas, confiriéndolas en su corazón.
+Lucas 1:20|Y he aquí estarás mudo y no podrás hablar, hasta el día que esto sea hecho, por cuanto no creíste á mis palabras, las cuales se cumplirán á su tiempo.
+Lucas 1:39-40|En aquellos días levantándose María, fué á la montaña con priesa, á una ciudad de Judá; Y entró en casa de Zacarías, y saludó á Elisabet.
+Lucas 2:36|Estaba también allí Ana, profetisa, hija de Phanuel, de la tribu de Aser; la cual había venido en grande edad, y había vivido con su marido siete años desde su virginidad;
+Lucas 4:17|Y fuéle dado el libro del profeta Isaías; y como abrió el libro, halló el lugar donde estaba escrito:
+Lucas 5:27|Y después de estas cosas salió, y vió á un publicano llamado Leví, sentado al banco de los públicos tributos, y le dijo: Sígueme.
+Lucas 17:6|Entonces el Señor dijo: Si tuvieseis fe como un grano de mostaza, diréis á este sicómoro: Desarráigate, y plántate en el mar; y os obedecerá.
+Lucas 23:45|Y el sol se obscureció: y el velo del templo se rompió por medio.
+Lucas 24:30|Y aconteció, que estando sentado con ellos á la mesa, tomando el pan, bendijo, y partió, y dióles.
+Juan 1:41|Este halló primero á su hermano Simón, y díjole: Hemos hallado al Mesías (que declarado es, el Cristo).
+Juan 4:18|Porque cinco maridos has tenido: y el que ahora tienes no es tu marido; esto has dicho con verdad.
+Juan 14:15|Si me amáis, guardad mis mandamientos;
+Juan 18:40|Entonces todos dieron voces otra vez, diciendo: No á éste, sino á Barrabás. Y Barrabás era ladrón.
+Juan 19:26|Y como vió Jesús á la madre, y al discípulo que él amaba, que estaba presente, dice á su madre: Mujer, he ahí tu hijo.
+Hechos 1:13|Y entrados, subieron al aposento alto, donde moraban Pedro y Jacobo, y Juan y Andrés, Felipe y Tomás, Bartolomé y Mateo, Jacobo hijo de Alfeo, y Simón Zelotes, y Judas hermano de Jacobo.
+Hechos 1:3|A los cuales, después de haber padecido, se presentó vivo con muchas pruebas indubitables, apareciéndoles por cuarenta días, y hablándoles del reino de Dios.
+Hechos 4:12|Y en ningún otro hay salud; porque no hay otro nombre debajo del cielo, dado á los hombres, en que podamos ser salvos.
+Hechos 6:2|Así que, los doce convocaron la multitud de los discípulos, y dijeron: No es justo que nosotros dejemos la palabra de Dios, y sirvamos á las mesas.
+Hechos 7:58|Y echándolo fuera de la ciudad, le apedreaban: y los testigos pusieron sus vestidos á los pies de un mancebo que se llamaba Saulo.
+Hechos 12:5|Así que, Pedro era guardado en la cárcel; y la iglesia hacía sin cesar oración á Dios por él.
+Hechos 13:8|Mas les resistía Elimas el encantador (que así se interpreta su nombre), procurando apartar de la fe al procónsul.
+Hechos 16:1-3|Después llegó á Derbe, y á Listra: y he aquí, estaba allí un discípulo llamado Timoteo, hijo de una mujer Judía fiel, mas de padre Griego. De éste daban buen testimonio los hermanos que estaban en Listra y en Iconio. Este quiso Pablo que fuese con él; y tomándole, le circuncidó por causa de los Judíos que estaban en aquellos lugares; porque todos sabían que su padre era Griego.
+Hechos 25:11|Porque si alguna injuria, ó cosa alguna digna de muerte he hecho, no rehuso morir; mas si nada hay de las cosas de que éstos me acusan, nadie puede darme á ellos. A César apelo.
+Hechos 27:14|Mas no mucho después dió en ella un viento repentino, que se llama Euroclidón.
+Génesis 25:26|Y después salió su hermano, trabada su mano al calcañar de Esaú: y fué llamado su nombre Jacob. Y era Isaac de edad de sesenta años cuando ella los parió.
+Génesis 25:27|Y crecieron los niños, y Esaú fué diestro en la caza, hombre del campo: Jacob empero era varón quieto, que habitaba en tiendas.
+Génesis 25:28|Y amó Isaac á Esaú, porque comía de su caza; mas Rebeca amaba á Jacob.
+Génesis 25:21|Y oró Isaac á Jehová por su mujer, que era estéril; y aceptólo Jehová, y concibió Rebeca su mujer.
+Génesis 25:20|Y era Isaac de cuarenta años cuando tomó por mujer á Rebeca, hija de Bethuel Arameo de Padan-aram, hermana de Labán Arameo.
+Génesis 27:16|E hízole vestir sobre sus manos, y sobre la cerviz donde no tenía vello, las pieles de los cabritos de las cabras;
+Génesis 27:22|Y llegóse Jacob á su padre Isaac; y él le palpó, y dijo: La voz es la voz de Jacob, mas las manos, las manos de Esaú.
+Génesis 27:43|Ahora pues, hijo mío, obedece á mi voz; levántate, y húyete á Labán mi hermano, á Harán;
+Génesis 28:19|Y llamó el nombre de aquel lugar Beth-el, bien que Luz era el nombre de la ciudad primero.
+Génesis 28:22|Y esta piedra que he puesto por título, será casa de Dios: y de todo lo que me dieres, el diezmo lo he de apartar para ti.
+Génesis 29:10|Y sucedió que, como Jacob vió á Rachêl, hija de Labán hermano de su madre, y á las ovejas de Labán el hermano de su madre, llegóse Jacob, y removió la piedra de sobre la boca del pozo, y abrevó el ganado de Labán hermano de su madre.
+Génesis 29:17|Y los ojos de Lea eran tiernos, pero Rachêl era de lindo semblante y de hermoso parecer.
+Génesis 31:19|Y Labán había ido á trasquilar sus ovejas: y Rachêl hurtó los ídolos de su padre.
+Génesis 31:34|Y tomó Rachêl los ídolos, y púsolos en una albarda de un camello, y sentóse sobre ellos: y tentó Labán toda la tienda, y no los halló.
+Génesis 32:25|Y como vió que no podía con él, tocó en el sitio del encaje de su muslo, y descoyuntóse el muslo de Jacob mientras con él luchaba.
+Génesis 35:19|Así murió Rachêl, y fué sepultada en el camino de Ephrata, la cual es Beth-lehem.
+Génesis 16:13|Entonces llamó el nombre de Jehová que con ella hablaba: Tú eres el Dios de la vista; porque dijo: ¿No he visto también aquí al que me ve?
+Génesis 22:14|Y llamó Abraham el nombre de aquel lugar, Jehová proveerá. Por tanto se dice hoy: En el monte de Jehová será provisto.
+Génesis 17:15|Dijo también Dios á Abraham: A Sarai tu mujer no la llamarás Sarai, mas Sara será su nombre.
+Génesis 17:11|Circuncidaréis, pues, la carne de vuestro prepucio, y será por señal del pacto entre mí y vosotros.
+Génesis 18:32|Y volvió á decir: No se enoje ahora mi Señor, si hablare solamente una vez: quizá se hallarán allí diez. No la destruiré, respondió, por amor de los diez.
+Génesis 12:4|Y fuése Abram, como Jehová le dijo; y fué con él Lot: y era Abram de edad de setenta y cinco años cuando salió de Harán.
+Génesis 17:1|Y siendo Abram de edad de noventa y nueve años, aparecióle Jehová, y le dijo: Yo soy el Dios Todopoderoso; anda delante de mí, y sé perfecto.
+Génesis 16:16|Y era Abram de edad de ochenta y seis años, cuando parió Agar á Ismael.
+Génesis 24:2|Y dijo Abraham á un criado suyo, el más viejo de su casa, que era el que gobernaba en todo lo que tenía: Pon ahora tu mano debajo de mi muslo,
+Génesis 24:14|Sea, pues, que la moza á quien yo dijere: Baja tu cántaro, te ruego, para que yo beba; y ella respondiere: Bebe, y también daré de beber á tus camellos: que sea ésta la que tú has destinado para tu siervo Isaac; y en esto conoceré que habrás hecho misericordia con mi señor.
+Génesis 24:65|Porque había preguntado al criado: ¿Quién es este varón que viene por el campo hacia nosotros? Y el siervo había respondido: Este es mi señor. Ella entonces tomó el velo, y cubrióse.
+Génesis 25:1|Y Abraham tomó otra mujer, cuyo nombre fué Cetura;
+Génesis 25:7|Y estos fueron los días de vida que vivió Abraham: ciento setenta y cinco años.
+Génesis 25:9|Y sepultáronlo Isaac é Ismael sus hijos en la cueva de Macpela, en la heredad de Ephrón, hijo de Zoar Hetheo, que está enfrente de Mamre;
+Génesis 23:16|Entonces Abraham se convino con Ephrón, y pesó Abraham á Ephrón el dinero que dijo, oyéndolo los hijos de Heth, cuatrocientos siclos de plata, de buena ley entre mercaderes.
+Génesis 12:10|Y hubo hambre en la tierra, y descendió Abram á Egipto para peregrinar allá; porque era grande el hambre en la tierra.
+Génesis 12:13|Ahora pues, di que eres mi hermana, para que yo haya bien por causa tuya, y viva mi alma por amor de ti.
+Génesis 37:7|He aquí que atábamos manojos en medio del campo, y he aquí que mi manojo se levantaba, y estaba derecho, y que vuestros manojos estaban alrededor, y se inclinaban al mío.
+Génesis 37:9|Y soñó aún otro sueño, y contólo á sus hermanos, diciendo: He aquí que he soñado otro sueño, y he aquí que el sol y la luna y once estrellas se inclinaban á mí.
+Génesis 37:31|Entonces tomaron ellos la ropa de José, y degollaron un cabrito de las cabras, y tiñeron la ropa con la sangre;
+Génesis 39:1|Y llevado José á Egipto, comprólo Potiphar, eunuco de Faraón, capitán de los de la guardia, varón Egipcio, de mano de los Ismaelitas que lo habían llevado allá.
+Génesis 39:19-20|Y sucedió que como oyó su señor las palabras que su mujer le hablara, diciendo: Así me ha tratado tu siervo; encendióse su furor. Y tomó su señor á José, y púsole en la casa de la cárcel, donde estaban los presos del rey, y estuvo allí en la casa de la cárcel.
+Génesis 40:17|Y en el canastillo más alto había de todas las viandas de Faraón, obra de panadero; y que las aves las comían del canastillo de sobre mi cabeza.
+Génesis 41:1|Y aconteció que pasados dos años tuvo Faraón un sueño: Parecíale que estaba junto al río;
+Génesis 41:51|Y llamó José el nombre del primogénito Manasés; porque Dios (dijo) me hizo olvidar todo mi trabajo, y toda la casa de mi padre.
+Génesis 44:33|Ruégote por tanto que quede ahora tu siervo por el mozo por siervo de mi señor, y que el mozo vaya con sus hermanos.
+1 Samuel 10:22|Preguntaron pues otra vez á Jehová, si había aún de venir allí aquel varón. Y respondió Jehová: He aquí que él está escondido entre el bagaje.
+1 Samuel 9:1-2|Y había un varón de Benjamín, hombre valeroso, el cual se llamaba Cis, hijo de Abiel, hijo de Seor, hijo de Bechôra, hijo de Aphia, hijo de un hombre de Benjamín. Y tenía él un hijo que se llamaba Saúl, mancebo y hermoso, que entre los hijos de Israel no había otro más hermoso que él; del hombro arriba sobrepujaba á cualquiera del pueblo.
+1 Samuel 9:21|Y Saúl respondió, y dijo: ¿No soy yo hijo de Benjamín, de las más pequeñas tribus de Israel? Y mi familia ¿no es la más pequeña de todas las familias de la tribu de Benjamín? ¿por qué pues me has dicho cosa semejante?
+1 Samuel 13:9|Entonces dijo Saúl: Traedme holocausto y sacrificios pacíficos. Y ofreció el holocausto.
+1 Samuel 14:1|Y un día aconteció, que Jonathán hijo de Saúl dijo á su criado que le traía las armas: Ven, y pasemos á la guarnición de los Filisteos, que está á aquel lado. Y no lo hizo saber á su padre.
+1 Samuel 26:12|Llevóse pues David la lanza y la botija de agua de la cabecera de Saúl, y fuéronse; que no hubo nadie que viese, ni entendiese, ni velase, pues todos dormían: porque un profundo sueño enviado de Jehová había caído sobre ellos.
+1 Samuel 17:57|Y cuando David volvía de matar al Filisteo, Abner lo tomó, y llevólo delante de Saúl, teniendo la cabeza del Filisteo en su mano.
+1 Samuel 31:4|Entonces dijo Saúl á su escudero: Saca tu espada, y pásame con ella, porque no vengan estos incircuncisos, y me pasen, y me escarnezcan. Mas su escudero no quería, porque tenía gran temor. Entonces tomó Saúl la espada, y echóse sobre ella.
+Ester 5:10|Mas refrenóse Amán, y vino á su casa, y envió, é hizo venir sus amigos, y á Zeres su mujer.
+Hechos 9:43|Y aconteció que se quedó muchos días en Joppe en casa de un cierto Simón, curtidor.
+Hechos 9:34|Y le dijo Pedro: Eneas, Jesucristo te sana; levántate, y hazte tu cama. Y luego se levantó.
+Hechos 8:18|Y como vió Simón que por la imposición de las manos de los apóstoles se daba el Espíritu Santo, les ofreció dinero,
+Hechos 8:20|Entonces Pedro le dijo: Tu dinero perezca contigo, que piensas que el don de Dios se gane por dinero.
+Hechos 1:15|Y en aquellos días, Pedro, levantándose en medio de los hermanos, dijo (y era la compañía junta como de ciento y veinte en número):
+Hechos 3:1|Pedro y Juan subían juntos al templo á la hora de oración, la de nona.
+Hechos 13:12|Entonces el procónsul, viendo lo que había sido hecho, creyó, maravillado de la doctrina del Señor.
+Hechos 13:13|Y partidos de Papho, Pablo y sus compañeros arribaron á Perge de Pamphylia: entonces Juan, apartándose de ellos, se volvió á Jerusalem.
+Hechos 14:19|Entonces sobrevinieron unos Judíos de Antioquía y de Iconio, que persuadieron á la multitud, y habiendo apedreado á Pablo, le sacaron fuera de la ciudad, pensando que estaba muerto.
+Hechos 15:39|Y hubo tal contención entre ellos, que se apartaron el uno del otro; y Bernabé tomando á Marcos, navegó á Cipro.
+Hechos 16:25|Mas á media noche, orando Pablo y Silas, cantaban himnos á Dios: y los que estaban presos los oían.
+Hechos 16:30|Y sacándolos fuera, les dice: Señores, ¿qué es menester que yo haga para ser salvo?
+Hechos 16:18-19|Y esto hacía por muchos días; mas desagradando á Pablo, se volvió y dijo al espíritu: Te mando en el nombre de Jesucristo, que salgas de ella. Y salió en la misma hora. Y viendo sus amos que había salido la esperanza de su ganancia, prendieron á Pablo y á Silas, y los trajeron al foro, al magistrado;
+Hechos 17:22|Estando pues Pablo en medio del Areópago, dijo: Varones Atenienses, en todo os veo como más supersticiosos;
+Hechos 19:24|Porque un platero llamado Demetrio, el cual hacía de plata templecillos de Diana, daba á los artífices no poca ganancia;
+Hechos 19:12|De tal manera que aun se llevaban sobre los enfermos los sudarios y los pañuelos de su cuerpo, y las enfermedades se iban de ellos, y los malos espíritus salían de ellos.
+Hechos 21:10-11|Y parando nosotros allí por muchos días, descendió de Judea un profeta, llamado Agabo; Y venido á nosotros, tomó el cinto de Pablo, y atándose los pies y las manos, dijo: Esto dice el Espíritu Santo: Así atarán los Judíos en Jerusalem al varón cuyo es este cinto, y le entregarán en manos de los Gentiles.
+Hechos 22:25|Y como le ataron con correas, Pablo dijo al centurión que estaba presente: ¿Os es lícito azotar á un hombre Romano sin ser condenado?
+Hechos 23:16|Entonces un hijo de la hermana de Pablo, oyendo las asechanzas, fué, y entró en la fortaleza, y dió aviso á Pablo.
+Hechos 24:27|Mas al cabo de dos años recibió Félix por sucesor á Porcio Festo: y queriendo Félix ganar la gracia de los Judíos, dejó preso á Pablo.
+Hechos 28:8|Y aconteció que el padre de Publio estaba en cama, enfermo de fiebres y de disentería: al cual Pablo entró, y después de haber orado, le puso las manos encima, y le sanó:
+Hechos 27:1|Mas como fué determinado que habíamos de navegar para Italia, entregaron á Pablo y á algunos otros presos á un centurión, llamado Julio, de la compañía Augusta.
+Hechos 20:17|Y enviando desde Mileto á Efeso, hizo llamar á los ancianos de la iglesia.
+1 Samuel 17:15|Empero David había ido y vuelto de con Saúl, para apacentar las ovejas de su padre en Beth-lehem.
+1 Samuel 17:5|Y traía un almete de acero en su cabeza, é iba vestido con corazas de planchas: y era el peso de la coraza cinco mil siclos de metal:
+Éxodo 2:5|Y la hija de Faraón descendió á lavarse al río, y paseándose sus doncellas por la ribera del río, vió ella la arquilla en el carrizal, y envió una criada suya á que la tomase.
+Éxodo 5:2|Y Faraón respondió: ¿Quién es Jehová, para que yo oiga su voz y deje ir á Israel? Yo no conozco á Jehová, ni tampoco dejaré ir á Israel.
+Éxodo 8:15|Y viendo Faraón que le habían dado reposo, agravó su corazón, y no los escuchó; como Jehová lo había dicho.
+Éxodo 14:6|Y unció su carro, y tomó consigo su pueblo;
+1 Reyes 18:19|Envía pues ahora y júntame á todo Israel en el monte de Carmelo, y los cuatrocientos y cincuenta profetas de Baal, y los cuatrocientos profetas de los bosques, que comen de la mesa de Jezabel.
+Génesis 19:1|Llegaron, pues, los dos ángeles á Sodoma á la caída de la tarde: y Lot estaba sentado á la puerta de Sodoma. Y viéndolos Lot, levantóse á recibirlos, é inclinóse hacia el suelo;
+Génesis 25:25|Y salió el primero rubio, y todo él velludo como una pelliza; y llamaron su nombre Esaú.
+Génesis 25:33|Y dijo Jacob: Júramelo en este día. Y él le juró, y vendió á Jacob su primogenitura.
+Génesis 41:25|Entonces respondió José á Faraón: El sueño de Faraón es uno mismo: Dios ha mostrado á Faraón lo que va á hacer.
+Génesis 41:41|Dijo más Faraón á José: He aquí yo te he puesto sobre toda la tierra de Egipto.
+1 Samuel 24:4|Entonces los de David le dijeron: He aquí el día de que te ha dicho Jehová: He aquí que entrego tu enemigo en tus manos, y harás con él como te pareciere. Y levantóse David, y calladamente cortó la orilla del manto de Saúl.
+Lucas 10:39|Y ésta tenía una hermana que se llamaba María, la cual sentándose á los pies de Jesús, oía su palabra.
+Lucas 10:40|Empero Marta se distraía en muchos servicios; y sobreviniendo, dice: Señor, ¿no tienes cuidado que mi hermana me deja servir sola? Dile pues, que me ayude.
+Juan 11:20|Entonces Marta, como oyó que Jesús venía, salió á encontrarle; mas María se estuvo en casa.
+Juan 12:2|E hiciéronle allí una cena: y Marta servía, y Lázaro era uno de los que estaban sentados á la mesa juntamente con él.
+Mateo 3:2|Y diciendo: Arrepentíos, que el reino de los cielos se ha acercado.
+Juan 2:9|Y como el maestresala gustó el agua hecha vino, que no sabía de dónde era (mas lo sabían los sirvientes que habían sacado el agua), el maestresala llama al esposo,
+Lucas 1:5|Hubo en los días de Herodes, rey de Judea, un sacerdote llamado Zacarías, de la suerte de Abías; y su mujer, de las hijas de Aarón, llamada Elisabet.
+1 Samuel 2:1|Y Anna oró y dijo: mi corazón se regocija en Jehová, mi cuerno es ensalzado en Jehová; mi boca se ensanchó sobre mis enemigos, por cuanto me alegré en tu salud.
+Lucas 1:40|Y entró en casa de Zacarías, y saludó á Elisabet.
+Josué 14:6|Y los hijos de Judá vinieron á Josué en Gilgal; y Caleb, hijo de Jephone Cenezeo, le dijo: Tú sabes lo que Jehová dijo á Moisés, varón de Dios, en Cades-barnea, tocante á mí y á ti.
+Josué 14:10|Ahora bien, Jehová me ha hecho vivir, como él dijo, estos cuarenta y cinco años, desde el tiempo que Jehová habló estas palabras á Moisés, cuando Israel andaba por el desierto: y ahora, he aquí, soy hoy día de ochenta y cinco años:
+Josué 15:17|Y tomóla Othoniel, hijo de Cenez, hermano de Caleb; y él le dió por mujer á su hija Axa.
+1 Reyes 12:14|Y hablóles conforme al consejo de los mancebos, diciendo: Mi padre agravó vuestro yugo, pero yo añadiré á vuestro yugo; mi padre os hirió con azotes, mas yo os heriré con escorpiones.
+1 Reyes 6:14|Así que, Salomón labró la casa, y acabóla.
+1 Reyes 12:13|Y el rey respondió al pueblo duramente, dejado el consejo de los ancianos que ellos le habían dado;
+1 Reyes 10:1|Y oyendo la reina de Seba la fama de Salomón en el nombre de Jehová, vino á probarle con preguntas.
+1 Reyes 14:21|Y Roboam hijo de Salomón reinó en Judá. De cuarenta y un años era Roboam cuando comenzó á reinar, y diecisiete años reinó en Jerusalem, ciudad que Jehová eligió de todas las tribus de Israel, para poner allí su nombre. El nombre de su madre fué Naama, Ammonita.
+Hechos 9:9|Donde estuvo tres días sin ver, y no comió, ni bebió.
+Hechos 4:37|Como tuviese una heredad, la vendió, y trajo el precio, y púsolo á los pies de los apóstoles.
+Filipenses 1:1|Pablo y Timoteo, siervos de Jesucristo, á todos los santos en Cristo Jesús que están en Filipos, con los obispos y diáconos:
+Hechos 9:27|Entonces Bernabé, tomándole, lo trajo á los apóstoles, y contóles cómo había visto al Señor en el camino, y que le había hablado, y cómo en Damasco había hablado confiadamente en el nombre de Jesús.
+Génesis 16:12|Y él será hombre fiero; su mano contra todos, y las manos de todos contra él, y delante de todos sus hermanos habitará.
+Génesis 21:21|Y habitó en el desierto de Parán; y su madre le tomó mujer de la tierra de Egipto.
+Génesis 24:67|E introdújola Isaac á la tienda de su madre Sara, y tomó á Rebeca por mujer; y amóla: y consolóse Isaac después de la muerte de su madre.
+Génesis 24:19|Y cuando acabó de darle á beber, dijo: También para tus camellos sacaré agua, hasta que acaben de beber.
+Génesis 29:9|Estando aún él hablando con ellos, Rachêl vino con el ganado de su padre, porque ella era la pastora.
+Génesis 24:29|Y Rebeca tenía un hermano que se llamaba Labán, el cual corrió afuera al hombre, á la fuente;
+Génesis 30:24|Y llamó su nombre José, diciendo: Añádame Jehová otro hijo.
+Éxodo 31:18|Y dió á Moisés, como acabó de hablar con él en el monte de Sinaí, dos tablas del testimonio, tablas de piedra escritas con el dedo de Dios.
+Génesis 3:6|Y vió la mujer que el árbol era bueno para comer, y que era agradable á los ojos, y árbol codiciable para alcanzar la sabiduría; y tomó de su fruto, y comió; y dió también á su marido, el cual comió así como ella.
+Génesis 1:19|Y fué la tarde y la mañana el día cuarto.
+Éxodo 28:21|Y serán aquellas piedras según los nombres de los hijos de Israel, doce según sus nombres; como grabaduras de sello cada una con su nombre, vendrán á ser según las doce tribus.
+`;
 const QS=BANK.trim().split("\n").map(l=>{const p=l.split("|"),b=B2I[bookOf(p[4])];return{q:p[1],a:p[2],d:p[3].split(";"),r:p[4],l:+p[0],b:b===undefined?5:b,id:(hstr(p[1])>>>0).toString(36)}});
 const BOOKN={};QS.forEach(q=>{const k=bookOf(q.r);BOOKN[k]=(BOOKN[k]||0)+1});
 /* ---------- Mapa de la Biblia: estrellas por libro ----------
