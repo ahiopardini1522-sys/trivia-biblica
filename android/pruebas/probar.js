@@ -36,6 +36,9 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   try{
     if(!(await js("!!(window.AndroidTB&&AndroidTB.ntv&&AndroidTB.ntv())")))console.log("   NTV: esta APK no tiene la clave de API.Bible (muestra la Reina-Valera 1909)");
     else console.log("   NTV:",await js(`new Promise(ok=>{__tb.ntvGet("JHN.3.16").then(x=>ok(x?"lee Juan 3:16 bien · «"+x.t.slice(0,45)+"…» · aviso: "+(x.c||"(sin aviso)").slice(0,90):"no pudo leer Juan 3:16: "+(__tb.ntvC().id?"la NTV está, pero el pasaje no llegó":"la NTV no aparece entre las Biblias en español de la clave (hay que agregarla en API.Bible). Ve: "+((__tb.ntvC().seen||[]).join(", ")||"ninguna")))).catch(e=>ok("error: "+e))})`));
+    if(await js("!!(window.AndroidTB&&AndroidTB.ntv&&AndroidTB.ntv())"))console.log("   NTV · API.Bible contesta a la lista de Biblias:",await js(`new Promise(ok=>{const prev=window.__ntvRes;
+      window.__ntvRes=(i,st,b)=>{if(i==="diag"){window.__ntvRes=prev;ok(st+" · "+String(b).replace(/\\s+/g," ").slice(0,240))}else if(prev)prev(i,st,b)};
+      AndroidTB.ntvPedir("diag","/v1/bibles?language=spa");setTimeout(()=>ok("sin respuesta en 15 s"),15000)})`));
   }catch(e){console.log("   NTV: no se pudo probar ("+e.message.slice(0,120)+")")}
   await js("(()=>{const i=document.querySelector('#modal input');if(i)i.value='Prueba'})()");await toca("#modal .btn.gold");await zz(600);foto("02-inicio");
   const JG=["saber","quien","completa","vf","ordena","batalla","detective","memoria","superv","torre","tesoro","enigma","viaje","error","carrera","libros","puertas","torneo"];
