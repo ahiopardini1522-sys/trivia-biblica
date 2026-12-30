@@ -555,6 +555,11 @@ En Configuración, ordenado en tarjetas:
 - Probar en el Moto G84 real: fluidez de cada estilo, sobre todo Celestial y Épico.
 - Si algún estilo se siente lento, «Efectos visuales: Livianos» lo aliviana.
 
+## 6.9.1 — Firma nueva en uso
+- El 30/12/2026 se corrió «Crear la firma nueva» con el secreto FIRMA_CLAVE: `firma-nueva.p12` y `firma-linaje.bin` (SHA-256 del certificado nuevo 16f03a8b…fa31; el de siempre es e7f4c22a…a547).
+- Desde la 6.9.1 la APK va firmada con las dos y el linaje. La prueba en el emulador instala la 6.9.0 (firma vieja), guarda un dato, instala la 6.9.1 encima y comprueba que el dato sigue.
+- La prueba de actualización pasó al final de la prueba del emulador (después de desinstalar, el WebView del emulador a veces no contestaba) y el proceso ya no termina «bien» si el WebView deja de contestar.
+
 ## 6.9.0 — Modo reunión, versículo del día y firma segura
 ### Modo reunión (`jsrc/s-reunion.js`)
 - De 2 a 6 equipos con nombre y color; 3, 5, 8 o 10 preguntas por equipo; dificultad; tema (toda la Biblia, AT, NT o un bloque); reloj opcional (20/30/45 s); rebote (si falla, otro equipo puede responder por +5); pantalla «Celular» o «Tele».
