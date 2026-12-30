@@ -101,13 +101,16 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   /* 6.9.0 · firma: la APK nueva tiene que instalarse ENCIMA de la última publicada sin perder lo guardado
      (con la misma firma o con la firma nueva y su linaje). Va al final: después de desinstalar, el WebView del emulador a veces no vuelve a contestar. */
   const VIEJA=process.env.APK_VIEJA;
+  const abrir2=async q=>{await zz(2500);try{await abrir()}catch(e){ /* el emulador a veces tarda: se cuenta qué pasó y se intenta otra vez */
+    console.log(`     (${q}: no abrió a la primera · ${enfoque().trim().slice(0,140)} · proceso: ${sh(`pidof ${P}`)||"ninguno"})`);foto("actualizar-"+q);
+    sh(`am force-stop ${P}`);await zz(3000);await abrir()}};
   if(VIEJA&&fs.existsSync(VIEJA)){
-    try{sh(`pm uninstall ${P}`);adb("install","--no-incremental",VIEJA);await abrir();
+    try{console.log("     desinstalar:",sh(`pm uninstall ${P}`));console.log("     instalar la anterior:",adb("install","--no-incremental",VIEJA).replace(/\s+/g," ").slice(-60));await abrir2("anterior");
       await js("(()=>{const D=__tb.D;D.name='Prueba de firma';D.coins=4321;localStorage.setItem('tb',JSON.stringify(D));return 1})()");
       await zz(7000);ws.close();sh(`am force-stop ${P}`); /* el WebView guarda en el disco unos segundos después */
       let inst="";try{inst=adb("install","--no-incremental","-r",APK)}catch(e){inst=String(e.stderr||e.message||e)}
       ok("se instala encima de la última APK publicada",/Success/.test(inst),inst.replace(/\s+/g," ").slice(0,200));
-      if(/Success/.test(inst)){await abrir();const d=await js("({n:__tb.D.name,c:__tb.D.coins,v:__tb.APPV})");ok("después de actualizar sigue el progreso",d.n==="Prueba de firma"&&d.c===4321,JSON.stringify(d));ws.close();sh(`am force-stop ${P}`)}
+      if(/Success/.test(inst)){await abrir2("nueva");const d=await js("({n:__tb.D.name,c:__tb.D.coins,v:__tb.APPV})");ok("después de actualizar sigue el progreso",d.n==="Prueba de firma"&&d.c===4321,JSON.stringify(d));ws.close();sh(`am force-stop ${P}`)}
     }catch(e){ok("se instala encima de la última APK publicada",false,String(e.message||e).slice(0,200))}
   }else console.log("     (no hay APK anterior para probar la actualización)");
   console.log(mal?`\n${mal} pruebas fallaron`:"\nTodo pasó");process.exit(mal?1:0)
