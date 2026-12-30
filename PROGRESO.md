@@ -554,3 +554,10 @@ En Configuración, ordenado en tarjetas:
 
 - Probar en el Moto G84 real: fluidez de cada estilo, sobre todo Celestial y Épico.
 - Si algún estilo se siente lento, «Efectos visuales: Livianos» lo aliviana.
+
+## 6.8.1 — NTV: diagnóstico y menos llamadas
+- La clave de API.Bible funciona (contesta 200), pero la app de API.Bible todavía no tiene la NTV agregada: hoy ve BES, PdDpt, RVR09 y VBL. Hay que agregarla en API.Bible (Dashboard → Plan → Edit Plan). La APK no hace falta rehacerla: la lista de Biblias se consulta en el celular.
+- Mientras la NTV no esté, la app vuelve a mirar cada media hora (antes miraba en cada versículo). Se sigue mostrando la Reina-Valera 1909.
+- La compilación comprueba desde GitHub qué Biblias en español ve la clave (nunca muestra la clave).
+- En el emulador de prueba de GitHub, Java no resuelve rest.api.bible (UnknownHostException); desde el servidor de GitHub sí contesta. Falta confirmarlo en un celular real.
+

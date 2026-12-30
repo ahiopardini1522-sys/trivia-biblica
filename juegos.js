@@ -1862,10 +1862,11 @@ async function ntvJson(ruta){
 let NTV_BUSY=null;
 async function ntvBible(){
   const C=ntvC();if(C.id&&Date.now()-(C.idTs||0)<NTV_MAX)return C.id;if(NTV_BUSY)return NTV_BUSY;
+  if(!C.id&&C.noTs&&Date.now()-C.noTs<30*60*1000)return null; /* la clave todavía no tiene la NTV: se vuelve a mirar cada media hora, no en cada versículo */
   NTV_BUSY=(async()=>{const j=await ntvJson("/v1/bibles?language=spa"),L=j&&Array.isArray(j.data)?j.data:[];
     const b=L.find(x=>/^NTV$/i.test(String(x.abbreviation||""))||/^NTV$/i.test(String(x.abbreviationLocal||"")))||L.find(x=>/traducci[oó]n viviente/i.test(String(x.nameLocal||"")+" "+String(x.name||"")));
     if(j)C.seen=L.map(x=>String(x.abbreviationLocal||x.abbreviation||"?")).slice(0,30); /* para avisar qué Biblias ve la clave */
-    if(b){C.id=String(b.id);C.idTs=Date.now()}ntvSave();return C.id||null})();
+    if(b){C.id=String(b.id);C.idTs=Date.now();delete C.noTs}else if(j)C.noTs=Date.now();ntvSave();return C.id||null})();
   try{return await NTV_BUSY}finally{NTV_BUSY=null}}
 /* «Génesis 25:26» → GEN.25.26 · «Génesis 25:25-26» → GEN.25.25-GEN.25.26 (como mucho 12 versículos; capítulos enteros no) */
 function ntvPid(label){
