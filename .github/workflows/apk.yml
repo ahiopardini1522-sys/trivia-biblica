@@ -87,7 +87,7 @@ jobs:
           arch: x86_64
           profile: pixel_5
           disable-animations: true
-          script: APK_VIEJA=viejo.apk node android/pruebas/probar.js TriviaBiblica.apk
+          script: node android/pruebas/probar.js TriviaBiblica.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: pruebas, path: capturas/, if-no-files-found: ignore }
