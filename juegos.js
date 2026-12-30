@@ -691,7 +691,7 @@ function jBatPick(w){
   jRunSave("batalla",1); /* ya respondida: si se cierra ahora, al volver solo se avanza */
   const name=q.w==="A"?b.a:b.b,vi=verseInfo({r:q.r}),lastQ=B.j+1>=R.qs.length,last=lastQ&&B.i+1>=B.bs.length;
   showSheet({good,title:good?`¡Correcto! <b>+${gain}</b>`:w?"Era "+esc(name):"¡Se acabó el tiempo!",
-    note:`<b>${esc(name)}</b> · ${esc(q.r)}${vi.text?`<i class="jvt">«${esc(vi.text)}» <small>(RV 1909)</small></i>`:""}`,auto:false,
+    note:`<b>${esc(name)}</b> · ${esc(q.r)}<span class="jvb" data-ntv="${esc(vi.label)}">${vi.text?`<i class="jvt">«${esc(vi.text)}» <small>(RV 1909)</small></i>`:""}</span>`,auto:false,
     btn:last?"Ver resultado":lastQ?"Terminar la batalla":"Siguiente",btnCls:good?"green":"blue",
     next:()=>{if(!lastQ){B.j++;jBatQ();return}const won=R.w>=3;if(won)B.win++;
       modal(`<h3>${won?"🛡️ ¡Ganaste la batalla!":"Batalla perdida"}</h3><p>${esc(b.a)} vs ${esc(b.b)}: acertaste <b>${R.w} de 4</b>.</p>`,[{t:last?"Ver resultado":"Siguiente batalla",cls:"gold",fn:()=>{if(last)jBatEnd();else{B.i++;jBatIntro()}}}]);if(won)Snd.play("win")}})}
@@ -1821,3 +1821,77 @@ function jColeccion(tab){
   $$(".jcit").forEach(b=>b.onclick=()=>{const id=b.dataset.x,x=id&&(A?jAvt(id):jFrm(id));
     if(x&&!own.includes(id)){Snd.play("bad");toast("🔒 "+how(x));return}
     if(A)C.av=id;else C.fr=id;sv();Snd.play("click");toast(id?(A?"Avatar puesto: ":"Marco puesto: ")+x.n:A?"Vuelves a usar tu "+(okPic(D.pic)?"foto":"inicial"):"Sin marco");jColeccion()})}
+
+/* =====================================================================
+   6.8.0 · NTV (Nueva Traducción Viviente) por medio de API.Bible — solo en la APK
+   Tyndale contestó (29/12/2026) que la NTV se usa en apps por medio de API.Bible (plan gratis, no comercial).
+   - La clave está en el secreto APIBIBLE_KEY de GitHub: entra en la APK al armarla y la usa solo el lado Android
+     (AndroidTB.ntvPedir). JavaScript nunca la ve y no está en el código público.
+   - Después de cada respuesta se muestra el versículo en NTV, con «(NTV)» y el aviso de derechos que manda API.Bible.
+   - Se guarda en el celular y se vuelve a pedir a los 14 días (API.Bible pide actualizar al menos cada 30); lo que
+     tiene más de 30 días se borra. Así anda sin conexión.
+   - Sin la APK, sin clave, sin internet, o si en Ajustes se elige la Reina-Valera 1909: queda la RV 1909 de siempre.
+   - Cada vez que se muestra un versículo de la NTV se avisa a API.Bible de forma anónima (FUMS), como piden.
+   - El plan gratis tiene 5.000 consultas por mes para todos los celulares: cada celular hace como mucho 60 por día
+     y, si API.Bible contesta que no (401, 403 o 429), deja de pedir hasta el día siguiente.
+   ===================================================================== */
+const NTVB=()=>window.__TB_NTVBRIDGE||window.AndroidTB;
+let NTV_HAS=null;
+const ntvAvail=()=>{if(NTV_HAS===null){try{const b=NTVB();NTV_HAS=!!(b&&b.ntv&&b.ntv())}catch(e){NTV_HAS=false}}return NTV_HAS};
+const ntvOn=()=>ntvAvail()&&(typeof D==="undefined"||!D.set||D.set.vt!=="rv");
+const NTV_TTL=14*864e5,NTV_MAX=30*864e5,NTV_DAY=60,NTV_LS="tb-ntv";
+let NTVC=null;
+function ntvC(){
+  if(NTVC)return NTVC;try{NTVC=JSON.parse(localStorage.getItem(NTV_LS)||"null")}catch(e){NTVC=null}
+  if(!NTVC||typeof NTVC!=="object"||Array.isArray(NTVC))NTVC={};if(!NTVC.v||typeof NTVC.v!=="object")NTVC.v={};
+  const now=Date.now();Object.keys(NTVC.v).forEach(k=>{const x=NTVC.v[k];if(!x||!x.t||!(now-x.ts<NTV_MAX))delete NTVC.v[k]}); /* más de 30 días: se borra */
+  return NTVC}
+function ntvSave(){const C=ntvC();try{localStorage.setItem(NTV_LS,JSON.stringify(C))}catch(e){
+  try{const v=C.v,k=Object.keys(v).sort((a,b)=>v[a].ts-v[b].ts);k.slice(0,Math.ceil(k.length/2)).forEach(x=>delete v[x]);localStorage.setItem(NTV_LS,JSON.stringify(C))}catch(_){}}}
+/* pedidos al lado Android, que agrega la clave y contesta llamando a __ntvRes */
+let NTVQ=0;const NTVP={};
+window.__ntvRes=(id,st,body)=>{const p=NTVP[id];if(!p)return;delete NTVP[id];clearTimeout(p.t);p.ok({st:+st||0,body:String(body||"")})};
+function ntvCall(ruta){return new Promise(ok=>{const id="n"+(++NTVQ),t=setTimeout(()=>{delete NTVP[id];ok({st:0,body:""})},15000);NTVP[id]={ok,t};
+  try{NTVB().ntvPedir(id,ruta)}catch(e){clearTimeout(t);delete NTVP[id];ok({st:0,body:""})}})}
+const ntvDay=()=>{const n=new Date();return n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate()};
+async function ntvJson(ruta){
+  const C=ntvC(),d=ntvDay();if(C.d!==d){C.d=d;C.n=0}if(C.stop===d||C.n>=NTV_DAY)return null;C.n++;
+  const r=await ntvCall(ruta);if(r.st===401||r.st===403||r.st===429){C.stop=d;ntvSave();return null}
+  if(r.st!==200){ntvSave();return null}try{return JSON.parse(r.body)}catch(e){return null}}
+/* el id de la NTV en API.Bible (se vuelve a buscar cada 30 días) */
+let NTV_BUSY=null;
+async function ntvBible(){
+  const C=ntvC();if(C.id&&Date.now()-(C.idTs||0)<NTV_MAX)return C.id;if(NTV_BUSY)return NTV_BUSY;
+  NTV_BUSY=(async()=>{const j=await ntvJson("/v1/bibles?language=spa"),L=j&&Array.isArray(j.data)?j.data:[];
+    const b=L.find(x=>/^NTV$/i.test(String(x.abbreviation||""))||/^NTV$/i.test(String(x.abbreviationLocal||"")))||L.find(x=>/traducci[oó]n viviente/i.test(String(x.nameLocal||"")+" "+String(x.name||"")));
+    if(j)C.seen=L.map(x=>String(x.abbreviationLocal||x.abbreviation||"?")).slice(0,30); /* para avisar qué Biblias ve la clave */
+    if(b){C.id=String(b.id);C.idTs=Date.now()}ntvSave();return C.id||null})();
+  try{return await NTV_BUSY}finally{NTV_BUSY=null}}
+/* «Génesis 25:26» → GEN.25.26 · «Génesis 25:25-26» → GEN.25.25-GEN.25.26 (como mucho 12 versículos; capítulos enteros no) */
+function ntvPid(label){
+  const u=typeof usfmOf==="function"?usfmOf(String(label||"")):null,m=u&&u.match(/^([1-3A-Z]{3})\.(\d+)\.(\d+)(?:-(\d+))?$/);if(!m)return null;
+  if(m[4]&&(+m[4]<=+m[3]||+m[4]-+m[3]>11))return m[4]&&+m[4]===+m[3]?`${m[1]}.${m[2]}.${m[3]}`:null;
+  return m[4]?`${m[1]}.${m[2]}.${m[3]}-${m[1]}.${m[2]}.${m[4]}`:`${m[1]}.${m[2]}.${m[3]}`}
+const ntvTxt=s=>String(s||"").replace(/<[^>]*>/g," ").replace(/\[\d+\]/g," ").replace(/¶/g," ").replace(/\s+/g," ").trim();
+async function ntvGet(pid){
+  const id=await ntvBible();if(!id)return null;
+  const j=await ntvJson(`/v1/bibles/${encodeURIComponent(id)}/passages/${pid}?content-type=text&include-notes=false&include-titles=false&include-chapter-numbers=false&include-verse-numbers=false&include-verse-spans=false`);
+  const d=j&&j.data,t=ntvTxt(d&&d.content);if(!t)return null;
+  const r={t,c:ntvTxt(d.copyright),f:String(j.meta&&j.meta.fumsToken||""),ts:Date.now()},C=ntvC();
+  C.v[pid]=r;if(r.c)C.cp=r.c;ntvSave();return r}
+/* aviso anónimo a API.Bible de que se mostró el versículo (FUMS): un número al azar por celular y otro por sesión */
+const NTV_SES=Math.random().toString(36).slice(2,12);
+function ntvDev(){const C=ntvC();if(!C.dev){C.dev=Math.random().toString(36).slice(2,12)+Date.now().toString(36);ntvSave()}return C.dev}
+function ntvFums(tok){if(!tok)return;try{const i=new Image(),dv=encodeURIComponent(ntvDev());i.src="https://fums.api.bible/f3?t="+encodeURIComponent(tok)+"&dId="+dv+"&sId="+NTV_SES+"&uId="+dv}catch(e){}}
+/* pone el versículo de la NTV en una caja con data-ntv="cita" (cambia el texto de la RV 1909 si estaba) */
+function ntvShow(box,r){
+  let i=box.querySelector("i");if(!i){i=document.createElement("i");if(box.classList.contains("jvb"))i.className="jvt";const b=box.querySelector("b");if(b)b.after(i);else box.append(i)}
+  i.innerHTML=`«${esc(r.t)}» <small>(NTV)</small>`;i.classList.add("ntvt");box.dataset.ntvText=r.t;
+  let c=box.querySelector(".ntvc");if(!c){c=document.createElement("small");c.className="ntvc";i.after(c)}
+  c.textContent=r.c||ntvC().cp||"Santa Biblia, Nueva Traducción Viviente. Usado con permiso.";ntvFums(r.f)}
+function ntvFill(root){
+  if(!root||!ntvOn())return;
+  root.querySelectorAll("[data-ntv]:not([data-nd])").forEach(box=>{box.dataset.nd="1";const pid=ntvPid(box.dataset.ntv);if(!pid)return;
+    const c=ntvC().v[pid];if(c){ntvShow(box,c);if(Date.now()-c.ts<NTV_TTL)return}
+    ntvGet(pid).then(r=>{if(r&&box.isConnected&&!(c&&c.t===r.t&&c.c===r.c))ntvShow(box,r)}).catch(()=>{})})}
+const ntvCount=()=>Object.keys(ntvC().v).length;

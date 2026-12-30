@@ -1,5 +1,10 @@
-TRIVIA BÍBLICA · versión 6.7.1 (Trivia Bíblica 2.0 + expansión + partidas a medias + Carrera en línea + fantasía cristiana + Camino de la Biblia)
+TRIVIA BÍBLICA · versión 6.8.0 (Trivia Bíblica 2.0 + expansión + partidas a medias + Carrera en línea + fantasía cristiana + Camino de la Biblia)
 ===================================================
+
+NOVEDADES DE LA 6.8.0 · NTV
+  - En la APK, el versículo de cada respuesta se ve en la Nueva Traducción Viviente (NTV), por medio de API.Bible,
+    como pidió Tyndale. Se guarda en el celular para usarlo sin internet. En Ajustes se puede volver a la RV 1909.
+  - La clave de API.Bible está en el secreto APIBIBLE_KEY de GitHub; no está en el código.
 
 NOVEDADES DE LA 6.7.0 · CARTAS, CONTENIDO Y PREMIOS
   - Las respuestas de todos los juegos son barras oscuras redondeadas con borde dorado (6.7.1).

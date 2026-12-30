@@ -1,3 +1,28 @@
+# NTV (Nueva Traducción Viviente) por medio de API.Bible · versión 6.8.0
+
+Contexto: el 22/12/2026 se pidió a Tyndale permiso para usar la NTV. El 29/12/2026 Tyndale contestó que la forma
+preferida para dar la NTV en apps es **API.Bible** (de la American Bible Society). El usuario creó su cuenta gratis
+(plan Starter, no comercial) y guardó la clave como secreto **`APIBIBLE_KEY`** en GitHub.
+
+- **La clave nunca está en el código ni pasa por JavaScript.** El paso «Armar la APK» la recibe del secreto y la mete en
+  `BuildConfig.NTV_KEY`. El lado Android (`MainActivity$Puente.ntvPedir`) hace los pedidos a `rest.api.bible` con la
+  clave y le pasa a la página solo la respuesta (`__ntvRes`). Solo acepta rutas `/v1/bibles…`.
+- `jsrc/r-ntv.js`: busca la NTV entre las Biblias en español de la clave, pide el pasaje de la cita (hasta 12
+  versículos; capítulos enteros no) y lo muestra en la hoja de respuesta y en Batalla con «(NTV)» y el aviso de
+  derechos que manda API.Bible. Avisa cada vez que se muestra (FUMS, anónimo).
+- **Guardado en el celular:** cada versículo se guarda y se vuelve a pedir a los 14 días; lo que tiene más de 30 días
+  se borra (API.Bible pide actualizar al menos cada 30). Así funciona sin conexión.
+- **Límites:** el plan gratis tiene 5.000 consultas por mes para todos; cada celular pide como mucho 60 por día y, si
+  API.Bible contesta 401/403/429, deja de pedir hasta el día siguiente.
+- **Ajustes → «Versión de los versículos»:** NTV o Reina-Valera 1909, con el aviso de derechos de la NTV. Solo aparece
+  en la APK con clave. La copia de seguridad guarda la elección (`set.vt`).
+- Sin la APK, sin clave, sin internet (y sin nada guardado) o eligiendo la RV 1909: se ve la Reina-Valera 1909 como
+  siempre. La versión web no tiene la clave (quedaría a la vista), así que sigue con la RV 1909.
+- Completa el versículo, Encuentra el error, compartir como imagen y la «Palabra del día» siguen con la RV 1909.
+- La prueba en el Android emulado informa si la clave está y si lee Juan 3:16 en NTV (no hace fallar la compilación).
+
+---
+
 # Respuestas en barras oscuras con borde dorado · versión 6.7.1
 
 Pedido (con captura de la Ruleta de coronas): «No me gustan las tarjetas». Se le mostraron seis estilos en fotos

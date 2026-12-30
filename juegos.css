@@ -664,3 +664,9 @@ html[data-an="0"] .jevc.rdy,html.lite .jevc.rdy{animation:none}
 .jcit:not(.lock):active{transform:scale(.97)}
 @media (max-width:359px){.jcgr{gap:.45rem}.jcit .av{width:2.9rem;height:2.9rem}}
 html.xbig .jcgr{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* 6.8.0 · NTV por medio de API.Bible: aviso de derechos debajo del versículo */
+.verse .ntvc,.jvb .ntvc{display:block;margin-top:.3rem;font-size:.68rem;line-height:1.3;opacity:.75;font-style:normal}
+.verse i.ntvt,.jvb i.ntvt{animation:ntvIn .35s ease-out}
+@keyframes ntvIn{from{opacity:.35}to{opacity:1}}
+html[data-an="0"] .verse i.ntvt{animation:none}

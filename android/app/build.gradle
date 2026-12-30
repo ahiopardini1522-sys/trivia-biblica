@@ -10,7 +10,11 @@ android {
         targetSdk 34
         versionCode((project.findProperty("codigo") ?: "1") as int)
         versionName((project.findProperty("version_app") ?: "0") as String)
+        // 6.8.0: clave de API.Bible para la NTV. Viene del secreto APIBIBLE_KEY de GitHub al armar la APK;
+        // nunca se guarda en el repositorio. Sin el secreto queda vacía y la app usa la Reina-Valera 1909.
+        buildConfigField "String", "NTV_KEY", "\"" + ((System.getenv("APIBIBLE_KEY") ?: "").replaceAll("[^A-Za-z0-9_-]", "")) + "\""
     }
+    buildFeatures { buildConfig true }
     signingConfigs {
         // Siempre la misma firma: asi la APK nueva se instala encima de la anterior.
         fija {

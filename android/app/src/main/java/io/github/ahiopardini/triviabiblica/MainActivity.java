@@ -34,13 +34,18 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Muestra la app, que viene entera dentro de la APK (carpeta assets/www).
@@ -52,6 +57,7 @@ public class MainActivity extends Activity {
     private static final int FOTO = 1;
 
     private WebView web;
+    private final ExecutorService red = Executors.newSingleThreadExecutor(); // 6.8.0: pedidos a API.Bible (NTV), uno por vez
     private TextToSpeech voz;
     private volatile boolean vozLista;
     private ValueCallback<Uri[]> fotoPedida;
@@ -216,6 +222,46 @@ public class MainActivity extends Activity {
 
     /** Lo que la pagina le puede pedir al telefono (ver puente/android.js). */
     private class Puente {
+        /* 6.8.0 · NTV por medio de API.Bible. La clave viene del secreto APIBIBLE_KEY de GitHub (BuildConfig.NTV_KEY):
+           solo la usa este lado; JavaScript pide una ruta y recibe la respuesta, nunca la clave. */
+        @JavascriptInterface
+        public boolean ntv() { return BuildConfig.NTV_KEY.length() > 0; }
+
+        @JavascriptInterface
+        public void ntvPedir(final String id, final String ruta) {
+            if (BuildConfig.NTV_KEY.isEmpty() || id == null || ruta == null || ruta.length() > 400
+                    || !ruta.matches("^/v1/bibles[A-Za-z0-9_./?=&,:%-]*$")) { ntvFin(id, 0, ""); return; }
+            red.execute(() -> {
+                int st = 0; String cuerpo = "";
+                HttpURLConnection c = null;
+                try {
+                    c = (HttpURLConnection) new URL("https://rest.api.bible" + ruta).openConnection();
+                    c.setConnectTimeout(8000);
+                    c.setReadTimeout(10000);
+                    c.setRequestProperty("api-key", BuildConfig.NTV_KEY);
+                    c.setRequestProperty("Accept", "application/json");
+                    st = c.getResponseCode();
+                    InputStream in = st >= 400 ? c.getErrorStream() : c.getInputStream();
+                    if (in != null) {
+                        ByteArrayOutputStream o = new ByteArrayOutputStream();
+                        byte[] b = new byte[8192]; int n;
+                        while ((n = in.read(b)) > 0 && o.size() < 1_500_000) o.write(b, 0, n);
+                        in.close();
+                        cuerpo = o.toString("UTF-8");
+                    }
+                } catch (Exception e) {
+                    st = 0;
+                } finally {
+                    if (c != null) c.disconnect();
+                }
+                ntvFin(id, st, cuerpo);
+            });
+        }
+
+        private void ntvFin(String id, int st, String cuerpo) {
+            js("window.__ntvRes&&__ntvRes(" + JSONObject.quote(id == null ? "" : id) + "," + st + "," + JSONObject.quote(cuerpo) + ")");
+        }
+
         @JavascriptInterface
         public int codigo() {
             try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }

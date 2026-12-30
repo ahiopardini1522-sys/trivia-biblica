@@ -1,4 +1,4 @@
-/* Trivia Bíblica 6.7.1 */
+/* Trivia Bíblica 6.8.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -169,7 +169,7 @@ function burstAt(el,n=16){if(D.set.an===0)return;
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="6.7.1";
+const APPV="6.8.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -3794,7 +3794,7 @@ async function yvTest(out){
   else if(ps.e)why="Juan 3:16 se lee bien, pero Salmos 37:4 no. "+yvMsg(ps.e);
   else why="Todo en orden: el botón «Leer en la Reina-Valera 1960» aparece en las preguntas.";
   say(lines.join("\n")+"\n👉 "+why,good?(ps.e?"":"ok"):"bad")}
-const verseHTML=q=>{const v=verseInfo(q);return`<div class="verse">📖 <b>${esc(v.label)}</b>${v.text?`<i>«${esc(v.text)}» <small>(RV 1909)</small></i>`:""}${rvrOn(q.r)?'<button class="vrv" type="button">📖 Leer en la Reina-Valera 1960</button>':`<a href="${v.url}" target="_blank" rel="noopener">Leer en ${RVN[rvKey()]} · <span class="nw">Reina-Valera 1960 ↗</span></a>`}${v.text?'<button class="vsh" type="button">🖼️ Compartir como imagen</button>':""}${v.text&&Tts.ok?'<button class="vsp" type="button">🔊 Escuchar el versículo</button>':""}</div>`};
+const verseHTML=q=>{const v=verseInfo(q);return`<div class="verse" data-ntv="${esc(v.label)}">📖 <b>${esc(v.label)}</b>${v.text?`<i>«${esc(v.text)}» <small>(RV 1909)</small></i>`:""}${rvrOn(q.r)?'<button class="vrv" type="button">📖 Leer en la Reina-Valera 1960</button>':`<a href="${v.url}" target="_blank" rel="noopener">Leer en ${RVN[rvKey()]} · <span class="nw">Reina-Valera 1960 ↗</span></a>`}${v.text?'<button class="vsh" type="button">🖼️ Compartir como imagen</button>':""}${v.text&&Tts.ok?'<button class="vsp" type="button">🔊 Escuchar el versículo</button>':""}</div>`};
 const VOD=["Juan 3:16","Salmos 23:1","Proverbios 3:5","Isaías 40:31","Filipenses 4:13","Romanos 8:28","Salmos 119:105","Jeremías 1:5","2 Corintios 5:17","Efesios 2:8","Romanos 12:2","1 Juan 4:8","Hebreos 11:1","Santiago 1:5","1 Pedro 5:7","Apocalipsis 3:20","Miqueas 6:8","Zacarías 4:6","Salmos 121:1","Mateo 6:9","Proverbios 9:10","Romanos 6:23","2 Timoteo 3:16","Hebreos 13:8","Lamentaciones 3:23","Habacuc 3:18","Eclesiastés 3:1","Isaías 53:7","Mateo 5:13","Juan 10:11","1 Tesalonicenses 5:17","Colosenses 3:23"];
 function verseOfDay(){const n=new Date(),i=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2026,0,1))/864e5);const r=VOD[((i%VOD.length)+VOD.length)%VOD.length];return{r,t:V[r]||"",url:rvUrl(r)}}
 
@@ -4197,7 +4197,7 @@ function bkClean(o){
   R.kst=Array.isArray(o.kst)?[...new Set(o.kst.filter(i=>Number.isInteger(i)&&i>=0&&i<KST.length))].sort((a,b)=>a-b):[];
   R.medals={};if(o.medals&&typeof o.medals==="object")MEDALS.forEach(m=>{if(o.medals[m.id])R.medals[m.id]=String(o.medals[m.id]).replace(/[^\d-]/g,"").slice(0,10)});
   const s=o.set&&typeof o.set==="object"?o.set:{};
-  R.set={snd:s.snd===0||s.snd===false?0:1,vib:s.vib===0||s.vib===false?0:1,mus:s.mus===0||s.mus===false?0:1,big:s.big===2?2:s.big===1||s.big===true?1:0,tts:s.tts===1||s.tts===true?1:0,vr:s.vr===1||s.vr===true?1:0,kv:s.kv===0||s.kv===false?0:1,fon:s.fon===0||s.fon===false?0:1,theme:["auto","light","dark"].includes(s.theme)?s.theme:"auto",time:[0,15,30].includes(+s.time)?+s.time:15,rv:Object.keys(RVN).includes(s.rv)?s.rv:"bt",
+  R.set={snd:s.snd===0||s.snd===false?0:1,vib:s.vib===0||s.vib===false?0:1,mus:s.mus===0||s.mus===false?0:1,big:s.big===2?2:s.big===1||s.big===true?1:0,tts:s.tts===1||s.tts===true?1:0,vr:s.vr===1||s.vr===true?1:0,kv:s.kv===0||s.kv===false?0:1,fon:s.fon===0||s.fon===false?0:1,theme:["auto","light","dark"].includes(s.theme)?s.theme:"auto",time:[0,15,30].includes(+s.time)?+s.time:15,rv:Object.keys(RVN).includes(s.rv)?s.rv:"bt",vt:s.vt==="rv"?"rv":"ntv",
     st:["cel","gam","ele","com"].includes(s.st)?s.st:"com",ac:["oro","zafiro","esmeralda","granate","violeta"].includes(s.ac)?s.ac:"oro",nav:["bar","lat","rap","full"].includes(s.nav)?s.nav:"bar",an:[0,1,2].includes(s.an)?s.an:2,
     qk:Array.isArray(s.qk)?[...new Set(s.qk.filter(x=>typeof x==="string"&&/^[a-z]{2,6}$/.test(x)))].slice(0,8):["daily","rl","esc","onl"]};
   jBkClean(o,R); /* 2.0: monedas, historial, récords, favoritos, torre… */
@@ -4278,7 +4278,10 @@ function settingsHTML(){
   ${Tts.ok?`${sw("sTts",s.tts,"Leer cada pregunta sola","Al empezar cada pregunta (menos en Contrarreloj)")}
   <div class="srow" style="display:block"><b>Velocidad de la voz</b><div class="seg" id="sVr"><button data-v="0">Normal</button><button data-v="1">Lenta</button></div></div>
   <button class="btn ghost sm" id="sTest" type="button" style="margin-top:.6rem;width:100%">▶️ Probar la voz</button><p class="note" id="sTestR" role="status" hidden></p>`:'<p class="note">Este navegador no puede leer en voz alta.</p>'}</div>
-  <div class="card" style="margin-top:.8rem">${sh("#e8a817","📖","Leer la Reina-Valera 1960 en","Los versículos de la app son de la Reina-Valera 1909. La 1960 tiene derechos de autor, por eso la app abre el pasaje en el sitio o la app que elijas.")}
+  ${typeof ntvAvail==="function"&&ntvAvail()?`<div class="card" style="margin-top:.8rem">${sh("#2f9e5b","📗","Versión de los versículos","Después de cada respuesta se muestra el versículo. La NTV se descarga con internet y queda guardada en el celular.")}
+  <div class="seg" id="sVt"><button data-v="ntv">NTV</button><button data-v="rv">Reina-Valera 1909</button></div>
+  <p class="note" style="margin-top:.6rem">NTV: ${esc(ntvC().cp||"Santa Biblia, Nueva Traducción Viviente. Usado con permiso.")} Texto por medio de API.Bible.${ntvCount()?" Guardados en este celular: "+ntvCount()+".":""}<br>Reina-Valera 1909: dominio público.</p></div>`:""}
+  <div class="card" style="margin-top:.8rem">${sh("#e8a817","📖","Leer la Reina-Valera 1960 en",(typeof ntvOn==="function"&&ntvOn()?"Los versículos de la app son de la NTV (y, sin internet, de la Reina-Valera 1909).":"Los versículos de la app son de la Reina-Valera 1909.")+" La 1960 tiene derechos de autor, por eso la app abre el pasaje en el sitio o la app que elijas.")}
   <div class="seg" id="sRv"><button data-v="bt">BibliaTodo</button><button data-v="yv">YouVersion</button><button data-v="bg">BibleGateway</button></div><p class="note" id="sRvH" style="margin-top:.6rem">${rvHint()}</p></div>
   <div class="card" style="margin-top:.8rem">${sh("#2cc2b3","💾","Copia de seguridad","Guarda tu progreso en un código y recupéralo en otro celular o si se borran los datos. No incluye tu foto.")}
     <div class="two"><button class="btn ghost sm" id="bkC">📋 Copiar código</button><button class="btn ghost sm" id="bkS">📤 Compartir</button></div>
@@ -4319,6 +4322,7 @@ function settings(sec){
   seg("sNv",()=>D.set.nav,v=>{D.set.nav=v;navPaint();$("#sNvH").textContent=navHint()});seg("sAn",()=>D.set.an,v=>{D.set.an=+v;quietly(applyTheme)});
   seg("sLt",()=>D.set.lite,v=>{D.set.lite=+v;applyLite();$("#sLtH").innerHTML=liteHint2();if(+v===0)setTimeout(liteProbe,50)});seg("sTm",()=>D.set.time,v=>D.set.time=+v);
   seg("sRv",rvKey,v=>{D.set.rv=v;$("#sRvH").textContent=rvHint()});
+  if($("#sVt"))seg("sVt",()=>D.set.vt==="rv"?"rv":"ntv",v=>{D.set.vt=v==="rv"?"rv":"ntv"});
   if($("#sIn"))$("#sIn").onclick=installApp;
   $("#sSh").onclick=()=>shareTxt("✝️ Trivia Bíblica: pon a prueba tu conocimiento de la Palabra. ¡Juega conmigo!",APPURL);
   $("#sHl").onclick=help;$("#sAb").onclick=about;
@@ -4380,9 +4384,11 @@ function showSheet({good,title,q,btn,btnCls,wait,next,kid,auto,note}){ /* auto: 
   const el=document.createElement("div");el.className="sheet "+(good?"ok":"bad")+(kid?" kid":"");el.setAttribute("role","status");
   el.innerHTML=`<div><h3>${title}</h3>${note?`<div class="lnote">${note}</div>`:""}${good||!q?"":`<p class="ans">Respuesta correcta: <b>${q.a}</b></p>`}${q?verseHTML(q):""}${btn?`<button class="btn ${btnCls||"blue"}" id="nx">${btn}</button>`:`<p class="sub" style="margin:.2rem 0 0">${wait||""}</p>`}</div>`;
   document.body.appendChild(el);
+  if(typeof ntvFill==="function")ntvFill(el); /* 6.8.0: el versículo en NTV (si la APK tiene la clave de API.Bible) */
   const vb=$(".vsh",el);if(vb&&q){const v=verseInfo(q);vb.onclick=()=>shareVerse(v.label,v.text)}
   const rb=$(".vrv",el);if(rb&&q){const v=verseInfo(q);rb.onclick=()=>rvrRead(q.r,v.label)}
-  const sp=$(".vsp",el);if(sp&&q){const v=verseInfo(q),tx=ttsVerse(v.label,v.text);sp.onclick=()=>Tts.toggle(tx,sp,kid?kidVoice():undefined);if(auto===undefined&&D.set.tts)setTimeout(()=>{if(el.isConnected)Tts.say(tx,sp)},350)}
+  const sp=$(".vsp",el);if(sp&&q){const v=verseInfo(q),vbx=$(".verse",el),tx=()=>ttsVerse(v.label,(vbx&&vbx.dataset.ntvText)||v.text); /* lee lo que se ve: la NTV si llegó */
+    sp.onclick=()=>Tts.toggle(tx(),sp,kid?kidVoice():undefined);if(auto===undefined&&D.set.tts)setTimeout(()=>{if(el.isConnected)Tts.say(tx(),sp)},350)}
   if(auto&&Tts.ok)setTimeout(()=>{if(el.isConnected)Tts.say(auto,null,kidVoice())},250);
   const b=$("#nx");if(b){b.onclick=()=>{b.disabled=true;next&&next()};b.focus({preventScroll:true})}
   setTimeout(()=>{const ok=$(".opt.ok"),sh=$(".sheet>div");if(ok&&sh){const r=ok.getBoundingClientRect(),s=sh.getBoundingClientRect();if(r.bottom>s.top-10)window.scrollBy({top:r.bottom-s.top+18,behavior:REDUCED?"auto":"smooth"})}},60)}
@@ -6332,7 +6338,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     let had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch(()=>{});
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("Hay una versión nueva de la app",{act:"Actualizar",fn:()=>location.reload(),ms:15000});had=true})})}
-window.__tb={QSN,jColeccion,jEvento,jEvNow,jEvSt,jEvClaim,jEvGain,jCos,jCosGive,jCosCheck,jEaster,jHistoria,jHisPlay,jHisEnd,jHisDone,jServerNow,jMusApply,get JM(){return JM},jRanking,jWkPts,jWkId,jVitrina,jMedalFx,jEsc,jEscOff,jCrownFx,get J_ESCNOW(){return J_ESCNOW},jWheels,jDoSpin,jInventory,jOpenChest,jExtraQ,jInv,jGive,jSpinsOf,J_WH,jTes,jEni,jVia,jErr,jCar,jLib,jPue,jTor,get J_T(){return J_T},get J_E(){return J_E},get J_V(){return J_V},get J_ER(){return J_ER},get J_K(){return J_K},get J_L(){return J_L},get J_P(){return J_P},get J_R(){return J_R},jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
+window.__tb={ntvPid,ntvFill,ntvC,ntvOn,ntvAvail,ntvGet,QSN,jColeccion,jEvento,jEvNow,jEvSt,jEvClaim,jEvGain,jCos,jCosGive,jCosCheck,jEaster,jHistoria,jHisPlay,jHisEnd,jHisDone,jServerNow,jMusApply,get JM(){return JM},jRanking,jWkPts,jWkId,jVitrina,jMedalFx,jEsc,jEscOff,jCrownFx,get J_ESCNOW(){return J_ESCNOW},jWheels,jDoSpin,jInventory,jOpenChest,jExtraQ,jInv,jGive,jSpinsOf,J_WH,jTes,jEni,jVia,jErr,jCar,jLib,jPue,jTor,get J_T(){return J_T},get J_E(){return J_E},get J_V(){return J_V},get J_ER(){return J_ER},get J_K(){return J_K},get J_L(){return J_L},get J_P(){return J_P},get J_R(){return J_R},jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
 try{history.replaceState({tb:0},"")}catch(e){}
 home();
 const routed=route();
