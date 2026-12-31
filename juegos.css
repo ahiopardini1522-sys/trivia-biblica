@@ -773,3 +773,148 @@ html[data-an="0"] .verse i.ntvt{animation:none}
   #app.jreu .jrn-reb{margin-top:.5rem;padding:.5rem}
   #app.jreu .jrn-hero,#app.jreu .jrn-end{min-height:6rem;padding:.6rem}
 }
+
+/* =====================================================================
+   6.10.0 · PROGRESO POR LIBRO (en el Mapa de la Biblia)
+   ===================================================================== */
+.bkb{position:relative;overflow:hidden}
+.bkp{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(127,127,160,.18)}
+.bkp::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:var(--cc);border-radius:0 3px 3px 0}
+.mtes{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem;margin-top:.8rem;text-align:left}
+.mtes div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.15rem .4rem}
+.mtes span{font-size:.78rem;color:var(--mut);font-weight:700}
+.mtes b{font-size:.95rem;color:var(--goldtxt)}
+.mtes i{grid-column:1/-1;display:block;height:6px;border-radius:3px;background:rgba(127,127,160,.2);position:relative;overflow:hidden}
+.mtes i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:3px}
+.bkws{margin-top:.8rem}.bkws h3{margin:0 0 .2rem;font-size:1.02rem}.bkws>p{margin:0 0 .6rem;color:var(--mut);font-size:.84rem}
+.bkwl{display:flex;flex-direction:column;gap:.45rem}
+.bkw{display:flex;align-items:center;gap:.6rem;width:100%;padding:.55rem .7rem;border-radius:1rem;background:var(--panel2);border:1px solid var(--line);border-left:5px solid var(--cc);text-align:left;color:inherit}
+.bkwe{font-size:1.4rem;flex:none}
+.bkwt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem;position:relative;padding-bottom:.45rem}
+.bkwt b{font-size:.95rem}.bkwt small{color:var(--mut);font-size:.78rem}
+.bkwt .bkp{border-radius:3px;height:5px}
+
+/* =====================================================================
+   6.10.0 · CUATRO ESTILOS NUEVOS (Ajustes → Estilo visual): Cristal, Pergamino, Aurora y Cielo.
+   El estilo pone su propio tema (claro u oscuro): ver STHEME en app.js.
+   En .opt, un solo fondo (el WebView 113 del emulador se trababa con dos capas).
+   ===================================================================== */
+
+/* ---------- 1 · CRISTAL: vidrio esmerilado sobre una aurora ---------- */
+html[data-st=cri][data-st=cri][data-theme]{--bar:#0b1030;--bg0:#0b1030;--bg1:#141a4a;--bg2:#26195e;--panel:rgba(255,255,255,.1);--panel2:rgba(255,255,255,.17);--line:rgba(255,255,255,.24);--ink:#f6f8ff;--mut:#cfd5f6;--soft:#a3acdc;
+  --paper:rgba(255,255,255,.15);--paper2:rgba(255,255,255,.07);--paperink:#f6f8ff;--papermut:#cfd5f6;--gold:#ffd77a;--gold2:#f2b544;--goldd:#a06b12;--goldtxt:#ffe2a0;--goldink:#2b1a02;
+  --sheetbg:rgba(24,28,78,.9);--navbg:rgba(255,255,255,.13);--cs1:rgba(255,255,255,.15);--cs2:rgba(255,255,255,.06);--hl:rgba(255,255,255,.4);--sh:0 10px 30px rgba(0,0,0,.28);--titleA:#ffffff;--titleB:#e6e9ff}
+html[data-st=cri] body{background:radial-gradient(60% 38% at 12% 8%,rgba(99,102,241,.6),transparent 70%),radial-gradient(50% 34% at 92% 30%,rgba(236,72,153,.42),transparent 70%),radial-gradient(70% 45% at 50% 102%,rgba(34,211,238,.38),transparent 70%),#0b1030;background-attachment:fixed}
+html[data-st=cri] :is(.card,.jmis,.jrec,.jwhc,.jcard,.vod,.jhero,.qcard,.jcont,.stat,.pill,.jcoins){background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.06))!important;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 10px 28px rgba(0,0,0,.25)!important;color:var(--ink)}
+html[data-st=cri] :is(.card,.jmis,.jrec,.jwhc,.jcard,.vod,.jhero,.qcard){border-radius:1.6rem!important}
+html[data-st=cri] .vod:before{opacity:.12}
+html[data-st=cri] .jvdok{background:rgba(255,255,255,.9);border:0;color:#2b2f77}
+html[data-st=cri] #app:not(.kids) :is(.opts,.jbo) .opt{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px rgba(0,0,0,.22);color:#fff;border-radius:1.4rem}
+html[data-st=cri] #app:not(.kids) :is(.opts,.jbo) .opt::before{display:none}
+html[data-st=cri] #app:not(.kids) :is(.opts,.jbo) .opt .ltr{background:rgba(255,255,255,.92);color:#2b2f77;border:0;box-shadow:none}
+html[data-st=cri] #app:not(.kids) :is(.opts,.jbo) .opt.ok{background:rgba(34,197,94,.55);border-color:#a7f3c0}
+html[data-st=cri] #app:not(.kids) :is(.opts,.jbo) .opt.bad{background:rgba(239,68,68,.5);border-color:#fecaca}
+html[data-st=cri] .nav>div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-radius:2rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 30px rgba(0,0,0,.35)}
+html[data-st=cri] .nav button.on{background:rgba(255,255,255,.24)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+html[data-st=cri] .sheet>div{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top-color:rgba(255,255,255,.5)}
+
+/* ---------- 2 · PERGAMINO: papel antiguo, tinta marrón y oro ---------- */
+html[data-st=per][data-st=per][data-theme]{--bar:#efe3c8;--bg0:#efe3c8;--bg1:#f6ecd6;--bg2:#fbf5e8;--panel:#fffaf0;--panel2:#f3e6c9;--line:rgba(120,84,36,.28);--ink:#3a2a16;--mut:#6b5235;--soft:#8c7352;
+  --paper:#fffdf6;--paper2:#f7ecd4;--paperink:#3a2a16;--papermut:#7a5f3a;--gold:#dcaa4c;--gold2:#b67c22;--goldd:#7a4f10;--goldtxt:#8a5a12;--goldink:#2b1a02;--sheetbg:#fffaf0;--navbg:rgba(255,250,240,.97);
+  --cs1:#fffaf0;--cs2:#f6ead0;--hl:rgba(255,255,255,.85);--sh:0 8px 20px rgba(90,60,20,.16);--titleA:#6b3f10;--titleB:#a0661c;--hb1:#6b3f10;--hb2:#a0661c;--sk0:#e8cf9e;--sk1:#f4e4c1;--sk2:#e0a84a;--h1:#d9b77a;--h2:#c79a52;--h3:#a77634}
+html[data-st=per] body{background:radial-gradient(90% 60% at 50% 0%,#fbf4e3,#efe3c8 70%);background-attachment:fixed}
+html[data-st=per] :is(.card,.jmis,.jrec,.jwhc,.jcard,.vod,.qcard,.jcont,.stat,.pill,.jcoins){background:#fffaf0!important;border:1px solid rgba(140,96,40,.35)!important;box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4px rgba(176,124,50,.35),0 6px 16px rgba(90,60,20,.13)!important;color:var(--ink)}
+html[data-st=per] :is(.jmis,.jrec,.jwhc,.jcard) *{text-shadow:none!important}
+html[data-st=per] :is(.jrec,.jwhc) :is(b,small,.jrt,.jwx b){color:#3a2a16!important}
+html[data-st=per] .h2{font-family:var(--f-disp);color:#5a3a12}
+html[data-st=per] #app:not(.kids) :is(.opts,.jbo) .opt{background:#fffaf0;border:2px solid #c99a4a;color:#3a2a16;box-shadow:0 3px 0 #dcc497;border-radius:1rem}
+html[data-st=per] #app:not(.kids) :is(.opts,.jbo) .opt::before{display:none}
+html[data-st=per] #app:not(.kids) :is(.opts,.jbo) .opt .ltr{background:#7a4f10;color:#fff3d6;border:0;box-shadow:none;border-radius:.6rem}
+html[data-st=per] #app:not(.kids) :is(.opts,.jbo) .opt.ok{background:#e4f4dc;border-color:#3f8f3a;color:#1f4d1b}
+html[data-st=per] #app:not(.kids) :is(.opts,.jbo) .opt.bad{background:#fbe2dd;border-color:#b23b2e;color:#6b1a12}
+html[data-st=per] .nav>div{background:#fffaf0;border:1px solid rgba(140,96,40,.35);border-radius:1.4rem;box-shadow:0 6px 18px rgba(90,60,20,.18)}
+html[data-st=per] .nav button{color:#7a5f3a}
+html[data-st=per] .nav button.on{background:#7a4f10!important;color:#fff3d6!important}
+html[data-st=per] .gtop .ttl,html[data-st=per] .jme b{color:#3a2a16}
+
+/* ---------- 3 · AURORA: colores vivos, tarjetas blancas tipo videojuego ---------- */
+html[data-st=aur][data-st=aur][data-theme]{--bar:#3b1d8f;--bg0:#3b1d8f;--ink:#ffffff;--mut:#efe7ff;--soft:#d9ccff;--line:rgba(255,255,255,.3);--gold:#fcd34d;--gold2:#f59e0b;--goldd:#b45309;--goldtxt:#fde68a;--goldink:#3b1d00;
+  --sheetbg:#ffffff;--navbg:#ffffff;--sh:0 6px 0 rgba(40,10,90,.22),0 14px 26px rgba(40,10,90,.25)}
+html[data-st=aur] body{background:linear-gradient(165deg,#3b1d8f 0%,#6d28d9 45%,#db2777 100%);background-attachment:fixed}
+html[data-st=aur] :is(.card,.jmis,.jrec,.jwhc,.jcard,.vod,.qcard,.jcont,.stat,.sheet>div){--ink:#2a1f5c;--mut:#5b5395;--soft:#7d76b3;--line:rgba(60,40,140,.14);--panel:#f3efff;--paper:#ffffff;--paper2:#f7f3ff;--paperink:#2a1f5c;--papermut:#5b5395;--goldtxt:#b45309}
+html[data-st=aur] :is(.card,.jmis,.jrec,.jwhc,.jcard,.vod,.qcard,.jcont,.stat){background:#ffffff!important;border:0!important;border-radius:1.4rem!important;box-shadow:0 6px 0 rgba(40,10,90,.22),0 14px 26px rgba(40,10,90,.22)!important;color:#2a1f5c}
+html[data-st=aur] :is(.jrec,.jwhc,.jcard) *{text-shadow:none!important}
+html[data-st=aur] :is(.jrec,.jwhc,.jcard) :is(b,small,.jrt,.jwx b,span){color:#2a1f5c!important}
+html[data-st=aur] .pill,html[data-st=aur] .jcoins{background:rgba(255,255,255,.95)!important;color:#2a1f5c!important;border:0!important;box-shadow:0 4px 0 rgba(40,10,90,.25)!important}
+html[data-st=aur] .h2{color:#fff;text-shadow:0 2px 0 rgba(40,10,90,.35)}
+html[data-st=aur] #app:not(.kids) :is(.opts,.jbo) .opt{background:#ffffff;border:0;color:#2a1f5c;box-shadow:0 5px 0 rgba(40,10,90,.28),0 10px 18px rgba(40,10,90,.18);border-radius:1.3rem}
+html[data-st=aur] #app:not(.kids) :is(.opts,.jbo) .opt::before{display:none}
+html[data-st=aur] #app:not(.kids) :is(.opts,.jbo) .opt .ltr{color:#fff;border:0;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+html[data-st=aur] #app:not(.kids) .opts .opt:nth-child(1) .ltr{background:#ef4444}
+html[data-st=aur] #app:not(.kids) .opts .opt:nth-child(2) .ltr{background:#3b82f6}
+html[data-st=aur] #app:not(.kids) .opts .opt:nth-child(3) .ltr{background:#22c55e}
+html[data-st=aur] #app:not(.kids) .opts .opt:nth-child(4) .ltr{background:#f59e0b}
+html[data-st=aur] #app:not(.kids) :is(.opts,.jbo) .opt.ok{background:#22c55e;color:#fff}
+html[data-st=aur] #app:not(.kids) :is(.opts,.jbo) .opt.ok .ltr{background:#fff;color:#15803d}
+html[data-st=aur] #app:not(.kids) :is(.opts,.jbo) .opt.bad{background:#ef4444;color:#fff}
+html[data-st=aur] .nav>div{background:#ffffff;border:0;border-radius:1.6rem;box-shadow:0 6px 0 rgba(40,10,90,.25),0 14px 28px rgba(40,10,90,.3)}
+html[data-st=aur] .nav button{color:#6b62a6}
+html[data-st=aur] .nav button.on{background:#6d28d9!important;color:#fff!important;box-shadow:0 3px 0 #4c1d95}
+html[data-st=aur] .sheet>div{color:#2a1f5c;border-top-color:#6d28d9}
+
+/* ---------- 4 · CIELO: claro, blanco y celeste ---------- */
+html[data-st=cie][data-st=cie][data-theme]{--bar:#e0f2fe;--bg0:#e0f2fe;--bg1:#f0f9ff;--bg2:#ffffff;--panel:#ffffff;--panel2:#eaf4ff;--line:rgba(30,80,150,.15);--ink:#0f2a4a;--mut:#3f5f86;--soft:#6b86a8;
+  --paper:#ffffff;--paper2:#f3f9ff;--paperink:#0f2a4a;--papermut:#4a6a90;--gold:#fbbf24;--gold2:#f59e0b;--goldd:#b45309;--goldtxt:#b45309;--goldink:#3b2100;--sheetbg:#ffffff;--navbg:rgba(255,255,255,.97);
+  --cs1:#ffffff;--cs2:#f7fbff;--hl:rgba(255,255,255,.9);--sh:0 8px 24px rgba(30,80,150,.12);--titleA:#0f2a4a;--titleB:#2563eb;--hb1:#0f2a4a;--hb2:#2563eb;--sk0:#bfe3ff;--sk1:#e8f5ff;--sk2:#ffe7b3;--h1:#9dd0ff;--h2:#6fb4f5;--h3:#3f8ee0}
+html[data-st=cie] body{background:radial-gradient(70% 40% at 80% 0%,#ffffff,transparent 70%),linear-gradient(180deg,#d7eeff 0%,#eef8ff 45%,#ffffff 100%);background-attachment:fixed}
+html[data-st=cie] :is(.card,.jmis,.jrec,.jwhc,.jcard,.vod,.qcard,.jcont,.stat,.pill,.jcoins){background:#ffffff!important;border:1px solid rgba(30,80,150,.1)!important;box-shadow:0 8px 24px rgba(30,80,150,.12)!important;color:var(--ink)}
+html[data-st=cie] :is(.card,.jmis,.jrec,.jwhc,.jcard,.vod,.qcard){border-radius:1.4rem!important}
+html[data-st=cie] :is(.jrec,.jwhc,.jcard) *{text-shadow:none!important}
+html[data-st=cie] :is(.jrec,.jwhc,.jcard) :is(b,small,.jrt,.jwx b,span){color:#0f2a4a!important}
+html[data-st=cie] .h2{color:#0f2a4a}
+html[data-st=cie] #app:not(.kids) :is(.opts,.jbo) .opt{background:#ffffff;border:2px solid #cfe3fb;color:#0f2a4a;box-shadow:0 4px 14px rgba(30,80,150,.1);border-radius:1.2rem}
+html[data-st=cie] #app:not(.kids) :is(.opts,.jbo) .opt::before{display:none}
+html[data-st=cie] #app:not(.kids) :is(.opts,.jbo) .opt .ltr{background:#2563eb;color:#fff;border:0;box-shadow:none}
+html[data-st=cie] #app:not(.kids) :is(.opts,.jbo) .opt.ok{background:#dcfce7;border-color:#22c55e;color:#14532d}
+html[data-st=cie] #app:not(.kids) :is(.opts,.jbo) .opt.ok .ltr{background:#16a34a}
+html[data-st=cie] #app:not(.kids) :is(.opts,.jbo) .opt.bad{background:#fee2e2;border-color:#ef4444;color:#7f1d1d}
+html[data-st=cie] .nav>div{background:#ffffff;border:1px solid rgba(30,80,150,.12);border-radius:1.6rem;box-shadow:0 8px 26px rgba(30,80,150,.18)}
+html[data-st=cie] .nav button{color:#5b7aa0}
+html[data-st=cie] .nav button.on{background:#2563eb!important;color:#fff!important}
+
+/* ---- arreglos: paisaje del juego, tarjeta de la pregunta y portada ---- */
+html[data-st=cri] #jesc::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 15% 10%,rgba(99,102,241,.45),transparent 70%),radial-gradient(50% 35% at 90% 35%,rgba(236,72,153,.32),transparent 70%)}
+html[data-st=cri][data-esc] .screen .qcard{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.07))!important;border:1px solid rgba(255,255,255,.3)!important}
+html[data-st=cri][data-esc] .screen .qcard .qhead{background:rgba(255,255,255,.12);border-bottom-color:rgba(255,255,255,.22)}
+html[data-st=cri][data-esc] .screen .qcard::before,html[data-st=cri][data-esc] .screen .qcard::after{border-color:rgba(255,255,255,.55)}
+html[data-st=per] #jesc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,244,227,.8),rgba(239,227,200,.88))}
+html[data-st=per][data-esc] .screen .qcard{background:#fffaf0!important}
+html[data-st=per][data-esc] .screen .qcard .q{color:#3a2a16;text-shadow:none}
+html[data-st=per][data-esc] .screen .qcard .qhead{background:#f3e6c9;color:#3a2a16;border-bottom-color:rgba(140,96,40,.3)}
+html[data-st=per][data-esc] .screen .qcard::before,html[data-st=per][data-esc] .screen .qcard::after{border-color:#b67c22}
+html[data-st=per] .jhero{background:radial-gradient(80% 90% at 50% 0%,#fffdf6,#f1e1bd)!important}
+html[data-st=per] .jhero .jsc{opacity:0}
+html[data-st=per] .jhero .jrib{background:#7a4f10!important;color:#fff3d6!important;border-color:#7a4f10!important}
+html[data-st=aur] #jesc::after{content:"";position:absolute;inset:0;background:linear-gradient(165deg,rgba(59,29,143,.62),rgba(109,40,217,.45) 45%,rgba(219,39,119,.55))}
+html[data-st=aur][data-esc] .screen .qcard{background:#ffffff!important}
+html[data-st=aur][data-esc] .screen .qcard .q{color:#2a1f5c;text-shadow:none}
+html[data-st=aur][data-esc] .screen .qcard .qhead{background:linear-gradient(90deg,#6d28d9,#db2777);color:#fff;border-bottom:0}
+html[data-st=aur][data-esc] .screen .qcard::before,html[data-st=aur][data-esc] .screen .qcard::after{display:none}
+html[data-st=aur] .jhero{background:linear-gradient(160deg,#ffffff,#f3efff)!important}
+html[data-st=aur] .jhero .jsc{opacity:0}
+html[data-st=aur] .jhero .jtt{color:#6d28d9!important;-webkit-text-fill-color:#6d28d9!important;text-shadow:0 3px 0 rgba(109,40,217,.18)!important}
+html[data-st=aur] .jhero .jrib{background:#6d28d9!important;color:#fff!important;border-color:#6d28d9!important}
+html[data-st=cie] #jesc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(215,238,255,.82),rgba(255,255,255,.9))}
+html[data-st=cie][data-esc] .screen .qcard{background:#ffffff!important}
+html[data-st=cie][data-esc] .screen .qcard .q{color:#0f2a4a;text-shadow:none}
+html[data-st=cie][data-esc] .screen .qcard .qhead{background:#eaf4ff;color:#0f2a4a;border-bottom-color:rgba(30,80,150,.15)}
+html[data-st=cie][data-esc] .screen .qcard::before,html[data-st=cie][data-esc] .screen .qcard::after{display:none}
+html[data-st=cie] .jhero{background:radial-gradient(80% 90% at 50% 0%,#ffffff,#d6ecff)!important}
+html[data-st=cie] .jhero .jsc{opacity:0}
+html[data-st=cie] .jhero .jrib{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
+html[data-st=cie] .jhero .jtt{-webkit-text-fill-color:#1e3a8a!important;color:#1e3a8a!important;text-shadow:0 2px 0 rgba(255,255,255,.7)!important}
+html[data-st=per] .jhero .jtt{-webkit-text-fill-color:#5a3410!important;color:#5a3410!important;text-shadow:0 2px 0 rgba(255,240,200,.7)!important}
+
+
+html[data-st=cri] .sheet a,html[data-st=cri] .sheet .lnk,html[data-st=cri] .sheet button.lnk{color:#ffe2a0}
+html[data-st=per] .life .lf,html[data-st=cie] .life .lf{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important}

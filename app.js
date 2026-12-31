@@ -1,4 +1,4 @@
-/* Trivia Bíblica 6.9.2 */
+/* Trivia Bíblica 6.10.0 */
 /* ============================================================
    ARTE · íconos, ilustración del inicio y confeti
    Todo está dibujado con código (SVG y canvas): no hay imágenes que bajar y funciona sin internet.
@@ -169,7 +169,7 @@ function burstAt(el,n=16){if(D.set.an===0)return;
    Secciones: núcleo · inicio / logros / ajustes · partida solo ·
               ruleta · en línea · arranque (PWA)
    ============================================================ */
-const APPV="6.9.2";
+const APPV="6.10.0";
 /* NETV = versión del juego EN LÍNEA (preguntas y reglas). Súbela solo cuando cambien las
    preguntas o las reglas del juego: así quien tenga la app un poco más vieja puede seguir
    jugando con los demás. (La 3.2 y la 3.3 solo agregaron fotos y el lector de la RVR1960, por eso
@@ -2221,7 +2221,191 @@ const BANK=`0|¿Cuántos días y noches llovió durante el diluvio?|40|20;30;50|
 2|¿Qué gobernador tuvo preso a Pablo en Cesarea durante dos años?|Félix|Festo;Pilato;Galión|Hechos 24:27
 2|¿Qué principal de la isla de Malta tenía al padre enfermo, y Pablo lo sanó?|Publio|Julio;Festo;Aristarco|Hechos 28:8
 2|¿Qué centurión de la compañía Augusta llevó a Pablo preso a Italia?|Julio|Cornelio;Publio;Lisias|Hechos 27:1
-2|¿A qué ancianos hizo llamar Pablo a Mileto para despedirse?|A los de la iglesia de Éfeso|A los de Jerusalén;A los de Roma;A los de Corinto|Hechos 20:17`;
+2|¿A qué ancianos hizo llamar Pablo a Mileto para despedirse?|A los de la iglesia de Éfeso|A los de Jerusalén;A los de Roma;A los de Corinto|Hechos 20:17
+0|¿Qué árbol del huerto les prohibió Dios a Adán y Eva?|El árbol de la ciencia del bien y del mal|El árbol de la vida;El olivo;La higuera|Génesis 2:17
+0|¿Con qué se cubrieron Adán y Eva cuando se vieron desnudos?|Con hojas de higuera|Con pieles de oveja;Con hojas de palmera;Con lino fino|Génesis 3:7
+0|¿Sobre qué montes reposó el arca de Noé?|Los montes de Ararat|El monte Sinaí;El monte Carmelo;El monte de los Olivos|Génesis 8:4
+0|¿Qué soñó Faraón, que José le interpretó?|Siete vacas gordas y siete flacas|Doce estrellas que se inclinaban;Una escalera al cielo;Una gran estatua|Génesis 41:2-4
+0|¿Quién sacó al niño Moisés de las aguas del río?|La hija de Faraón|Su madre;Una partera hebrea;Su hermano Aarón|Éxodo 2:5
+0|¿Cómo se llamó el hijo que Dios le dio a Ana?|Samuel|Saúl;David;Elí|1 Samuel 1:20
+0|¿Cómo respondió el niño Samuel cuando Jehová lo llamó por cuarta vez?|«Habla, que tu siervo oye»|«Aquí estoy, Elí»;«Déjame dormir»;«¿Quién eres, Señor?»|1 Samuel 3:10
+1|¿Qué hicieron los de Nínive al oír la predicación de Jonás?|Creyeron a Dios, ayunaron y se vistieron de saco|Huyeron de la ciudad;Echaron a Jonás al mar;Hicieron una gran fiesta|Jonás 3:5
+0|¿Qué propuso Nehemías reedificar en Jerusalén?|El muro de la ciudad|El templo de Salomón;El palacio del rey;La torre de Babel|Nehemías 2:17
+0|¿Qué dijo la voz del cielo cuando Jesús fue bautizado?|«Este es mi Hijo amado, en el cual tengo contentamiento»|«Este es el profeta que había de venir»;«Escuchad a Juan el Bautista»;«Este es el rey de los judíos»|Mateo 3:17
+0|¿Qué otros dos hermanos pescadores llamó Jesús después de Pedro y Andrés?|Jacobo y Juan|Felipe y Bartolomé;Tomás y Mateo;Simón y Judas|Mateo 4:21
+0|¿En qué trabajó el hijo pródigo cuando lo gastó todo?|En apacentar cerdos|En pescar;En cuidar ovejas;En cargar piedras|Lucas 15:15
+0|Según Gálatas 5:22, ¿cuál es el primer fruto del Espíritu que se nombra?|La caridad|El gozo;La paz;La fe|Gálatas 5:22
+1|¿En qué libro está este versículo? «Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.»|Juan|Lucas;Hechos;Marcos|Juan 3:16
+1|¿En qué libro está este versículo? «Jehová es mi pastor; nada me faltará.»|Salmos|Proverbios;Cantares;Job|Salmos 23:1
+1|¿En qué libro está este versículo? «Fíate de Jehová de todo tu corazón, y no estribes en tu prudencia.»|Proverbios|Salmos;Eclesiastés;Cantares|Proverbios 3:5
+1|¿En qué libro está este versículo? «Reconócelo en todos tus caminos, y él enderezará tus veredas.»|Proverbios|Job;Eclesiastés;Salmos|Proverbios 3:6
+1|¿En qué libro está este versículo? «Mas los que esperan á Jehová tendrán nuevas fuerzas; levantarán las alas como águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.»|Isaías|Ezequiel;Daniel;Sofonías|Isaías 40:31
+1|¿En qué libro está este versículo? «Todo lo puedo en Cristo que me fortalece.»|Filipenses|3 Juan;Santiago;Gálatas|Filipenses 4:13
+1|¿En qué libro está este versículo? «Y sabemos que á los que á Dios aman, todas las cosas les ayudan á bien, es á saber, á los que conforme al propósito son llamados.»|Romanos|2 Juan;Hebreos;2 Pedro|Romanos 8:28
+1|¿En qué libro está este versículo? «Nun. Lámpara es á mis pies tu palabra, y lumbrera á mi camino.»|Salmos|Proverbios;Job;Eclesiastés|Salmos 119:105
+1|¿En qué libro está este versículo? «Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.»|Jeremías|Daniel;Malaquías;Isaías|Jeremías 29:11
+1|¿En qué libro está este versículo? «Clama á mí, y te responderé, y te enseñaré cosas grandes y dificultosas que tú no sabes.»|Jeremías|Nahúm;Abdías;Hageo|Jeremías 33:3
+1|¿En qué libro está este versículo? «No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo: siempre te ayudaré, siempre te sustentaré con la diestra de mi…»|Isaías|Jonás;Nahúm;Sofonías|Isaías 41:10
+1|¿En qué libro está este versículo? «Mira que te mando que te esfuerces y seas valiente: no temas ni desmayes, porque Jehová tu Dios será contigo en donde quiera que fueres.»|Josué|Esdras;2 Samuel;2 Reyes|Josué 1:9
+1|¿En qué libro está este versículo? «Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar.»|Mateo|Juan;Lucas;Hechos|Mateo 11:28
+1|¿En qué libro está este versículo? «Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.»|Salmos|Cantares;Proverbios;Job|Salmos 46:1
+2|¿En qué libro está este versículo? «Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias.»|Lamentaciones|Daniel;Jeremías;Sofonías|Lamentaciones 3:22
+2|¿En qué libro está este versículo? «Nuevas son cada mañana; grande es tu fidelidad.»|Lamentaciones|Amós;Miqueas;Oseas|Lamentaciones 3:23
+1|¿En qué libro está este versículo? «Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.»|Mateo|Lucas;Marcos;Hechos|Mateo 6:33
+2|¿En qué libro está este versículo? «El que no ama, no conoce á Dios; porque Dios es amor.»|1 Juan|1 Corintios;2 Timoteo;Gálatas|1 Juan 4:8
+2|¿En qué libro está este versículo? «Porque no nos ha dado Dios el espíritu de temor, sino el de fortaleza, y de amor, y de templanza.»|2 Timoteo|1 Pedro;3 Juan;2 Tesalonicenses|2 Timoteo 1:7
+1|¿En qué libro está este versículo? «Es pues la fe la sustancia de las cosas que se esperan, la demostración de las cosas que no se ven.»|Hebreos|3 Juan;Filipenses;Apocalipsis|Hebreos 11:1
+1|¿En qué libro está este versículo? «Jesucristo es el mismo ayer, y hoy, y por los siglos.»|Hebreos|3 Juan;1 Timoteo;Judas|Hebreos 13:8
+1|¿En qué libro está este versículo? «Lleguémonos pues confiadamente al trono de la gracia, para alcanzar misericordia, y hallar gracia para el oportuno socorro.»|Hebreos|3 Juan;2 Corintios;1 Juan|Hebreos 4:16
+1|¿En qué libro está este versículo? «Encomienda á Jehová tu camino, y espera en él; y él hará.»|Salmos|Proverbios;Eclesiastés;Job|Salmos 37:5
+1|¿En qué libro está este versículo? «Pon asimismo tu delicia en Jehová, y él te dará las peticiones de tu corazón.»|Salmos|Job;Eclesiastés;Proverbios|Salmos 37:4
+1|¿En qué libro está este versículo? «Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.»|Juan|Mateo;Hechos;Marcos|Juan 14:6
+1|¿En qué libro está este versículo? «La paz os dejo, mi paz os doy: no como el mundo la da, yo os la doy. No se turbe vuestro corazón, ni tenga miedo.»|Juan|Hechos;Marcos;Lucas|Juan 14:27
+1|¿En qué libro está este versículo? «No se turbe vuestro corazón: creéis en Dios, creed también en mí.»|Juan|Mateo;Hechos;Marcos|Juan 14:1
+1|¿En qué libro está este versículo? «Yo soy la vid, vosotros los pámpanos: el que está en mí, y yo en él, éste lleva mucho fruto; porque sin mí nada podéis hacer.»|Juan|Hechos;Marcos;Lucas|Juan 15:5
+1|¿En qué libro está este versículo? «Y hablóles Jesús otra vez, diciendo: Yo soy la luz del mundo: el que me sigue, no andará en tinieblas, mas tendrá la lumbre de la vida.»|Juan|Marcos;Mateo;Lucas|Juan 8:12
+1|¿En qué libro está este versículo? «Y conoceréis la verdad, y la verdad os libertará.»|Juan|Lucas;Marcos;Mateo|Juan 8:32
+1|¿En qué libro está este versículo? «Dícele Jesús: Yo soy la resurrección y la vida: el que cree en mí, aunque esté muerto, vivirá.»|Juan|Hechos;Marcos;Lucas|Juan 11:25
+1|¿En qué libro está este versículo? «Yo soy el buen pastor: el buen pastor su vida da por las ovejas.»|Juan|Marcos;Lucas;Hechos|Juan 10:11
+1|¿En qué libro está este versículo? «En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios.»|Juan|Mateo;Hechos;Marcos|Juan 1:1
+1|¿En qué libro está este versículo? «Un mandamiento nuevo os doy: Que os améis unos á otros: como os he amado, que también os améis los unos á los otros.»|Juan|Lucas;Hechos;Marcos|Juan 13:34
+1|¿En qué libro está este versículo? «Estas cosas os he hablado, para que en mí tengáis paz. En el mundo tendréis aflicción: mas confiad, yo he vencido al mundo.»|Juan|Marcos;Lucas;Hechos|Juan 16:33
+1|¿En qué libro está este versículo? «Y no os conforméis á este siglo; mas reformaos por la renovación de vuestro entendimiento, para que experimentéis cuál sea la buena voluntad de Dios…»|Romanos|Santiago;Judas;1 Tesalonicenses|Romanos 12:2
+1|¿En qué libro está este versículo? «Mas Dios encarece su caridad para con nosotros, porque siendo aún pecadores, Cristo murió por nosotros.»|Romanos|Hebreos;Santiago;Judas|Romanos 5:8
+1|¿En qué libro está este versículo? «Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro.»|Romanos|Filemón;Judas;1 Juan|Romanos 6:23
+1|¿En qué libro está este versículo? «Que si confesares con tu boca al Señor Jesús, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo.»|Romanos|3 Juan;2 Tesalonicenses;Hebreos|Romanos 10:9
+1|¿En qué libro está este versículo? «¿Pues qué diremos á esto? Si Dios por nosotros, ¿quién contra nosotros?»|Romanos|Tito;1 Timoteo;1 Tesalonicenses|Romanos 8:31
+1|¿En qué libro está este versículo? «Y el Dios de esperanza os llene de todo gozo y paz creyendo, para que abundéis en esperanza por la virtud del Espíritu Santo.»|Romanos|Tito;Colosenses;2 Tesalonicenses|Romanos 15:13
+1|¿En qué libro está este versículo? «Por cuanto todos pecaron, y están destituídos de la gloria de Dios;»|Romanos|Santiago;1 Pedro;2 Tesalonicenses|Romanos 3:23
+2|¿En qué libro está este versículo? «Con Cristo estoy juntamente crucificado, y vivo, no ya yo, mas vive Cristo en mí: y lo que ahora vivo en la carne, lo vivo en la fe del Hijo de Dios…»|Gálatas|3 Juan;Romanos;1 Juan|Gálatas 2:20
+2|¿En qué libro está este versículo? «No nos cansemos, pues, de hacer bien; que á su tiempo segaremos, si no hubiéremos desmayado.»|Gálatas|3 Juan;2 Tesalonicenses;Efesios|Gálatas 6:9
+2|¿En qué libro está este versículo? «Estad, pues, firmes en la libertad con que Cristo nos hizo libres, y no volváis otra vez á ser presos en el yugo de servidumbre.»|Gálatas|2 Tesalonicenses;2 Pedro;1 Corintios|Gálatas 5:1
+1|¿En qué libro está este versículo? «Porque por gracia sois salvos por la fe; y esto no de vosotros, pues es don de Dios:»|Efesios|Santiago;2 Timoteo;3 Juan|Efesios 2:8
+1|¿En qué libro está este versículo? «Porque somos hechura suya, criados en Cristo Jesús para buenas obras, las cuales Dios preparó para que anduviésemos en ellas.»|Efesios|1 Tesalonicenses;Filemón;1 Juan|Efesios 2:10
+1|¿En qué libro está este versículo? «Antes sed los unos con los otros benignos, misericordiosos, perdonándoos los unos á los otros, como también Dios os perdonó en Cristo.»|Efesios|3 Juan;Tito;Filipenses|Efesios 4:32
+1|¿En qué libro está este versículo? «Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias.»|Filipenses|1 Timoteo;2 Tesalonicenses;3 Juan|Filipenses 4:6
+1|¿En qué libro está este versículo? «Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús.»|Filipenses|1 Juan;2 Juan;1 Timoteo|Filipenses 4:7
+1|¿En qué libro está este versículo? «Mi Dios, pues, suplirá todo lo que os falta conforme á sus riquezas en gloria en Cristo Jesús.»|Filipenses|1 Corintios;Apocalipsis;3 Juan|Filipenses 4:19
+1|¿En qué libro está este versículo? «Estando confiado de esto, que el que comenzó en vosotros la buena obra, la perfeccionará hasta el día de Jesucristo;»|Filipenses|Romanos;3 Juan;2 Juan|Filipenses 1:6
+1|¿En qué libro está este versículo? «Gozaos en el Señor siempre: otra vez digo: Que os gocéis.»|Filipenses|2 Tesalonicenses;Colosenses;Judas|Filipenses 4:4
+2|¿En qué libro está este versículo? «Y todo lo que hagáis, hacedlo de ánimo, como al Señor, y no á los hombres;»|Colosenses|Efesios;Apocalipsis;2 Juan|Colosenses 3:23
+2|¿En qué libro está este versículo? «Poned la mira en las cosas de arriba, no en las de la tierra.»|Colosenses|Filipenses;Santiago;Apocalipsis|Colosenses 3:2
+2|¿En qué libro está este versículo? «Estad siempre gozosos.»|1 Tesalonicenses|3 Juan;2 Tesalonicenses;1 Pedro|1 Tesalonicenses 5:16
+2|¿En qué libro está este versículo? «Orad sin cesar.»|1 Tesalonicenses|2 Tesalonicenses;2 Timoteo;Romanos|1 Tesalonicenses 5:17
+2|¿En qué libro está este versículo? «Dad gracias en todo; porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.»|1 Tesalonicenses|1 Corintios;Filemón;Santiago|1 Tesalonicenses 5:18
+2|¿En qué libro está este versículo? «De modo que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron; he aquí todas son hechas nuevas.»|2 Corintios|Filemón;1 Juan;1 Tesalonicenses|2 Corintios 5:17
+2|¿En qué libro está este versículo? «Y me ha dicho: Bástate mi gracia; porque mi potencia en la flaqueza se perfecciona. Por tanto, de buena gana me gloriaré más bien en mis flaquezas…»|2 Corintios|2 Tesalonicenses;1 Tesalonicenses;1 Timoteo|2 Corintios 12:9
+2|¿En qué libro está este versículo? «(Porque por fe andamos, no por vista;)»|2 Corintios|Efesios;Romanos;2 Tesalonicenses|2 Corintios 5:7
+2|¿En qué libro está este versículo? «La caridad es sufrida, es benigna; la caridad no tiene envidia, la caridad no hace sinrazón, no se ensancha;»|1 Corintios|1 Juan;Filemón;1 Timoteo|1 Corintios 13:4
+2|¿En qué libro está este versículo? «Y ahora permanecen la fe, la esperanza, y la caridad, estas tres: empero la mayor de ellas es la caridad.»|1 Corintios|Judas;1 Pedro;1 Juan|1 Corintios 13:13
+2|¿En qué libro está este versículo? «No os ha tomado tentación, sino humana: mas fiel es Dios, que no os dejará ser tentados más de lo que podéis llevar; antes dará también juntamente…»|1 Corintios|Filipenses;Apocalipsis;Filemón|1 Corintios 10:13
+2|¿En qué libro está este versículo? «Todas vuestras cosas sean hechas con caridad.»|1 Corintios|Gálatas;2 Juan;1 Timoteo|1 Corintios 16:14
+2|¿En qué libro está este versículo? «Así que, hermanos míos amados, estad firmes y constantes, creciendo en la obra del Señor siempre, sabiendo que vuestro trabajo en el Señor no es vano.»|1 Corintios|Romanos;Filipenses;Judas|1 Corintios 15:58
+1|¿En qué libro está este versículo? «Y si alguno de vosotros tiene falta de sabiduría, demándela á Dios, el cual da á todos abundantemente, y no zahiere; y le será dada.»|Santiago|3 Juan;Gálatas;1 Juan|Santiago 1:5
+1|¿En qué libro está este versículo? «Hermanos míos, tened por sumo gozo cuando cayereis en diversas tentaciones;»|Santiago|1 Corintios;2 Timoteo;Gálatas|Santiago 1:2
+1|¿En qué libro está este versículo? «Toda buena dádiva y todo don perfecto es de lo alto, que desciende del Padre de las luces, en el cual no hay mudanza, ni sombra de variación.»|Santiago|Colosenses;1 Timoteo;2 Corintios|Santiago 1:17
+2|¿En qué libro está este versículo? «Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros.»|1 Pedro|2 Corintios;Santiago;Tito|1 Pedro 5:7
+2|¿En qué libro está este versículo? «Mas vosotros sois linaje escogido, real sacerdocio, gente santa, pueblo adquirido, para que anunciéis las virtudes de aquel que os ha llamado de las…»|1 Pedro|2 Juan;Judas;Gálatas|1 Pedro 2:9
+2|¿En qué libro está este versículo? «El Señor no tarda su promesa, como algunos la tienen por tardanza; sino que es paciente para con nosotros, no queriendo que ninguno perezca, sino que…»|2 Pedro|3 Juan;Efesios;Judas|2 Pedro 3:9
+2|¿En qué libro está este versículo? «Si confesamos nuestros pecados, él es fiel y justo para que nos perdone nuestros pecados, y nos limpie de toda maldad.»|1 Juan|2 Pedro;Santiago;1 Pedro|1 Juan 1:9
+2|¿En qué libro está este versículo? «Nosotros le amamos á él, porque él nos amó primero.»|1 Juan|Efesios;Gálatas;2 Timoteo|1 Juan 4:19
+1|¿En qué libro está este versículo? «He aquí, yo estoy á la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré á él, y cenaré con él, y él conmigo.»|Apocalipsis|3 Juan;2 Tesalonicenses;Romanos|Apocalipsis 3:20
+1|¿En qué libro está este versículo? «Y limpiará Dios toda lágrima de los ojos de ellos; y la muerte no será más; y no habrá más llanto, ni clamor, ni dolor: porque las primeras cosas son…»|Apocalipsis|1 Juan;Efesios;Filemón|Apocalipsis 21:4
+2|¿En qué libro está este versículo? «Oh hombre, él te ha declarado qué sea lo bueno, y qué pida de ti Jehová: solamente hacer juicio, y amar misericordia, y humillarte para andar con tu…»|Miqueas|Ezequiel;Oseas;Lamentaciones|Miqueas 6:8
+2|¿En qué libro está este versículo? «Entonces respondió y hablóme, diciendo: Esta es palabra de Jehová á Zorobabel, en que se dice: No con ejército, ni con fuerza, sino con mi espíritu…»|Zacarías|Habacuc;Ezequiel;Jeremías|Zacarías 4:6
+2|¿En qué libro está este versículo? «Jehová en medio de ti, poderoso, él salvará; gozaráse sobre ti con alegría, callará de amor, se regocijará sobre ti con cantar.»|Sofonías|Jeremías;Miqueas;Habacuc|Sofonías 3:17
+2|¿En qué libro está este versículo? «Bueno es Jehová para fortaleza en el día de la angustia; y conoce á los que en él confían.»|Nahúm|Zacarías;Miqueas;Abdías|Nahúm 1:7
+2|¿En qué libro está este versículo? «Jehová el Señor es mi fortaleza, el cual pondrá mis pies como de ciervas, y me hará andar sobre mis alturas. Al jefe de los cantores sobre mis…»|Habacuc|Zacarías;Daniel;Isaías|Habacuc 3:19
+2|¿En qué libro está este versículo? «Traed todos los diezmos al alfolí, y haya alimento en mi casa; y probadme ahora en esto, dice Jehová de los ejércitos, si no os abriré las ventanas…»|Malaquías|Oseas;Amós;Zacarías|Malaquías 3:10
+2|¿En qué libro está este versículo? «Y será que después de esto, derramaré mi Espíritu sobre toda carne, y profetizarán vuestros hijos y vuestras hijas; vuestros viejos soñarán sueños, y…»|Joel|Jeremías;Zacarías;Ezequiel|Joel 2:28
+1|¿En qué libro está este versículo? «Tú le guardarás en completa paz, cuyo pensamiento en ti persevera; porque en ti se ha confiado.»|Isaías|Jeremías;Miqueas;Lamentaciones|Isaías 26:3
+1|¿En qué libro está este versículo? «Cuando pasares por las aguas, yo seré contigo; y por los ríos, no te anegarán. Cuando pasares por el fuego, no te quemarás, ni la llama arderá en ti.»|Isaías|Oseas;Zacarías;Abdías|Isaías 43:2
+1|¿En qué libro está este versículo? «Mas él herido fué por nuestras rebeliones, molido por nuestros pecados: el castigo de nuestra paz sobre él; y por su llaga fuimos nosotros curados.»|Isaías|Sofonías;Amós;Miqueas|Isaías 53:5
+1|¿En qué libro está este versículo? «Porque un niño nos es nacido, hijo nos es dado; y el principado sobre su hombro: y llamaráse su nombre Admirable, Consejero, Dios fuerte, Padre…»|Isaías|Miqueas;Habacuc;Lamentaciones|Isaías 9:6
+1|¿En qué libro está este versículo? «Porque mis pensamientos no son vuestros pensamientos, ni vuestros caminos mis caminos, dijo Jehová.»|Isaías|Jeremías;Abdías;Jonás|Isaías 55:8
+1|¿En qué libro está este versículo? «Sécase la hierba, cáese la flor: mas la palabra del Dios nuestro permanece para siempre.»|Isaías|Ezequiel;Zacarías;Amós|Isaías 40:8
+1|¿En qué libro está este versículo? «Venid luego, dirá Jehová, y estemos á cuenta: si vuestros pecados fueren como la grana, como la nieve serán emblanquecidos: si fueren rojos como el…»|Isaías|Hageo;Joel;Lamentaciones|Isaías 1:18
+1|¿En qué libro está este versículo? «Bendito el varón que se fía en Jehová, y cuya confianza es Jehová.»|Jeremías|Oseas;Hageo;Isaías|Jeremías 17:7
+1|¿En qué libro está este versículo? «Jehová se manifestó á mí ya mucho tiempo há, diciendo: Con amor eterno te he amado; por tanto te soporté con misericordia.»|Jeremías|Nahúm;Oseas;Daniel|Jeremías 31:3
+2|¿En qué libro está este versículo? «Y os daré corazón nuevo, y pondré espíritu nuevo dentro de vosotros; y quitaré de vuestra carne el corazón de piedra, y os daré corazón de carne.»|Ezequiel|Nahúm;Hageo;Jeremías|Ezequiel 36:26
+2|¿En qué libro está este versículo? «Esforzaos y cobrad ánimo; no temáis, ni tengáis miedo de ellos: que Jehová tu Dios es el que va contigo: no te dejará ni te desamparará.»|Deuteronomio|Éxodo;Números;Génesis|Deuteronomio 31:6
+2|¿En qué libro está este versículo? «Y amarás á Jehová tu Dios de todo tu corazón, y de toda tu alma, y con todo tu poder.»|Deuteronomio|Números;Génesis;Éxodo|Deuteronomio 6:5
+1|¿En qué libro está este versículo? «Y si mal os parece servir á Jehová, escogeos hoy á quién sirváis; si á los dioses á quienes sirvieron vuestros padres, cuando estuvieron de esotra…»|Josué|2 Samuel;Ester;Nehemías|Josué 24:15
+2|¿En qué libro está este versículo? «Jehová te bendiga, y te guarde:»|Números|Génesis;Deuteronomio;Éxodo|Números 6:24
+2|¿En qué libro está este versículo? «Si se humillare mi pueblo, sobre los cuales ni nombre es invocado, y oraren, y buscaren mi rostro, y se convirtieren de sus malos caminos; entonces…»|2 Crónicas|1 Reyes;Jueces;Nehemías|2 Crónicas 7:14
+2|¿En qué libro está este versículo? «Díjoles luego: Id, comed grosuras, y bebed vino dulce, y enviad porciones á los que no tienen prevenido; porque día santo es á nuestro Señor: y no os…»|Nehemías|2 Crónicas;Esdras;Josué|Nehemías 8:10
+1|¿En qué libro está este versículo? «Jehová es mi luz y mi salvación: ¿de quién temeré? Jehová es la fortaleza de mi vida: ¿de quién he de atemorizarme?»|Salmos|Cantares;Job;Eclesiastés|Salmos 27:1
+1|¿En qué libro está este versículo? «Gustad, y ved que es bueno Jehová: dichoso el hombre que confiará en él.»|Salmos|Eclesiastés;Proverbios;Cantares|Salmos 34:8
+1|¿En qué libro está este versículo? «Crea en mí, oh Dios, un corazón limpio; y renueva un espíritu recto dentro de mí.»|Salmos|Eclesiastés;Job;Proverbios|Salmos 51:10
+1|¿En qué libro está este versículo? «El que habita al abrigo del Altísimo, morará bajo la sombra del Omnipotente.»|Salmos|Cantares;Proverbios;Job|Salmos 91:1
+1|¿En qué libro está este versículo? «Entrad por sus puertas con reconocimiento, por sus atrios con alabanza: alabadle, bendecid su nombre.»|Salmos|Eclesiastés;Job;Cantares|Salmos 100:4
+1|¿En qué libro está este versículo? «Este es el día que hizo Jehová: nos gozaremos y alegraremos en él.»|Salmos|Proverbios;Job;Cantares|Salmos 118:24
+1|¿En qué libro está este versículo? «Alzaré mis ojos á los montes, de donde vendrá mi socorro.»|Salmos|Proverbios;Eclesiastés;Job|Salmos 121:1
+1|¿En qué libro está este versículo? «Mi socorro viene de Jehová, que hizo los cielos y la tierra.»|Salmos|Cantares;Eclesiastés;Job|Salmos 121:2
+1|¿En qué libro está este versículo? «Te alabaré; porque formidables, maravillosas son tus obras: estoy maravillado, y mi alma lo conoce mucho.»|Salmos|Job;Eclesiastés;Cantares|Salmos 139:14
+1|¿En qué libro está este versículo? «El sana á los quebrantados de corazón, y liga sus heridas.»|Salmos|Cantares;Job;Eclesiastés|Salmos 147:3
+1|¿En qué libro está este versículo? «Me mostrarás la senda de la vida: hartura de alegrías hay con tu rostro; deleites en tu diestra para siempre.»|Salmos|Cantares;Proverbios;Eclesiastés|Salmos 16:11
+1|¿En qué libro está este versículo? «En el día que temo, yo en ti confío.»|Salmos|Eclesiastés;Job;Cantares|Salmos 56:3
+1|¿En qué libro está este versículo? «Porque sol y escudo es Jehová Dios: gracia y gloria dará Jehová: no quitará el bien á los que en integridad andan.»|Salmos|Cantares;Proverbios;Job|Salmos 84:11
+1|¿En qué libro está este versículo? «Enséñanos de tal modo á contar nuestros días, que traigamos al corazón sabiduría.»|Salmos|Proverbios;Eclesiastés;Cantares|Salmos 90:12
+1|¿En qué libro está este versículo? «Porque un momento será su furor; mas en su voluntad está la vida: por la tarde durará el lloro, y á la mañana vendrá la alegría.»|Salmos|Eclesiastés;Cantares;Proverbios|Salmos 30:5
+1|¿En qué libro está este versículo? «Estad quietos, y conoced que yo soy Dios: ensalzado he de ser entre las gentes, ensalzado seré en la tierra.»|Salmos|Eclesiastés;Job;Cantares|Salmos 46:10
+1|¿En qué libro está este versículo? «En mi corazón he guardado tus dichos, para no pecar contra ti.»|Salmos|Eclesiastés;Proverbios;Cantares|Salmos 119:11
+1|¿En qué libro está este versículo? «Si Jehová no edificare la casa, en vano trabajan los que la edifican: si Jehová no guardare la ciudad, en vano vela la guarda.»|Salmos|Proverbios;Eclesiastés;Cantares|Salmos 127:1
+1|¿En qué libro está este versículo? «¡Mirad cuán bueno y cuán delicioso es habitar los hermanos igualmente en uno!»|Salmos|Proverbios;Cantares;Eclesiastés|Salmos 133:1
+1|¿En qué libro está este versículo? «Todo lo que respira alabe á JAH. Aleluya.»|Salmos|Eclesiastés;Proverbios;Job|Salmos 150:6
+1|¿En qué libro está este versículo? «Encomienda á Jehová tus obras, y tus pensamientos serán afirmados.»|Proverbios|Salmos;Eclesiastés;Job|Proverbios 16:3
+1|¿En qué libro está este versículo? «Torre fuerte es el nombre de Jehová: á él correrá el justo, y será levantado.»|Proverbios|Eclesiastés;Cantares;Salmos|Proverbios 18:10
+1|¿En qué libro está este versículo? «Sobre toda cosa guardada guarda tu corazón; porque de él mana la vida.»|Proverbios|Salmos;Eclesiastés;Job|Proverbios 4:23
+1|¿En qué libro está este versículo? «En todo tiempo ama el amigo; y el hermano para la angustia es nacido.»|Proverbios|Cantares;Job;Eclesiastés|Proverbios 17:17
+1|¿En qué libro está este versículo? «Instruye al niño en su carrera: aun cuando fuere viejo no se apartará de ella.»|Proverbios|Eclesiastés;Cantares;Job|Proverbios 22:6
+1|¿En qué libro está este versículo? «La blanda respuesta quita la ira: mas la palabra áspera hace subir el furor.»|Proverbios|Cantares;Salmos;Eclesiastés|Proverbios 15:1
+1|¿En qué libro está este versículo? «El principio de la sabiduría es el temor de Jehová: los insensatos desprecian la sabiduría y la enseñanza.»|Proverbios|Cantares;Eclesiastés;Salmos|Proverbios 1:7
+1|¿En qué libro está este versículo? «El temor de Jehová es el principio de la sabiduría; y la ciencia de los santos es inteligencia.»|Proverbios|Cantares;Eclesiastés;Salmos|Proverbios 9:10
+1|¿En qué libro está este versículo? «Hierro con hierro se aguza; y el hombre aguza el rostro de su amigo.»|Proverbios|Salmos;Cantares;Eclesiastés|Proverbios 27:17
+1|¿En qué libro está este versículo? «Para todas las cosas hay sazón, y todo lo que se quiere debajo del cielo, tiene su tiempo:»|Eclesiastés|Salmos;Job;Proverbios|Eclesiastés 3:1
+1|¿En qué libro está este versículo? «Todo lo hizo hermoso en su tiempo: y aun el mundo dió en su corazón, de tal manera que no alcance el hombre la obra de Dios desde el principio hasta…»|Eclesiastés|Proverbios;Salmos;Job|Eclesiastés 3:11
+1|¿En qué libro está este versículo? «Vosotros sois la luz del mundo: una ciudad asentada sobre un monte no se puede esconder.»|Mateo|Lucas;Marcos;Hechos|Mateo 5:14
+1|¿En qué libro está este versículo? «Así alumbre vuestra luz delante de los hombres, para que vean vuestras obras buenas, y glorifiquen á vuestro Padre que está en los cielos.»|Mateo|Marcos;Lucas;Juan|Mateo 5:16
+1|¿En qué libro está este versículo? «Bienaventurados los pacificadores: porque ellos serán llamados hijos de Dios.»|Mateo|Marcos;Lucas;Hechos|Mateo 5:9
+1|¿En qué libro está este versículo? «Bienaventurados los de limpio corazón: porque ellos verán á Dios.»|Mateo|Marcos;Juan;Hechos|Mateo 5:8
+1|¿En qué libro está este versículo? «Bienaventurados los pobres en espíritu: porque de ellos es el reino de los cielos.»|Mateo|Marcos;Lucas;Juan|Mateo 5:3
+1|¿En qué libro está este versículo? «Pedid, y se os dará; buscad, y hallaréis; llamad, y se os abrirá.»|Mateo|Juan;Lucas;Marcos|Mateo 7:7
+1|¿En qué libro está este versículo? «Así que, todas las cosas que quisierais que los hombres hiciesen con vosotros, así también haced vosotros con ellos; porque esta es la ley y los…»|Mateo|Marcos;Lucas;Hechos|Mateo 7:12
+1|¿En qué libro está este versículo? «Así que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.»|Mateo|Hechos;Lucas;Juan|Mateo 6:34
+1|¿En qué libro está este versículo? «Vosotros pues, oraréis así: Padre nuestro que estás en los cielos, santificado sea tu nombre.»|Mateo|Hechos;Marcos;Juan|Mateo 6:9
+1|¿En qué libro está este versículo? «Y Jesús le dijo: Amarás al Señor tu Dios de todo tu corazón, y de toda tu alma, y de toda tu mente.»|Mateo|Hechos;Juan;Marcos|Mateo 22:37
+1|¿En qué libro está este versículo? «Enseñándoles que guarden todas las cosas que os he mandado: y he aquí, yo estoy con vosotros todos los días, hasta el fin del mundo. Amén.»|Mateo|Marcos;Lucas;Juan|Mateo 28:20
+1|¿En qué libro está este versículo? «Por tanto, id, y doctrinad á todos los Gentiles, bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo:»|Mateo|Lucas;Juan;Hechos|Mateo 28:19
+1|¿En qué libro está este versículo? «Porque donde están dos ó tres congregados en mi nombre, allí estoy en medio de ellos.»|Mateo|Hechos;Lucas;Marcos|Mateo 18:20
+1|¿En qué libro está este versículo? «Mas él respondiendo, dijo: Escrito está: No con solo el pan vivirá el hombre, mas con toda palabra que sale de la boca de Dios.»|Mateo|Marcos;Hechos;Juan|Mateo 4:4
+1|¿En qué libro está este versículo? «Y les dijo: Id por todo el mundo; predicad el evangelio á toda criatura.»|Marcos|Juan;Lucas;Hechos|Marcos 16:15
+1|¿En qué libro está este versículo? «Porque el Hijo del hombre vino á buscar y á salvar lo que se había perdido.»|Lucas|Mateo;Hechos;Marcos|Lucas 19:10
+1|¿En qué libro está este versículo? «Que os ha nacido hoy, en la ciudad de David, un Salvador, que es CRISTO el Señor.»|Lucas|Mateo;Hechos;Juan|Lucas 2:11
+1|¿En qué libro está este versículo? «Mas recibiréis la virtud del Espíritu Santo que vendrá sobre vosotros; y me sereís testigos en Jerusalem, y en toda Judea, y Samaria, y hasta lo…»|Hechos|Marcos;Juan;Mateo|Hechos 1:8
+1|¿En qué libro está este versículo? «Y ellos dijeron: Cree en el Señor Jesucristo, y serás salvo tú, y tu casa.»|Hechos|Juan;Mateo;Marcos|Hechos 16:31
+1|¿En qué libro está este versículo? «Y Pedro les dice: Arrepentíos, y bautícese cada uno de vosotros en el nombre de Jesucristo para perdón de los pecados; y recibiréis el don del…»|Hechos|Marcos;Juan;Lucas|Hechos 2:38
+2|¿En qué libro está este versículo? «Porque la gracia de Dios que trae salvación á todos los hombres, se manifestó,»|Tito|Filipenses;1 Tesalonicenses;2 Juan|Tito 2:11
+2|¿En qué libro está este versículo? «Ninguno tenga en poco tu juventud; pero sé ejemplo de los fieles en palabra, en conversación, en caridad, en espíritu, en fe, en limpieza.»|1 Timoteo|Gálatas;Filipenses;2 Tesalonicenses|1 Timoteo 4:12
+2|¿En qué libro está este versículo? «Toda Escritura es inspirada divinamente y útil para enseñar, para redargüir, para corregir, para instituir en justicia,»|2 Timoteo|2 Pedro;Apocalipsis;2 Corintios|2 Timoteo 3:16
+1|¿En qué libro está este versículo? «Por tanto nosotros también, teniendo en derredor nuestro una tan grande nube de testigos, dejando todo el peso del pecado que nos rodea, corramos con…»|Hebreos|2 Juan;2 Timoteo;Filipenses|Hebreos 12:1
+1|¿En qué libro está este versículo? «Puestos los ojos en al autor y consumador de la fe, en Jesús; el cual, habiéndole sido propuesto gozo, sufrió la cruz, menospreciando la vergüenza, y…»|Hebreos|Tito;Romanos;Filipenses|Hebreos 12:2
+1|¿En qué libro está este versículo? «Empero sin fe es imposible agradar á Dios; porque es menester que el que á Dios se allega, crea que le hay, y que es galardonador de los que le…»|Hebreos|1 Pedro;Colosenses;1 Tesalonicenses|Hebreos 11:6
+1|¿En qué libro está este versículo? «En el principio crió Dios los cielos y la tierra.»|Génesis|Números;Levítico;Éxodo|Génesis 1:1
+1|¿En qué libro está este versículo? «Honra á tu padre y á tu madre, porque tus días se alarguen en la tierra que Jehová tu Dios te da.»|Éxodo|Deuteronomio;Levítico;Génesis|Éxodo 20:12
+2|¿En qué libro está este versículo? «Y Ruth respondió: No me ruegues que te deje, y me aparte de ti: porque donde quiera que tú fueres, iré yo; y donde quiera que vivieres, viviré. Tu…»|Rut|2 Samuel;Esdras;Ester|Rut 1:16
+2|¿En qué libro está este versículo? «Yo sé que mi Redentor vive, y al fin se levantará sobre el polvo:»|Job|Eclesiastés;Cantares;Salmos|Job 19:25
+1|¿En qué libro está este versículo? «Y Jesús les dijo: Yo soy el pan de vida: el que á mí viene, nunca tendrá hambre; y el que en mí cree, no tendrá sed jamás.»|Juan|Lucas;Hechos;Mateo|Juan 6:35
+1|¿En qué libro está este versículo? «Dios es Espíritu; y los que le adoran, en espíritu y en verdad es necesario que adoren.»|Juan|Hechos;Lucas;Marcos|Juan 4:24
+1|¿En qué libro está este versículo? «Dícele Jesús: Porque me has visto, Tomás, creiste: bienaventurados los que no vieron y creyeron.»|Juan|Marcos;Lucas;Hechos|Juan 20:29
+1|¿En qué libro está este versículo? «Nadie tiene mayor amor que este, que ponga alguno su vida por sus amigos.»|Juan|Marcos;Hechos;Mateo|Juan 15:13
+1|¿En qué libro está este versículo? «Porque no me avergüenzo del evangelio: porque es potencia de Dios para salud á todo aquel que cree; al Judío primeramente y también al Griego.»|Romanos|1 Juan;Tito;2 Tesalonicenses|Romanos 1:16
+1|¿En qué libro está este versículo? «No debáis á nadie nada, sino amaros unos á otros; porque el que ama al prójimo, cumplió la ley.»|Romanos|1 Timoteo;Santiago;Colosenses|Romanos 13:8
+1|¿En qué libro está este versículo? «Antes que te formase en el vientre te conocí, y antes que salieses de la matriz te santifiqué, te dí por profeta á las gentes.»|Jeremías|Malaquías;Joel;Hageo|Jeremías 1:5
+2|¿En qué libro está este versículo? «Con todo, yo me alegraré en Jehová, y me gozaré en el Dios de mi salud.»|Habacuc|Nahúm;Sofonías;Ezequiel|Habacuc 3:18
+1|¿En qué libro está este versículo? «Angustiado él, y afligido, no abrió su boca: como cordero fué llevado al matadero; y como oveja delante de sus trasquiladores, enmudeció, y no abrió…»|Isaías|Daniel;Oseas;Nahúm|Isaías 53:7
+1|¿En qué libro está este versículo? «Vosotros sois la sal de la tierra: y si la sal se desvaneciere ¿con qué será salada? no vale más para nada, sino para ser echada fuera y hollada de…»|Mateo|Hechos;Juan;Lucas|Mateo 5:13
+`;
 const VERSES=`
 Génesis 7:12|Y hubo lluvia sobre la tierra cuarenta días y cuarenta noches.
 Génesis 37|(37:28) Y como pasaban los Midianitas mercaderes, sacaron ellos á José de la cisterna, y trajéronle arriba, y le vendieron á los Ismaelitas por veinte piezas de plata. Y llevaron á José á Egipto.
@@ -4181,6 +4365,14 @@ Génesis 30:24|Y llamó su nombre José, diciendo: Añádame Jehová otro hijo.
 Génesis 3:6|Y vió la mujer que el árbol era bueno para comer, y que era agradable á los ojos, y árbol codiciable para alcanzar la sabiduría; y tomó de su fruto, y comió; y dió también á su marido, el cual comió así como ella.
 Génesis 1:19|Y fué la tarde y la mañana el día cuarto.
 Éxodo 28:21|Y serán aquellas piedras según los nombres de los hijos de Israel, doce según sus nombres; como grabaduras de sello cada una con su nombre, vendrán á ser según las doce tribus.
+Génesis 2:17|Mas del árbol de ciencia del bien y del mal no comerás de él; porque el día que de él comieres, morirás.
+Génesis 3:7|Y fueron abiertos los ojos de entrambos, y conocieron que estaban desnudos: entonces cosieron hojas de higuera, y se hicieron delantales.
+Génesis 8:4|Y reposó el arca en el mes séptimo, á diecisiete días del mes, sobre los montes de Armenia.
+Génesis 41:2-4|Y que del río subían siete vacas, hermosas á la vista, y muy gordas, y pacían en el prado: Y que otras siete vacas subían tras ellas del río, de fea vista, y enjutas de carne, y se pararon cerca de las vacas hermosas á la orilla del río: Y que las vacas de fea vista y enjutas de carne devoraban á las siete vacas hermosas y muy gordas. Y despertó Faraón.
+Nehemías 2:17|Díjeles pues: Vosotros veis el mal en que estamos, que Jerusalem está desierta, y sus puertas consumidas del fuego: venid, y edifiquemos el muro de Jerusalem, y no seamos más en oprobio.
+Mateo 3:17|Y he aquí una voz de los cielos que decía: Este es mi Hijo amado, en el cual tengo contentamiento.
+Mateo 4:21|Y pasando de allí vió otros dos hermanos, Jacobo, hijo de Zebedeo, y Juan su hermano, en el barco con Zebedeo, su padre, que remendaban sus redes; y los llamó.
+Gálatas 5:22|Mas el fruto del Espíritu es: caridad, gozo, paz, tolerancia, benignidad, bondad, fe,
 `;
 const QS=BANK.trim().split("\n").map(l=>{const p=l.split("|"),b=B2I[bookOf(p[4])];return{q:p[1],a:p[2],d:p[3].split(";"),r:p[4],l:+p[0],b:b===undefined?5:b,id:(hstr(p[1])>>>0).toString(36)}});
 const BOOKN={};QS.forEach(q=>{const k=bookOf(q.r);BOOKN[k]=(BOOKN[k]||0)+1});
@@ -4373,7 +4565,7 @@ try{const s=JSON.parse(localStorage.getItem("tb")||"{}");Object.assign(D,s);D.se
   if(!Array.isArray(D.pass))D.pass=[0,0,0];if(!D.medals||typeof D.medals!=="object")D.medals={};if(!D.bk)D.bk={};if(!D.st)D.st={};if(!D.miss||typeof D.miss!=="object")D.miss={};if(!D.bq||typeof D.bq!=="object"||Array.isArray(D.bq))D.bq={};D.kst=Array.isArray(D.kst)?[...new Set(D.kst.filter(i=>Number.isInteger(i)&&i>=0&&i<64))]:[];D.kg=Number.isFinite(+D.kg)&&+D.kg>0?Math.floor(+D.kg):0;D.lad=Number.isFinite(+D.lad)?Math.max(0,Math.min(15,Math.floor(+D.lad))):0;D.lai=D.lai?1:0;if(!okPic(D.pic)||!okPic(D.picS,12000)){D.pic="";D.picS=""}}catch(e){}
 try{const had=D.bs&&typeof D.bs==="object"&&!Array.isArray(D.bs);bsMigrate();if(!had&&localStorage.getItem("tb"))localStorage.setItem("tb",JSON.stringify(D))}catch(e){}
 /* rediseño: estilo, acento, navegación, animaciones y accesos rápidos (validados al leerlos) */
-{const S=D.set;if(!["cel","gam","ele","com"].includes(S.st))S.st="com";if(!["oro","zafiro","esmeralda","granate","violeta"].includes(S.ac))S.ac="oro";if(!["bar","lat","rap","full"].includes(S.nav))S.nav="bar";S.an=[0,1,2].includes(S.an)?S.an:2;
+{const S=D.set;if(!["cel","gam","ele","com","cri","per","aur","cie"].includes(S.st))S.st="com";if(!["oro","zafiro","esmeralda","granate","violeta"].includes(S.ac))S.ac="oro";if(!["bar","lat","rap","full"].includes(S.nav))S.nav="bar";S.an=[0,1,2].includes(S.an)?S.an:2;
   if(!Array.isArray(S.qk))S.qk=["daily","rl","esc","onl"];S.qk=[...new Set(S.qk.filter(x=>typeof x==="string"))].slice(0,8)}
 const sv=()=>{try{localStorage.setItem("tb",JSON.stringify(D))}catch(e){}};
 /* tamaño del texto: 0 normal · 1 grande · 2 muy grande (antes era un interruptor: true/1 sigue valiendo «grande») */
@@ -4405,7 +4597,8 @@ function liteProbe(){
 /* Cambio de tema: al cambiar los colores de toda la pantalla, decenas de elementos empezaban a animar su transición a la vez y los cuadros siguientes al toque salían lentos.
    Mientras se aplica no se animan las transiciones: el cambio se ve al instante y se vuelve a lo normal en dos cuadros. */
 function quietly(fn){const r=document.documentElement,off=()=>r.classList.remove("nt");r.classList.add("nt");try{fn()}finally{requestAnimationFrame(()=>requestAnimationFrame(off));setTimeout(off,400)}}
-function applyTheme(){applyLite();const t=D.set.theme,r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.dataset.theme=t;if(r.dataset.esc)r.dataset.theme="dark"; /* durante una partida con escenario, siempre oscuro */r.classList.toggle("big",fsz()===1);r.classList.toggle("xbig",fsz()===2);
+const STHEME={cri:"dark",aur:"dark",per:"light",cie:"light"};
+function applyTheme(){applyLite();const t=STHEME[D.set.st]||D.set.theme,r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.dataset.theme=t;if(r.dataset.esc)r.dataset.theme="dark"; /* durante una partida con escenario, siempre oscuro */r.classList.toggle("big",fsz()===1);r.classList.toggle("xbig",fsz()===2);
   r.dataset.st=D.set.st;r.dataset.ac=D.set.ac;r.dataset.an=D.set.an;
   const m=$('meta[name="theme-color"]');if(m){let c="";try{c=getComputedStyle(r).getPropertyValue("--bar").trim()}catch(e){}if(!/^#[0-9a-f]{6}$/i.test(c)){const dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);c=dark?"#0b1536":"#f6efd9"}m.content=c}
   try{navPaint()}catch(e){}}
@@ -4768,7 +4961,7 @@ function bkClean(o){
   R.medals={};if(o.medals&&typeof o.medals==="object")MEDALS.forEach(m=>{if(o.medals[m.id])R.medals[m.id]=String(o.medals[m.id]).replace(/[^\d-]/g,"").slice(0,10)});
   const s=o.set&&typeof o.set==="object"?o.set:{};
   R.set={snd:s.snd===0||s.snd===false?0:1,vib:s.vib===0||s.vib===false?0:1,mus:s.mus===0||s.mus===false?0:1,big:s.big===2?2:s.big===1||s.big===true?1:0,tts:s.tts===1||s.tts===true?1:0,vr:s.vr===1||s.vr===true?1:0,kv:s.kv===0||s.kv===false?0:1,fon:s.fon===0||s.fon===false?0:1,theme:["auto","light","dark"].includes(s.theme)?s.theme:"auto",time:[0,15,30].includes(+s.time)?+s.time:15,rv:Object.keys(RVN).includes(s.rv)?s.rv:"bt",vt:s.vt==="rv"?"rv":"ntv",
-    st:["cel","gam","ele","com"].includes(s.st)?s.st:"com",ac:["oro","zafiro","esmeralda","granate","violeta"].includes(s.ac)?s.ac:"oro",nav:["bar","lat","rap","full"].includes(s.nav)?s.nav:"bar",an:[0,1,2].includes(s.an)?s.an:2,
+    st:["cel","gam","ele","com","cri","per","aur","cie"].includes(s.st)?s.st:"com",ac:["oro","zafiro","esmeralda","granate","violeta"].includes(s.ac)?s.ac:"oro",nav:["bar","lat","rap","full"].includes(s.nav)?s.nav:"bar",an:[0,1,2].includes(s.an)?s.an:2,
     qk:Array.isArray(s.qk)?[...new Set(s.qk.filter(x=>typeof x==="string"&&/^[a-z]{2,6}$/.test(x)))].slice(0,8):["daily","rl","esc","onl"]};
   jBkClean(o,R); /* 2.0: monedas, historial, récords, favoritos, torre… */
   return R}
@@ -4815,7 +5008,7 @@ function bkApply(R){
   modal(`<h3>✅ Progreso recuperado</h3><p>${bkSum(R)}</p><p>Se guardó en este celular.</p>`,
    [{t:"Deshacer",cls:"ghost",fn:()=>{D=Object.assign(DEF(),JSON.parse(prev));sv();applyTheme();toast("Volviste a tu progreso anterior");goHome()}},{t:"Listo",cls:"gold",fn:goHome}])}
 
-const STYLES=[["com","Combinado","Lo mejor de los tres","linear-gradient(135deg,#0b1536 0%,#0b1536 45%,#f6c350 45%,#f6c350 62%,#3b3b97 62%,#3b3b97 100%)"],["cel","Celestial","Cielo y luz","radial-gradient(70% 90% at 50% 105%,#f3d48b,#8c5bd0 45%,#17154f 75%,#060821)"],["gam","Épico","Tipo videojuego","linear-gradient(125deg,#15161e 0%,#15161e 48%,#ff9a2e 48%,#ff9a2e 58%,#2b3040 58%,#2b3040 100%)"],["ele","Elegante","Limpio y sereno","linear-gradient(90deg,#ffffff 0%,#ffffff 60%,#17265c 60%,#17265c 100%)"]];
+const STYLES=[["com","Combinado","Lo mejor de los tres","linear-gradient(135deg,#0b1536 0%,#0b1536 45%,#f6c350 45%,#f6c350 62%,#3b3b97 62%,#3b3b97 100%)"],["cel","Celestial","Cielo y luz","radial-gradient(70% 90% at 50% 105%,#f3d48b,#8c5bd0 45%,#17154f 75%,#060821)"],["gam","Épico","Tipo videojuego","linear-gradient(125deg,#15161e 0%,#15161e 48%,#ff9a2e 48%,#ff9a2e 58%,#2b3040 58%,#2b3040 100%)"],["ele","Elegante","Limpio y sereno","linear-gradient(90deg,#ffffff 0%,#ffffff 60%,#17265c 60%,#17265c 100%)"],["cri","Cristal","Vidrio y aurora","linear-gradient(135deg,#4f46e5 0%,#a855f7 45%,#ec4899 70%,#22d3ee 100%)"],["per","Pergamino","Papel antiguo y oro","linear-gradient(135deg,#fbf4e3 0%,#ecd7a8 55%,#7a4f10 55%,#7a4f10 100%)"],["aur","Aurora","Colores vivos","linear-gradient(160deg,#3b1d8f 0%,#6d28d9 45%,#db2777 100%)"],["cie","Cielo","Claro y celeste","linear-gradient(180deg,#ffffff 0%,#d6ecff 55%,#2563eb 55%,#2563eb 100%)"]]; /* 6.10.0: cuatro estilos nuevos. Pergamino y Cielo son claros; Cristal y Aurora, oscuros: el tema lo pone el estilo */
 const ACCS=[["oro","Dorado","#f6c350"],["zafiro","Zafiro","#5b9bff"],["esmeralda","Esmeralda","#3fcf92"],["granate","Granate","#f07a78"],["violeta","Violeta","#b38cff"]];
 const navHint=()=>({bar:"Una barra abajo con Inicio, Jugar, Mapa, Logros y Más.",lat:"Sin barra abajo: todo está en el menú ☰, arriba a la izquierda.",rap:"Un botón abajo a la derecha abre tus accesos rápidos.",full:"Un botón abajo abre la lista completa de modos."})[D.set.nav];
 const liteHint2=()=>`«Livianos» quita fondos, brillos y sombras grandes para que todo vaya más suave en celulares lentos. <b>Ahora: ${LITE?"livianos":"completos"}</b>${D.set.lite===0&&LITE?" (la app notó que este celular es lento)":""}.`;
@@ -4940,7 +5133,8 @@ let lastSec=0;
 function logAnswer(q,good){
   if(q.tf){if(good)D.tfo=(D.tfo||0)+1;return} /* Verdadero o Falso lleva su propia cuenta: no entra al mapa, al repaso ni a las estadísticas por nivel */
   if(good&&!q.cz&&!q.who)bqMark(q);
-  D.tot++;if(good)D.ok++;const bk=D.bk[q.b]||[0,0];bk[1]++;if(good)bk[0]++;D.bk[q.b]=bk;const c=LN[q.l],s=D.st[c]||[0,0];s[1]++;if(good)s[0]++;D.st[c]=s;
+  D.tot++;if(good)D.ok++;const bk=D.bk[q.b]||[0,0];bk[1]++;if(good)bk[0]++;D.bk[q.b]=bk;
+  if(!q.cz&&!q.who&&q.r){const lk=bookOf(q.r);if(B2I[lk]!==undefined){if(!D.lb||typeof D.lb!=="object")D.lb={};const lb=D.lb[lk]||[0,0];lb[1]++;if(good)lb[0]++;D.lb[lk]=lb}} /* 6.10.0: aciertos e intentos por libro */const c=LN[q.l],s=D.st[c]||[0,0];s[1]++;if(good)s[0]++;D.st[c]=s;
   if(q.cz&&good)D.cz=(D.cz||0)+1; /* «Completa el versículo» no entra en el repaso de errores */
   if(q.who&&good){D.wh=(D.wh||0)+1;if(G&&G.wn<=2)D.whq=(D.whq||0)+1} /* «Adivina el personaje» tampoco */
   if(good){if(D.miss[q.id]){delete D.miss[q.id];D.fixed=(D.fixed||0)+1}}
@@ -5057,14 +5251,30 @@ function bkFit(){ /* un nombre largo (1 Tesalonicenses…) se achica solo lo jus
 function libros(){
   pushView();const mi=mapInfo();
   view(`<h1 class="h1"><span class="em">🗺️</span> Mapa de la Biblia</h1><p class="sub">Acierta preguntas de cada libro para llenarlo de estrellas. Toca un libro para practicar.</p>
-  <div class="card mapsum"><div class="mst"><b>⭐ ${mi.stars}</b><span>de ${mi.max}</span></div><div class="xp"><i style="--w:${Math.round(100*mi.stars/mi.max)}%"></i></div><small>${mi.started} de ${NBOOKS} libros empezados · ${mi.full} dominados</small></div>
+  <div class="card mapsum"><div class="mst"><b>⭐ ${mi.stars}</b><span>de ${mi.max}</span></div><div class="xp"><i style="--w:${Math.round(100*mi.stars/mi.max)}%"></i></div><small>${mi.started} de ${NBOOKS} libros empezados · ${mi.full} dominados</small>
+    <div class="mtes">${bkTes().map(t=>`<div><span>${t.n}</span><b>${t.p} %</b><i style="--w:${t.p}%"></i></div>`).join("")}</div></div>
+  ${bkWeakHTML()}
   ${BLK.map((b,bi)=>{const ks=b.b.split(","),bs=ks.reduce((n,k)=>n+bkStars(k),0);
     return`<h2 class="h2 bkh" style="${catStyle(b)}">${sceneArt(bi,"bgm"+bi,"0 66 360 134")}<span>${b.e} ${b.n}</span><small>${bs}/${ks.length*3} ⭐</small></h2><div class="bkm">${ks.map(k=>{const n=BOOKN[k]||0,o=bkOk(k),s=bkStars(k,o);
-      return`<button class="bkb s${s}" style="--cc:${b.c}" data-b="${esc(k)}" aria-label="${esc(k)}: ${s} de 3 estrellas, ${o} de ${n} preguntas acertadas"><b>${esc(k)}</b><span class="bkr">${srow(s)}<em>${o}/${n}</em></span></button>`}).join("")}</div>`}).join("")}
+      return`<button class="bkb s${s}" style="--cc:${b.c};--p:${n?Math.round(100*o/n):0}%" data-b="${esc(k)}" aria-label="${esc(k)}: ${s} de 3 estrellas, ${o} de ${n} preguntas acertadas"><b>${esc(k)}</b><span class="bkr">${srow(s)}<em>${o}/${n}</em></span><i class="bkp" aria-hidden="true"></i></button>`}).join("")}</div>`}).join("")}
   <p class="note">Las estrellas se ganan acertando preguntas <b>distintas</b> de cada libro: ⭐ con la primera, ⭐⭐ con el 40 % de las preguntas del libro y ⭐⭐⭐ con el 80 %. Cuentan todos los modos con preguntas (niveles, rápida, ruleta, retos…). Al practicar un libro salen primero las que aún no acertaste. Las estrellas que ya ganaste no se pierden, aunque se sumen preguntas nuevas.</p>
   <button class="btn ghost" id="bk" style="margin-top:1.2rem">Volver</button>`,"libros");
-  $$(".bkb").forEach(b=>b.onclick=()=>{Snd.play("click");startBook(b.dataset.b)});
+  $$(".bkb,.bkw").forEach(b=>b.onclick=()=>{Snd.play("click");startBook(b.dataset.b)});
   $("#bk").onclick=goHome;bkFit()}
+/* 6.10.0 · progreso por libro: cuánto de cada Testamento ya acertaste, y los libros para practicar */
+function bkTes(){const t=[["Antiguo Testamento",[0,1,2,3]],["Nuevo Testamento",[4,5]]];
+  return t.map(([n,bl])=>{let o=0,c=0;bl.forEach(i=>BLK[i].b.split(",").forEach(k=>{o+=bkOk(k);c+=BOOKN[k]||0}));return{n,p:c?Math.round(100*o/c):0}})}
+function bkWeak(){
+  const L=[];BLK.forEach(b=>b.b.split(",").forEach(k=>{const n=BOOKN[k]||0;if(!n)return;const o=bkOk(k),lb=(D.lb&&D.lb[k])||[0,0],miss=QS.filter(q=>D.miss[q.id]&&bookOf(q.r)===k).length;
+    L.push({k,o,n,p:o/n,acc:lb[1]>=3?lb[0]/lb[1]:null,miss,c:b.c,e:b.e})}));
+  const st=L.filter(x=>x.o>0||x.miss);
+  /* primero los que tienen errores para repasar o poca precisión; después los empezados con menos avance */
+  st.sort((a,b)=>(b.miss>0)-(a.miss>0)||((a.acc==null?1:a.acc)-(b.acc==null?1:b.acc))||a.p-b.p);
+  const out=st.filter(x=>x.p<.8).slice(0,4);
+  if(out.length<4){const fresh=L.filter(x=>!x.o&&!x.miss);const pick=shuffle(fresh,rng(hstr("bk"+todayS())>>>0)).slice(0,4-out.length);pick.forEach(x=>x.nuevo=1);out.push(...pick)}
+  return out}
+function bkWeakHTML(){const W=bkWeak();if(!W.length)return"";
+  return`<section class="card bkws"><h3>🎯 Para practicar</h3><p>Los libros donde más te cuesta, o que todavía no empezaste. Toca uno para practicarlo.</p><div class="bkwl">${W.map(x=>`<button type="button" class="bkw" style="--cc:${x.c};--p:${Math.round(100*x.p)}%" data-b="${esc(x.k)}"><span class="bkwe" aria-hidden="true">${x.e}</span><span class="bkwt"><b>${esc(x.k)}</b><small>${x.nuevo?"Sin empezar · "+x.n+" preguntas":`${Math.round(100*x.p)} % del libro${x.acc!=null?` · aciertas el ${Math.round(100*x.acc)} %`:""}${x.miss?` · ${x.miss} para repasar`:""}`}</small><i class="bkp" aria-hidden="true"></i></span><span class="jchev" aria-hidden="true">›</span></button>`).join("")}</div></section>`}
 
 /* ============================================================
    MODO NIÑOS (escuela dominical): preguntas fáciles y cortas, sin reloj, con la voz leyendo sola, letras y botones grandes
@@ -6908,7 +7118,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     let had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch(()=>{});
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("Hay una versión nueva de la app",{act:"Actualizar",fn:()=>location.reload(),ms:15000});had=true})})}
-window.__tb={jReunion,jReuStart,jReuCfg,jReuSaved,jReuPick,jVodRead,verseOfDay,VOD,ntvPid,ntvFill,ntvC,ntvOn,ntvAvail,ntvGet,QSN,jColeccion,jEvento,jEvNow,jEvSt,jEvClaim,jEvGain,jCos,jCosGive,jCosCheck,jEaster,jHistoria,jHisPlay,jHisEnd,jHisDone,jServerNow,jMusApply,get JM(){return JM},jRanking,jWkPts,jWkId,jVitrina,jMedalFx,jEsc,jEscOff,jCrownFx,get J_ESCNOW(){return J_ESCNOW},jWheels,jDoSpin,jInventory,jOpenChest,jExtraQ,jInv,jGive,jSpinsOf,J_WH,jTes,jEni,jVia,jErr,jCar,jLib,jPue,jTor,get J_T(){return J_T},get J_E(){return J_E},get J_V(){return J_V},get J_ER(){return J_ER},get J_K(){return J_K},get J_L(){return J_L},get J_P(){return J_P},get J_R(){return J_R},jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
+window.__tb={bkWeak,bkTes,libros,jReunion,jReuStart,jReuCfg,jReuSaved,jReuPick,jVodRead,verseOfDay,VOD,ntvPid,ntvFill,ntvC,ntvOn,ntvAvail,ntvGet,QSN,jColeccion,jEvento,jEvNow,jEvSt,jEvClaim,jEvGain,jCos,jCosGive,jCosCheck,jEaster,jHistoria,jHisPlay,jHisEnd,jHisDone,jServerNow,jMusApply,get JM(){return JM},jRanking,jWkPts,jWkId,jVitrina,jMedalFx,jEsc,jEscOff,jCrownFx,get J_ESCNOW(){return J_ESCNOW},jWheels,jDoSpin,jInventory,jOpenChest,jExtraQ,jInv,jGive,jSpinsOf,J_WH,jTes,jEni,jVia,jErr,jCar,jLib,jPue,jTor,get J_T(){return J_T},get J_E(){return J_E},get J_V(){return J_V},get J_ER(){return J_ER},get J_K(){return J_K},get J_L(){return J_L},get J_P(){return J_P},get J_R(){return J_R},jCover,jStart,jTower,jFloor,jMissions,jGames,jOrd,jBat,jDet,jMem,jSurv,jWho,jTF,jCompleta,J_SEL,get J_O(){return J_O},get J_B(){return J_B},get J_D(){return J_D},get J_M(){return J_M},modos,drawer,quickSheet,settings,stats,libros,MODES,get CZP(){return CZP},get ARP(){return ARP},get G(){return G},get R(){return R},get D(){return D},get RM(){return RM},get VIEW(){return VIEW},QS,BLK,V,BQS,OLDN,sid,bkOk,bkStars,mapInfo,bqMark,bsMigrate,bkMake,bkRead,bkApply,home,startGame,startLadder,startTF,tfPool,tfAll,rSetup,lobby,stats,settings,optsOf,APPV,NETV,PICS,get RVR_OK(){return RVR_OK},amigos,frEnsure,frIn,frPoll,frBeat,frStatusAll,INVS,REQS,FST,CH,chSend,chOpen,fcOk,fcFmt,WHO,WHO_PTS,startWho,whoPool,whoMore};
 try{history.replaceState({tb:0},"")}catch(e){}
 home();
 const routed=route();

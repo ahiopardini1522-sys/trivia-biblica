@@ -31,8 +31,8 @@ let ULT="";async function inicio(){const tr=[];for(let i=0;i<6;i++){const s=awai
   sh("svc wifi disable");sh("svc data disable");await zz(3000);
   await abrir();await zz(4000);foto("01-primera-vez");
   ok("abre sin internet",true,await js("__tb.APPV+' · '+navigator.userAgent.match(/Chrome.[0-9]+/)[0]"));
-  /* 6.7.0: 2008 preguntas; las partidas con semilla compartida usan las 1927 de siempre (compatibles con las versiones anteriores) */
-  ok("2008 preguntas, 1927 compartidas en línea",(await js("__tb.QS.length"))===2008&&(await js("__tb.QSN.length"))===1927&&(await js("__tb.QSN.every((q,i)=>q===__tb.QS[i])")),await js("__tb.QS.length+'/'+__tb.QSN.length"));
+  /* 6.10.0: 2191 preguntas; las partidas con semilla compartida usan las 1927 de siempre (compatibles con las versiones anteriores) */
+  ok("2191 preguntas, 1927 compartidas en línea",(await js("__tb.QS.length"))===2191&&(await js("__tb.QSN.length"))===1927&&(await js("__tb.QSN.every((q,i)=>q===__tb.QS[i])")),await js("__tb.QS.length+'/'+__tb.QSN.length"));
   ok("no ofrece instalarse",!(await js("/Instalar la app/.test(document.body.innerText)")));
   /* 6.8.0 · NTV por medio de API.Bible: solo informa (no hace fallar la prueba si API.Bible no contesta) */
   try{

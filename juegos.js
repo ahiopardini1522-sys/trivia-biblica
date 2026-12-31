@@ -322,7 +322,7 @@ function J_MEDALS(){const bk=i=>(D.bk&&D.bk[i])||[0,0];return[
   ...J_BDG.map(b=>({id:"jb_"+b.id,e:b.e,t:b.t,d:"Insignia de la ruleta legendaria",ok:()=>!!(D.inv&&Array.isArray(D.inv.bdg)&&D.inv.bdg.includes(b.id))}))]}
 
 /* copia de seguridad: campos nuevos (se validan al recuperar) */
-const J_BK=["coins","hist","rec","fav","jst","msp","sv","tw","tower","memD","inv","phist","rd","rcd","chal","gpr","rsp","chO","chW","rlg","qxq","wk","his","cos","ev","vdl","reuN","reuCfg"];
+const J_BK=["coins","hist","rec","fav","jst","msp","sv","tw","tower","memD","inv","phist","rd","rcd","chal","gpr","rsp","chO","chW","rlg","qxq","wk","his","cos","ev","vdl","reuN","reuCfg","lb"];
 function jBkClean(o,R){
   const n=(v,max=1e8)=>Number.isFinite(+v)?Math.max(0,Math.min(max,Math.floor(+v))):0,gid=new Set(J_G.map(g=>g.id));
   R.coins=n(o.coins);R.tower=Math.min(10,n(o.tower));R.memD=n(o.memD,1e4);
@@ -351,6 +351,7 @@ function jBkClean(o,R){
   R.ev=o.ev&&typeof o.ev==="object"&&/^((nav|pas|pen)-\d{4}|mes-\d{4}-\d{1,2})$/.test(o.ev.id)?{id:o.ev.id,p:n(o.ev.p,999),cl:[0,1,2,3].map(k=>Array.isArray(o.ev.cl)&&o.ev.cl[k]?1:0)}:null
   /* 6.9.0: racha del versículo del día y modo reunión */
   const vd=o.vdl&&typeof o.vdl==="object"?o.vdl:{};R.vdl={d:/^\d{4}-\d{2}-\d{2}$/.test(vd.d)?vd.d:"",n:n(vd.n,1e5),b:n(vd.b,1e5),t:n(vd.t,1e6)};R.vdl.b=Math.max(R.vdl.b,R.vdl.n);
+  R.lb={};if(o.lb&&typeof o.lb==="object"&&!Array.isArray(o.lb))Object.keys(o.lb).forEach(k=>{const v=o.lb[k];if(B2I[k]!==undefined&&Array.isArray(v)){const t=n(v[1],1e7),c=Math.min(n(v[0],1e7),t);if(t)R.lb[k]=[c,t]}}); /* 6.10.0 */
   R.reuN=n(o.reuN,1e6);const rc=o.reuCfg&&typeof o.reuCfg==="object"?o.reuCfg:{};
   R.reuCfg={nT:Math.min(6,Math.max(2,n(rc.nT)||2)),names:Array.isArray(rc.names)?rc.names.slice(0,6).map(x=>String(x||"").replace(/[\u0000-\u001f<>]/g,"").slice(0,16)):[],rd:n(rc.rd,10)||5,lv:/^(mix|[012])$/.test(rc.lv)?rc.lv:"mix",
     f:/^(all|at|nt|b[0-5])$/.test(rc.f)?rc.f:"all",tm:[0,20,30,45].includes(+rc.tm)?+rc.tm:0,reb:rc.reb===0?0:1,tv:rc.tv?1:0}}

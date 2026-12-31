@@ -555,6 +555,21 @@ En Configuración, ordenado en tarjetas:
 - Probar en el Moto G84 real: fluidez de cada estilo, sobre todo Celestial y Épico.
 - Si algún estilo se siente lento, «Efectos visuales: Livianos» lo aliviana.
 
+## 6.10.0 — Más preguntas, progreso por libro y cuatro estilos nuevos
+### Más preguntas (2191 en total)
+- 183 preguntas nuevas al final del banco (las 1927 compartidas en línea no cambian):
+  - 170 de «¿En qué libro está este versículo?», con el texto de la RV 1909 de los versículos más conocidos (los del versículo del día). Se saltó el que nombra su propio libro.
+  - 13 escritas a mano sobre historias conocidas que no tenían pregunta (se descartaron 105 borradores porque ya existían).
+- Todas con su versículo en la RV 1909 y cita válida para la NTV (t22).
+### Progreso por libro (Mapa de la Biblia)
+- Cada libro muestra una barra con cuánto del libro ya acertaste.
+- Resumen por Testamento (Antiguo y Nuevo) en la tarjeta de arriba.
+- «Para practicar»: hasta 4 libros, primero los que tienen errores para repasar o poca precisión, después los empezados con menos avance; si faltan, libros sin empezar (cambian cada día).
+- Nueva cuenta `D.lb` (aciertos e intentos por libro), en la copia de seguridad y validada.
+### Estilos nuevos (Ajustes → Estilo visual)
+- Cristal (vidrio y aurora), Pergamino (papel antiguo y oro, claro), Aurora (colores vivos, tarjetas blancas, cada respuesta con su color) y Cielo (claro y celeste).
+- Cada uno pone su propio tema claro u oscuro (`STHEME`). El fondo del juego se tiñe con el color del estilo y la tarjeta de la pregunta cambia para que se lea.
+
 ## 6.9.2 — Todas las preguntas con su versículo (RV 1909 y NTV)
 - Revisión de todas las preguntas: 2008 del banco, 484 de Verdadero o Falso, 68 de «¿Quién soy?» y 106 de Batalla. Ahora todas muestran el texto del versículo en la RV 1909 y tienen una cita válida para la NTV.
 - Fuente de la RV 1909: BibleAquifer/ReinaValera1909 (dominio público, CC0), comparada versículo por versículo con los 1389 que ya había: coincidían todos salvo 11 de formato.
