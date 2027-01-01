@@ -555,6 +555,22 @@ En Configuración, ordenado en tarjetas:
 - Probar en el Moto G84 real: fluidez de cada estilo, sobre todo Celestial y Épico.
 - Si algún estilo se siente lento, «Efectos visuales: Livianos» lo aliviana.
 
+## 6.11.0 — Diseño nuevo: más lindo, más ordenado y con aire de juego
+Pedido del usuario: «algo bonito agradable y bien acomodado»; lo de antes «se ve antigua» y tenía «poco de juego».
+Después de ver la foto y el video del inicio nuevo dijo «Sigue mejorando»: el mismo diseño pasó al resto.
+- **Letras nuevas** (OFL, incrustadas en `juegos.css`, recortadas a los caracteres del español): Fredoka en títulos y
+  botones, Nunito en el texto. Los versículos siguen en Lora.
+- **Inicio nuevo** (`jsrc/u-inicio.js`): saludo según la hora, botón grande «JUGAR» (partida rápida del Desafío del
+  Saber), el desafío del día, cuatro accesos redondos (Ruletas, Misiones, Historia, Reunión) con globito, y los juegos
+  en fichas con relieve y pestañas Todos / Clásicos / Nuevos. Todo lo del inicio anterior sigue a un toque (mismos
+  botones e ids). El inicio anterior quedó como `jHomeV6` (se usa solo si `set.hv==="v6"`).
+- **Pantalla Jugar**: las mismas pestañas, filas con relieve y el ícono en una burbuja; «¡Nuevo!» en los que todavía
+  no jugaste y 🏆 en el récord.
+- **En toda la app**: cada pantalla entra con un movimiento suave, los botones se hunden al tocarlos, el botón de
+  comenzar de cada portada late, y el botón elegido de la barra de abajo da un saltito.
+- Sin animaciones con «Efectos visuales: Livianos» ni con «reducir movimiento» del celular.
+- No cambió nada de datos, preguntas, Firebase ni la firma.
+
 ## 6.10.0 — Más preguntas, progreso por libro y cuatro estilos nuevos
 ### Más preguntas (2191 en total)
 - 183 preguntas nuevas al final del banco (las 1927 compartidas en línea no cambian):

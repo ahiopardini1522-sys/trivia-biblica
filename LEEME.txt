@@ -1,5 +1,13 @@
-TRIVIA BÍBLICA · versión 6.9.0 (Trivia Bíblica 2.0 + expansión + partidas a medias + Carrera en línea + fantasía cristiana + Camino de la Biblia)
+TRIVIA BÍBLICA · versión 6.11.0 (Trivia Bíblica 2.0 + expansión + partidas a medias + Carrera en línea + fantasía cristiana + Camino de la Biblia)
 ===================================================
+
+NOVEDADES DE LA 6.11.0 · DISEÑO NUEVO
+  - Inicio nuevo con botón grande «JUGAR», accesos redondos y los juegos en fichas con pestañas.
+  - Letras nuevas (Fredoka y Nunito), botones con relieve y animaciones suaves en toda la app.
+
+NOVEDADES DE LA 6.10.0 · MÁS PREGUNTAS, PROGRESO POR LIBRO Y ESTILOS
+  - 2191 preguntas, todas con su versículo. El Mapa muestra cuánto acertaste de cada libro y cuáles practicar.
+  - Cuatro estilos nuevos en Ajustes: Cristal, Pergamino, Aurora y Cielo.
 
 NOVEDADES DE LA 6.9.0 · MODO REUNIÓN, VERSÍCULO DEL DÍA Y FIRMA SEGURA
   - Modo reunión: de 2 a 6 equipos en un solo celular o en la tele (pantalla «Tele»: letras grandes y el celular

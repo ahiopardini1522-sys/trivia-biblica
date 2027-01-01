@@ -404,7 +404,7 @@ const jStars=n=>`<span class="jstars" role="img" aria-label="${n} de 3 estrellas
 const J_MORE=["daily","rl","onl","reu","duel","rt","kd","lib","esc","rush","az","rev","mix"];
 
 /* ---------- inicio ---------- */
-function jHome(){
+function jHomeV6(){ /* el inicio de la 6.x: queda por si se quiere volver (ver jHome en u-inicio.js) */
   stopAll();jProg();
   const me=D.name||"Jugador",L=jLevel(),M=jMisToday(),md=M.l.filter(m=>m.p>=m.n).length,toClaim=M.l.filter(m=>m.p>=m.n&&!m.cl).length;
   const rec=J_G[(hstr("rec"+todayS())>>>0)%J_G.length];
@@ -447,11 +447,15 @@ function jHome(){
 /* ---------- pantalla «Jugar»: los diez juegos y las otras formas de jugar ---------- */
 function jGames(){
   if(VIEW!=="modes")pushView();jProg();
-  const fav=D.fav||[],list=[...J_G.filter(g=>fav.includes(g.id)),...J_G.filter(g=>!fav.includes(g.id))];
+  const fav=D.fav||[],tab=typeof J_GTAB==="string"?J_GTAB:"all",inTab=g=>tab==="all"||(tab==="new")===(J_G.indexOf(g)>=J_N10);
+  const list=[...J_G.filter(g=>fav.includes(g.id)),...J_G.filter(g=>!fav.includes(g.id))].filter(inTab);
   view(`<h1 class="h1">Juegos</h1><p class="sub">Dieciocho formas de recorrer la Biblia${fav.length?" · tus favoritos primero":""}</p>
-  <div class="jlist">${list.map(g=>{const r=D.rec[g.id]||0,n=jSt(g.id).n;return`<button type="button" class="jrow" data-g="${g.id}" style="--gc:${g.c};--gc2:${g.c2}"><span class="jrb">${jArt(g.art)}</span><span class="jrx"><b>${fav.includes(g.id)?"♥ ":""}${g.t}</b><small>${g.s}</small><small class="jrr">${r?"Récord: "+r.toLocaleString("es")+" pts":n?"Jugado "+n+" vez"+(n>1?"es":""):"¡Nuevo!"}</small></span><span class="jchev" aria-hidden="true">›</span></button>`}).join("")}</div>
+  <div class="ntabs ntabs-c" role="tablist" aria-label="Qué juegos mostrar">${[["all","Todos"],["cla","Clásicos"],["new","Nuevos"]].map(([k,t])=>`<button type="button" role="tab" data-t="${k}" aria-selected="${tab===k}" class="${tab===k?"on":""}">${t}</button>`).join("")}</div>
+  <div class="jlist">${list.map((g,i)=>{const r=D.rec[g.id]||0,n=jSt(g.id).n;return`<button type="button" class="jrow" data-g="${g.id}" style="--gc:${g.c};--gc2:${g.c2};--i:${i}"><span class="jrb">${jArt(g.art)}</span><span class="jrx"><b>${fav.includes(g.id)?"♥ ":""}${g.t}</b><small>${g.s}</small><small class="jrr${!r&&!n?" jrn":""}">${r?"🏆 Récord: "+r.toLocaleString("es")+" pts":n?"Jugado "+n+" vez"+(n>1?"es":""):"¡Nuevo!"}</small></span><span class="jchev" aria-hidden="true">›</span></button>`}).join("")}</div>
   <h2 class="h2">Más formas de jugar</h2><div class="tiles">${J_MORE.map(id=>MODES.find(m=>m.id===id)).filter(Boolean).map(modeTile).join("")}</div>`,"modes");
-  tintTiles();bindModes(A);$$(".jrow").forEach(b=>b.onclick=()=>{Snd.play("click");jCover(b.dataset.g)});frPaint()}
+  tintTiles();bindModes(A);$$(".jrow").forEach(b=>b.onclick=()=>{Snd.play("click");jCover(b.dataset.g)});frPaint();
+  $$(".ntabs-c button").forEach(b=>b.onclick=()=>{if(b.dataset.t===tab)return;Snd.play("click");J_GTAB=b.dataset.t;jGames()})}
+var J_GTAB="all"; /* 6.11.0: pestañas de la pantalla Jugar */
 
 /* ---------- portada de cada juego: cómo se juega, dificultad y comenzar ---------- */
 let J_SEL={lv:0,md:0,cat:"mix"};
@@ -2108,3 +2112,71 @@ function jVodFill(box){
     const c=$("#jvdc");c.textContent=x.c||ntvC().cp||"Santa Biblia, Nueva Traducción Viviente. Usado con permiso.";c.hidden=false;ntvFums(x.f)};
   const c=ntvC().v[pid];if(c){put(c);if(Date.now()-c.ts<NTV_TTL)return}
   ntvGet(pid).then(x=>{if(x&&!(c&&c.t===x.t&&c.c===x.c))put(x)}).catch(()=>{})}
+
+/* =====================================================================
+   6.11.0 · INICIO NUEVO, más ordenado y con cara de videojuego
+   - Arriba: la barra del jugador (igual que antes).
+   - El botón grande «JUGAR» (partida rápida del Desafío del Saber) y el desafío del día.
+   - Cuatro accesos redondos: Ruletas, Misiones, Historia y Reunión (antes eran cuatro tarjetas largas).
+   - El versículo del día, las partidas para seguir y los eventos, como antes.
+   - Los juegos en una sola grilla con pestañas: Todos · Clásicos · Nuevos.
+   Ninguna función se quitó: todo lo que estaba en el inicio sigue teniendo su botón.
+   ===================================================================== */
+let J_HTAB="all";
+function jHome(){if(D.set&&D.set.hv==="v6")return jHomeV6();return jHomeN()}
+function jHomeN(){
+  stopAll();jProg();
+  const me=D.name||"Jugador",L=jLevel(),M=jMisToday(),md=M.l.filter(m=>m.p>=m.n).length,toClaim=M.l.filter(m=>m.p>=m.n&&!m.cl).length;
+  const rec=J_G[(hstr("rec"+todayS())>>>0)%J_G.length];
+  const last=(D.hist||[])[0],lg=last&&jG(last.g);
+  const cont=D.tower>0&&D.tower<10?{t:"Torre del Conocimiento",s:"Sigue en el piso "+(D.tower+1)+(D.tower+1===5||D.tower+1===10?" · ¡jefe!":""),g:"torre"}:lg&&lg.id!==rec.id?{t:lg.t,s:"Tu última partida: "+last.s.toLocaleString("es")+" puntos",g:lg.id}:null;
+  const meds=MEDALS.filter(m=>D.medals[m.id]).sort((a,b)=>String(D.medals[b.id]).localeCompare(String(D.medals[a.id]))).slice(0,3);
+  let spins=0;try{spins=["d","t","c","l"].reduce((a,k)=>a+(+jSpinsOf(k)||0),0)}catch(e){}
+  const qa=(id,t,ic,c,c2,badge)=>`<button type="button" class="nqb" id="${id}" style="--gc:${c};--gc2:${c2}"><span class="nqi" aria-hidden="true">${ic}${badge?`<em>${badge}</em>`:""}</span><span class="nqt">${t}</span></button>`;
+  const hr=new Date().getHours(),sal=hr<12?"¡Buen día":hr<20?"¡Buenas tardes":"¡Buenas noches";
+  view(`<header class="jtop"><button class="ibtn mnu" id="mnu" aria-label="Abrir el menú">${ico("menu")}</button>
+    <button type="button" class="jme" id="jme" aria-label="Mi perfil: ${esc(me)}, nivel ${L.n}"><span class="${avCls(jMyPic())}${jMyFr()}" style="--avc:${avc(me)}">${avIn(me,jMyPic())}</span><span class="jmn"><b>${esc(me)}</b><small>Nivel ${L.n}</small><span class="jxp"><i style="width:${L.pct}%"></i></span><small class="jxt">${L.cur.toLocaleString("es")} / ${L.need.toLocaleString("es")}</small></span></button>
+    ${jCoins()}<button class="ibtn" id="pers" aria-label="Configuración">${ico("gear")}</button></header>
+  <section class="nhero">${jScene("#2b2f9c","#0a0d38",230)}
+    <div class="nhl">${jArt("book","nhb")}<div class="nht"><small>Trivia Bíblica</small><b>${sal}, ${esc(me)}!</b></div></div>
+    <button type="button" class="nplay" id="nplay"><span class="npi" aria-hidden="true">${ico("play")}</span><span class="npt"><b>JUGAR</b><small>Partida rápida · 10 preguntas</small></span></button>
+    <button type="button" class="nday" id="jrp" style="--gc:${rec.c};--gc2:${rec.c2}">${jArt(rec.art,"ndaya")}<span><small>Desafío del día</small><b>${rec.t}</b></span><span class="jchev" aria-hidden="true">›</span></button>
+  </section>
+  <nav class="nqa" aria-label="Accesos rápidos">
+    ${qa("jwhc","Ruletas",jWheelSVG(J_WH[0].segs,{id:"nqwh",ptr:"nqwp",label:"Ruletas"}),"#d23f9a","#5a0f43",spins?spins:"")}
+    ${qa("jmis","Misiones","🎯","#2f7de0","#0f2d6b",toClaim?"!":md+"/3")}
+    ${qa("jhis","Historia","📖","#e08a1f","#6b3a05","")}
+    ${qa("jreuc","Reunión","👥","#15956f","#053a2b",D.reuN?"":"✦")}
+  </nav>
+  ${jVodCard()}
+  ${jEvCard()}
+  ${jRunCard()}
+  ${jReuCard()}
+  ${cont?`<button type="button" class="jcont" id="jcont" style="--gc:${jG(cont.g).c};--gc2:${jG(cont.g).c2}">${jArt(jG(cont.g).art,"jca")}<span><small>Continuar</small><b>${cont.t}</b><small>${cont.s}</small></span><span class="jchev" aria-hidden="true">›</span></button>`:""}
+  <div class="nsec"><h2 class="h2">Juegos</h2><div class="ntabs" role="tablist" aria-label="Qué juegos mostrar">${[["all","Todos"],["cla","Clásicos"],["new","Nuevos"]].map(([k,t])=>`<button type="button" role="tab" data-t="${k}" aria-selected="${J_HTAB===k}" class="${J_HTAB===k?"on":""}">${t}</button>`).join("")}</div></div>
+  <div class="jgrid ngrid" id="ngrid">${jHomeTiles()}</div>
+  <button type="button" class="lnk nall" id="allg">Ver la lista de juegos con su récord ›</button>
+  <h2 class="h2">Más formas de jugar</h2>
+  <div class="jmore">${J_MORE.filter(id=>!["rl","onl","reu"].includes(id)).map(qItem).filter(Boolean).map(m=>`<button type="button" class="jch" data-m="${m.id}" style="--tc:${m.c}"><span class="qi">${ico(m.i)}</span><span>${m.s}</span></button>`).join("")}</div>
+  ${meds.length?`<h2 class="h2">Últimos logros <button type="button" class="lnk" id="allmed">Ver todos</button></h2><div class="jlog">${meds.map(m=>`<div class="jlg"><i aria-hidden="true">${m.e}</i><b>${m.t}</b></div>`).join("")}</div>`:""}
+  <p class="hlp"><button type="button" id="hlp" class="lnk">❓ Cómo jugar</button></p>`,"home");
+  $("#mnu").onclick=drawer;$("#pers").onclick=()=>{Snd.play("click");settings("ap")};$("#jme").onclick=()=>{Snd.play("click");stats()};
+  $("#nplay").onclick=()=>{Snd.play("click");jCover("saber")};
+  $("#jmis").onclick=()=>{Snd.play("click");jMissions()};$("#jhis").onclick=()=>{Snd.play("click");jHistoria()};$("#jreuc").onclick=()=>{Snd.play("click");jReunion()};$("#jwhc").onclick=()=>{Snd.play("click");jWheels(jSpinsOf("d")?"d":J_WSEL)};
+  if($("#jevc"))$("#jevc").onclick=()=>{Snd.play("click");jEvento()};$("#jrp").onclick=()=>{Snd.play("click");jCover(rec.id)};
+  jRunBind();jReuBind();jVodBind();
+  if($("#jcont"))$("#jcont").onclick=()=>{Snd.play("click");cont.g==="torre"?jTower():jCover(cont.g)};
+  $("#allg").onclick=()=>{Snd.play("click");modos()};if($("#allmed"))$("#allmed").onclick=()=>{Snd.play("click");stats()};
+  $$(".ntabs button").forEach(b=>b.onclick=()=>{if(J_HTAB===b.dataset.t)return;Snd.play("click");J_HTAB=b.dataset.t;$$(".ntabs button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});$("#ngrid").innerHTML=jHomeTiles();jHomeTileBind()});
+  jHomeTileBind();
+  $$(".jmore [data-m]").forEach(b=>b.onclick=()=>{const m=qItem(b.dataset.m);if(m)m.go()});
+  $("#hlp").onclick=help}
+function jHomeTiles(){
+  const t=(g,i)=>`<button type="button" class="jcard" data-g="${g.id}" style="--gc:${g.c};--gc2:${g.c2};--i:${i}">${J_N10<=J_G.indexOf(g)&&J_HTAB!=="new"?'<span class="nnew">NUEVO</span>':""}${jArt(g.art)}<b>${g.t}</b></button>`;
+  const ex=i=>`<button type="button" class="jcard" data-m="rl" style="--gc:#c2308f;--gc2:#4a0d35;--i:${i}"><span class="jart jwh">${miniWheel()}</span><b>Ruleta de coronas</b></button><button type="button" class="jcard" data-m="onl" style="--gc:#127850;--gc2:#06301f;--i:${i+1}"><span class="jart jgl">${ico("globe")}</span><b>Con amigos en línea</b></button>`;
+  if(J_HTAB==="new")return J_G.slice(J_N10).map(t).join("");
+  if(J_HTAB==="cla")return J_G.slice(0,J_N10).map(t).join("")+ex(J_N10);
+  return J_G.map(t).join("")+ex(J_G.length)}
+function jHomeTileBind(){
+  $$("#ngrid .jcard[data-g]").forEach(b=>b.onclick=()=>{Snd.play("click");jCover(b.dataset.g)});
+  $$("#ngrid [data-m]").forEach(b=>b.onclick=()=>{const m=qItem(b.dataset.m);if(m)m.go()})}
